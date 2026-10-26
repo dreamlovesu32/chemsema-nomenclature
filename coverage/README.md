@@ -1,3 +1,5 @@
+> Current execution and acceptance policy: [AGENTS](../AGENTS.md), [workflow](../docs/DEVELOPMENT_WORKFLOW.zh-CN.md). This catalog locates historical assets; its scripts are optional diagnostics, not a required per-package scoring ritual.
+
 # Normative coverage catalogs
 
 `blue-book-2013-v3-sections.json` is generated from PDF table-of-contents pages 2-36 by
@@ -14,7 +16,7 @@ a leaf section, that leaf remains incomplete.
 statuses are `unsupported`, `partial`, `verified`, or `not-applicable`; previous `verified` values
 are retained for history but no longer contribute to strict progress.
 
-`blue-book-2013-v3-evidence-v2.json` is the sole completion ledger. Every record requires exact
+`blue-book-2013-v3-evidence-v2.json` is a historical evidence index, not the current completion authority. Its record format describes exact
 propositions, pages, implementation symbols, public entry points, unique section-specific tests,
 positive/negative/boundary cases, and four bidirectional/order invariants. Run:
 
@@ -49,9 +51,8 @@ database points to those records.
 `chapter-plans/en-whole-book-gap-audit.json` is the global anti-overclaim ledger. It records, by
 chapter, whether every frozen leaf has raw source text, examples, Phase 1 source location,
 evidence-v2 completion, a non-completion strict-attempt record, or a non-completion public fixture
-anchor. Its `unaccountedAfterThisAudit` list must stay empty before reporting that the whole book
-has a completion-or-gap record. This file is not implementation evidence; only evidence-v2 changes
-strict completion.
+anchor. Its `unaccountedAfterThisAudit` list is a historical inventory check; its emptiness alone does not establish implementation or current progress. This file is not implementation evidence; only evidence-v2 changes
+historical ledger classifications; current acceptance still requires real public behavior.
 
 ```text
 cargo run -p chemsema-casegen -- validate-coverage
@@ -68,12 +69,11 @@ one into evidence-v2; shared family smoke tests and renamed macro invocations re
 The first two immutable historical batches contain twenty leaves each. Batch `en-003` contains 100
 of its original 993 unmapped leaves. Batch `en-004-p24-p32-advanced-150` contains 150 of the 893
 leaves unmapped at its start. Batch `en-005-p32-p63-preferred-200` contains 200 of the 743 leaves
-unmapped at its start. Every fixed batch must be bidirectionally verified before handoff;
-mapping, `partial`, and `unsupported` do not count toward its requested delivery size.
+unmapped at its start. These batch sizes are historical, not instructions for current handoffs. Current work follows shared-capability packages; partial and unsupported behavior must remain explicit.
 
 Batch `en-006-p63-p73-specialized-250` freezes the next 250 catalog-difference leaves from P-63.5
-through P-73.2.1. It remains active and contributes no completed leaves until every section has
-section-specific normative cases rather than a renamed invocation of a shared family smoke test.
+through P-73.2.1. It is a historical batch, not an active development assignment. Its claims need
+section-specific normative evidence rather than renamed shared smoke tests.
 
 All 250 entries now carry a non-crediting `researchPdfPage` locator. It records where review starts;
 it is not an accepted source citation and does not change coverage. Promotion to `verified` requires

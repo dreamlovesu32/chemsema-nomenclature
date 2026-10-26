@@ -414,6 +414,7 @@ fn amino_enclosure(text: &str) -> Result<Option<(&str, &str)>, NamingFailure> {
 // General alternatives. Source spelling qualification stays independent.
 pub(crate) fn amino_prefix_token(
     text: &str,
+    later_simple: bool,
 ) -> Result<Option<ParsedAminoPrefix<'_>>, NamingFailure> {
     for count in 1..=20 {
         let terms = if count == 1 {
@@ -509,7 +510,9 @@ pub(crate) fn amino_prefix_token(
             } else {
                 super::fundamentals::basic_numerical_term(count).unwrap()
             };
-            qualified &= term == expected && (!compound && count == 1 || framed.is_some());
+            // P-16.5.1.3.2: positional enclosure of a later simple
+            // amino component is separate from compound-prefix enclosure.
+            qualified &= term == expected && framed.is_some()==(compound||later_simple);
             // P-16.5.2.4: these residue enclosures are derived prefixes,
             // not intrinsic ring-name punctuation. Their outer level is square.
             if framed.is_some() {qualified &= rest.starts_with(super::plan::derived_residue_marks(word).0);}

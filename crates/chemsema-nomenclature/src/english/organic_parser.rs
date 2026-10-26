@@ -9,6 +9,8 @@ use crate::{NamingFailure, NamingResult};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalAst {
+    /// P-64.5/.6/P-65.6.3.5: actual ring carbon and terminal double atom.
+    CyclicPseudoketone {locant:usize,double_chalcogen:u8},
     Ketone {locants:Vec<usize>},
     Aldehyde {locants:Vec<usize>},
     /// P-66.6.1.1.3: CHO carbon lies outside the numbered ring.
@@ -163,6 +165,15 @@ fn unsupported(feature: &str) -> NamingFailure {
 // P-14.3.4.6: all skeletal parent H share carbon2 for these actual suffix
 // topologies. Child/carrier hydrogens are not parent numbering positions.
 fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Option<usize> {
+    // P-14.3.4.2(a)/P-16.5.1.3.2: methanol has one skeletal position;
+    // an amino suffix instead has independently substitutable N-H sites.
+    if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Hydride) {return Some(1);}
+    // P-14.3.4.6/P-22: in a three-membered cyclic pseudoketone,
+    // heteroatom1 and suffix carbon2 leave only carbon3 with skeletal H.
+    if carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locant:2,..}) {return Some(3);}
+    // P-14.3.4.3/P-16.5.1.3.2: both actual inline acid endpoints
+    // leave carbon2 as the only skeletal substitution position.
+    if carbons==3&&matches!(principal,OrganicPrincipalAst::Polyacid {locants,external:false} if locants.as_slice()==[1,3]) {return Some(2);}
     ((carbons==2 && matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}|OrganicPrincipalAst::Aldehyde {..}))
         || (carbons==3 && matches!(principal,OrganicPrincipalAst::Dinitrile))).then_some(2)
 }
@@ -863,6 +874,19 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
     }
+    finish_selected_organic_ast(parent, body, carbonyl_spelling, parent_multiple_bonds,
+        ester_frame_qualified, alkyl, functional_ester, removed_h_sites, amine_charge)
+}
+
+// P-14/P-16/P-29: shared detachable-prefix grammar after the actual
+// parent/suffix tokens have been recognized; no graph generator is consulted.
+fn finish_selected_organic_ast(
+    parent:Option<(String,ParentFamily,usize,OrganicPrincipalAst,bool)>,
+    body:&str, carbonyl_spelling:Option<CarbonylParentSpelling>,
+    parent_multiple_bonds:Vec<(usize,BondKind)>, ester_frame_qualified:bool,
+    alkyl:Option<ParsedCarbonResidueWord>, functional_ester:bool,
+    removed_h_sites:Option<&[usize]>, amine_charge:usize,
+) -> Result<Option<OrganicNameAst>,NamingFailure> {
     let Some((prefix, family, carbons, principal, mut general_form)) = parent else {
         return Ok(None);
     };
@@ -916,13 +940,19 @@ fn parse_organic_ast_with_suffix_sites(
             // P-14.3.5: actual attachment sites survive interpretation,
             // but descending written locant citation is not qualified syntax.
             syntax_qualified &= locants.windows(2).all(|w|w[0]<=w[1]);
+            // P-14.3.1: source numeric locants retain written qualification.
+            syntax_qualified &= numbers.split(',').zip(&locants).all(|(written,value)|written==value.to_string());
             (Some(locants), tail)
         } else {
             (None, rest)
         };
+        // P-16.5.1.3.2: the source grouping depends on the selected
+        // parent's actual substitutable positions, not its generated spelling.
+        let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons).is_some();
+        let later_simple=unlocanted && !citation_words.is_empty();
         // P-64.5.1/P-65.1.7/P-16: reuse the independently interpreted
         // acid-reference/free-valence child, never an enumerated whole graph.
-        if let Some((tail,count,source,citation_word,qualified))=acyl_prefix_token(word)? {
+        if let Some((tail,count,source,citation_word,qualified))=acyl_prefix_token(word,later_simple,unlocanted)? {
             let positions=if let Some(ls)=locants {ls}
                 else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;count]}
                 else {return Err(unsupported("acyl prefix requires its actual parent locants"));};
@@ -936,7 +966,7 @@ fn parse_organic_ast_with_suffix_sites(
         // looking for its simple carbon-prefix vocabulary. No renderer is used.
         // P-46.0/P-16: parse a complete carbon branch before simple
         // characteristic prefixes. Explicit parent locants remain structural.
-        if let Some((tail,count,unit,citation_word,child_qualified,child_general))=carbon_branch_token(word)? {
+        if let Some((tail,count,unit,citation_word,child_qualified,child_general))=carbon_branch_token(word,later_simple,unlocanted)? {
             // P-44/P-46/P-29: rooted hydrides carry explicit free-valence
             // constraints; functional acyclic mothers have mapping-based source
             // qualification. Unsuffixed hydrides and ring grammars remain separate.
@@ -944,7 +974,8 @@ fn parse_organic_ast_with_suffix_sites(
             // own the same typed carbon children and physical map proof.
             let mapped_ring=matches!(principal,OrganicPrincipalAst::ExternalAldehyde {..})
                 && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
-                ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1});
+                ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1})
+                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..});
             if principal==OrganicPrincipalAst::Hydride && removed_h_sites.is_none()
                 || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring {return Ok(None);}
             // P-66.1.1.3: retained dimethylformamide and related source
@@ -972,7 +1003,7 @@ fn parse_organic_ast_with_suffix_sites(
             rest=tail.strip_prefix('-').unwrap_or(tail);
             continue;
         }
-        if let Some(parsed) = super::amine_parser::amino_prefix_token(word)? {
+        if let Some(parsed) = super::amine_parser::amino_prefix_token(word,later_simple)? {
             syntax_qualified &= parsed.syntax_qualified;
             general_form |= parsed.general_form;
             citation_words.push(parsed.citation_word.clone());
@@ -990,7 +1021,7 @@ fn parse_organic_ast_with_suffix_sites(
         let mut matched = None;
         // P-63.2.2/P-16: retain the rooted child AST and actual carrier,
         // including inner unsaturation and attachment locants.
-        if let Some(token)=super::plan::chalcogen_residue::parse_token(word)? {
+        if let Some(token)=super::plan::chalcogen_residue::parse_token(word,later_simple)? {
             let positions=if let Some(locs)=locants {
                 if locs.len()!=token.count {return Err(invalid("chalcogen prefix count and locants disagree"));}
                 if sole_parent_prefix_position(&principal,carbons).is_some() {general_form=true;}
@@ -1071,10 +1102,16 @@ fn parse_organic_ast_with_suffix_sites(
                 break;
             }
             for count in 1..=20 {
-                let token = format!("{}{base}", MULTIPLIERS[count]);
-                if let Some(tail) = word.strip_prefix(&token) {
-                    matched = Some((tail, count, z, alkoxy_carbons, None, base));
-                    break;
+                let Some(text)=word.strip_prefix(MULTIPLIERS[count]) else {continue;};
+                let framed=super::orthography::split_source_enclosure(text).map_err(|m|invalid(&m))?;
+                let candidate=if let Some((inner,tail,mark))=framed {
+                    (inner==base).then_some((tail,Some(mark)))
+                }else{text.strip_prefix(base).map(|tail|(tail,None))};
+                if let Some((tail,mark))=candidate {
+                    // P-16.5.1.3.1/.3.2: source interpretation preserves
+                    // even nonpreferred marks, but only the required form qualifies.
+                    syntax_qualified &= mark.is_some()==later_simple && mark.is_none_or(|c|c=='(');
+                    matched=Some((tail,count,z,alkoxy_carbons,None,base));break;
                 }
             }
             if matched.is_some() {
@@ -1115,6 +1152,12 @@ fn parse_organic_ast_with_suffix_sites(
     syntax_qualified &= citation_words.windows(2).all(|pair| {
         !super::preferred::compare_iupac_alphanumerical_names(&pair[0], &pair[1]).is_gt()
     });
+    // P-16.3.1/.3(b)/P-16.5.1.3.2: identical groups at a unique
+    // position form one multiplied component. A split source still gives
+    // a real graph but does not inherit that preferred spelling's status.
+    if sole_parent_prefix_position(&principal,carbons).is_some() {
+        syntax_qualified &= citation_words.windows(2).all(|pair|pair[0]!=pair[1]);
+    }
     if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. }|OrganicPrincipalAst::Amide {count:1}) {
         return Err(unsupported(
             "N-substituted polyamine or non-amine suffix requires site-specific grammar",
@@ -1220,6 +1263,10 @@ fn parse_organic_ast_with_suffix_sites(
                         usize::from(i != 1)
                     } else if family == ParentFamily::BenzeneParent {
                         1
+                    } else if let ParentFamily::SaturatedChalcogenRing {..}=family {
+                        // P-14.3.4.5/P-22/P-64: count the actual parent
+                        // compound's C-H positions after its suffix operation.
+                        if i==1||matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locant,..} if i==locant) {0}else{2}
                     } else if family==ParentFamily::SaturatedCarbonRing {2
                     } else if carbons == 1 {
                         4
@@ -1360,6 +1407,14 @@ fn parse_organic_ast_with_suffix_sites(
     Ok(Some(ast))
 }
 
+// P-22/P-64.5/.6/P-65.6.3.5: reuse the detachable-prefix grammar on
+// an actual typed cyclic parent, never a fictitious chain/name projection.
+pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locant:usize,double_chalcogen:u8)
+    ->Result<Option<OrganicNameAst>,NamingFailure> {
+    finish_selected_organic_ast(Some((prefix.into(),ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element},size,
+        OrganicPrincipalAst::CyclicPseudoketone {locant,double_chalcogen},false)),"",None,vec![],true,None,false,None,0)
+}
+
 /// P-62/P-63/P-65: chemical interpretation of the AST, independent of preferred-name generation.
 pub fn graph_from_organic_ast(ast: &OrganicNameAst) -> Result<ChemicalGraphV1, NamingFailure> {
     interpret_organic_ast(ast, OrganicNumberingDomain::CompleteParent)
@@ -1485,8 +1540,10 @@ fn interpret_organic_ast_with_group(
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
         return Err(unsupported("parent multiple bonds require a reviewed incorporated suffix or rooted hydride AST family"));
     }
-    for _ in 0..ast.carbons {
-        add(&mut g, 6);
+    for i in 0..ast.carbons {
+        // P-22/P-65.6.3.5: this numbered skeleton contains its real heteroatom.
+        let z=if i==0 {if let ParentFamily::SaturatedChalcogenRing {atomic_number}=ast.family {atomic_number}else{6}}else{6};
+        add(&mut g, z);
     }
     for i in 1..ast.carbons {
         bond(
@@ -1515,8 +1572,15 @@ fn interpret_organic_ast_with_group(
     }
     let mut principal_group = None;
     // P-22.1/P-66.6.1.1.3: preserve the actual saturated closure.
-    if ast.family==ParentFamily::SaturatedCarbonRing {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
+    if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
     match ast.principal {
+        OrganicPrincipalAst::CyclicPseudoketone {locant,double_chalcogen} => {
+            // P-64.5/.6/P-65.6.3.5: an actual exocyclic double atom;
+            // cyclic owner construction, not classical ketone validation,
+            // retains and qualifies the corresponding principal atom map.
+            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52})||ast.carbons<3||locant<2||locant>ast.carbons||!matches!(double_chalcogen,8|16|34|52) {return Err(invalid("cyclic pseudoketone parent/suffix is inconsistent"));}
+            let atom=add(&mut g,double_chalcogen);bond(&mut g,locant-1,atom,BondKind::Double);
+        }
         OrganicPrincipalAst::ExternalAldehyde {ref locants} => {
             let mut sites=Vec::new();
             for &l in locants {
@@ -1943,6 +2007,9 @@ match p {
 // rejects 5-chlorohexane but still admits the source-permitted general alcohol
 // and acid spellings, which have the same chemical numbering as their PINs.
 fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure> {
+    // P-22/P-65.6.3.5: the actual cyclic owner qualifies its numbered
+    // parent/suffix map; the carbon-chain comparator cannot authorize it.
+    if matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}) {return Ok(());}
     let reverse = |n: usize| {
         if matches!(
             ast.family,
@@ -2168,7 +2235,7 @@ pub(crate) struct ParsedCarbonResidueWord {
 // P-46.0/P-16.3/.5: consume a complete source carbon unit with balanced
 // derived marks; recursive calls always interpret a shorter inner word.
 // P-16.3/.5/P-65.1.7: source child parsing is independent of naming.
-fn acyl_prefix_token(word:&str)->Result<Option<(&str,usize,super::functional_acyl::ParsedFunctionalAcyl,String,bool)>,NamingFailure> {
+fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,super::functional_acyl::ParsedFunctionalAcyl,String,bool)>,NamingFailure> {
     let frames=std::iter::once((1,"")).chain((2..=20).flat_map(|n|[(n,MULTIPLIERS[n]),(n,COMPLEX_MULTIPLIERS[n])]));
     for (count,term) in frames {
         let Some(text)=word.strip_prefix(term) else {continue;};
@@ -2187,7 +2254,7 @@ fn acyl_prefix_token(word:&str)->Result<Option<(&str,usize,super::functional_acy
             if !text[..i].bytes().all(|b|b.is_ascii_alphabetic()) {continue;}
             (&text[..i],&text[i..])
         };
-        if !tail.is_empty()&&!tail.starts_with('-') {continue;}
+        if !tail.is_empty()&&!tail.starts_with('-')&&!unlocanted {continue;}
         let Some(source)=super::functional_acyl::parse_functional_acyl_structure(inner)? else {continue;};
         if source.sites().len()!=1 || !source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
         // P-16.5.1.1/.2: retained acryloyl has no internal locant;
@@ -2195,14 +2262,14 @@ fn acyl_prefix_token(word:&str)->Result<Option<(&str,usize,super::functional_acy
         let complex=source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple)&&b.atoms.iter().all(|id|source.graph().atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)));
         let marks=super::plan::derived_residue_marks(inner);
-        let qualified=source.source_qualified() && framed==complex && (!framed||text.starts_with(marks.0))
+        let qualified=source.source_qualified() && framed==(complex||later_simple) && (!framed||text.starts_with(marks.0))
             && (count==1 || term==if complex {COMPLEX_MULTIPLIERS[count]}else{MULTIPLIERS[count]});
         return Ok(Some((tail,count,source,inner.into(),qualified)));
     }
     Ok(None)
 }
 
-fn carbon_branch_token(word:&str)->Result<Option<(&str,usize,MononuclearSubstituentAst,String,bool,bool)>,NamingFailure> {
+fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,MononuclearSubstituentAst,String,bool,bool)>,NamingFailure> {
     if word.len()>4096 || word.chars().filter(|c|matches!(c,'('|'['|'{')).count()>16 {return Err(unsupported("carbon branch source exceeds parser budget"));}
     for count in 1..=20 {
         for multiplier in if count==1 {vec![""]} else {vec![MULTIPLIERS[count],COMPLEX_MULTIPLIERS[count]]} {
@@ -2223,16 +2290,24 @@ fn carbon_branch_token(word:&str)->Result<Option<(&str,usize,MononuclearSubstitu
                 if text[end..].starts_with("idene") || text[end..].starts_with("idyne") {end+=5;}
                 (&text[..end],&text[end..])
             };
-            if !tail.is_empty() && !tail.starts_with('-') {continue;}
+            if !tail.is_empty() && !tail.starts_with('-') && !unlocanted {continue;}
             // P-16.5/P-62.2.3: an unframed simple token cannot consume
             // an yl ending inside a different nested prefix grammar.
             if !text.starts_with(['(','[','{']) && !inner.bytes().all(|b|b.is_ascii_alphabetic()) && inner!="tert-butyl" {continue;}
             let Some(parsed)=parse_carbon_residue_word(inner)? else {continue;};
             if !matches!(parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {..}) {continue;}
-            let complex=inner!="tert-butyl" && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {prefixes,attachment_locant,parent_multiple_bonds,..} if !prefixes.is_empty() || *attachment_locant!=1 || !parent_multiple_bonds.is_empty() && inner.contains('-'));
+            // P-57.1.2/.3/P-16: retained simple words do not acquire
+            // written locants merely from their internal structural root.
+            // P-16.3.2/.4(a,b): having a locant requires enclosure,
+            // but only actual substitution makes this component compound.
+            let retained=matches!(inner,"tert-butyl"|"isopropyl"|"isopropylidene");
+            let complex=!retained && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {prefixes,..} if !prefixes.is_empty());
+            let has_locants=!retained && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {attachment_locant,parent_multiple_bonds,..} if *attachment_locant!=1 || !parent_multiple_bonds.is_empty() && inner.contains('-'));
             let framed=text.starts_with(['(','[','{']);
             let marks=super::plan::derived_residue_marks(inner);
-            let qualified=parsed.syntax_qualified && framed==complex && (!framed || text.starts_with(marks.0)) && (count==1 || multiplier==if complex {COMPLEX_MULTIPLIERS[count]}else{MULTIPLIERS[count]});
+            // P-16.5.1.3.2: a required positional enclosure does not
+            // make a simple group compound or change its multiplier series.
+            let qualified=parsed.syntax_qualified && framed==(complex||has_locants||later_simple) && (!framed || text.starts_with(marks.0)) && (count==1 || multiplier==if complex {COMPLEX_MULTIPLIERS[count]}else{MULTIPLIERS[count]});
             return Ok(Some((tail,count,parsed.unit,inner.into(),qualified,parsed.general_form)));
         }
     }

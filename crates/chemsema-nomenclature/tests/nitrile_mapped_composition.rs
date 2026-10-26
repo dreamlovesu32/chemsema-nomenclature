@@ -630,7 +630,9 @@ fn hydroxy_and_halo_are_subordinate_to_the_actual_nitrile() {
             (2, 4, Single),
         ],
     );
-    check(&g, "chlorohydroxyacetonitrile");
+    // P-16.5.1.3.2, original PDF127: enclose the second independent
+    // simple prefix at the sole carbon substitution position.
+    check(&g, "chloro(hydroxy)acetonitrile");
 }
 #[test]
 fn senior_acid_and_alpha_oxo_class_are_not_replaced_by_a_nitrile_suffix() {

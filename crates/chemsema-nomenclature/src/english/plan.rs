@@ -25,6 +25,8 @@ pub struct AtomLocant {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentFamily {
+    /// P-22/P-64.5/P-65.6.3.5: a real saturated single-chalcogen cycle.
+    SaturatedChalcogenRing { atomic_number:u8 },
     SaturatedCarbonChain,
     /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
     UnsaturatedCarbonChain,
@@ -331,7 +333,8 @@ impl MappedNamePlan {
     // same typed ordinary derived-prefix nesting as the complete plan.
     fn render_mapped_prefix_groups(&self,groups:&[super::alkane::PrefixGroup])->Result<String,NamingFailure> {
         let words=self.substituents.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
-        render_derived_residue_groups(groups,&words).ok_or_else(||unsupported("mapped prefix multiplicity or enclosing marks"))
+        let simple_locanted=simple_locanted_residue_words(&self.substituents)?;
+        render_derived_residue_groups(groups,&words,&simple_locanted).ok_or_else(||unsupported("mapped prefix multiplicity or enclosing marks"))
     }
 
     // P-61.3.1/P-14.4: realize already selected mapped prefixes at the end
@@ -462,7 +465,8 @@ impl MappedNamePlan {
             })
             .collect::<Result<Vec<_>,NamingFailure>>()?;
         let words=branches.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
-        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_residue_groups(groups,&words);
+        let simple_locanted=simple_locanted_residue_words(branches)?;
+        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_residue_groups(groups,&words,&simple_locanted);
         let mut groups = group_substituents(&prefixes);
         // P-16.5: enclosing a compound group containing round marks uses square marks.
         for group in &mut groups {if group.base_name.contains('(') {group.use_square_brackets=true;}}
@@ -907,6 +911,10 @@ impl MappedNamePlan {
             }
         }
         let mut result = match self.family {
+            // P-22/P-65.6.3.5: the cyclic owner consumes the actual
+            // graph and map rather than a carbon-chain string fallback.
+            ParentFamily::SaturatedChalcogenRing {..} => return super::ester_owner::plan_cyclic(&self.graph)?
+                .ok_or_else(||unsupported("cyclic parent requires its mapped pseudoketone owner"))?.render(NameKind::Preferred),
             ParentFamily::SaturatedCarbonChain if principal.is_none() => NamingResult {
                 name: format!("{}ane", ALKANE_ROOTS[self.numbering.len()]),
                 language: NamingLanguage::English,
@@ -1144,7 +1152,8 @@ impl MappedNamePlan {
         }
         let prefixes = self.prefixes();
         let words=self.substituents.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
-        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_residue_groups(groups,&words);
+        let simple_locanted=simple_locanted_residue_words(&self.substituents)?;
+        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_residue_groups(groups,&words,&simple_locanted);
 
         let mut groups = group_substituents(&prefixes);
         // P-16.5.2.4: these typed N groups contain derived (not intrinsic
@@ -1183,8 +1192,7 @@ impl MappedNamePlan {
             // P-14.3.4.3, originalPDF69: chloropropanedioic acid has
             // one carbon substitution position; no scalar acid guess is used.
             let polyacid_single_position=self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()==3
-                && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2
-                && groups.len()==1 && groups[0].locants.len()==1;
+                && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2;
             let nitrile_single_position=self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()==3
                 && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalNitrile).count()==2;
             let omit = acetic_single_position || polyacid_single_position || nitrile_single_position
@@ -1267,24 +1275,12 @@ impl MappedNamePlan {
                     .collect::<Vec<_>>()
                     .join("-")
             } else if omit {
-                groups
-                    .iter()
-                    .map(|g| {
-                        // P-14.3.4/P-16.3: omit only the locant token at
-                        // final realization. Preserve the shared renderer's
-                        // outer multiplier and complete group enclosures.
-                        let rendered =
-                            render_groups(std::slice::from_ref(g)).ok_or_else(|| {
-                                unsupported("prefix multiplicity exceeds the migrated renderer")
-                            })?;
-                        Ok(rendered
-                            .split_once('-')
-                            .expect("renderer emits numeric locants")
-                            .1
-                            .to_owned())
-                    })
-                    .collect::<Result<Vec<_>, NamingFailure>>()?
-                    .join("")
+                // P-16.5.1.3.2: omitted locants do not erase the
+                // boundary between independent simple substituent groups.
+                render_unlocanted_residue_groups(&groups, &words, &simple_locanted,
+                    acetic_single_position || polyacid_single_position || nitrile_single_position
+                        || self.numbering.len()==1 && !principal_n_h)
+                    .ok_or_else(||unsupported("unlocanted prefix multiplicity outside migrated renderer"))?
             } else {
                 render_groups(&groups).ok_or_else(|| {
                     unsupported("prefix multiplicity exceeds the migrated renderer")
@@ -3626,13 +3622,45 @@ fn enclose_derived_residue(word:&str)->String {
 }
 // P-16.3.5/P-16.5.4: the explicitly typed amino and recursive carbon residue words
 // use this derived-mark rule. Other prefix families keep their own semantics.
-fn render_derived_residue_groups(groups:&[super::alkane::PrefixGroup],words:&BTreeSet<String>)->Option<String> {
+pub(super) fn render_derived_residue_groups(groups:&[super::alkane::PrefixGroup],words:&BTreeSet<String>,simple_locanted:&BTreeSet<String>)->Option<String> {
     groups.iter().map(|g| {
+        // P-16.3.3(b)/.4(a,b): an unsubstituted carbon parent remains
+        // simple even with an internal root/unsaturation locant. Enclosure
+        // does not change its basic numerical series into bis/tris.
+        if simple_locanted.contains(&g.base_name) {
+            let term=if g.locants.len()==1 {""}else{*super::alkane::MULTIPLIERS.get(g.locants.len())?};
+            let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+            return Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)));
+        }
         if !g.complex || !words.contains(&g.base_name) {return render_prefix_groups(std::slice::from_ref(g));}
         let count=g.locants.len();let term=if count==1 {""} else {*super::alkane::COMPLEX_MULTIPLIERS.get(count)?};
         let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
         Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)))
     }).collect::<Option<Vec<_>>>().map(|v|v.join("-"))
+}
+
+// P-14.3.4.5/.6/P-16.5.1.3.1/.3.2: locant omission and component
+// enclosure are independent operations. Keep a basic multiplier outside
+// a later simple group's marks; compound groups retain their own grammar.
+pub(super) fn render_unlocanted_residue_groups(
+    groups:&[super::alkane::PrefixGroup], words:&BTreeSet<String>, simple_locanted:&BTreeSet<String>, sole_position:bool,
+)->Option<String> {
+    groups.iter().enumerate().map(|(index,g)| {
+        if sole_position && index>0 && !g.complex {
+            let term=if g.locants.len()==1 {""}else{*super::alkane::MULTIPLIERS.get(g.locants.len())?};
+            return Some(format!("{term}{}",enclose_derived_residue(&g.base_name)));
+        }
+        let rendered=render_derived_residue_groups(std::slice::from_ref(g),words,simple_locanted)?;
+        let token=format!("{}-",g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","));
+        rendered.strip_prefix(&token).map(str::to_owned)
+    }).collect::<Option<Vec<_>>>().map(|v|v.join(""))
+}
+
+// P-16.3.2(a,c)/.4(a,b): derive the multiplication class from the
+// selected child structure, independently of its need for enclosing marks.
+pub(super) fn simple_locanted_residue_words(branches:&[SubstituentAttachment])->Result<BTreeSet<String>,NamingFailure> {
+    branches.iter().filter(|b|matches!(&b.structure,SubstituentStructure::Hydrocarbyl {branches,..} if branches.is_empty())
+        &&residue_branch_complex(b)).map(residue_branch_word).collect()
 }
 
 // P-32.1.1/P-14.4: the actual free-valence site precedes unsaturation,

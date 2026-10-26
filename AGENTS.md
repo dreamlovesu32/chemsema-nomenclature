@@ -3,7 +3,7 @@
 This repository researches and implements bilingual systematic chemical nomenclature for
 ChemSema. Read `README.md`, `docs/PROJECT_BRIEF.zh-CN.md`, `docs/SOURCES.md`,
 `docs/ARCHITECTURE.md`, `docs/INTEGRATION_CONTEXT.zh-CN.md`, `docs/RULE_ENGINE_SPEC.zh-CN.md`,
-and `docs/ROADMAP.zh-CN.md` before changing code or research records.
+and `docs/DEVELOPMENT_WORKFLOW.zh-CN.md` before changing code or research records.
 
 ## Current working discipline
 
@@ -127,53 +127,76 @@ join.
 - Do not convert partial implementation into chapter/book completion language.
 - Do not create a new audit or gate to prove progress unless the user explicitly asks for one.
 
-## Current English development plan (2026-10-23)
+## 英文开发与子代理执行规范（EN-EXEC-2，2026-10-26）
 
-The user explicitly requested a complete English development guide, stepwise acceptance criteria,
-and a persistent progress bar. For subsequent work under that plan, read
-`D:\Projects\work\nomenclature-english-development\英文命名完整开发指南.md`, the adjacent
-`AGENTS.md`, and `progress.json` before implementation. Chinese development is deferred for this
-phase; the long-term bilingual architecture remains intact.
+本节是当前调度、子代理、评估、额度和发布的唯一执行规范，取代旧的追加条款。完整英文 EN-PLAN-1 的60步/500点与化学验收标准不变，中文暂缓。阅读本仓库 `docs/DEVELOPMENT_WORKFLOW.zh-CN.md`、工作目录 `英文命名完整开发指南.md` 及 `progress.json`；只读取本包相关规范和证据，不每次重读全部历史。
 
-Keep the fixed 60-step / 500-point full scope and complete-step acceptance requirements.
-Current progress is independently assessed by Astra in the work-folder 独立进度评估.md
-and independent-progress/current.json, with assessment time, code/evidence identities,
-method and limitations. Retire old self-assigned percentages and accepted-only scoring
-as current progress; preserve raw historical evidence. Partial behavior may be assessed
-only from explicit evidence and a defensible denominator. Do not force an overall
-percentage when it cannot be reliably quantified. Repeated equal numeric displays add
-one decimal place without fabricating growth or measurement precision.
+### 开发方式
 
-Preserve all existing user changes. ChemRecords access is read-only. ChemDraw reference calls use local hidden COM as primary, in a hidden worker. If local COM is unavailable or would occupy the foreground, use VM ChemDraw COM as an offline fallback. ChemSema prepares
-structures; PubChem is supplementary. If local COM is unavailable, an existing user session is present,
-or a call would occupy the foreground, record the local cause and use the isolated VM COM offline fallback. If neither provider is usable, continue independent kernel work and preserve the missing-reference status.
-Never attach to or close an existing user session or manipulate the foreground. Record provider identity.
-Verify complete structure transfer, including isotope/charge/stereochemistry;
-provider output alone cannot establish PIN. Independent target graphs, public-path
-integration, source review and retirement of replaced paths remain mandatory.
+1. 主线负责架构、化学决策、实现、整合和最终验收。每次只推进一个里程碑、一个在做的共享能力工作包；允许为其必要依赖跨模块修改，不按整分子特例或章节数量扩展。
+2. 工作包开始前确定结构域、公共路径、通用操作、独立目标、旧路径退役清单、结束条件和乐观/通常/保守有效工时。已有正确算法经相关证据核对后复用，不推倒重写。
+3. 修改真实图事实、候选比较、映射计划、AST、生成或直接构图的正确层。解析不依赖重新生成字符串作为准入；首选性另行证明；共享层记录事实，不决定母体。
+4. 已知错误成功、错误结构和丢失信息优先。新发现的域内阻塞纳入本包；其他问题进入既有待办，不顺着邻域无限扩张。超过通常估时1.5倍或连续两次尝试没有新证据，必须明确原因并重排、缩分工作包或触发定向审查，不能降低验收。
+5. 禁止占位图、fixture标签、预存整分子答案、任意遍历/字典序兜底、删测试或抹除立体/电荷来制造成功。真实保留母体词表仍允许，但必须有真实结构、来源与适用条件。
+6. 通用能力验收必须进入公共API，保留全部原子/连接角色，独立目标图不由待测解析器生成；选有判别力的组合、竞争和置换检查。跨家族适用的能力至少验证两个已有消费者；确实只有一个适用家族时说明规范原因，不为凑数量造例。
+7. 一次改动先跑相关测试；共享协议/比较/渲染/解析改动再跑消费者回归。发布前执行必要集成与构建。源代码冻结后再验证；Cargo/native/发布命令执行中不改其输入，不让多代理争抢构建目录。相同代码和数据的检查可复用，不重复全量跑来增加记录。
+8. 每包只保留一份简明交付记录和必要原始命令日志、失败、来源、目标及代码身份。原始证据不能删；不为每个小改动生成全仓哈希清单或重复长报告。身份必须能对应实际输入，保存后按文件字节计算哈希。
 
-The user authorizes evidence-backed horizontal development without premature step acceptance.
-Quota checks belong only to the independent monitor subagent, every30 minutes.
-At40% weekly remaining it alerts main to wrap safely. Main/other agents must not
-check quota. The user explicitly permits priority exceptions for quota_monitor (gpt-6-luna)
-and independent Astra progress assessment only. All other work retains Standard-only policy.
+### 模型和子代理调用规范
 
-Main-line implementation uses Sol in Standard mode. Avoid Fast/priority/Ultrafast
-except for the two explicitly authorized exceptions above. Independent Astra progress
-assessment is occasional, reads code/evidence, and may write the designated assessment
-files; it must not check quota, change implementation, or spawn further agents.
-Other reviews remain Standard-only. Review does not establish chemical acceptance.
-No unrelated parallel implementation or further automatic delegation is authorized.
+主线默认 `gpt-6.1-sol` / medium / Standard；简单机械修改可low，复杂规则可high，不默认max/ultra。此为后续任务的选择规则，不宣称文档能切换当前对话模型或实际服务档位，不改全局配置。
 
-The user requires periodic verified commits pushed directly to GitHub main.
-Do not create or advance another publication branch. Preserve the local main
-history, dirty worktree and original index: local ancestry contains a reference
-PDF that must not be distributed. Parent the next snapshot on verified clean
-public history, check that the current remote main is its ancestor, and push the
-new commit directly to refs/heads/main with no force. Audit the entire added
-history and snapshot for private PDFs/data. Inspect and integrate unexpected
-remote changes before publishing. A push is not chapter or product acceptance.
+| 角色 | 模型/推理 | 何时调用 | 权限与交付 |
+| --- | --- | --- | --- |
+| quota_monitor（保留） | gpt-6-luna / low | 每次经用户授权恢复实际开发时启动或复用；全过程常驻 | 唯一额度查询者，只读额度；到阈值通知，不写代码、不评分、不派生 |
+| locator（可选） | gpt-6-luna / low；复杂检索可medium | 有明确范围、主线同时能做独立工作且预计节省时间时 | 只读指定源码/规范索引/日志；返回文件、符号和证据；不裁定化学、不扫全仓、不写新审计体系 |
+| code_reviewer（可选） | gpt-6.1-sol / medium；高风险可high | 共享协议、候选优先级、语法歧义等实质改动冻结后，或两次无进展时；普通局部修复主线自查 | 只读指定差异与实际规范，给可复现缺陷、位置、严重性和修复建议；不评项目百分比、不做全60步复审 |
+| rule_adviser（罕用） | gpt-6-astra / high | 主线读原文后仍有两种冲突解释，或一次Sol定向审查仍未解决影响多个家族的架构问题 | 只读一个明确争议，返回规则依据、取舍与可判别结构；不接管主线、不扩范围、不评进度 |
+| progress_assessor（仅收尾） | gpt-6.1-sol / medium | **一次实际开发安全收尾时，且自上次评估有实质代码/验收变化时调用一次** | 只读冻结代码身份、已存结果、工作包/里程碑和估时；只写指定进度评估文件，核对成果、缺口、工期与误差，不做代码审查或补跑大测试 |
 
-## 2026-10-25 明确授权的priority例外
+代码审查和进度评估是不同角色、不同交付，不能合并调用。开发过程中、每个小包结束时、每次提交后、用户仅查询进度时均不调用进度评估。纯文档整理或没有实质变化的重复收尾复用上次评估，并标明时间和版本。最终完成交付也是一次收尾。
 
-主线由Sol普通模式顺序推进，禁用Fast/priority/Ultrafast。仅两项已获用户明确授权的priority例外：独立quota_monitor（gpt-6-luna）和独立Astra进度评估；不得扩展为主线开发或其他审核的例外。独立Astra评估低频、只读代码与证据，可写指定评估文件，不检查额度、不自动派生代理。其他调用不能保证普通模式时记录限制并继续可独立验证的主线工作。 额度仅由quota_monitor每30分钟检查，周剩余到40%提醒安全收尾。
+默认只运行主线+额度监控。额外辅助槽位最多一个，locator、code_reviewer、rule_adviser、progress_assessor互斥，不为填满并发启动代理。辅助代理禁止再派生代理，禁止查询额度；主线是唯一代码写入者。只读代理不可偷偷启动验证/COM/数据库；要执行具体复现，由主线安排冻结与资源预算。
+
+调用时提供精简上下文：目标、允许文件/规范页、代码身份、已知证据、明确问题、禁止事项、输出上限及结束条件。使用 `fork_turns="none"` 并明确本表模型/推理；同一未结束问题优先复用代理，避免复制长对话。返回后主线只复核具体发现和受影响路径，不再做一遍同等全量审查。
+
+预算是上限不是定时任务：locator一次最多10分钟；Sol代码审查一次最多20分钟，修复后最多一次定向复核；Astra一次最多20分钟，每里程碑通常最多一次；收尾进度评估一次最多10分钟。超过预算则返回已核实结论与未查范围，不为得到完整报告反复续跑。主线按不超过60秒的等待片段检查状态；这些预算不能作为化学完成证据。
+
+主线不用Fast/Ultrafast，不改全局速度设置。可指定Standard时辅助代理也选Standard；当前代理工具若仅提供priority，用户本次授权主线规划分工，本表限定的辅助调用可用该工具档位，但必须计入调用预算，不扩大为主线加速或无限并发。不声称低模型一定更省；两轮没有减少等待或返工时停用该可选角色。没有必要时不调用。
+
+### 额度监控与安全收尾
+
+额度监控的当前生效条件只维护在work的`额度监控规则.md`（绝对路径D:/Projects/work/nomenclature-english-development/额度监控规则.md）；主线和监控每次采用最新文件，不沿用旧阈值。用户直接修改该文档即可调整后续限制。
+
+- 只有quota_monitor调用额度工具，授权开发开始先读一次，此后每30分钟一次。查询前重读额度监控规则；字段不可用报告未知，不当作零或密集重试。主线及其他代理禁止查询额度。
+- 监控按最新规则报告时间、周剩余及是否达到已启用的停止条件。当前自动停止关闭，不能因历史40%或其他旧阈值停止，也不能将额度重置误当停止原因。
+- 规则启用限制且触线时，停止新增实现包、可选审查、采集和大型验证，保存自有命令与工作树状态，形成精确续接点。用户明确要求停止、工具不可继续或完整目标达成时也安全收尾。
+- 有实质新成果且条件允许时，安全收尾调用一次有上限的progress_assessor，只消费现有证据；发现问题记入下一包，不因此重开本轮开发。额度不足或要求立即停止时跳过并记录，不为评估延长开发。
+- 开发运行期间保留监控；主线安全停止后通知监控结束本轮，不自动恢复。纯文档/状态问答不启动新的监控轮次。
+
+### 进度、估时和验收
+
+主线每包更新 `progress.json` 的实际交付、仍缺、工作包状态、有效工时、预计剩余和代码身份，自动渲染 `进度报告.md`。这是执行记录，不冒充独立评估。60步完整验收、当前里程碑工作包完成比例、工程工时预测三者分开；不得把测试数量或2个准备步骤变成产品完成百分比。
+
+工时包括实际分析/实现/必要验证/审核等待，额度暂停和用户等待另列；并行重叠不相加成日历时间。每包保留原估计与修订原因；从实际交付校准同类剩余包。未知范围必须列明并给估时到期点，不能无限报告null。收尾评估只核验变化、已交付和待做规模，给出有依据的区间/信心/下轮预计交付；无法估算时说明具体缺口，不凭印象填百分比或承诺日期。
+
+`independent-progress/` 中已归档的原始评估保留不改；它们是当时的证据，不是当前调度规则。新收尾评估无需重读全部原始文件或重列全部60步，只复核受影响步骤及剩余任务分母。普通代码审查发现不会自动增加进度，只有真实实现和验收改变状态。
+
+### 数据、发布与仓库保护
+
+仅本机隐藏ChemDraw COM，唯一运行器为工作目录 `reference-runners/run-local-reference.ps1`，ChemSema准备结构。既有用户会话、不可用或前台干扰时记录参考缺失并继续独立内核；不接管用户会话、剪贴板或前台，不切换到其他执行环境。ChemRecords只读，完整结构含电荷/同位素/立体必须核对，外部名称不能自动证明PIN，工具不进入正式Rust命名运行时。
+
+保留原HEAD、索引和用户已有工作，不整仓备份。实质批次验证后定期直接推送GitHub main，不为每个小修复推送，不新建发布分支，不强推。含私有参考PDF的本地祖先不得上传；从核验的干净公开历史构造快照，用现有安全发布脚本检查新增历史与文件。未修错误成功阻止相关代码发布；文档清理不能顺带发布脏工作树中的未验收代码。提交/推送不依赖收尾进度评估，也不等于化学验收。
+
+### 文档维护规范
+
+- README只写稳定的项目简介、能力目标、使用/构建入口和文档导航，不追加日期播报、测试数量、临时缺口、工期、额度读数或提交状态。
+- 架构、图协议、产品合同、规范来源和开发流程按主题维护长期内容；设计变化改对应正文，不在末尾不断追加“本轮已完成”。
+- 当前状态、工作包、剩余工时、阻塞及下一步只维护于work的progress.json、进度报告和当前开发计划；其他文档只链接，不复制动态值。
+- 每次实质变更的简明播报写docs/DEVELOPMENT_LOG.zh-CN.md或其按月记录；本机环境/参考采集写work的开发记录。原始测试日志、失败、规范阅读证据和独立评估留在原目录，不冒充实时状态。
+- 无有效内容的重复入口删除并修复引用；有价值的历史记录归档并标明日期和失效范围。不得把未确认历史事实改成当前合同，也不得借整理删除尚未解决的失败证据。
+- 同一事实只有一个主要维护位置；文档搬迁检查相对链接及现有脚本引用。子代理规则与额度条件继续以本AGENTS为准。`tools/promote_next_200.py`、`tools/promote_en006_hundred.py`等历史章节晋级/播报脚本已退出当前工作流，不得运行来改写README、状态或已归档文档；原脚本仅作历史资产。
+
+### 规范优先级及恢复入口
+
+用户最新明确指令优先。本节在仓库及work两份AGENTS保持一致，其他指南只引用，不追加第二套阈值/模型/评估规则。规则正文和化学合同不因调度优化而削弱。恢复时先读取当前状态与本包已有证据，按progress.json与当前开发计划接续；不重复已经验收的准备工作，不从历史宏任务或旧启动脚本恢复。文档或状态问答不构成恢复开发授权。 历史runs中的record_*/finalize_*/synchronize_*及独立评估生成脚本只作历史证据，不直接重跑以覆盖当前schema_version=3状态；复用算法前核对其输入和写入范围。

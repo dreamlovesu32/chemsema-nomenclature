@@ -21,63 +21,9 @@ fn result(name:String,kind:NameKind,section:&str)->NamingResult {
         decisions:vec![trace(section,"constructed the name from actual mapped ester-owner atoms and independently qualified source grammar")],warnings:vec![]}
 }
 
-/// P-65.6.3.5.1: physical O-containing cycle and exocyclic chalcogen,
-/// numbered by adjacency from the actual ring O toward the suffix carbon.
-#[derive(Debug,Clone)]
-pub struct CyclicEsterPlan {graph:ChemicalGraphV1,pub ring:Vec<String>,pub double_atom:String,pub double_element:u8}
-fn cyclic_stem(size:usize)->String {
-    match size {4=>"oxetan".into(),5=>"oxolan".into(),6=>"oxan".into(),7=>"oxepan".into(),8=>"oxocan".into(),9=>"oxonan".into(),10=>"oxecan".into(),n=>format!("1-oxacyclo{}an",ALKANE_ROOTS[n])}
-}
-fn cyclic_word(size:usize,z:u8,locant:usize)->String {
-    let stem=cyclic_stem(size);
-    if z==8 {format!("{stem}-{locant}-one")}
-    else {format!("{stem}e-{locant}-{}",match z {16=>"thione",34=>"selone",52=>"tellone",_=>unreachable!()})}
-}
-impl CyclicEsterPlan {
-    pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {
-        // P-65.6.3.5.1 methods1/2: general hydroxy-acid nomenclature
-        // does not acquire PIN status from an available heterocyclic name.
-        if kind==NameKind::Retained {return Err(failure("complete cyclic ester has no retained designation in this construction"));}
-        if kind==NameKind::Systematic && self.double_element==8 {
-            let n=self.ring.len()-1;
-            return Ok(result(format!("{}ano-{n}-lactone",ALKANE_ROOTS[n]),NameKind::Systematic,"P-65.6.3.5.1"));
-        }
-        Ok(result(cyclic_word(self.ring.len(),self.double_element,2),NameKind::Preferred,"P-65.6.3.5.1/P-22/P-64.6"))
-    }
-}
-pub fn plan_cyclic(g:&ChemicalGraphV1)->Result<Option<CyclicEsterPlan>,NamingFailure> {
-    g.validate().map_err(|m|invalid(&m))?;
-    if !closed(g)||!(5..=21).contains(&g.atoms.len()) {return Ok(None);}
-    let doubles=g.bonds.iter().filter(|b|b.kind==BondKind::Double).collect::<Vec<_>>();
-    let [double]=doubles.as_slice() else {return Ok(None);};
-    let Some((carbon,terminal))=double.atoms.iter().find_map(|id| {
-        let c=g.atoms.iter().find(|a|&a.id==id)?;let t=g.atoms.iter().find(|a|double.atoms.contains(&a.id)&&a.id!=c.id)?;
-        (c.atomic_number==6&&matches!(t.atomic_number,8|16|34|52)&&adjacent(g,&t.id).len()==1&&t.implicit_hydrogens==0).then_some((c,t))
-    }) else {return Ok(None);};
-    let ring_atoms=g.atoms.iter().filter(|a|a.id!=terminal.id).collect::<Vec<_>>();
-    let oxygens=ring_atoms.iter().filter(|a|a.atomic_number==8).collect::<Vec<_>>();
-    let [oxygen]=oxygens.as_slice() else {return Ok(None);};
-    if ring_atoms.iter().any(|a|a.atomic_number!=6&&a.id!=oxygen.id)
-        || oxygen.implicit_hydrogens!=0||carbon.implicit_hydrogens!=0
-        || !adjacent(g,&oxygen.id).iter().any(|(a,k)|a.id==carbon.id&&*k==BondKind::Single) {return Ok(None);}
-    // P-22/P-65.6.3.5: walk actual bonds; storage order is irrelevant.
-    let mut ring=vec![oxygen.id.clone(),carbon.id.clone()];
-    while ring.len()<ring_atoms.len() {
-        let current=ring.last().unwrap();let previous=&ring[ring.len()-2];
-        let next=adjacent(g,current).into_iter().filter(|(a,_)|a.id!=terminal.id&&&a.id!=previous).collect::<Vec<_>>();
-        let [(next,BondKind::Single)]=next.as_slice() else {return Ok(None);};
-        if ring.contains(&next.id) {return Ok(None);}ring.push(next.id.clone());
-    }
-    let members=ring.iter().cloned().collect::<BTreeSet<_>>();
-    for a in &ring_atoms {
-        let neighbors=adjacent(g,&a.id).into_iter().filter(|(n,_)|n.id!=terminal.id).collect::<Vec<_>>();
-        if neighbors.len()!=2||neighbors.iter().any(|(n,k)|!members.contains(&n.id)||*k!=BondKind::Single)
-            || a.atomic_number==6&&a.id!=carbon.id&&a.implicit_hydrogens!=2 {return Ok(None);}
-    }
-    if !adjacent(g,ring.last().unwrap()).iter().any(|(a,k)|a.id==oxygen.id&&*k==BondKind::Single) {return Ok(None);}
-    Ok(Some(CyclicEsterPlan {graph:g.clone(),ring,double_atom:terminal.id.clone(),double_element:terminal.atomic_number}))
-}
+#[path="cyclic_ester.rs"]
+mod cyclic;
+pub use cyclic::{CyclicEsterPlan,plan_cyclic};
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub enum EsterOwnerFamily {Carbonic,Cyclic}
@@ -91,7 +37,7 @@ impl EsterOwnerConstruction {
         // source-evidence consumer; mapping does not itself grant source PIN.
         match self {
             Self::Carbonic(p)=>trace("P-65.2.1.2/P-65.6.3.3.7.2.1",&format!("mapped carbon {}, double chalcogen {}, and organyl carriers {:?}",p.carbon,p.double_atom,p.arms.iter().map(|a|a.attachment_atom.as_str()).collect::<Vec<_>>())),
-            Self::Cyclic(p)=>trace("P-65.6.3.5.1/P-22",&format!("mapped numbered physical cycle {:?} and exocyclic suffix atom {}",p.ring,p.double_atom)),
+            Self::Cyclic(p)=>p.mapping_decision(),
         }
     }
 }
@@ -279,49 +225,9 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     Ok(Some(OwnerSource {family:EsterOwnerFamily::Carbonic,graph,construction,designation,selected,section:"P-65.2.1.2/P-65.6.3.3.7.2.1/P-12.4"}))
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
-fn cycle_graph(size:usize,z:u8,locant:usize)->Result<ChemicalGraphV1,NamingFailure> {
-    if !(4..=20).contains(&size)||!(2..=size).contains(&locant) {return Err(invalid("cyclic suffix position outside carbon ring sites"));}
-    let mut atoms=(0..size).map(|i|atom(i,if i==0 {8}else{6},if i==0||i+1==locant {0}else{2})).collect::<Vec<_>>();atoms.push(atom(size,z,0));
-    let mut bonds=(0..size).map(|i|BondV1 {id:format!("ring{i}"),atoms:[format!("owner{i}"),format!("owner{}",(i+1)%size)],kind:BondKind::Single,dative_direction:None}).collect::<Vec<_>>();
-    bonds.push(BondV1 {id:"suffix".into(),atoms:[format!("owner{}",locant-1),format!("owner{size}")],kind:BondKind::Double,dative_direction:None});
-    let g=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),components:vec![ComponentV1 {id:"cyclic-ester".into(),atoms:atoms.iter().map(|a|a.id.clone()).collect(),count:1}],atoms,bonds,stereo:vec![],assumptions:vec![]};
-    crate::engine::validate_public_graph_semantics(&g)?;Ok(g)
-}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     if let Some(source)=carbonic_source(name)? {return Ok(Some(source));}
-    if !name.ends_with("one")&&!name.ends_with("selone")&&!name.ends_with("tellone")&&!name.ends_with("lactone") {return Ok(None);}
-    // P-65.6.3.5.1: lexical ring vocabulary and suffix operation first;
-    // graph construction is independent of graph-to-name success.
-    let mut source=None;
-    for size in 4..=20 {
-        let stem=cyclic_stem(size);
-        for z in [8,16,34,52] {
-            let suffix=match z {8=>"one",16=>"thione",34=>"selone",_=>"tellone"};
-            for mother in [stem.clone(),format!("{stem}e")] {
-                let Some(tail)=name.strip_prefix(&format!("{mother}-")) else {continue;};
-                let Some(number)=tail.strip_suffix(&format!("-{suffix}")) else {continue;};
-                let Ok(locant)=number.parse::<usize>() else {continue;};
-                // P-14.3.1/P-65.6.3.5.1: preserve numerical meaning
-                // separately from the written ordinary Arabic locant.
-                let qualified=ordinary_locant_spelling(number,locant)&&mother==if z==8 {stem.clone()}else{format!("{stem}e")};source=Some((size,z,locant,qualified,false));
-            }
-        }
-        let n=size-1;
-        if name==format!("{}ano-{n}-lactone",ALKANE_ROOTS[n]) {source=Some((size,8,2,true,true));}
-    }
-    // P-65.6.3.5.1/P-54.4.2: retained hydrogenated parent vocabulary
-    // carries a separate General source property; locants still build atoms.
-    if let Some(number)=name.strip_prefix("tetrahydrofuran-").and_then(|s|s.strip_suffix("-one"))
-        && let Ok(locant)=number.parse::<usize>() {source=Some((5,8,locant,ordinary_locant_spelling(number,locant),true));}
-    let Some((size,z,locant,syntax,general))=source else {return Ok(None);};
-    let graph=cycle_graph(size,z,locant)?;
-    let construction=plan_cyclic(&graph)?.map(EsterOwnerConstruction::Cyclic);
-    let selected=construction.as_ref().ok_or_else(||failure("interpreted cyclic pseudoketone lies outside the proved P-65.6.3.5 lactone owner; its actual P-64 selection is unresolved")).and_then(|p|p.render(NameKind::Preferred));
-    // P-14.4/P-22/P-65.6.3.5.1: ring O is1 and the adjacent
-    // suffix carbon is2. An interpretable opposite-direction locant is
-    // not a source PIN even when it describes the same complete molecule.
-    let designation=(syntax&&locant==2&&selected.is_ok()).then_some(if general {D::GeneralSystematic}else{D::Preferred});
-    Ok(Some(OwnerSource {family:EsterOwnerFamily::Cyclic,graph,construction,designation,selected,section:"P-65.6.3.5.1/P-12.4"}))
+    cyclic::analyze_source(name)
 }
 // P-14.3.1: the ordinary positive Arabic locant has neither a sign nor
 // padding. Other locant types and charge signs belong to their own grammars.

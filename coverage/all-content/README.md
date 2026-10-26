@@ -16,6 +16,4 @@ A leaf may be called `all-content-complete` only when the all-content ledger rec
 - public API or section-specific typed public API tests that activate every executable atom;
 - conflict/priority notes for every overlapping rule.
 
-Until a leaf appears in the all-content ledger and passes
-`python tools/research/audit_all_content_completion.py --chapter <n> --strict`, it must not be
-described as fully implemented.
+Full-leaf completion requires the normative obligations above to be implemented and independently verified on the public path. The historical `audit_all_content_completion.py` command checks record shape only; running it is not a recurring prerequisite for work-package delivery and cannot establish chemical correctness. Current scheduling and progress follow AGENTS and the development workflow.

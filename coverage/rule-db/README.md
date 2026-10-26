@@ -14,7 +14,7 @@ It deliberately separates two kinds of coverage:
   API test, but they do not by themselves promote every row to whole-section completion.
 
 This avoids mechanical test explosions for long enumerations while keeping actual decision rules
-auditable. Whole-leaf Blue Book completion still requires the stricter evidence-v2 standard.
+auditable. Whole-leaf completion requires source-backed public behavior and complete acceptance under AGENTS; historical evidence-v2 records alone are not the current progress authority.
 
 ## Source review overlay
 

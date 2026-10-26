@@ -1,19 +1,18 @@
 # PDF-to-Markdown and kernel-review workflow
 
-This workflow governs the new review of Blue Book Chapters P-1 through P-6.
+This is a source-verification technique for the rule passages needed by the active work package, not a separate chapter-by-chapter development schedule. Scheduling and agent use follow AGENTS.md and DEVELOPMENT_WORKFLOW.zh-CN.md.
 Its purpose is to make the reviewed Markdown the durable implementation basis,
 so a resolved PDF page is not repeatedly reopened for ordinary rule work.
 
 ## One-way source flow
 
-1. Work in small consecutive PDF-page batches.
+1. Read the sections needed by the active public-behavior change; follow necessary cross-references and reuse dated verified source records. Do not restart full-book transcription for each package.
 2. Start from local text extraction only as a transcription aid.
 3. Visually inspect every page in the batch, including headings, continuation
    paragraphs, tables, notes, formulae, structures, captions, and footnotes.
 4. Immediately repair the corresponding section Markdown. Record rules in our
    own words and preserve exact section and page references.
-5. Store every printed chemical example in the Markdown. Give each structure a
-   complete ChemicalGraphV2 fixture or a stable link to one.
+5. Record the necessary minimal examples and rule references in our own words, respecting source copyright. Link independent full-structure targets for the applicable changed behavior; do not copy all printed examples as a prerequisite to a bounded code change.
 6. Use the printed systematic name to obtain a PubChem structure only when a
    complex drawing is inefficient or ambiguous to reconstruct. PubChem is a
    structure aid; the PDF remains authoritative for the rule and name status.
@@ -27,8 +26,7 @@ Each leaf-section Markdown record must contain:
 - the exact PDF page span and current visual-review status;
 - paraphrased normative instructions, priorities, exceptions, notes, and
   cross-references;
-- every printed name/formula/structure example and its GraphV2 fixture where a
-  molecular structure is defined;
+- the applicable behavior and necessary independent structure targets, with exact source references; full-step acceptance must still account for all normative obligations;
 - the distinction between preferred, preselected, retained, general, rejected,
   and merely illustrative names;
 - the real public Rust path that consumes the rule, or an explicit statement

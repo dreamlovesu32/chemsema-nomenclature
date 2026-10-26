@@ -75,11 +75,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         Method::LactoneSeniority,
     ),
     pin(
-        "5-hydroxyoxolan-2-one",
-        "OC1CCC(O1)=O",
-        Method::LactoneSeniority,
-    ),
-    pin(
         "2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione",
         "O1S(C2=C3C1=CC=CC3=CC=C2)(=O)=O",
         Method::SultoneHeterone,

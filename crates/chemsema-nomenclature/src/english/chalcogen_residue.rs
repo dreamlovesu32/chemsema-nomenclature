@@ -94,16 +94,20 @@ fn enclosed(text:&str)->Result<Option<(&str,&str,char)>,NamingFailure> {
 
 // P-63.2.2/P-16.5: source grammar constructs an independent typed child;
 // qualification is separate and no forward renderer admits the structure.
-pub(crate) fn parse_token(word:&str)->Result<Option<ParsedToken<'_>>,NamingFailure> {
+pub(crate) fn parse_token(word:&str,later_simple:bool)->Result<Option<ParsedToken<'_>>,NamingFailure> {
     use super::super::organic_parser::{parse_carbon_residue_word,MononuclearSubstituentAst as Unit};
-    // Retained simple words remain lexical templates. Bare methoxy etc.
-    // continue through the existing Alkoxy AST used by standalone ethers.
+    // P-63.2.2.2/P-16.5.1.3.2: retained simple carrier words have
+    // actual carbon children; positional marks do not change that child.
     for n in 1..=20 {
-        for (word_part,child_word,general) in [("tert-butoxy","tert-butyl",false),("isopropoxy","isopropyl",true)] {
-            let token=format!("{}{word_part}",super::super::alkane::MULTIPLIERS[n]);
-            if let Some(tail)=word.strip_prefix(&token) {
+        for (word_part,child_word,general) in [("methoxy","methyl",false),("ethoxy","ethyl",false),("propoxy","propyl",false),("butoxy","butyl",false),("tert-butoxy","tert-butyl",false),("isopropoxy","isopropyl",true)] {
+            let Some(text)=word.strip_prefix(super::super::alkane::MULTIPLIERS[n]) else {continue;};
+            let candidate=if let Some((inner,tail,mark))=enclosed(text)? {
+                (inner==word_part).then_some((tail,Some(mark)))
+            }else{text.strip_prefix(word_part).map(|tail|(tail,None))};
+            if let Some((tail,mark))=candidate {
                 let p=parse_carbon_residue_word(child_word)?.unwrap();
-                return Ok(Some(ParsedToken {tail,citation_word:word_part,count:n,atomic_number:8,unit:p.unit,qualified:p.syntax_qualified,general}));
+                let qualified=p.syntax_qualified && mark.is_some()==later_simple && mark.is_none_or(|c|c=='(');
+                return Ok(Some(ParsedToken {tail,citation_word:word_part,count:n,atomic_number:8,unit:p.unit,qualified,general}));
             }
         }
     }
