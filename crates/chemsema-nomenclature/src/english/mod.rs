@@ -142,6 +142,7 @@ mod p66_cyclic_amides;
 mod p66_hydrazides;
 mod p66_imides;
 mod p66_nitriles;
+pub(crate) use p66_nitriles::complete_chalcogenide_source;
 mod p66_polyfunctional_amides;
 mod p66_primary_amides;
 mod p66_secondary_hidden_amides;

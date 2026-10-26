@@ -114,6 +114,7 @@ impl MappedMonoacyl {
                 format!("{}oyl",hydride.strip_suffix('e').unwrap_or(&hydride))
             }
             ParentFamily::BenzoicParent => "benzoyl".into(),
+            ParentFamily::SaturatedCarbonRing=>self.parent.external_carbonyl_word()?,
             _ => return Err(invalid("unreviewed mapped acyl parent family")),
         };
         // P-14.3.4.5/.6: retain the acid parent's sole substitutable
@@ -185,52 +186,24 @@ impl MappedCarboacyl {
             }
             .word();
         }
+        let external=self.sites.iter().all(|(c,_)|!self.parent.numbering().iter().any(|n|&n.atom==c));
+        if external {
+            let root=self.parent.external_carbonyl_word()?;
+            return Ok(format!("{}{root}",self.parent.suffix_operation_prefixes(complete_uniform_acyl_halogenation(&self.parent,&self.fragment))?));
+        }
         if self.parent.parent_family() != super::plan::ParentFamily::SaturatedCarbonChain {
             // P-65.1.7.4.1: new unsaturated acid references do not
             // authorize a saturated multiacyl root or invalid-input claim.
             return Err(NamingFailure::Unsupported {feature:"mapped unsaturated/nonchain multiacyl realization is not joined".into(),rule_area:"P-65.1.7.4.1".into()});
         }
-        let external = self
-            .sites
-            .iter()
-            .all(|(c, _)| !self.parent.numbering().iter().any(|n| &n.atom == c));
-        let root = if external {
-            let mut locants = self
-                .parent
-                .groups()
-                .iter()
-                .filter(|g| g.role == super::plan::GroupRole::PrincipalAcid)
-                .map(|g| {
-                    (self
-                        .parent
-                        .numbering()
-                        .iter()
-                        .position(|n| n.atom == g.parent_atom)
-                        .unwrap()
-                        + 1)
-                    .to_string()
-                })
-                .collect::<Vec<_>>();
-            locants.sort_by_key(|l| l.parse::<usize>().unwrap());
-            let positions = if self.parent.numbering().len() == 1 {
-                String::new()
-            } else {
-                format!("-{}-", locants.join(","))
-            };
-            format!(
-                "{}ane{}{}carbonyl",
-                ALKANE_ROOTS[self.parent.numbering().len()],
-                positions,
-                super::fundamentals::basic_numerical_term(self.sites.len()).map_err(invalid)?
-            )
-        } else if self.sites.len() == 2 {
+        // External sites already use the shared mapped carbonyl operation above.
+        let root = if self.sites.len() == 2 {
             linear_diacyl_name(self.parent.numbering().len())
         } else {
             return Err(invalid("mixed incorporated/external acyl suffix mode"));
         };
         // P-14.3.4.3: a monosubstituted propanedioyl carbon skeleton has one position.
-        let sole = !external
-            && self.parent.numbering().len() == 3
+        let sole = self.parent.numbering().len() == 3
             && self.parent.substituents().len() == 1;
         Ok(format!(
             "{}{root}",

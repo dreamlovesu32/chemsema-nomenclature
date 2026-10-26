@@ -217,6 +217,15 @@ pub(crate) fn retained_vocabulary_evidence(
     parsed: &NameParseResult,
 ) -> Option<NameEvidence> {
     fn properties(name: &str, graph: &ChemicalGraphV1) -> Option<NameProperties> {
+        // P-66.5.4.1/P-12: direct base grammar plus the actual charged
+        // terminal operation proves the source graph before inheriting status.
+        if let Some((target, designation))=crate::english::complete_chalcogenide_source(name) {
+            if !crate::chemistry::same_benzene_core_representation(&target,graph).ok()? {return None;}
+            return Some(match designation {
+                Some(d)=>NameProperties::known(name,d,Some(false),"P-66.5.4.1/P-12"),
+                None=>NameProperties::unknown(name,"direct nitrile chalcogenide structure interpreted; base source qualification unresolved"),
+            });
+        }
         use crate::english::{
             P6421RetainedKetoneStatus, p64_2_1_retained_ketone_name_status,
             retained_hydrocarbons::RetainedHydrocarbonParent,

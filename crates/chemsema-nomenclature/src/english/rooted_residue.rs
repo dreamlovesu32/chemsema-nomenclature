@@ -4,6 +4,18 @@ use crate::graph::{BondKind, ChemicalGraphV1, FreeValenceOrderV1, RadicalState};
 use crate::NamingFailure;
 use std::collections::BTreeSet;
 
+// P-65.1.2.2.3/P-66.5.1.1.4: a free-valence suffix is senior in
+// a carbon child. Complete COOH/CN occurrences therefore remain prefixes,
+// with their characteristic carbon outside the substituent hydride path.
+fn terminal_prefixes(g:&ChemicalGraphV1)->Result<Vec<(String,BTreeSet<String>,Structure)>,NamingFailure> {
+    let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
+    Ok(facts.into_iter().filter_map(|f|match f {
+        crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),oxo.clone(),hydroxy.clone()]),Structure::Carboxy {carbon,oxo,hydroxy})),
+        crate::chemistry::FunctionalOccurrence::Nitrile {carbon,nitrogen}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),nitrogen.clone()]),Structure::Cyano {carbon,nitrogen})),
+        _=>None,
+    }).collect())
+}
+
 fn neighbors<'a>(g: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind)> {
     g.bonds
         .iter()
@@ -101,6 +113,13 @@ fn carbon_child_with_order(
     if atom(root).atomic_number != 6 {
         return Ok(None);
     }
+    let terminals=terminal_prefixes(g)?;
+    if let Some((_,ids,structure))=terminals.iter().find(|(id,_,_)|id==root) {
+        if ids==allowed&&order==FreeValenceOrderV1::Single {
+            return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:structure.clone()}));
+        }
+        return Ok(None);
+    }
     // P-64.5.1/P-65.1.7: root C=O is acyl, not a 1-oxoalkyl PIN.
     // Noncarbon carrier families retain their separately owned acyl operations.
     if neighbors(g, root)
@@ -137,7 +156,8 @@ fn carbon_child_with_order(
             continue;
         }
         for (next, k) in neighbors(g, &id) {
-            if next != carrier && allowed.contains(next) && atom(next).atomic_number == 6 {
+            if next != carrier && allowed.contains(next) && atom(next).atomic_number == 6
+                && !terminals.iter().any(|(id,_,_)|id==next) {
                 if !matches!(k, BondKind::Single | BondKind::Double | BondKind::Triple | BondKind::Aromatic) {
                     return Ok(None);
                 }
@@ -384,6 +404,7 @@ fn carbon_child_on_path(
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
+    let terminals=terminal_prefixes(g)?;
     for carbon in &carbons {
         for (id, kind) in neighbors(g, carbon) {
             if carbons.contains(id) {
@@ -399,6 +420,14 @@ fn carbon_child_on_path(
                 if carbon != root || actual != Some(order) {
                     return Ok(None);
                 }
+                continue;
+            }
+            // P-65.1.2.2.3/P-66.5.1.1.4: bind the whole terminal
+            // occurrence before recursively treating its carbon as a new path.
+            if kind==BondKind::Single&&let Some((_,ids,structure))=terminals.iter().find(|(n,_,_)|n==id) {
+                if !ids.is_subset(allowed)||!ids.is_disjoint(&covered){return Ok(None);}
+                covered.extend(ids.iter().cloned());
+                branches.push(Attachment {parent_atom:carbon.clone(),attachment_atom:id.into(),structure:structure.clone()});
                 continue;
             }
             // P-64.5.1/P-66.6.1.3/P-46: an actual internal ketone

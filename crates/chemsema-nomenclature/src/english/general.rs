@@ -78,7 +78,9 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
+    if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}
     // P-65/P-12: actual owner source evidence precedes compatibility tags.
     match super::ester_owner::analyze_source(name) {
         Ok(Some(source))=>return source.designation,

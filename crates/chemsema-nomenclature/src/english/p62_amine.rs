@@ -625,6 +625,13 @@ fn name_p62_amine_oxide(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingF
             "P-62.5 N-oxide requires N(+)-O(-) connectivity",
         ));
     }
+    // P-66.5.4.1/P-62.5: a real C#N(+)-O(-) site is a nitrile
+    // oxide, even when a different amino group is present elsewhere. Generic
+    // neutral-parent naming success cannot turn that site into an amine oxide.
+    if indexed.adjacency[nitrogen].iter().any(|&other|indexed.atoms[other].atomic_number==6
+        &&indexed.bond_kind(nitrogen,other)==Some(BondKind::Triple)) {
+        return Err(unsupported("nitrile oxide belongs to the P-66.5.4 owner"));
+    }
     let mut base = graph.clone();
     let oxygen_id = graph.atoms[oxide_oxygen].id.clone();
     let nitrogen_id = graph.atoms[nitrogen].id.clone();

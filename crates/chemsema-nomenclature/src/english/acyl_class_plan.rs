@@ -108,7 +108,8 @@ impl AcylClassPlan {
             ),
         ];
         if classes.contains(&AcylLeavingClass::Cyanide) {
-            decisions.push(super::plan::decision("P-66.5.1","P-66.5.1.3.1: the actual alpha-oxo nitrile uses the senior acyl-cyanide functional class"));
+            let mut trace=super::plan::decision("P-66.5.1","the actual alpha-oxo nitrile uses the senior acyl-cyanide functional class");
+            trace.source_section="P-66.5.1.3.1".into();decisions.push(trace);
         }
         Ok(NamingResult {
             name: format!("{acyl} {}", render_class_words(&classes)?),

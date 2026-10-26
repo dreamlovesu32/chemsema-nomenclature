@@ -2912,6 +2912,51 @@ fn attach_nitrile_chalcogenide(
     Ok(Some(graph))
 }
 
+// P-66.5.4.1/P-12: the functional-class operation inherits the directly
+// interpreted nitrile's source qualification, not a compatibility kind or
+// a newly generated full name. A retained base does not retain the full name.
+pub(crate) fn complete_chalcogenide_source_designation(
+    name: &str,
+) -> Option<Option<super::general::NameDesignation>> {
+    complete_chalcogenide_source(name).map(|(_, designation)| designation)
+}
+
+pub(crate) fn complete_chalcogenide_source(
+    name: &str,
+) -> Option<(ChemicalGraphV1, Option<super::general::NameDesignation>)> {
+    use super::general::NameDesignation as D;
+    for (atomic_number, class_word) in NITRILE_CHALCOGENIDES {
+        let Some(base) = name.strip_suffix(&format!(" {class_word}")) else {continue;};
+        let Some(parsed) = super::organic_parser::parse_organic_name(base).ok().flatten() else {continue;};
+        use super::organic_parser::{OrganicPrincipalAst as A, OrganicPrincipalGroupAtoms as G};
+        let source_site=match &parsed.principal_group {
+            Some(G::Nitrile {carbon,nitrogen})=>Some((carbon,nitrogen)),
+            Some(G::ExternalNitrile {sites}) if sites.len()==1=>Some((&sites[0].0,&sites[0].1)),
+            _=>None,
+        };
+        let indexed=IndexedGraph::from_chemical_graph(&parsed.graph).ok()?;
+        let actual=neutral_nitrile_nitrogens(&indexed);
+        let owns_cn=matches!(parsed.ast.principal,A::Nitrile|A::ExternalNitrile {..})
+            && actual.len()==1 && source_site.is_some_and(|(c,n)|{
+                &indexed.atoms[actual[0]].id==n
+                    && indexed.adjacency[actual[0]].iter().any(|i|&indexed.atoms[*i].id==c
+                        && indexed.bond_kind(actual[0],*i)==Some(BondKind::Triple))
+            });
+        let Some(graph)=attach_nitrile_chalcogenide(parsed.graph, atomic_number).ok().flatten() else {continue;};
+        // A senior suffix with a cyano prefix is not the nitrile name
+        // required by method (1). Preserve structural interpretation without
+        // allowing a compatibility classifier to fill the missing qualification.
+        if !owns_cn {return Some((graph,None));}
+        let designation=super::general::qualified_public_name_designation(base, NameKind::Preferred).map(|d| match d {
+            D::Preferred | D::RetainedPreferred => D::Preferred,
+            D::GeneralSystematic | D::RetainedGeneral => D::GeneralSystematic,
+            D::Preselected => D::Preselected,
+        });
+        return Some((graph, designation));
+    }
+    None
+}
+
 fn parse_generated_complete_nitrile_chalcogenide_name(
     name: &str,
 ) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
