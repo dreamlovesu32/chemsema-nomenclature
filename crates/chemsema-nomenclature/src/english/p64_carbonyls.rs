@@ -4,6 +4,9 @@
 //! `functional.rs` explain the rule families, but they are not a substitute
 //! for public graph-to-name and name-to-graph behaviour.
 
+#[path="fused_carbonyl.rs"]
+mod fused_carbonyl;
+
 use crate::{
     ChemicalGraphV1, NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId,
 };
@@ -1248,18 +1251,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "obsolete-trivial-name-replacement",
     ),
     pin(
-        "isoquinolin-1(2H)-one",
-        "O=C1N=CCc2ccccc12",
-        "P-64.2.1.3/P-64.3.1",
-        "obsolete-trivial-name-replacement-and-cyclic-pseudoketone-suffix",
-    ),
-    pin(
-        "quinolin-2(1H)-one",
-        "O=C1NC=Cc2ccccc12",
-        "P-64.2.1.3/P-64.3.1",
-        "obsolete-trivial-name-replacement-and-cyclic-pseudoketone-suffix",
-    ),
-    pin(
         "pyrrolidin-2-one",
         "O=C1NCCC1",
         "P-64.2.1.3/P-64.3.1",
@@ -1366,7 +1357,12 @@ pub(crate) fn p64_rejected_name(name: &str) -> bool {
     name.ends_with("oin") || REJECTED_NAMES.contains(&name)
 }
 
+// P-12.4/P-14.3/P-64.3.1: source spelling and selected output
+// properties stay independent on the retained-parent operation path.
+pub(crate) fn fused_carbonyl_source_designation(name:&str)->Option<Option<super::general::NameDesignation>> {fused_carbonyl::designation(name)}
+
 pub(crate) fn p64_source_section_for_name(name: &str, kind: NameKind) -> Option<&'static str> {
+    if kind!=NameKind::Retained {if let Some(section)=fused_carbonyl::source_section(name){return Some(section);}}
     SOURCE_NAMES
         .iter()
         .find(|source| source.name == name && source.kind == kind)
@@ -1383,6 +1379,7 @@ pub(crate) fn name_p64_systematic(graph: &ChemicalGraphV1) -> Result<NamingResul
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(result)=fused_carbonyl::name(graph)? {return Ok(result);}
     // P-64.3.1/P-65.7.7.1: actual cyclic suffix/child ownership is
     // shared with the public plan, including historical direct consumers.
     if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {return plan.render(kind);}
@@ -1410,6 +1407,7 @@ pub(crate) fn parse_p64_source_form(
             message: format!("{name} is explicitly displaced by P-64"),
         });
     }
+    if kind!=NameKind::Retained {if let Some(parsed)=fused_carbonyl::parse(name)? {return Ok(parsed);}}
     // P-12.4/P-64.3.1: interpret source positions once in the owner
     // grammar; exact source permission is independent of its selected output.
     if let Some(source)=super::ester_owner::analyze_source(name)?

@@ -348,3 +348,10 @@ fn retained_source_alternatives_select_the_same_pin_from_reordered_independent_g
         );
     }
 }
+
+#[test]
+fn integer_suffix_grammar_does_not_claim_a_composite_heterocycle_locant() {
+ // P-12.4/P-14.3: the carbon integer-site grammar is not applicable;
+ // the existing composite indicated-H family must retain its own admission.
+ assert!(chemsema_nomenclature::english::organic_parser::parse_organic_name("isoquinolin-1(2H)-one").unwrap().is_none());
+}

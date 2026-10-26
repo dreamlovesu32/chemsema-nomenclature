@@ -30,6 +30,8 @@ mod carbon_parent;
 mod carbon_cycle_parent;
 #[path="hydroxy_parent.rs"]
 mod hydroxy_parent;
+#[path="aldehyde_parent.rs"]
+mod aldehyde_parent;
 #[path = "ring_aldehyde_parent.rs"]
 mod ring_aldehyde_parent;
 
@@ -176,6 +178,9 @@ pub enum SelectionState {
 }
 
 /// Private fields keep a validated plan immutable. Accessors expose the chemical decisions.
+/// P-66.6.1.1.1–.3: a mapped suffix operation, not a molecule class.
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
+pub enum AldehydeSuffixOperation {Incorporated,External}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MappedNamePlan {
     graph: ChemicalGraphV1,
@@ -188,6 +193,15 @@ pub struct MappedNamePlan {
 }
 
 impl MappedNamePlan {
+    // P-66.6.1: the original Carbonyl and its mapped carrier encode this
+    // operation without duplicating or changing any chemical graph fact.
+    pub fn aldehyde_suffix_operation(&self)->Option<AldehydeSuffixOperation> {
+        let groups=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAldehyde).collect::<Vec<_>>();
+        if groups.is_empty(){return None;}
+        if groups.iter().all(|g|matches!(&g.occurrence,FunctionalOccurrence::Carbonyl {carbon,..} if carbon==&g.parent_atom)) {Some(AldehydeSuffixOperation::Incorporated)}
+        else if groups.iter().all(|g|matches!(&g.occurrence,FunctionalOccurrence::Carbonyl {carbon,..} if carbon!=&g.parent_atom)) {Some(AldehydeSuffixOperation::External)}else{None}
+    }
+
     // P-62.2.3/P-16.3.4/.5/P-16.5.1.1: subordinate R groups are
     // expressed on amino; retained anilino keeps its own N locants.
     fn substituted_amino_word(
@@ -1051,6 +1065,8 @@ impl MappedNamePlan {
                 }
             }
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
+                if self.aldehyde_suffix_operation()==Some(AldehydeSuffixOperation::External)=>ring_aldehyde_parent::render(self)?,
+            ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
                 if matches!(principal_role,Some(GroupRole::PrincipalKetone|GroupRole::PrincipalAldehyde)) => {
                 // P-64.2.2.1/P-66.6.1/P-31: actual suffix sites and
                 // parent bonds survive selection until the common realizer.
@@ -1594,6 +1610,10 @@ pub(crate) fn source_parent_path_qualified_for_ionic_site(graph:&ChemicalGraphV1
 // P-52.2.8: General source qualification keeps the explicit numbered
 // chain; it is separate from selection of the preferred ring parent.
 pub(crate) fn general_ring_chain_source_qualified(graph:&ChemicalGraphV1,carbons:usize,role:Option<GroupRole>,sites:&BTreeSet<String>)->bool {
+    if role==Some(GroupRole::PrincipalAldehyde) {
+        let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+        return aldehyde_parent::general_chain_source_qualified(graph,&written,sites);
+    }
     let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
     carbon_cycle_parent::general_chain_source_qualified(graph,&written,role,sites)
 }
@@ -2029,7 +2049,17 @@ fn plan_organic_graph_on_path(
     } else if matches!(principal_class,Some("aldehydes"|"ketones")) {
         // P-64.2.2.1/P-66.6.1.1.1: retain every suffix C/O pair.
         let sites=facts.iter().filter(|f|classical_carbonyl_class(graph,f)==principal_class).collect::<Vec<_>>();
+        // P-66.6.1/P-44: a forced path owns only its represented CHO
+        // occurrences, with their actual incorporated or external carrier.
+        if principal_class==Some("aldehydes") {
+            if let Some(path)=forced_path {
+                let candidates=sites.iter().map(|f|match f {FunctionalOccurrence::Carbonyl {carbon,..}=>GroupAssignment {occurrence:(*f).clone(),role:GroupRole::PrincipalAldehyde,parent_atom:carbon.clone()},_=>unreachable!()}).collect::<Vec<_>>();
+                let Some((mode,selected))=aldehyde_parent::projection(graph,path,&candidates) else{return Ok(None);};
+                for a in selected {if let FunctionalOccurrence::Carbonyl {carbon,oxygen}=&a.occurrence {excluded.insert(oxygen.clone());if mode==AldehydeSuffixOperation::External {excluded.insert(carbon.clone());}}groups.push(a);}
+            }else {for fact in &sites {let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else{unreachable!()};excluded.insert(oxygen.clone());groups.push(GroupAssignment {occurrence:(*fact).clone(),role:GroupRole::PrincipalAldehyde,parent_atom:carbon.clone()});}}
+        }
         for fact in sites {
+            if principal_class==Some("aldehydes"){continue;}
             let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {unreachable!()};
             // P-44.1.1/P-64.5.1: an omitted ketone's O belongs to its
             // actual side component, not the chosen suffix exclusion set.
@@ -2289,7 +2319,7 @@ fn plan_organic_graph_on_path(
     // P-44.1.1/.1.2.2/P-66.6.1.1.3: actual ring/acyclic candidate
     // comparison is owned by the mapped parent provider, before realization.
     if forced_path.is_none() && ionic_oxygen.is_none() && ionic_nitrogens.is_none() && principal_class==Some("aldehydes") {
-        if let Some(plan)=ring_aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
+        if let Some(plan)=aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
     }
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
         matches!(principal_class,Some("acids"|"esters"|"nitriles"|"amides"|"aldehydes"|"ketones"|"hydroxy compounds"|"amines")).then(||carbon_chain(graph,&carbons,true)).flatten()
@@ -2302,6 +2332,7 @@ fn plan_organic_graph_on_path(
     let (family, mut path) = if let Some(path) = chain_path {
         // P-66.6.1.1.1: incorporated CHO suffixes are chain endpoints.
         if groups.iter().any(|g|g.role==GroupRole::PrincipalAldehyde
+            &&matches!(&g.occurrence,FunctionalOccurrence::Carbonyl {carbon,..} if carbon==&g.parent_atom)
             && path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
         // P-65.1.2.1: incorporated acid carbons are actual endpoints.
         if neutral_polyacids && acids.len()==2 && groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)

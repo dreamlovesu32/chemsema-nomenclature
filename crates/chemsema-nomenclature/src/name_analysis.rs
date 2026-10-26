@@ -241,6 +241,17 @@ pub(crate) fn retained_vocabulary_evidence(
                 return Some(NameProperties::known(name, d, Some(true), "P-63.1.1"));
             }
         }
+        // P-12.4/P-14.3/P-64.3.1: this actual parent operation owns
+        // source digits. A successful reference construction must not borrow
+        // its canonical PIN properties for a noncanonical supplied spelling.
+        if let Some(designation)=crate::english::fused_carbonyl_source_designation(name) {
+            let (target,_)=crate::english::parse_p64_source_form(name,NameKind::Preferred).ok()?;
+            if !target.is_isomorphic_to(graph).ok()? {return None;}
+            return Some(match designation {
+                Some(d)=>NameProperties::known(name,d,Some(false),"P-12.4/P-14.3/P-64.3.1"),
+                None=>NameProperties::unknown(name,"actual fused carbonyl structure interpreted; supplied locant spelling is not qualified"),
+            });
+        }
         for kind in [NameKind::Preferred, NameKind::Systematic] {
             let Ok((target, source)) = crate::english::parse_p64_source_form(name, kind) else {
                 continue;

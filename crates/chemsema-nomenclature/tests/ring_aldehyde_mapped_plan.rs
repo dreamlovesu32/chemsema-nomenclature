@@ -317,16 +317,11 @@ fn potentially_senior_acyclic_suffix_candidate_cannot_lose_to_first_ring_success
         });
     }
     g.validate().unwrap();
-    assert!(matches!(
-        structure_to_name(
-            &g,
-            &NamingOptions {
-                language: NamingLanguage::English,
-                kind: NameKind::Preferred
-            }
-        ),
-        Err(NamingFailure::Unresolved { .. })
-    ));
+    // P-44.1.1: the formerly unrepresented side chain now wins on
+    // two actual CHO suffixes. Preserve the independently constructed graph.
+    let name="2-(2-formylcyclopentyl)propanedial";
+    assert_eq!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,name);
+    assert!(name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap().graph.is_isomorphic_to(&g).unwrap());
 }
 #[test]
 fn retained_general_ring_source_and_systematic_form_have_independent_properties() {

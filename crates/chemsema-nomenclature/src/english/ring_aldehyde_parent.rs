@@ -12,7 +12,7 @@ fn carbon_cycle(
         return None;
     }
     let path=crate::chemistry::simple_carbon_cycle(g,carbons).ok()??;
-    if !(3..=20).contains(&path.len()) {return None;}
+    if path.len()<3 {return None;}
     let core=path.iter().cloned().collect::<BTreeSet<_>>();
     let saturated = g
         .bonds
@@ -57,265 +57,6 @@ pub(super) fn applicable(g: &ChemicalGraphV1) -> bool {
 // P-44/P-66.6.1.1.3: strip pendant carbon trees to discover the real core.
 // One ordinary saturated cycle or benzene is represented; no ring is inferred
 // from atom storage and no closure bond is discarded to make an acyclic parent.
-pub(super) fn plan(
-    g: &ChemicalGraphV1,
-    carbons: &BTreeSet<String>,
-    groups: &[GroupAssignment],
-) -> Result<Option<NameConstructionPlan>, NamingFailure> {
-    if groups.is_empty()
-        || groups
-            .iter()
-            .any(|x| x.role != GroupRole::PrincipalAldehyde)
-        || g.bonds.len() != g.atoms.len()
-    {
-        return Ok(None);
-    }
-    let Some((core, path, family)) = carbon_cycle(g, carbons) else {
-        return Ok(None);
-    };
-    let first = path[0].clone();
-    let mut suffix = Vec::new();
-    let mut consumed = core.clone();
-    for group in groups {
-        let FunctionalOccurrence::Carbonyl { carbon, oxygen } = &group.occurrence else {
-            return Ok(None);
-        };
-        let attached = neighbors(g, carbon)
-            .into_iter()
-            .filter(|(id, _)| *id != oxygen)
-            .collect::<Vec<_>>();
-        if attached.len() != 1 {
-            return Ok(None);
-        }
-        if core.contains(attached[0].0) {
-            suffix.push(GroupAssignment {
-                occurrence: group.occurrence.clone(),
-                role: GroupRole::PrincipalAldehyde,
-                parent_atom: attached[0].0.into(),
-            });
-            consumed.extend([carbon.clone(), oxygen.clone()]);
-        }
-    }
-    if suffix.is_empty() {
-        return Ok(None);
-    }
-    // P-44.1.1 precedes P-44.1.2.2: every acyclic parent must stay in
-    // one pendant C component. Its full aldehyde count bounds all its paths.
-    // A potentially senior unrepresented component blocks PIN, never loses
-    // because the ring happened to be discovered first.
-    let mut unseen = carbons.difference(&core).cloned().collect::<BTreeSet<_>>();
-    while let Some(root) = unseen.iter().next().cloned() {
-        let mut component = BTreeSet::new();
-        let mut pending = vec![root];
-        while let Some(id) = pending.pop() {
-            if !component.insert(id.clone()) {
-                continue;
-            }
-            unseen.remove(&id);
-            pending.extend(
-                neighbors(g, &id)
-                    .into_iter()
-                    .filter(|(n, _)| carbons.contains(*n) && !core.contains(*n))
-                    .map(|(n, _)| n.into()),
-            );
-        }
-        let count = groups
-            .iter()
-            .filter(|a| component.contains(&a.parent_atom))
-            .count();
-        if count > suffix.len() {
-            return Err(NamingFailure::Unresolved {message:"an acyclic aldehyde candidate may have more principal occurrences than the represented ring parent".into(),rule_area:"P-44.1.1/P-44.1.2.2".into(),causes:vec![]});
-        }
-    }
-    let all = g
-        .atoms
-        .iter()
-        .map(|a| a.id.clone())
-        .collect::<BTreeSet<_>>();
-    let excluded = consumed.difference(&core).cloned().collect::<BTreeSet<_>>();
-    let ethers = chalcogen_residue::attachments(g, &first, &excluded,None)?.unwrap_or_default();
-    let facts =
-        functional_occurrences(g).map_err(|message| NamingFailure::InvalidInput { message })?;
-    let mut substituents = Vec::new();
-    for parent in &path {
-        for (root, kind) in neighbors(g, parent) {
-            if consumed.contains(root) {
-                continue;
-            }
-            let allowed = all.difference(&consumed).cloned().collect::<BTreeSet<_>>();
-            let set = super::super::rooted_residue::component(g, root, parent, &allowed);
-            if set.is_empty() {
-                return Ok(None);
-            }
-            let atom = g.atoms.iter().find(|a| a.id == root).unwrap();
-            let attachment = if atom.atomic_number == 6 && matches!(kind,BondKind::Single|BondKind::Double|BondKind::Triple) {
-                super::super::rooted_residue::carbon_child(g, parent, root, &set, 0)?
-            } else if let Some(a) = ethers
-                .iter()
-                .find(|a| a.parent_atom == *parent && a.attachment_atom == root)
-            {
-                Some(a.clone())
-            } else {
-                // P-41/P-63/P-64/P-62: roles come from actual occurrences.
-                let structure=if kind==BondKind::Single && set.len()==1 && matches!(atom.atomic_number,9|17|35|53) {Some(SubstituentStructure::Halogen {atom:root.into(),atomic_number:atom.atomic_number})}
-                    else if facts.iter().any(|f|matches!(f,FunctionalOccurrence::Hydroxy {carbon,oxygen} if carbon==parent&&oxygen==root)) {Some(SubstituentStructure::Hydroxy {oxygen:root.into()})}
-                    else if facts.iter().any(|f|matches!(f,FunctionalOccurrence::Amino {nitrogen,attached_atom} if attached_atom==parent&&nitrogen==root)) {Some(SubstituentStructure::Amino {nitrogen:root.into()})}
-                    else if kind==BondKind::Double&&atom.atomic_number==8&&facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {carbon,oxygen} if carbon==parent&&oxygen==root)) {Some(SubstituentStructure::Oxo {oxygen:root.into()})}
-                    else {None};
-                structure.map(|structure| SubstituentAttachment {
-                    parent_atom: parent.clone(),
-                    attachment_atom: root.into(),
-                    structure,
-                })
-            };
-            let Some(a) = attachment else {
-                return Err(NamingFailure::Unresolved {
-                    message:
-                        "selected carbon-ring aldehyde parent has an unrepresented actual child"
-                            .into(),
-                    rule_area: "P-44/P-46/P-66.6.1".into(),
-                    causes: vec![],
-                });
-            };
-            // P-41: keep the direct characteristic occurrence and role
-            // alongside its typed child, not only the eventual prefix text.
-            let record = match &a.structure {
-                SubstituentStructure::Hydroxy { oxygen } => Some((
-                    FunctionalOccurrence::Hydroxy {
-                        carbon: parent.clone(),
-                        oxygen: oxygen.clone(),
-                    },
-                    GroupRole::HydroxyPrefix,
-                )),
-                SubstituentStructure::Amino { nitrogen } => Some((
-                    FunctionalOccurrence::Amino {
-                        attached_atom: parent.clone(),
-                        nitrogen: nitrogen.clone(),
-                    },
-                    GroupRole::AminoPrefix,
-                )),
-                SubstituentStructure::Oxo { oxygen } => Some((
-                    FunctionalOccurrence::Carbonyl {
-                        carbon: parent.clone(),
-                        oxygen: oxygen.clone(),
-                    },
-                    GroupRole::OxoPrefix,
-                )),
-                SubstituentStructure::Acyl { plan } => Some((
-                    FunctionalOccurrence::Carbonyl {
-                        carbon: plan.carbon().into(),
-                        oxygen: plan.oxygen().into(),
-                    },
-                    GroupRole::AcylPrefix,
-                )),
-                _ => None,
-            };
-            if let Some((occurrence, role)) = record {
-                suffix.push(GroupAssignment {
-                    occurrence,
-                    role,
-                    parent_atom: parent.clone(),
-                });
-            }
-            consumed.extend(set);
-            substituents.push(a);
-        }
-    }
-    if consumed != all {
-        return Ok(None);
-    }
-    // P-14.1/P-66.6.0: this parent provider retains the enclosing
-    // ordinary neutral domain; a malformed valence is not a naming success.
-    for a in &g.atoms {
-        let used = neighbors(g, &a.id)
-            .iter()
-            .map(|(_, k)| match k {
-                BondKind::Single => 2,
-                BondKind::Double => 4,
-                BondKind::Triple => 6,
-                BondKind::Aromatic => 3,
-                _ => 100,
-            })
-            .sum::<usize>()
-            + 2 * usize::from(a.implicit_hydrogens);
-        let normal = match a.atomic_number {
-            6 => 8,
-            7 => 6,
-            8 | 16 | 34 | 52 => 4,
-            9 | 17 | 35 | 53 => 2,
-            _ => return Ok(None),
-        };
-        if used != normal {
-            return Err(NamingFailure::Unsupported {
-                feature: format!(
-                    "bonding-number profile at {} is outside the ordinary carbon-ring parent domain",
-                    a.id
-                ),
-                rule_area: "P-14.1/P-66.6.1".into(),
-            });
-        }
-    }
-    let make = |path: Vec<String>| MappedNamePlan {
-        graph: g.clone(),
-        family,
-        numbering: path
-            .into_iter()
-            .enumerate()
-            .map(|(i, atom)| AtomLocant {
-                atom,
-                locant: Locant::Arabic(i + 1),
-            })
-            .collect(),
-        groups: suffix.clone(),
-        substituents: substituents.clone(),
-        selection: SelectionState::Unique,
-        parent_steps: vec![],
-    };
-    let mut candidates = Vec::new();
-    for i in 0..path.len() {
-        let mut p = path.clone();
-        p.rotate_left(i);
-        candidates.push(make(p.clone()));
-        p[1..].reverse();
-        candidates.push(make(p));
-    }
-    candidates.sort_by_key(MappedNamePlan::numbering_key);
-    let mut selected = candidates.remove(0);
-    let tied = candidates
-        .iter()
-        .filter(|p| p.numbering_key() == selected.numbering_key())
-        .collect::<Vec<_>>();
-    if tied.iter().any(|p| {
-        !numbered_equivalent(
-            &selected,
-            p.numbering
-                .iter()
-                .map(|n| n.atom.clone())
-                .collect::<Vec<_>>()
-                .as_slice(),
-        )
-    }) {
-        return Err(NamingFailure::Unresolved {
-            message: "nonequivalent ring numberings remain tied".into(),
-            rule_area: "P-14.4/P-45".into(),
-            causes: vec![],
-        });
-    }
-    if !tied.is_empty() {
-        selected.selection = SelectionState::SymmetryEquivalent {
-            candidates: tied.len() + 1,
-        };
-    }
-    Ok(Some(NameConstructionPlan {
-        structure: Some(selected),
-        stereodescriptors: vec![],
-        prefixes: vec![],
-        parent: String::new(),
-        unsaturation: None,
-        suffix: None,
-    }))
-}
-
 // P-14.4/P-44/P-45: numbered physical ring plus every pendant atom
 // proves equivalence. Full colored-graph comparison also retains cyclic
 // side groups; it does not recursively assume every pendant is a tree.
@@ -359,10 +100,22 @@ pub(super) fn render(p: &MappedNamePlan) -> Result<NamingResult, NamingFailure> 
     } else {
         let hydride = if benzene {
             "benzene".into()
-        } else {
+        } else if p.family==ParentFamily::SaturatedCarbonRing {
             format!("cyclo{}ane", carbon_root(p.numbering.len())?)
-        };
-        let positions = if count == 1 && p.substituents.is_empty() {
+        } else if p.family==ParentFamily::UnsaturatedCarbonChain {
+            let bonds=p.parent_multiple_bonds();
+            super::super::advanced::unsaturation_ending(&carbon_root(p.numbering.len())?,
+                &bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>(),
+                &bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>()).map_err(|e|unsupported(&e))?
+        } else {format!("{}ane",carbon_root(p.numbering.len())?)};
+        // P-14.3.4.2/.5: one parent atom or full uniform replacement
+        // has no independently variable suffix position.
+        let exhaustive=p.substituents.is_empty()&&p.numbering.iter().enumerate().all(|(i,n)|
+            p.groups.iter().filter(|g|g.role==GroupRole::PrincipalAldehyde&&g.parent_atom==n.atom).count()==
+                if benzene {1}else if p.family==ParentFamily::SaturatedCarbonRing {2}else{
+                    let used=p.parent_multiple_bonds().iter().filter(|(l,_)|*l==i||*l==i+1).map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>();
+                    (if p.numbering.len()==1 {4usize}else if i==0||i+1==p.numbering.len(){3}else{2}).saturating_sub(used)});
+        let positions = if p.numbering.len()==1||exhaustive||count == 1 && p.substituents.is_empty() {
             String::new()
         } else {
             format!(
@@ -383,23 +136,23 @@ pub(super) fn render(p: &MappedNamePlan) -> Result<NamingResult, NamingFailure> 
     };
     let mut trace = decision(
         "P-66.6.1",
-        "constructed counted external aldehyde suffixes from actual ring-attached CHO atoms",
+        "constructed counted external aldehyde suffixes from actual CHO occurrences and their mapped carriers",
     );
     trace.source_section = if benzene && count == 1 {
         "P-66.6.1.2.1"
-    } else {
-        "P-66.6.1.1.3"
-    }
+    } else if matches!(p.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {
+        "P-66.6.1.1.2"
+    } else {"P-66.6.1.1.3"}
     .into();
     let mut decisions = vec![
         trace,
         decision(
             "P-44.1.1",
-            "bounded every pendant acyclic candidate's actual principal occurrence count before selecting the ring",
+            "compared actual incorporated and external principal occurrence counts before lower parent criteria",
         ),
         decision(
             "P-44.1.2.2",
-            "selected the ring over no-more-senior same-class carbon-chain candidates",
+            "applied ring preference only after maximum suffix occurrence count",
         ),
     ];
     if !p.substituents.is_empty() {

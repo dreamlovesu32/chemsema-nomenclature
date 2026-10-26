@@ -599,28 +599,24 @@ fn p666_generated_linear_multifunctional_aldehydes_are_publicly_bidirectional() 
 
 #[test]
 fn p666_generated_distributed_polycarbaldehydes_use_lowest_locants() {
-    for name in [
-        "methane-1,1,1,1-tetracarbaldehyde",
-        "pentane-1,2,5-tricarbaldehyde",
-        "hexane-2,2,5-tricarbaldehyde",
-        "heptane-1,3,5,7-tetracarbaldehyde",
-        "decane-1,2,4,7,9,10-hexacarbaldehyde",
+    for (n,sites,name) in [
+        (1,vec![1,1,1,1],"methanetetracarbaldehyde"),
+        (5,vec![1,2,5],"pentane-1,2,5-tricarbaldehyde"),
+        (6,vec![2,2,5],"hexane-2,2,5-tricarbaldehyde"),
+        (7,vec![1,3,5,7],"heptane-1,3,5,7-tetracarbaldehyde"),
+        (10,vec![1,2,4,7,9,10],"decane-1,2,4,7,9,10-hexacarbaldehyde"),
     ] {
-        let parsed = parse(name, NameKind::Preferred);
-        let named = EnglishIupac2013Engine
-            .name_graph(
-                &parsed.graph,
-                &NamingOptions {
-                    language: NamingLanguage::English,
-                    kind: NameKind::Preferred,
-                },
-            )
-            .unwrap_or_else(|error| panic!("{name}: {error:?}"));
-        assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.6.1.1.2")
-                && decision.rule_id.contains("unbranched-polycarbaldehyde")
-        }));
+        // Independent literal carbon chain and separately supplied CHO sites,
+        // never constructed by the name parser under test.
+        let literal=(1..=n).map(|i|format!("C{}","(C=O)".repeat(sites.iter().filter(|&&l|l==i).count()))).collect::<Vec<_>>().join("");
+        let expected=chemsema_nomenclature::smiles::parse_smiles(&literal).unwrap();
+        let parsed=parse(name,NameKind::Preferred);
+        assert!(parsed.graph.is_isomorphic_to(&expected).unwrap(),"{name}");
+        let named=EnglishIupac2013Engine.name_graph(&expected,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+        assert_eq!(named.name,name);
+        assert!(named.decisions.iter().any(|d|d.source_section.contains("P-66.6.1.1.2")));
+        let plan=chemsema_nomenclature::english::plan::plan_organic_graph(&expected).unwrap().unwrap().structure.unwrap();
+        assert_eq!(plan.aldehyde_suffix_operation(),Some(chemsema_nomenclature::english::plan::AldehydeSuffixOperation::External));
     }
     assert!(EnglishIupac2013Engine
         .parse_name(&NameInput {

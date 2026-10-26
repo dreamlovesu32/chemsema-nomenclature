@@ -130,7 +130,9 @@ pub(super) fn select_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
             })
             .collect::<Vec<_>>();
         (
-            principals.iter().filter(|a|p.contains(&a.parent_atom)).count(),
+            if !groups.is_empty()&&groups.iter().all(|g|g.role==GroupRole::PrincipalAldehyde) {
+                super::aldehyde_parent::projection(g,p,groups).map_or(0,|(_,a)|a.len())
+            }else{principals.iter().filter(|a|p.contains(&a.parent_atom)).count()},
             p.len(),
             bonds
                 .iter()

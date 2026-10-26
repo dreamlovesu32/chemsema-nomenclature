@@ -442,6 +442,7 @@ pub(crate) use p63_systematic_hydroxy::{
     name_p63_1_2_preferred, name_p63_1_2_systematic, p63_1_2_rejected_name, parse_p63_1_2_source,
 };
 pub(crate) use p64_carbonyls::{
+    fused_carbonyl_source_designation,
     name_p64_preferred, name_p64_systematic, p64_rejected_name, p64_source_section_for_name,
     parse_p64, parse_p64_source_form,
 };
