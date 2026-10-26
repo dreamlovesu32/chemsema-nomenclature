@@ -1489,7 +1489,7 @@ fn parse_ionic_anion_word(word: &str) -> Result<Option<ParsedAnionWord>, NamingF
             unqualified_syntax: false,
             nitrogen_children: vec![],
         };
-        let precursor = super::organic_parser::interpret_mapped_organic_ast(ast)?;
+        let precursor = super::organic_parser::interpret_mapped_organic_ast_for_ionic_anion(ast)?;
         return Ok(Some(ParsedAnionWord {
             precursor,
             form: AnionWordForm::HydrogenDiacid {

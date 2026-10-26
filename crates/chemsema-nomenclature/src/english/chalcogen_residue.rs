@@ -47,7 +47,13 @@ pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BT
     if atom.isotope.is_some() || !g.stereo.is_empty() {return Ok(None);}
     let atoms=super::super::rooted_residue::component(g,root,carrier,allowed);
     if atoms.contains(parent) || atoms.is_empty() {return Ok(None);}
-    let Some(child)=super::super::rooted_residue::carbon_child(g,carrier,root,&atoms,depth)? else {return Ok(None);};
+    // P-65.6.3.2.3: O-C(=O)-R is an actual acyloxy operation,
+    // not an ether with a fabricated saturated carbon child.
+    let acyloxy=atom.atomic_number==8&&facts.iter().any(|f|matches!(f,FunctionalOccurrence::Ester {carbon,oxygen,organyl,..} if carbon==root&&oxygen==carrier&&organyl==parent));
+    let child=if acyloxy {
+        let Some(plan)=super::super::functional_acyl::plan_acyl_substituent(g,root,&atoms)? else{return Ok(None);};
+        SubstituentAttachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}}
+    }else{let Some(child)=super::super::rooted_residue::carbon_child(g,carrier,root,&atoms,depth)? else{return Ok(None);};child};
     render(atom.atomic_number,&child)?;
     Ok(Some(SubstituentAttachment {parent_atom:parent.into(),attachment_atom:carrier.into(),
         structure:SubstituentStructure::ChalcogenEther {chalcogen:carrier.into(),root:root.clone(),atoms:atoms.into_iter().collect(),atomic_number:atom.atomic_number,child:Box::new(child)}}))

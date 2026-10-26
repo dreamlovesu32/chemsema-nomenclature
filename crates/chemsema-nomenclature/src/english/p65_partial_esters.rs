@@ -52,12 +52,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "component-retained",
     ),
     source(
-        "2-chloro-6-(ethoxycarbonyl)benzoic acid",
-        NameKind::Preferred,
-        "O=C(O)c1c(Cl)cccc1C(=O)OCC",
-        "anion-before-ester",
-    ),
-    source(
         "1-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
         NameKind::Systematic,
         "O=C(O)c1c(Cl)cccc1C(=O)OCC",
@@ -68,12 +62,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         NameKind::Retained,
         "O=C(O)c1c(Cl)cccc1C(=O)OCC",
         "component-retained",
-    ),
-    source(
-        "3-chloro-2-(ethoxycarbonyl)benzoic acid",
-        NameKind::Preferred,
-        "O=C(O)c1c(C(=O)OCC)c(Cl)ccc1",
-        "anion-before-ester",
     ),
     source(
         "2-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
@@ -88,22 +76,10 @@ const SOURCE_NAMES: &[SourceName] = &[
         "component-retained",
     ),
     source(
-        "5-butoxy-2-methyl-5-oxopentanoic acid",
-        NameKind::Preferred,
-        "CCCCOC(=O)CCC(C)C(=O)O",
-        "free-acid-substitutive",
-    ),
-    source(
         "5-butyl hydrogen 2-methylpentanedioate",
         NameKind::Systematic,
         "CCCCOC(=O)CCC(C)C(=O)O",
         "component-hydrogen",
-    ),
-    source(
-        "2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid",
-        NameKind::Preferred,
-        "CCCCOC(=O)CCC(C)(OC(=O)C)C(=O)O",
-        "free-acid-substitutive",
     ),
     source(
         "5-butyl hydrogen 2-(acetyloxy)-2-methylpentanedioate",
@@ -157,7 +133,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 p.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix))) {return plan.render(kind);}
         }
         if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
-            if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {return plan.render();}
+            if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAcid)&&ordinary_partial_facts(graph)? {return plan.render();}
         }
     }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
@@ -206,9 +182,11 @@ pub(crate) fn parse_p65_6_3_3_5(
         }
         if let Ok(Some(parsed))=super::organic_parser::parse_organic_name(name) {
             if let Some(plan)=super::plan::plan_organic_graph(&parsed.graph)?.and_then(|p|p.structure) {
-                if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {
+                if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAcid)&&ordinary_partial_facts(&parsed.graph)? {
                     let named=plan.render()?;
-                    if parsed.ast.general_form || parsed.ast.unqualified_syntax || named.name!=name {return Err(invalid("supplied partial ester form is not preferred"));}
+                    // P-12/P-65.6.3.2.3/.3.5: source map/AST proof is
+                    // independent of the optional preferred rendering.
+                    if parsed.ast.general_form || parsed.ast.unqualified_syntax {return Err(invalid("supplied partial ester form is not preferred"));}
                     return Ok(P656335ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind});
                 }
             }
@@ -238,6 +216,14 @@ pub(crate) fn parse_p65_6_3_3_5(
         decisions: named.decisions,
         kind,
     })
+}
+
+// P-65.6.3.2.3/.3.5/.3.6: this compatibility entry delegates only
+// after a complete mapped acid plan represents the actual neutral facts.
+fn ordinary_partial_facts(graph:&ChemicalGraphV1)->Result<bool,NamingFailure> {
+    let f=crate::chemistry::functional_occurrences(graph).map_err(invalid)?;
+    Ok(f.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {..}))
+        &&f.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Ester {..}|crate::chemistry::FunctionalOccurrence::ChalcogenEster {..})))
 }
 
 fn alkyl_count(name: &str) -> Option<usize> {

@@ -7,13 +7,18 @@ use std::collections::BTreeSet;
 // P-65.1.2.2.3/P-66.5.1.1.4: a free-valence suffix is senior in
 // a carbon child. Complete COOH/CN occurrences therefore remain prefixes,
 // with their characteristic carbon outside the substituent hydride path.
-fn terminal_prefixes(g:&ChemicalGraphV1)->Result<Vec<(String,BTreeSet<String>,Structure)>,NamingFailure> {
+fn terminal_prefixes(g:&ChemicalGraphV1,allowed:&BTreeSet<String>,depth:usize)->Result<Vec<(String,BTreeSet<String>,Structure)>,NamingFailure> {
     let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
-    Ok(facts.into_iter().filter_map(|f|match f {
+    let mut result=Vec::new();
+    for f in facts {let value=match f {
         crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),oxo.clone(),hydroxy.clone()]),Structure::Carboxy {carbon,oxo,hydroxy})),
         crate::chemistry::FunctionalOccurrence::Nitrile {carbon,nitrogen}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),nitrogen.clone()]),Structure::Cyano {carbon,nitrogen})),
+        crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl} if allowed.contains(&carbon)=> {
+            super::plan::ester_prefix::alkoxycarbonyl(g,&carbon,&oxo,&oxygen,&organyl,allowed,depth)?.map(|(ids,s)|(carbon,ids,s))
+        },
         _=>None,
-    }).collect())
+    };if let Some(value)=value {result.push(value);}}
+    Ok(result)
 }
 
 fn neighbors<'a>(g: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind)> {
@@ -113,7 +118,7 @@ fn carbon_child_with_order(
     if atom(root).atomic_number != 6 {
         return Ok(None);
     }
-    let terminals=terminal_prefixes(g)?;
+    let terminals=terminal_prefixes(g,allowed,depth)?;
     if let Some((_,ids,structure))=terminals.iter().find(|(id,_,_)|id==root) {
         if ids==allowed&&order==FreeValenceOrderV1::Single {
             return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:structure.clone()}));
@@ -404,7 +409,7 @@ fn carbon_child_on_path(
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
-    let terminals=terminal_prefixes(g)?;
+    let terminals=terminal_prefixes(g,allowed,depth)?;
     for carbon in &carbons {
         for (id, kind) in neighbors(g, carbon) {
             if carbons.contains(id) {

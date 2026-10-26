@@ -991,6 +991,9 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-65.6.2", "P-65.6.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-65.6.3.1", "P-65.6.3.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-65.6.3.2", "P-65.6.3.2", RuleDirection::Both),
+    // P-65.6.3.2.3: actual carboxylic ester prefixes and direct AST;
+    // noncarbon acid families retain their separate composition obligations.
+    partial_rule("en.iupac2013.p-65.6.3.2.3", "P-65.6.3.2.3", RuleDirection::Both),
     verified_rule(
         "en.iupac2013.p-65.6.3.3.1",
         "P-65.6.3.3.1",

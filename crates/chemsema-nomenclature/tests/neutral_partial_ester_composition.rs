@@ -89,12 +89,17 @@ fn partial_ester_source_properties_do_not_borrow_qualification_from_the_mother()
 }
 
 #[test]
-fn overlapping_carbonic_roles_and_unrepresented_ester_children_are_not_flattened() {
+fn overlapping_carbonic_roles_and_isotopes_stay_protected_as_multiple_esters_compose() {
     let carbonate=chemsema_nomenclature::smiles::parse_smiles("CCOC(=O)O").unwrap();
     assert!(english::plan::plan_organic_graph(&carbonate).unwrap().is_none());
     if let Ok(n)=structure_to_name(&carbonate,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}) {assert_ne!(n.name,"1-ethoxy-1-oxomethanoic acid");}
     let two=chemsema_nomenclature::smiles::parse_smiles("O=C(O)CC(C(=O)OC)CCC(=O)OCC").unwrap();
-    assert!(matches!(structure_to_name(&two,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unsupported {..}|NamingFailure::Unresolved {..})));
+    // P-65.6.3.2.3/.3.5: the former unrepresented ester branch is
+    // now a complete methoxycarbonyl child, not a reason to keep rejecting it.
+    let name="6-ethoxy-3-(methoxycarbonyl)-6-oxohexanoic acid";
+    assert_eq!(structure_to_name(&two,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,name);
+    let parsed=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(two.is_isomorphic_to(&parsed.graph).unwrap());
     let mut isotope=target(1,0,false);isotope.atoms[2].isotope=Some(13);
     assert!(english::plan::plan_organic_graph(&isotope).unwrap().is_none());
     if let Ok(n)=structure_to_name(&isotope,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}) {assert_ne!(n.name,"6-(2-hydroxyethoxy)-6-oxohexanoic acid");}

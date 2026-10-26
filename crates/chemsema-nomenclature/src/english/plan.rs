@@ -15,7 +15,8 @@ fn has_amino_prefix(s:&SubstituentAttachment)->bool {
     match &s.structure {
         SubstituentStructure::Amino {..}|SubstituentStructure::SubstitutedAmino {..}=>true,
         SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_amino_prefix),
-        SubstituentStructure::ChalcogenEther {child,..}=>has_amino_prefix(child),
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>has_amino_prefix(child),
+        SubstituentStructure::Acyl {plan}=>plan.acid_reference_parent().substituents().iter().any(has_amino_prefix),
         _=>false,
     }
 }
@@ -26,7 +27,18 @@ fn has_cyano_prefix(s:&SubstituentAttachment)->bool {
         SubstituentStructure::Cyano {..}=>true,
         SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_cyano_prefix),
         SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_cyano_prefix),
-        SubstituentStructure::ChalcogenEther {child,..}=>has_cyano_prefix(child),
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>has_cyano_prefix(child),
+        SubstituentStructure::Acyl {plan}=>plan.acid_reference_parent().substituents().iter().any(has_cyano_prefix),
+        _=>false,
+    }
+}
+// P-65.6.3.2.3: ester operations remain visible inside recursively
+// mapped carbon children, not only in the complete parent's prefix list.
+fn has_ester_prefix(s:&SubstituentAttachment)->bool {
+    match &s.structure {
+        SubstituentStructure::Alkoxycarbonyl {..}=>true,
+        SubstituentStructure::ChalcogenEther {child,..}=>matches!(child.structure,SubstituentStructure::Acyl {..})||has_ester_prefix(child),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_ester_prefix),
         _=>false,
     }
 }
@@ -45,6 +57,8 @@ use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision,
 
 #[path = "chalcogen_residue.rs"]
 pub(crate) mod chalcogen_residue;
+#[path="ester_prefix.rs"]
+pub(crate) mod ester_prefix;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
 #[path="carbon_cycle_parent.rs"]
@@ -135,6 +149,9 @@ pub struct GroupAssignment {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SubstituentStructure {
     Acyl { plan:Box<super::functional_acyl::AcylSubstituentPlan> },
+    /// P-65.6.3.2.3: the carbonyl C is outside the parent; preserve
+    /// both actual oxygens and the complete independently rooted organyl.
+    Alkoxycarbonyl {carbon:String,oxo:String,oxygen:String,child:Box<SubstituentAttachment>},
     /// P-41/P-66.5.2: actual double-bonded oxygen, not a hydroxy token.
     Oxo {oxygen:String},
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
@@ -843,6 +860,7 @@ impl MappedNamePlan {
             .filter_map(|s| {
                 let word = match &s.structure {
                     SubstituentStructure::Acyl {plan} => plan.word().expect("validated mapped acyl child"),
+                    SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -917,6 +935,7 @@ impl MappedNamePlan {
                         .filter(|s| s.parent_atom == entry.atom)
                         .map(|s| match &s.structure {
                             SubstituentStructure::Acyl {plan} => plan.word().expect("validated acyl child"),
+                            SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                             SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -1558,8 +1577,18 @@ impl MappedNamePlan {
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
-        if self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix) {
-            result.decisions.push(decision("P-65.6.3.3.5","retained designated acid-reference suffix sites and represented incorporated ester carbons by their actual oxo and complete chalcogen-bound organyl prefixes"));
+        if principal_role==Some(GroupRole::PrincipalAcid)&&self.substituents.iter().any(has_ester_prefix) {
+            result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
+        }
+        if self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||principal_role==Some(GroupRole::PrincipalAcid)&&self.substituents.iter().any(has_ester_prefix) {
+            // P-65.6.3.3.5/.6: distinguish a partial ester of the same
+            // C-C acid component from acyloxy on another acid component.
+            let mut component=BTreeSet::new();let mut pending=self.groups.iter().filter_map(|g|match &g.occurrence {
+                FunctionalOccurrence::Carboxyl {carbon,..} if g.role==GroupRole::PrincipalAcid=>Some(carbon.clone()),_=>None,
+            }).collect::<Vec<_>>();
+            while let Some(id)=pending.pop() {if !component.insert(id.clone()) {continue;}pending.extend(neighbors(&self.graph,&id).into_iter().filter(|(n,_)|self.graph.atoms.iter().any(|a|a.id==*n&&a.atomic_number==6)).map(|(n,_)|n.to_owned()));}
+            let partial=functional_occurrences(&self.graph).map_err(|message|NamingFailure::InvalidInput {message})?.iter().any(|f|matches!(f,FunctionalOccurrence::Ester {carbon,..}|FunctionalOccurrence::ChalcogenEster {carbon,..} if component.contains(carbon)));
+            result.decisions.push(decision(if partial {"P-65.6.3.3.5"}else{"P-65.6.3.3.6"},"kept the actual free-acid suffix and all subordinate ester atoms through mapped incorporated oxo/alkoxy or complete exterior ester-prefix operations"));
         }
         // P-66.6.4: substituted aldehydes keep the chosen suffix while
         // the actual lower groups and carbon children are realized as prefixes.
@@ -2229,7 +2258,10 @@ fn plan_organic_graph_on_path(
                 FunctionalOccurrence::Ester {carbon,oxo,..}|FunctionalOccurrence::ChalcogenEster {carbon,oxo,..}=>(carbon,oxo),
                 _=>unreachable!(),
             };
-            if !component.contains(carbon) {return Ok(None);}
+            // P-65.6.3.2.3: a carbonyl outside this C-C component may
+            // be an O-bound acyl child. Its complete carrier operation below
+            // must account for it; it cannot become oxo on this parent.
+            if !component.contains(carbon) {continue;}
             // P-44/P-46: an off-path ester remains in its complete carbon
             // child. Failure to represent that child must still block PIN.
             if forced_path.is_some_and(|path|!path.contains(carbon)) {continue;}
@@ -2281,7 +2313,7 @@ fn plan_organic_graph_on_path(
     // P-65.1.2.2/P-66.1.1.1/P-66.5.1.1: an actual forced parent
     // map chooses incorporated terminal carbons or external carriers. Only
     // represented suffix atoms enter exclusion; other groups remain real.
-    if let Some(path)=forced_path.filter(|_|esters.is_empty()&&ionic_oxygen.is_none()&&ionic_nitrogens.is_none()
+    if let Some(path)=forced_path.filter(|_|(esters.is_empty()||partial_ester_roles)&&ionic_oxygen.is_none()&&ionic_nitrogens.is_none()
         &&matches!(principal_class,Some("acids"|"amides"|"nitriles"))) {
         let Some(selected)=terminal_suffix_parent::projection(graph,path,&groups) else{return Ok(None);};
         let role=terminal_suffix_parent::role(&groups).unwrap();
@@ -2422,7 +2454,7 @@ fn plan_organic_graph_on_path(
     }
     // P-44/P-52.2.8/P-65.1.2/P-66.1.1.1/P-66.5.1.1: all
     // terminal families reuse actual ring/pendant topology and comparison.
-    if forced_path.is_none()&&ionic_oxygen.is_none()&&ionic_nitrogens.is_none()&&esters.is_empty()
+    if forced_path.is_none()&&ionic_oxygen.is_none()&&ionic_nitrogens.is_none()&&(esters.is_empty()||partial_ester_roles)
         &&matches!(principal_class,Some("acids"|"amides"|"nitriles")) {
         if let Some(plan)=terminal_suffix_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
     }
@@ -3832,6 +3864,7 @@ impl MappedNamePlan {
 // P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
 pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
+        SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
         SubstituentStructure::CarbonRing {branches,..}=>!branches.is_empty(),
@@ -3846,6 +3879,7 @@ pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
+        SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child)?,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child)?,
         SubstituentStructure::Acyl {plan}=>plan.word()?,
         SubstituentStructure::Phenyl {..}=>"phenyl".into(),
