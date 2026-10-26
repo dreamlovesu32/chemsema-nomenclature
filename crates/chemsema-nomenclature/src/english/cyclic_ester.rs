@@ -9,6 +9,7 @@ pub struct CyclicEsterPlan {
     pub ring_element:u8,
     pub double_atom:String,
     pub double_element:u8,
+    pub carbonyls:Vec<(String,String)>,
     pub substituents:Vec<SubstituentAttachment>,
 }
 // P-22.2.2.1/Table2.4/.5: one group16 skeletal replacement prefix
@@ -31,13 +32,30 @@ fn cyclic_word(size:usize,element:u8,z:u8,locant:usize)->String {
 }
 impl CyclicEsterPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
+    pub(super) fn is_anhydride(&self)->bool {self.carbonyls.len()==2}
+    fn suffix_locants(&self)->Vec<usize> {
+        let mut locants=self.carbonyls.iter().map(|(carbon,_)|self.ring.iter().position(|a|a==carbon).unwrap()+1).collect::<Vec<_>>();
+        locants.sort_unstable();locants
+    }
+    // P-14.4/P-22/P-65.7.7.1: principal suffixes precede detachable
+    // prefix sets, then the citation-order locants decide a remaining tie.
+    fn numbering_key(&self)->Result<(Vec<usize>,Vec<usize>,Vec<usize>),NamingFailure> {
+        let prefixes=self.substituents.iter().map(|s|{
+            let word=plan::residue_branch_word(s)?;
+            Ok(crate::english::alkane::Substituent{locant:self.ring.iter().position(|a|a==&s.parent_atom).unwrap()+1,
+                alphabet_key:word.clone(),base_name:word,complex:plan::residue_branch_complex(s)})
+        }).collect::<Result<Vec<_>,NamingFailure>>()?;
+        let groups=crate::english::alkane::group_substituents(&prefixes);
+        let mut all=prefixes.iter().map(|p|p.locant).collect::<Vec<_>>();all.sort_unstable();
+        Ok((self.suffix_locants(),all,groups.iter().flat_map(|g|g.locants.clone()).collect()))
+    }
     pub(super) fn mapping_decision(&self)->RuleDecision {
-        trace("P-22/P-64.5.2.1/P-65.6.3.5.1",&format!("mapped numbered physical cycle {:?}, exocyclic suffix atom {}, and child (parent, root) bindings {:?}",self.ring,self.double_atom,self.substituents.iter().map(|s|(&s.parent_atom,&s.attachment_atom)).collect::<Vec<_>>()))
+        trace("P-22/P-64.3.1/P-64.5.2.1/P-65.6.3.5.1/P-65.7.7.1",&format!("mapped numbered physical cycle {:?}, actual suffix carbon/terminal atoms {:?}, and child (parent, root) bindings {:?}",self.ring,self.carbonyls,self.substituents.iter().map(|s|(&s.parent_atom,&s.attachment_atom)).collect::<Vec<_>>()))
     }
     // P-14.3.4.5/.6: prefix omission is independent of whether the
     // selected complete structural unit also requires its suffix locant.
     fn omit_prefix_locants(&self)->bool {
-        self.ring.len()==3 || self.substituents.len()==2*(self.ring.len()-2)
+        self.ring.len()==3 || self.substituents.len()==2*(self.ring.len()-1-self.carbonyls.len())
             &&self.substituents.first().is_some_and(|first|matches!(first.structure,SubstituentStructure::Halogen {..})
                 &&self.substituents.iter().all(|s|matches!((&first.structure,&s.structure),(SubstituentStructure::Halogen {atomic_number:a,..},SubstituentStructure::Halogen {atomic_number:b,..}) if a==b)))
     }
@@ -45,9 +63,15 @@ impl CyclicEsterPlan {
         if kind==NameKind::Retained {return Err(failure("complete cyclic pseudoketone has no retained designation in this construction"));}
         // P-65.6.3.5.1 method2 is retained here for the existing unsubstituted
         // O-lactones only; do not drop actual branches to reuse that spelling.
-        if kind==NameKind::Systematic&&self.ring_element==8&&self.double_element==8&&self.substituents.is_empty() {
+        if kind==NameKind::Systematic&&self.ring_element==8&&self.double_element==8&&self.substituents.is_empty()&&!self.is_anhydride() {
             let n=self.ring.len()-1;
             return Ok(result(format!("{}ano-{n}-lactone",ALKANE_ROOTS[n]),NameKind::Systematic,"P-65.6.3.5.1"));
+        }
+        // P-65.7.7.1 method2: the unbranched real diacid skeleton has
+        // ring_size-1 carbons; no other atom/child is discarded for this name.
+        if kind==NameKind::Systematic&&self.is_anhydride()&&self.substituents.is_empty() {
+            let mut named=result(format!("{}anedioic anhydride",ALKANE_ROOTS[self.ring.len()-1]),NameKind::Systematic,"P-65.7.7.1");
+            named.decisions.push(self.mapping_decision());return Ok(named);
         }
         let mut prefixes=vec![];let mut derived=BTreeSet::new();
         for attachment in &self.substituents {
@@ -65,9 +89,14 @@ impl CyclicEsterPlan {
             // substitution position, shared with the ordinary parent grammar.
             plan::render_unlocanted_residue_groups(&groups,&derived,&simple_locanted,self.ring.len()==3)
         }else{plan::render_derived_residue_groups(&groups,&derived,&simple_locanted)}.ok_or_else(||failure("cyclic child multiplier outside current lexical vocabulary"))?;
-        let parent=cyclic_word(self.ring.len(),self.ring_element,self.double_element,2);
+        let parent=if self.is_anhydride() {
+            // P-64.3.1/P-65.7.7.1: both carbonyls belong to the
+            // physical heterocyclic parent, not two separate ester arms.
+            format!("{}e-{}-dione",cyclic_stem(self.ring.len(),self.ring_element),self.suffix_locants().iter().map(usize::to_string).collect::<Vec<_>>().join(","))
+        }else{cyclic_word(self.ring.len(),self.ring_element,self.double_element,2)};
         let name=if prefix.is_empty() {parent}else{format!("{prefix}{}{parent}",if parent.starts_with(|c:char|c.is_ascii_digit()) {"-"}else{""})};
-        let mut named=result(name,NameKind::Preferred,"P-65.6.3.5.1/P-22.2.2/P-22.2.3/P-64.5.2.1/P-64.6/P-14.3.4/P-16");
+        let section=if self.is_anhydride(){"P-65.7.7.1/P-64.3.1/P-22.2.2/P-22.2.3/P-14.4/P-16"}else{"P-65.6.3.5.1/P-22.2.2/P-22.2.3/P-64.5.2.1/P-64.6/P-14.3.4/P-16"};
+        let mut named=result(name,NameKind::Preferred,section);
         named.decisions.push(self.mapping_decision());Ok(named)
     }
 }
@@ -96,13 +125,20 @@ pub fn plan_cyclic(g:&ChemicalGraphV1)->Result<Option<CyclicEsterPlan>,NamingFai
     if core.iter().any(|id|adjacent(g,id).iter().any(|(a,k)|core.contains(&a.id)&&*k!=BondKind::Single)) {return Ok(None);}
     let candidates=adjacent(g,&hetero.id).into_iter().filter(|(a,k)|core.contains(&a.id)&&a.atomic_number==6&&*k==BondKind::Single)
         .flat_map(|(carbon,_)|adjacent(g,&carbon.id).into_iter().filter(|(a,k)|!core.contains(&a.id)&&matches!(a.atomic_number,8|16|34|52)&&*k==BondKind::Double&&adjacent(g,&a.id).len()==1&&a.implicit_hydrogens==0).map(move |(double,_)|(carbon,double))).collect::<Vec<_>>();
-    let [(carbon,double)]=candidates.as_slice() else {return Ok(None);};
+    let Some((carbon,double))=candidates.first() else {return Ok(None);};
+    // P-64.3.1/P-65.7.7.1: the two adjacent C(=O) sites on one
+    // ring oxygen define a real cyclic monoanhydride. Other mixed suffix
+    // families still need their own complete principal-group comparison.
+    let anhydride=candidates.len()==2&&core.len()>=4&&hetero.atomic_number==8
+        &&candidates.iter().all(|(_,d)|d.atomic_number==8);
+    if candidates.len()!=1&&!anhydride {return Ok(None);}
+    let owned=candidates.iter().map(|(c,_)|c.id.clone()).collect::<BTreeSet<_>>();
     // P-41/P-64.5.2.1/P-65.6.3.5.1: an acid/ester/nitrile/amide or
     // competing carbonyl needs an actual class/parent comparison first.
     let facts=crate::chemistry::functional_occurrences(g).map_err(|m|invalid(&m))?;
     if facts.iter().any(|f|match f {
         crate::chemistry::FunctionalOccurrence::Carboxyl {..}|crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide {..}|crate::chemistry::FunctionalOccurrence::Nitrile {..}=>true,
-        crate::chemistry::FunctionalOccurrence::Carbonyl {carbon:c,..}|crate::chemistry::FunctionalOccurrence::Ester {carbon:c,..}|crate::chemistry::FunctionalOccurrence::ChalcogenEster {carbon:c,..}=>c!=&carbon.id,_=>false,
+        crate::chemistry::FunctionalOccurrence::Carbonyl {carbon:c,..}|crate::chemistry::FunctionalOccurrence::Ester {carbon:c,..}|crate::chemistry::FunctionalOccurrence::ChalcogenEster {carbon:c,..}=>!owned.contains(c),_=>false,
     }) {return Ok(None);}
     // P-22/P-14.4/P-65: heteroatom1, suffix carbon2; walk real bonds.
     let mut ring=vec![hetero.id.clone(),carbon.id.clone()];
@@ -113,11 +149,12 @@ pub fn plan_cyclic(g:&ChemicalGraphV1)->Result<Option<CyclicEsterPlan>,NamingFai
         if ring.contains(&next.id) {return Ok(None);}ring.push(next.id.clone());
     }
     if !adjacent(g,ring.last().unwrap()).iter().any(|(a,k)|a.id==hetero.id&&*k==BondKind::Single) {return Ok(None);}
-    let mut covered=core.clone();covered.insert(double.id.clone());let mut substituents=vec![];
-    let allowed=g.atoms.iter().filter(|a|!core.contains(&a.id)&&a.id!=double.id).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+    let suffix_atoms=candidates.iter().map(|(_,d)|d.id.clone()).collect::<BTreeSet<_>>();
+    let mut covered=core.clone();covered.extend(suffix_atoms.iter().cloned());let mut substituents=vec![];
+    let allowed=g.atoms.iter().filter(|a|!core.contains(&a.id)&&!suffix_atoms.contains(&a.id)).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
     for parent in &ring {
         for (atom,kind) in adjacent(g,parent) {
-            if core.contains(&atom.id)||atom.id==double.id {continue;}
+            if core.contains(&atom.id)||suffix_atoms.contains(&atom.id) {continue;}
             if covered.contains(&atom.id) {return Ok(None);}
             let (attachment,atoms)=match atom.atomic_number {
                 6=>{
@@ -151,12 +188,32 @@ pub fn plan_cyclic(g:&ChemicalGraphV1)->Result<Option<CyclicEsterPlan>,NamingFai
         }
     }
     if covered.len()!=g.atoms.len() {return Ok(None);}
-    let plan=CyclicEsterPlan {graph:g.clone(),ring,ring_element:hetero.atomic_number,double_atom:double.id.clone(),double_element:double.atomic_number,substituents};
+    let mut plan=CyclicEsterPlan {graph:g.clone(),ring,ring_element:hetero.atomic_number,double_atom:double.id.clone(),double_element:double.atomic_number,
+        carbonyls:candidates.iter().map(|(c,d)|(c.id.clone(),d.id.clone())).collect(),substituents};
+    if anhydride {
+        let mut reversed=plan.clone();reversed.ring=std::iter::once(plan.ring[0].clone()).chain(plan.ring[1..].iter().rev().cloned()).collect();
+        match plan.numbering_key()?.cmp(&reversed.numbering_key()?) {
+            std::cmp::Ordering::Greater=>plan=reversed,
+            std::cmp::Ordering::Equal=>{
+                if !numbered_equivalent(g,&plan.ring,&reversed.ring)? {
+                    return Err(NamingFailure::Unresolved {message:"cyclic suffix/prefix criteria leave nonequivalent numberings".into(),rule_area:"P-14.4/P-65.7.7.1".into(),causes:vec![]});
+                }
+            },_=>(),
+        }
+        plan.double_atom=plan.carbonyls.iter().find(|(c,_)|c==&plan.ring[1]).unwrap().1.clone();
+    }
     plan.render(NameKind::Preferred)?;Ok(Some(plan))
 }
 
+// P-14.4: a tie permits an internal representative only after a complete
+// atom-colored chemical isomorphism proves the numbered graphs equivalent.
+fn numbered_equivalent(g:&ChemicalGraphV1,left:&[String],right:&[String])->Result<bool,NamingFailure> {
+    let colors=|ring:&[String]|ring.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect::<std::collections::HashMap<_,_>>();
+    g.is_isomorphic_to_with_atom_colors(g,&colors(left),&colors(right)).map_err(|m|invalid(&m))
+}
+
 pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
-    if !name.ends_with("one")&&!name.ends_with("lactone") {return Ok(None);}
+    if !name.ends_with("one")&&!name.ends_with("lactone")&&!name.ends_with("anhydride") {return Ok(None);}
     let mut source=None;
     // P-22/P-64/P-65: finite parent morphemes, not candidate molecular graphs.
     for size in 3..=20 {for ring_element in [8,16,34,52] {
@@ -169,7 +226,7 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
                 let Ok(locant)=number.parse::<usize>() else {continue;};
                 let separation=prefix.is_empty()||prefix.ends_with('-')==mother.starts_with(|c:char|c.is_ascii_digit());
                 let syntax=size!=3&&separation&&ordinary_locant_spelling(number,locant)&&mother==if z==8 {stem.clone()}else{format!("{stem}e")};
-                source=Some((size,ring_element,z,locant,prefix.strip_suffix('-').unwrap_or(prefix),syntax,false));
+                source=Some((size,ring_element,z,vec![locant],prefix.strip_suffix('-').unwrap_or(prefix),syntax,false));
             }
             // P-14.3.4.4/.6: omitted source suffix position expresses
             // the unique three-cycle operation; graph assembly still gets
@@ -178,20 +235,42 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
                 for mother in [stem.clone(),format!("{stem}e")] {
                     if let Some(prefix)=name.strip_suffix(&format!("{mother}{suffix}")) {
                         let syntax=mother==if z==8 {stem.clone()}else{format!("{stem}e")};
-                        source=Some((size,ring_element,z,2,prefix,syntax,false));
+                        source=Some((size,ring_element,z,vec![2],prefix,syntax,false));
                     }
                 }
             }
         }
-        if ring_element==8&&name==format!("{}ano-{}-lactone",ALKANE_ROOTS[size-1],size-1) {source=Some((size,8,8,2,"",true,true));}
+        if ring_element==8&&name==format!("{}ano-{}-lactone",ALKANE_ROOTS[size-1],size-1) {source=Some((size,8,8,vec![2],"",true,true));}
+        if size>=4&&ring_element==8 {
+            // P-64.3.1/P-65.7.7.1: source locants bind real suffix
+            // atoms directly. Inferior locants still construct their own graph.
+            if let Some((prefix,tail))=name.rsplit_once(&format!("{stem}e-"))
+                &&let Some(numbers)=tail.strip_suffix("-dione") {
+                if let Ok(locants)=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>() {
+                    if locants.len()==2 {
+                        let syntax=numbers.split(',').zip(&locants).all(|(s,&v)|ordinary_locant_spelling(s,v))
+                            &&locants.windows(2).all(|w|w[0]<w[1])
+                            &&(prefix.is_empty()||prefix.ends_with('-')==stem.starts_with(|c:char|c.is_ascii_digit()));
+                        source=Some((size,8,8,locants,prefix.strip_suffix('-').unwrap_or(prefix),syntax,false));
+                    }
+                }
+            }
+            let acid_carbons=size-1;
+            if name==format!("{}anedioic anhydride",ALKANE_ROOTS[acid_carbons])
+                ||acid_carbons==4&&name=="succinic anhydride" {
+                // P-65.7.7.1 method2: acid-class morphology denotes the
+                // same condensation graph but remains a General source name.
+                source=Some((size,8,8,vec![2,size],"",true,true));
+            }
+        }
     }}
     // P-54.4.2/P-65.6.3.5.1: General retained hydrogenated O-parent.
     if let Some((prefix,tail))=name.rsplit_once("tetrahydrofuran-")
         && let Some(number)=tail.strip_suffix("-one")&&let Ok(locant)=number.parse::<usize>() {
-        source=Some((5,8,8,locant,prefix.strip_suffix('-').unwrap_or(prefix),!prefix.ends_with('-')&&ordinary_locant_spelling(number,locant),true));
+        source=Some((5,8,8,vec![locant],prefix.strip_suffix('-').unwrap_or(prefix),!prefix.ends_with('-')&&ordinary_locant_spelling(number,locant),true));
     }
-    let Some((size,ring_element,z,locant,prefix,syntax,general))=source else {return Ok(None);};
-    let Some(ast)=parser::cyclic_pseudoketone_ast(prefix,size,ring_element,locant,z)? else {return Ok(None);};
+    let Some((size,ring_element,z,locants,prefix,syntax,general))=source else {return Ok(None);};
+    let Some(ast)=parser::cyclic_pseudoketone_ast(prefix,size,ring_element,&locants,z)? else {return Ok(None);};
     let mut syntax=syntax&&!ast.unqualified_syntax;let general=general||ast.general_form;
     let graph=parser::graph_from_organic_ast(&ast)?;
     let construction=plan_cyclic(&graph)?.map(EsterOwnerConstruction::Cyclic);
@@ -199,10 +278,15 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     // Preferred status from the selected uniformly/uniquely substituted plan.
     if let Some(EsterOwnerConstruction::Cyclic(plan))=&construction {
         syntax &= !plan.omit_prefix_locants()||!prefix.starts_with(|c:char|c.is_ascii_digit());
+        // The source graph assembler creates its parent atoms in AST locant
+        // order before appending suffix/child atoms. These colors express
+        // written positions; they are not arbitrary input storage numbering.
+        let written=graph.atoms.iter().take(size).map(|a|a.id.clone()).collect::<Vec<_>>();
+        syntax &= numbered_equivalent(&graph,&written,&plan.ring)?;
     }
     let selected=construction.as_ref().ok_or_else(||failure("cyclic pseudoketone requires an unimplemented parent, senior-class or child comparison")).and_then(|p|p.render(NameKind::Preferred));
     // P-14/P-22/P-65: suffix carbon2 fixes direction in this actual
     // domain. Source child General/Unknown remains independent of output.
-    let designation=(syntax&&locant==2&&selected.is_ok()).then_some(if general {D::GeneralSystematic}else{D::Preferred});
-    Ok(Some(OwnerSource {family:EsterOwnerFamily::Cyclic,graph,construction,designation,selected,section:"P-14.3.4/P-22/P-64.5.2.1/P-64.6/P-65.6.3.5.1/P-12.4"}))
+    let designation=(syntax&&selected.is_ok()).then_some(if general {D::GeneralSystematic}else{D::Preferred});
+    Ok(Some(OwnerSource {family:EsterOwnerFamily::Cyclic,graph,construction,designation,selected,section:if locants.len()==2 {"P-14.4/P-22/P-64.3.1/P-65.7.7.1/P-12.4"}else{"P-14.3.4/P-22/P-64.5.2.1/P-64.6/P-65.6.3.5.1/P-12.4"}}))
 }

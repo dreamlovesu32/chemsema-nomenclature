@@ -10,7 +10,7 @@ use crate::{NamingFailure, NamingResult};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalAst {
     /// P-64.5/.6/P-65.6.3.5: actual ring carbon and terminal double atom.
-    CyclicPseudoketone {locant:usize,double_chalcogen:u8},
+    CyclicPseudoketone {locants:Vec<usize>,double_chalcogen:u8},
     Ketone {locants:Vec<usize>},
     Aldehyde {locants:Vec<usize>},
     /// P-66.6.1.1.3: CHO carbon lies outside the numbered ring.
@@ -111,6 +111,9 @@ pub struct OrganicNameAst {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalGroupAtoms {
     Carbonyl {sites:Vec<(String,String)>},
+    /// P-64.3.1/P-65.7.7: ring carbonyl sites have their own parent
+    /// roles; they are not the acyclic classical ketone/aldehyde contract.
+    CyclicCarbonyl {sites:Vec<(String,String)>},
     Amide {sites:Vec<(String,String,String)>},
     Nitrile {carbon:String,nitrogen:String},
     Dinitrile {sites:Vec<(String,String)>},
@@ -170,7 +173,7 @@ fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Op
     if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Hydride) {return Some(1);}
     // P-14.3.4.6/P-22: in a three-membered cyclic pseudoketone,
     // heteroatom1 and suffix carbon2 leave only carbon3 with skeletal H.
-    if carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locant:2,..}) {return Some(3);}
+    if carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.as_slice()==[2]) {return Some(3);}
     // P-14.3.4.3/P-16.5.1.3.2: both actual inline acid endpoints
     // leave carbon2 as the only skeletal substitution position.
     if carbons==3&&matches!(principal,OrganicPrincipalAst::Polyacid {locants,external:false} if locants.as_slice()==[1,3]) {return Some(2);}
@@ -1266,7 +1269,7 @@ fn finish_selected_organic_ast(
                     } else if let ParentFamily::SaturatedChalcogenRing {..}=family {
                         // P-14.3.4.5/P-22/P-64: count the actual parent
                         // compound's C-H positions after its suffix operation.
-                        if i==1||matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locant,..} if i==locant) {0}else{2}
+                        if i==1||matches!(&principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.contains(&i)) {0}else{2}
                     } else if family==ParentFamily::SaturatedCarbonRing {2
                     } else if carbons == 1 {
                         4
@@ -1409,10 +1412,10 @@ fn finish_selected_organic_ast(
 
 // P-22/P-64.5/.6/P-65.6.3.5: reuse the detachable-prefix grammar on
 // an actual typed cyclic parent, never a fictitious chain/name projection.
-pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locant:usize,double_chalcogen:u8)
+pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8)
     ->Result<Option<OrganicNameAst>,NamingFailure> {
     finish_selected_organic_ast(Some((prefix.into(),ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element},size,
-        OrganicPrincipalAst::CyclicPseudoketone {locant,double_chalcogen},false)),"",None,vec![],true,None,false,None,0)
+        OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,vec![],true,None,false,None,0)
 }
 
 /// P-62/P-63/P-65: chemical interpretation of the AST, independent of preferred-name generation.
@@ -1574,12 +1577,22 @@ fn interpret_organic_ast_with_group(
     // P-22.1/P-66.6.1.1.3: preserve the actual saturated closure.
     if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
     match ast.principal {
-        OrganicPrincipalAst::CyclicPseudoketone {locant,double_chalcogen} => {
+        OrganicPrincipalAst::CyclicPseudoketone {ref locants,double_chalcogen} => {
             // P-64.5/.6/P-65.6.3.5: an actual exocyclic double atom;
             // cyclic owner construction, not classical ketone validation,
             // retains and qualifies the corresponding principal atom map.
-            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52})||ast.carbons<3||locant<2||locant>ast.carbons||!matches!(double_chalcogen,8|16|34|52) {return Err(invalid("cyclic pseudoketone parent/suffix is inconsistent"));}
-            let atom=add(&mut g,double_chalcogen);bond(&mut g,locant-1,atom,BondKind::Double);
+            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52})||ast.carbons<3
+                ||locants.is_empty()||locants.iter().any(|&l|l<2||l>ast.carbons)
+                ||locants.iter().collect::<std::collections::BTreeSet<_>>().len()!=locants.len()
+                ||!matches!(double_chalcogen,8|16|34|52) {return Err(invalid("cyclic pseudoketone parent/suffix is inconsistent"));}
+            // P-64.3.1/P-65.7.7.1: every actual suffix carbon receives
+            // its own terminal double atom; none is a detachable prefix.
+            let mut sites=Vec::new();
+            for &locant in locants {
+                let atom=add(&mut g,double_chalcogen);bond(&mut g,locant-1,atom,BondKind::Double);
+                sites.push((g.atoms[locant-1].id.clone(),g.atoms[atom].id.clone()));
+            }
+            principal_group=Some(OrganicPrincipalGroupAtoms::CyclicCarbonyl {sites});
         }
         OrganicPrincipalAst::ExternalAldehyde {ref locants} => {
             let mut sites=Vec::new();

@@ -286,10 +286,13 @@ fn linear_diester_graph(
 fn analyze_linear_diester(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<(usize, [usize; 2])>, NamingFailure> {
-    if graph.components.len() != 1
+    if graph.components.len() != 1 || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || graph.free_valence_topology().map_or(true, |f| !f.sites.is_empty())
         || graph.atoms.iter().any(|atom| {
             !matches!(atom.atomic_number, 6 | 8)
                 || atom.formal_charge != 0
+                || atom.isotope.is_some()
                 || atom.radical != crate::graph::RadicalState::None
         })
     {
@@ -344,6 +347,9 @@ fn analyze_linear_diester(
     if esters.len() != 2 {
         return Ok(None);
     }
+    // P-65.6.3.3.2/P-13.6.2: two independent monovalent hydroxylic
+    // components cannot be one shared ring oxygen of a cyclic anhydride.
+    if esters[0].1==esters[1].1 {return Ok(None);}
 
     fn carbon_component(
         graph: &ChemicalGraphV1,
@@ -390,10 +396,29 @@ fn analyze_linear_diester(
         return Ok(None);
     }
     let mut alcohols = [0usize; 2];
+    let mut covered=acid.clone();
+    let carbon_degree=|node:usize,nodes:&std::collections::HashSet<usize>|adjacency[node].iter()
+        .filter(|(other,kind)|nodes.contains(other)&&*kind==BondKind::Single).count();
+    // P-65.1.2/P-65.6.3.3.2: the actual acid is an unbranched,
+    // saturated carbon path, with the two ester carbonyls as its ends.
+    if acid.iter().map(|&i|carbon_degree(i,&acid)).sum::<usize>()!=2*(acid.len()-1)
+        || acid.iter().any(|&i| {
+            let endpoint=i==esters[0].0||i==esters[1].0;
+            carbon_degree(i,&acid)!=if endpoint {1}else{2}
+                ||graph.atoms[i].implicit_hydrogens!=if endpoint {0}else{2}
+        }) {return Ok(None);}
+    let mut oxygens=std::collections::HashSet::new();
+    for &(center,carrier,_) in &esters {
+        if adjacency[carrier].len()!=2||graph.atoms[carrier].implicit_hydrogens!=0 {return Ok(None);}
+        let oxo=adjacency[center].iter().find_map(|&(other,kind)|
+            (graph.atoms[other].atomic_number==8&&kind==BondKind::Double).then_some(other)).unwrap();
+        if adjacency[oxo].len()!=1||graph.atoms[oxo].implicit_hydrogens!=0
+            ||!oxygens.insert(oxo)||!oxygens.insert(carrier) {return Ok(None);}
+    }
     for (index, (_, oxygen, first)) in esters.iter().enumerate() {
         let component = carbon_component(graph, &adjacency, *first, Some(*oxygen))
             .ok_or_else(|| invalid("P-65.6.3.3.2 alcohol component is not carbon-only"))?;
-        if component.iter().any(|node| {
+        if !component.is_disjoint(&covered) || component.iter().any(|node| {
             adjacency[*node]
                 .iter()
                 .filter(|(other, kind)| component.contains(other) && *kind == BondKind::Single)
@@ -402,8 +427,23 @@ fn analyze_linear_diester(
         }) {
             return Ok(None);
         }
+        // P-13.6.2: each organyl is a separate complete saturated chain
+        // attached through its terminal carbon, not a recount of the acid.
+        if component.iter().map(|&i|carbon_degree(i,&component)).sum::<usize>()!=2*(component.len()-1)
+            ||carbon_degree(*first,&component)>1
+            ||component.iter().any(|&i|graph.atoms[i].implicit_hydrogens as usize
+                !=4-carbon_degree(i,&component)-usize::from(i==*first)) {return Ok(None);}
+        covered.extend(component.iter().copied());
         alcohols[index] = component.len();
     }
+    // P-12/P-13.6.2: all original atoms/bonds must belong to the proved
+    // components. Extra OH, multiple bonds or cyclic reconnections cannot vanish.
+    covered.extend(oxygens);
+    if covered.len()!=graph.atoms.len() || graph.bonds.iter().any(|bond| {
+        bond.kind!=BondKind::Single && !(bond.kind==BondKind::Double
+            && esters.iter().any(|(center,_,_)|bond.atoms.iter().any(|id|id==&graph.atoms[*center].id)
+                && bond.atoms.iter().any(|id|graph.atoms[ids[id.as_str()]].atomic_number==8)))
+    }) {return Ok(None);}
     Ok(Some((acid.len(), alcohols)))
 }
 
@@ -481,6 +521,28 @@ fn invalid(message: impl Into<String>) -> NamingFailure {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn independent_diester_components_cannot_overlap_or_drop_other_atoms() {
+        for smiles in [
+            "O=C1OC(=O)C(O)C1", // shared anhydride oxygen and acid path
+            "O=C1OCCOC1=O", // one connected divalent alcohol, not two arms
+            "COC(=O)C(O)CC(=O)OC", // an OH cannot be discarded
+            "COC(=O)C=CC(=O)OC", // a multiple bond cannot become saturated
+            "COC(=O)[13CH2]CC(=O)OC", // isotope information is structural
+        ] {
+            let graph=crate::smiles::parse_smiles(smiles).unwrap();
+            assert!(analyze_linear_diester(&graph).unwrap().is_none(),"{smiles}");
+        }
+        for (smiles,acid,mut alcohols) in [
+            ("COC(=O)CCC(=O)OC",4,[1,1]),
+            ("CCOC(=O)CC(=O)OC",3,[1,2]),
+        ] {
+            let graph=crate::smiles::parse_smiles(smiles).unwrap();
+            let (actual,mut arms)=analyze_linear_diester(&graph).unwrap().unwrap();
+            arms.sort_unstable();alcohols.sort_unstable();assert_eq!((actual,arms),(acid,alcohols));
+        }
+    }
 
     #[test]
     fn all_displayed_names_and_rejections_are_executable() {

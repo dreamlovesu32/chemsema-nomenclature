@@ -1,6 +1,5 @@
 //! P-65.7.7 cyclic anhydrides, dianhydrides, and chalcogen analogues.
 
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -33,21 +32,9 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-65.7.7.1: method (1), heterocyclic pseudoketones, supplies PINs.
-    pin(
-        "oxolane-2,5-dione",
-        "O=C1CCC(=O)O1",
-        Method::CyclicPseudoketone,
-    ),
     general(
         "3,4-dihydrofuran-2,5-dione",
         "O=C1CCC(=O)O1",
-        Method::CyclicPseudoketone,
-    ),
-    general("butanedioic anhydride", "O=C1CCC(=O)O1", Method::AcidClass),
-    general("succinic anhydride", "O=C1CCC(=O)O1", Method::AcidClass),
-    pin(
-        "3-methyloxolane-2,5-dione",
-        "CC1CC(=O)OC1=O",
         Method::CyclicPseudoketone,
     ),
     general(
@@ -299,6 +286,14 @@ pub(crate) fn name_p65_7_7_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-64.3.1/P-65.7.7.1: the migrated saturated single-O ring is
+    // constructed from all actual suffix/child atoms, including callers of
+    // this historical owning API. No enumerated candidate graphs or PIN rows.
+    if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {
+        if plan.carbonyls.len()==2&&(kind==NameKind::Preferred||plan.substituents.is_empty()) {
+            return plan.render(kind);
+        }
+    }
     for source in SOURCE_NAMES
         .iter()
         .filter(|source| source.kind == kind && source.canonical)
@@ -308,21 +303,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             .map_err(invalid)?
         {
             return Ok(result(source));
-        }
-    }
-    // P-65.7.7.1/P-64.3: the preferred method is generative for saturated
-    // monocyclic anhydrides of unbranched dicarboxylic acids.  Ring size
-    // selects the heterocycle; the two carbonyl atoms occupy positions 2 and
-    // the last ring locant.
-    for acid_carbons in 3..(ALKANE_ROOTS.len() - 1) {
-        let candidate = saturated_cyclic_anhydride_graph(acid_carbons)?;
-        if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-            let name = match kind {
-                NameKind::Preferred => preferred_saturated_cyclic_name(acid_carbons),
-                NameKind::Systematic => acid_class_cyclic_name(acid_carbons),
-                NameKind::Retained => continue,
-            };
-            return Ok(generated_cyclic_result(&name, kind));
         }
     }
     Err(unsupported(
@@ -338,25 +318,22 @@ pub(crate) fn parse_p65_7_7(name: &str, kind: NameKind) -> Result<P6577ParseResu
             ),
         });
     }
-    let generated_acid_carbons = match kind {
-        NameKind::Preferred => parse_preferred_saturated_cyclic_name(name),
-        NameKind::Systematic => parse_acid_class_cyclic_name(name),
-        NameKind::Retained => None,
-    };
-    if let Some(acid_carbons) = generated_acid_carbons {
-        let graph = saturated_cyclic_anhydride_graph(acid_carbons)?;
-        let canonical_name = match kind {
-            NameKind::Preferred => preferred_saturated_cyclic_name(acid_carbons),
-            NameKind::Systematic => acid_class_cyclic_name(acid_carbons),
-            NameKind::Retained => unreachable!(),
-        };
-        let named = generated_cyclic_result(&canonical_name, kind);
-        return Ok(P6577ParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-            kind,
-        });
+    // P-64.3.1/P-65.7.7.1: syntax constructs actual ring positions;
+    // source qualification is separate from graph interpretation. A bad
+    // numbering cannot recover PIN by falling through to a legacy row.
+    if let Some(source)=super::ester_owner::analyze_source(name)? {
+        if let Some(super::ester_owner::EsterOwnerConstruction::Cyclic(plan))=&source.construction {
+            if plan.carbonyls.len()==2 {
+                let qualified=match kind {
+                    NameKind::Preferred=>source.designation==Some(super::general::NameDesignation::Preferred),
+                    NameKind::Systematic=>source.designation.is_some(),
+                    NameKind::Retained=>false,
+                };
+                if !qualified {return Err(unsupported("cyclic anhydride source does not satisfy requested name qualification"));}
+                let named=plan.render(kind)?;
+                return Ok(P6577ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+            }
+        }
     }
     let source = SOURCE_NAMES
         .iter()
@@ -370,77 +347,6 @@ pub(crate) fn parse_p65_7_7(name: &str, kind: NameKind) -> Result<P6577ParseResu
         decisions: result(source).decisions,
         kind,
     })
-}
-
-fn saturated_oxa_stem(ring_size: usize) -> String {
-    match ring_size {
-        4 => "oxetane".into(),
-        5 => "oxolane".into(),
-        6 => "oxane".into(),
-        7 => "oxepane".into(),
-        8 => "oxocane".into(),
-        9 => "oxonane".into(),
-        10 => "oxecane".into(),
-        size => format!("1-oxacyclo{}ane", ALKANE_ROOTS[size]),
-    }
-}
-
-fn preferred_saturated_cyclic_name(acid_carbons: usize) -> String {
-    let ring_size = acid_carbons + 1;
-    format!("{}-2,{}-dione", saturated_oxa_stem(ring_size), ring_size)
-}
-
-fn parse_preferred_saturated_cyclic_name(name: &str) -> Option<usize> {
-    (3..(ALKANE_ROOTS.len() - 1))
-        .find(|acid_carbons| preferred_saturated_cyclic_name(*acid_carbons) == name)
-}
-
-fn acid_class_cyclic_name(acid_carbons: usize) -> String {
-    format!("{}anedioic anhydride", ALKANE_ROOTS[acid_carbons])
-}
-
-fn parse_acid_class_cyclic_name(name: &str) -> Option<usize> {
-    (3..(ALKANE_ROOTS.len() - 1)).find(|acid_carbons| acid_class_cyclic_name(*acid_carbons) == name)
-}
-
-fn saturated_cyclic_anhydride_graph(acid_carbons: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.7.7.1: intramolecular loss of water joins both terminal acid
-    // carbonyl centers through one oxygen.  Both carbonyl carbons remain in the
-    // ring, so a Cn dicarboxylic acid gives an (n+1)-membered oxa ring.
-    let smiles = format!("O=C1{}C(=O)O1", "C".repeat(acid_carbons - 2));
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn generated_cyclic_result(name: &str, kind: NameKind) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: format!(
-                "en.iupac2013.p65.7.7.1.{}",
-                if kind == NameKind::Preferred {
-                    "cyclic-pseudoketone.generated"
-                } else {
-                    "acid-class.generated"
-                }
-            ),
-            source_section: if kind == NameKind::Preferred {
-                "P-65.7.7.1/P-64.3/P-22"
-            } else {
-                "P-65.7.7.1"
-            }
-            .into(),
-            summary: if kind == NameKind::Preferred {
-                "recognized a saturated monocyclic anhydride and generated the preferred heterocyclic pseudoketone from ring size with carbonyl locants 2 and the last ring position"
-            } else {
-                "formed the general cyclic-anhydride class name by replacing acid in the corresponding unbranched dicarboxylic-acid name"
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
