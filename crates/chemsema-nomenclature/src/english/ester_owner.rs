@@ -301,7 +301,9 @@ pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
                 let Some(tail)=name.strip_prefix(&format!("{mother}-")) else {continue;};
                 let Some(number)=tail.strip_suffix(&format!("-{suffix}")) else {continue;};
                 let Ok(locant)=number.parse::<usize>() else {continue;};
-                let qualified=mother==if z==8 {stem.clone()}else{format!("{stem}e")};source=Some((size,z,locant,qualified,false));
+                // P-14.3.1/P-65.6.3.5.1: preserve numerical meaning
+                // separately from the written ordinary Arabic locant.
+                let qualified=ordinary_locant_spelling(number,locant)&&mother==if z==8 {stem.clone()}else{format!("{stem}e")};source=Some((size,z,locant,qualified,false));
             }
         }
         let n=size-1;
@@ -310,7 +312,7 @@ pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     // P-65.6.3.5.1/P-54.4.2: retained hydrogenated parent vocabulary
     // carries a separate General source property; locants still build atoms.
     if let Some(number)=name.strip_prefix("tetrahydrofuran-").and_then(|s|s.strip_suffix("-one"))
-        && let Ok(locant)=number.parse::<usize>() {source=Some((5,8,locant,true,true));}
+        && let Ok(locant)=number.parse::<usize>() {source=Some((5,8,locant,ordinary_locant_spelling(number,locant),true));}
     let Some((size,z,locant,syntax,general))=source else {return Ok(None);};
     let graph=cycle_graph(size,z,locant)?;
     let construction=plan_cyclic(&graph)?.map(EsterOwnerConstruction::Cyclic);
@@ -320,6 +322,11 @@ pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     // not a source PIN even when it describes the same complete molecule.
     let designation=(syntax&&locant==2&&selected.is_ok()).then_some(if general {D::GeneralSystematic}else{D::Preferred});
     Ok(Some(OwnerSource {family:EsterOwnerFamily::Cyclic,graph,construction,designation,selected,section:"P-65.6.3.5.1/P-12.4"}))
+}
+// P-14.3.1: the ordinary positive Arabic locant has neither a sign nor
+// padding. Other locant types and charge signs belong to their own grammars.
+fn ordinary_locant_spelling(written:&str,value:usize)->bool {
+    value>0&&written==value.to_string()
 }
 pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<NameParseResult>,NamingFailure> {
     let Some(source)=analyze_source(&input.name)? else {return Ok(None);};

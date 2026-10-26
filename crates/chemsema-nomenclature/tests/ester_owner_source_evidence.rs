@@ -88,3 +88,26 @@ fn malformed_carrier_count_cannot_recover_a_legacy_preferred_hint() {
     assert!(name_to_structure(&input(name,NameKind::Preferred)).is_err());
     assert!(name_to_structure(&input(name,NameKind::Systematic)).is_err());
 }
+
+#[test]
+fn noncanonical_numeric_source_tokens_keep_structure_without_name_qualification() {
+    // P-14.3.1/P-65.6.3.5.1: converting a numeric token is not proof
+    // that its written locant qualifies as either Preferred or General.
+    for (stem,suffix,smiles) in [("oxolane","thione","S=C1OCCC1"),("oxolan","one","O=C1OCCC1"),("tetrahydrofuran","one","O=C1OCCC1")] {
+        let target=smiles::parse_smiles(smiles).unwrap();
+        for number in ["02","+2","0002"] {
+            let name=format!("{stem}-{number}-{suffix}");
+            let source=owner::analyze_source(&name).unwrap().unwrap();
+            assert!(source.graph.is_isomorphic_to(&target).unwrap());
+            assert_eq!(source.designation,None,"{name}");
+            for kind in [NameKind::Preferred,NameKind::Systematic] {
+                let a=analyze_name(&input(&name,kind),&Default::default()).unwrap();
+                assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+                assert_eq!(a.supplied.designation,None,"{name}");
+                assert!(a.input_requirement.is_err());assert!(a.supplied.qualification_issue.is_some());
+                assert!(name_to_structure(&input(&name,kind)).is_err());
+                assert!(name_to_structure_v2(&input(&name,kind)).is_err());
+            }
+        }
+    }
+}
