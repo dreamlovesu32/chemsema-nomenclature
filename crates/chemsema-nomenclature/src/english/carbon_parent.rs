@@ -22,10 +22,10 @@ pub(super) fn plan(
         .iter()
         .filter(|a| a.role.is_principal())
         .collect::<Vec<_>>();
-    if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|a.role!=GroupRole::PrincipalKetone) {
+    if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|!matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol)) {
         return Ok(None);
     }
-    let partial_ketones=principals.iter().all(|a|a.role==GroupRole::PrincipalKetone);
+    let partial_ketones=principals.iter().all(|a|matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol));
     let index = IndexedGraph::from_chemical_graph(g)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     let component = index
@@ -79,7 +79,7 @@ pub(super) fn plan(
         && principals.iter().any(|a| {
             !matches!(
                 a.role,
-                GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
+                GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine | GroupRole::PrincipalAlcohol
             )
         })
     {

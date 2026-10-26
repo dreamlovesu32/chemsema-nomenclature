@@ -14,6 +14,8 @@ use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision,
 pub(crate) mod chalcogen_residue;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
+#[path="hydroxy_parent.rs"]
+mod hydroxy_parent;
 #[path = "ring_aldehyde_parent.rs"]
 mod ring_aldehyde_parent;
 
@@ -71,7 +73,7 @@ pub enum GroupRole {
 
 impl GroupRole {
     // P-41: prefixes are not suffix-bearing principal occurrences.
-    fn is_principal(self) -> bool {
+    pub(crate) fn is_principal(self) -> bool {
         matches!(
             self,
             Self::PrincipalKetone | Self::PrincipalAldehyde | Self::PrincipalAmide | Self::PrincipalNitrile | Self::PrincipalAlcohol
@@ -1029,6 +1031,8 @@ impl MappedNamePlan {
             }
             // P-65.1.2.1/P-31.1.1: incorporated acid endpoints keep
             // every actual parent multiple bond until suffix realization.
+            ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain|ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing
+                if principal_role==Some(GroupRole::PrincipalAlcohol) => hydroxy_parent::render(self)?,
             ParentFamily::UnsaturatedCarbonChain if matches!(principal_role,Some(GroupRole::PrincipalAcid|GroupRole::PrincipalEster)) => {
                 let mut sites=self.groups.iter().filter(|g|Some(g.role)==principal_role)
                     .map(|g|self.locant(&g.parent_atom)).collect::<Vec<_>>();sites.sort_unstable();
@@ -1224,6 +1228,7 @@ impl MappedNamePlan {
                 && self.family == ParentFamily::SaturatedCarbonChain
                 && self.numbering.len() == 2
                 && principal_role == Some(GroupRole::PrincipalAlcohol)
+                && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAlcohol).count()==1
             {
                 result.name = format!("ethan-{}-ol", self.locant(&principal.unwrap().parent_atom));
             }
@@ -1501,6 +1506,15 @@ fn unsupported(feature: &str) -> NamingFailure {
 // scope predicate before asking the migrated provider for an owning decision.
 pub(crate) fn ordinary_carbon_ring_domain(g:&ChemicalGraphV1)->bool {ring_aldehyde_parent::applicable(g)}
 
+// P-14.3.4.5/P-14.4(c): full occupation changes writing, not the
+// suffix-first numbering; generation and source analysis share this fact.
+pub(crate) fn hydroxy_fully_occupied(p:&MappedNamePlan)->bool {
+    hydroxy_parent::exhausts_parent_hydrogens(p,p.groups.iter().filter(|g|g.role==GroupRole::PrincipalAlcohol).count())
+}
+
+// P-63.1.2 method2 compatibility consumer of the real organyl plan.
+pub(crate) fn name_hydroxy_functional_class(g:&ChemicalGraphV1)->Result<Option<NamingResult>,NamingFailure> {hydroxy_parent::functional_class(g)}
+
 pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)->bool {
     fn selected(graph:&ChemicalGraphV1)->Result<Option<MappedNamePlan>,NamingFailure> {
         if let Some(p)=super::amide_plan::plan_substituted_amide(graph)? {return Ok(Some(p.parent().clone()));}
@@ -1525,10 +1539,10 @@ pub(crate) fn source_parent_path_qualified_for_ionic_site(graph:&ChemicalGraphV1
 }
 // P-14.4/P-44/P-45: both source contexts consume one complete numbered
 // equivalence certificate; the enclosing operation alone chooses its parent.
-fn source_parent_plan_qualified(p:&MappedNamePlan,graph:&ChemicalGraphV1,carbons:usize)->bool {
+pub(crate) fn source_parent_plan_qualified(p:&MappedNamePlan,graph:&ChemicalGraphV1,carbons:usize)->bool {
     let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
     if p.family==ParentFamily::PhenolParent || matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
-        && p.groups.iter().any(|g|g.role==GroupRole::PrincipalAldehyde) {
+        && p.groups.iter().any(|g|matches!(g.role,GroupRole::PrincipalAldehyde|GroupRole::PrincipalAlcohol)) {
         ring_aldehyde_parent::numbered_equivalent(p,&written)
     }else{carbon_parent::written_path_qualified(p,&written)}
 }
@@ -1669,24 +1683,7 @@ pub(crate) fn benzene_cycle(
     (aromatic || kekule).then_some(path)
 }
 
-// P-22.1.2/P-63.1.1.1: retain the actual anchored benzene component
-// while pendant carbon trees remain complete substituent candidates. A second
-// carbon cycle or a saturated core cannot obtain a guessed benzene parent.
-fn anchored_benzene_cycle(graph:&ChemicalGraphV1,start:&str)->Option<Vec<String>> {
-    let mut core=BTreeSet::new();let mut pending=vec![start.to_owned()];
-    while let Some(id)=pending.pop() {
-        if !graph.atoms.iter().any(|a|a.id==id&&a.atomic_number==6)||!core.insert(id.clone()) {continue;}
-        for (next,_) in neighbors(graph,&id) {
-            if graph.atoms.iter().any(|a|a.id==next&&a.atomic_number==6) {pending.push(next.to_owned());}
-        }
-    }
-    loop {
-        let leaves=core.iter().filter(|id|neighbors(graph,id).iter().filter(|(n,_)|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();
-        if leaves.is_empty() {break;}
-        for leaf in leaves {core.remove(&leaf);}
-    }
-    benzene_cycle(graph,&core,start)
-}
+
 
 /// `None` means outside the migrated domain. Once recognized, invalid chemistry or
 /// an unresolved comparison is an error and must not silently fall back to an old route.
@@ -1977,28 +1974,27 @@ fn plan_organic_graph_on_path(
             .iter()
             .filter(|f| matches!(f, FunctionalOccurrence::Hydroxy { .. }))
             .collect::<Vec<_>>();
-        let selected = if let Some(id) = ionic_oxygen {
-            hydroxy
-                .iter()
-                .find(|f| matches!(f,FunctionalOccurrence::Hydroxy{oxygen,..} if oxygen==id))
-                .copied()
-        } else if hydroxy.len() == 1 {
-            Some(hydroxy[0])
-        } else {
-            None
-        };
-        let Some(selected) = selected else {
-            return Ok(None);
-        };
-        let FunctionalOccurrence::Hydroxy { carbon, oxygen } = selected else {
-            unreachable!()
-        };
-        excluded.insert(oxygen.clone());
-        Some(GroupAssignment {
-            occurrence: selected.clone(),
-            role: GroupRole::PrincipalAlcohol,
-            parent_atom: carbon.clone(),
-        })
+        // P-63.1.2/P-44.1.1: every neutral OH is a real suffix
+        // candidate. A forced carbon path owns only its actual OH sites;
+        // the others remain complete off-path children (P-63.1.4).
+        let selected=if let Some(id)=ionic_oxygen {
+            hydroxy.iter().copied().filter(|f|matches!(f,FunctionalOccurrence::Hydroxy {oxygen,..} if oxygen==id)).collect::<Vec<_>>()
+        }else{hydroxy.iter().copied().filter(|f|matches!(f,FunctionalOccurrence::Hydroxy {carbon,..} if forced_path.is_none_or(|p|p.contains(carbon)))).collect::<Vec<_>>()};
+        if selected.is_empty() {return Ok(None);}
+        if ionic_oxygen.is_none() && selected.len()>1 {
+            // P-51.3/P-44: OH in different carbon components may need a
+            // multiplicative/heteroskeletal parent. Do not steal a child OH.
+            let FunctionalOccurrence::Hydroxy {carbon:first,..}=selected[0] else{unreachable!()};
+            let mut component=BTreeSet::new();let mut pending=vec![first.clone()];
+            while let Some(id)=pending.pop() {if !component.insert(id.clone()){continue;}
+                for (next,_) in neighbors(graph,&id) {if graph.atoms.iter().any(|a|a.id==next&&a.atomic_number==6) {pending.push(next.into());}}}
+            if selected.iter().any(|f|matches!(f,FunctionalOccurrence::Hydroxy {carbon,..} if !component.contains(carbon))) {return Ok(None);}
+        }
+        for fact in selected {
+            let FunctionalOccurrence::Hydroxy {carbon,oxygen}=fact else{unreachable!()};
+            excluded.insert(oxygen.clone());groups.push(GroupAssignment {occurrence:fact.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()});
+        }
+        None
     } else if principal_class == Some("amines") {
         // P-62.2.4.1.2: retain the complete primary-amino suffix set.
         let amino = facts
@@ -2150,8 +2146,10 @@ fn plan_organic_graph_on_path(
     }
     // P-63.1.1.1/P-63.8.1: known ring membership prevents an off-ring
     // O/N carrier from being stolen from a complete carbon child.
-    let phenol_ring=groups.first().filter(|g|g.role==GroupRole::PrincipalAlcohol)
-        .and_then(|g|anchored_benzene_cycle(graph,&g.parent_atom));
+    let hydroxy_cycle=if principal_class==Some("hydroxy compounds") {
+        hydroxy_parent::cycle(graph,&groups)?
+    }else{None};
+    let phenol_ring=hydroxy_cycle.as_ref().map(|(_,path)|path.clone());
     let attachment_path=forced_path.or(phenol_ring.as_deref());
     // P-41/P-62.2.3: first select the senior functional mother. Its C-C
     // component determines the attachment; other N-bound C residues are
@@ -2217,7 +2215,7 @@ fn plan_organic_graph_on_path(
         if let Some(plan)=ring_aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
     }
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
-        (matches!(principal_class,Some("acids"|"esters"|"nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
+        (matches!(principal_class,Some("acids"|"esters"|"nitriles"|"amides"|"aldehydes"|"ketones"|"hydroxy compounds")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
     if chain_path.is_none() && forced_path.is_none() && ionic_nitrogens.is_none() {
         // P-72/P-44/P-45: keep the actual designated oxygen/oxide site
@@ -2259,6 +2257,10 @@ fn plan_organic_graph_on_path(
         excluded.insert(suffix_c.clone());
         groups[0].parent_atom = path[0].clone();
         (if principal_class==Some("amides") {ParentFamily::BenzamideParent}else{ParentFamily::BenzoicParent}, path)
+    } else if groups.first().is_some_and(|g|g.role==GroupRole::PrincipalAlcohol) {
+        // P-63.1.1/.2: a physical mono/polyol cycle has its own
+        // complete suffix set; all starts/directions are considered later.
+        let Some(selected)=hydroxy_cycle else {return Ok(None);};selected
     } else if let Some(group) = groups.first().filter(|g| g.role == GroupRole::PrincipalAlcohol) {
         // P-63.1.1.1/P-14.4: phenol anchors the OH-bearing C at1;
         // actual cycle adjacency supplies both candidate directions.
@@ -2518,7 +2520,7 @@ fn plan_organic_graph_on_path(
     }
     // P-14.4/P-62.2.4: a polyamine benzene has no retained fixed site1.
     // Enumerate the12 traversals of this actual adjacency-derived six-cycle.
-    if family == ParentFamily::BenzeneParent {
+    if matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {
         candidates.clear();
         for offset in 0..path.len() {
             let mut cycle = path.clone();

@@ -371,12 +371,13 @@ fn retained_preferred_phenol_and_true_aromatic_topology_are_distinct_properties(
         "hexan-1-ol"
     );
     edges.push((5, 0, BondKind::Single));
-    assert!(
-        plan_organic_graph(&make(&[6, 6, 6, 6, 6, 6, 8], &edges))
-            .unwrap()
-            .is_none(),
-        "saturated cycle is not phenol"
-    );
+    // P-63.1.2: saturated cyclic alcohol is now a real supported
+    // consumer. Its actual family/name must remain distinct from phenol.
+    let saturated=make(&[6,6,6,6,6,6,8],&edges);
+    let planned=plan_organic_graph(&saturated).unwrap().unwrap().structure.unwrap();
+    assert_eq!(planned.parent_family(),ParentFamily::SaturatedCarbonRing);
+    assert_eq!(planned.render().unwrap().name,"cyclohexanol");
+    assert_eq!(structure_to_name(&saturated,&options(NameKind::Preferred)).unwrap().name,"cyclohexanol");
 }
 
 #[test]

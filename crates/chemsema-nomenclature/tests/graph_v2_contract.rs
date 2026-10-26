@@ -117,3 +117,14 @@ fn v2_isomorphism_preserves_pairwise_dative_direction_too() {
             .unwrap()
     );
 }
+
+#[test]
+fn interaction_free_v2_keeps_stereo_isotope_charge_and_component_identity() {
+    let left=ChemicalGraphV2::from_v1(&parse_smiles("C[C@H](O)F").unwrap());
+    for smiles in ["C[C@@H](O)F","[13CH3][C@H](O)F","C[C@H]([O-])F"] {
+        let right=ChemicalGraphV2::from_v1(&parse_smiles(smiles).unwrap());
+        assert!(!left.is_isomorphic_to(&right).unwrap(),"{smiles}");
+    }
+    let mut repeated=left.clone();repeated.components[0].count=2;
+    assert!(!left.is_isomorphic_to(&repeated).unwrap());
+}

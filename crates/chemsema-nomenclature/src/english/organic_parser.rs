@@ -20,6 +20,8 @@ pub enum OrganicPrincipalAst {
     Dinitrile,
     Hydride,
     Alcohol { locant: usize },
+    /// P-63.1.2: every suffix OH has its own written C site.
+    Polyol { locants:Vec<usize> },
     Amine { locant: usize },
     Polyamine { locants: Vec<usize> },
     Acid,
@@ -82,6 +84,8 @@ struct ParsedCarbonPrefixUnit {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicSourceMethod {
     Substitutive,
+    /// P-63.1.2 method2: organyl + alcohol, General nomenclature.
+    AlcoholFunctionalClass,
     /// P-62.2.2.1 methods (2)/(3): all R units are source prefixes.
     NitrogenParentPrefixes,
 }
@@ -121,6 +125,7 @@ pub enum OrganicPrincipalGroupAtoms {
         carbon: String,
         oxygen: String,
     },
+    Polyol { sites:Vec<(String,String)> },
     Amine {
         carbon: String,
         nitrogen: String,
@@ -170,7 +175,7 @@ fn unsupported(feature: &str) -> NamingFailure {
 fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Option<usize> {
     // P-14.3.4.2(a)/P-16.5.1.3.2: methanol has one skeletal position;
     // an amino suffix instead has independently substitutable N-H sites.
-    if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Hydride) {return Some(1);}
+    if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Hydride) {return Some(1);}
     // P-14.3.4.6/P-22: in a three-membered cyclic pseudoketone,
     // heteroatom1 and suffix carbon2 leave only carbon3 with skeletal H.
     if carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.as_slice()==[2]) {return Some(3);}
@@ -221,7 +226,7 @@ pub(crate) fn parse_carbon_operation_parent(
     name: &str,
     sites: &[usize],
 ) -> Result<Option<ParsedOrganicName>, NamingFailure> {
-    let Some(ast) = parse_organic_ast_with_suffix_sites(name, Some(sites), 0)? else {
+    let Some(ast) = parse_organic_ast_with_suffix_sites(name, Some(sites), 0, OrganicParentContext::Neutral)? else {
         return Ok(None);
     };
     if ast.family != ParentFamily::SaturatedCarbonChain
@@ -244,7 +249,7 @@ pub(crate) fn parse_carbon_operation_parent(
 pub(crate) fn parse_organic_name_for_ionic_anion(
     name: &str,
 ) -> Result<Option<ParsedOrganicName>, NamingFailure> {
-    let Some(ast) = parse_organic_ast(name)? else {
+    let Some(ast) = parse_organic_ast_with_suffix_sites(name,None,0,OrganicParentContext::OxygenAnion)? else {
         return Ok(None);
     };
     // P-72.2.2.2.1/.2/P-63.8.3: the neutral graph is a structural
@@ -274,16 +279,24 @@ fn interpret_mapped_organic_ast_in_context(
     // P-12.4/P-14.4: carbonyl/phenol site locants determine connectivity even
     // when their numbering is nonpreferred; preserve that real graph.
     let carbonyl=matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..});
-    let mapped_numbering=carbonyl||ast.family==ParentFamily::PhenolParent;
+    let hydroxy=matches!(ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..});
+    let mapped_numbering=carbonyl||hydroxy||ast.family==ParentFamily::PhenolParent;
     let (graph, principal_group) = interpret_organic_ast_with_group(&ast,
         if mapped_numbering {OrganicNumberingDomain::SuffixOperationParent}else{OrganicNumberingDomain::CompleteParent})?;
-    if mapped_numbering {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
+    // P-14.3.4.5: in the unlocanted unique C3 full-OH construction,
+    // inferred assembly positions are not written locant claims. Its actual
+    // parent set/OH ownership is checked below; invalid writing flags remain.
+    let unlocanted_intrinsic_full_oh=hydroxy&&ast.carbons==3&&ast.family==ParentFamily::UnsaturatedCarbonChain
+        &&ast.parent_multiple_bonds.len()==1&&ast.prefixes.is_empty()
+        &&graph.atoms.iter().filter(|a|a.atomic_number==6).all(|a|a.implicit_hydrogens==0);
+    if mapped_numbering&&!unlocanted_intrinsic_full_oh {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
-    if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..})) {
+    if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && ast.principal!=OrganicPrincipalAst::Hydride && (hydroxy||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}))) {
         // P-72.2.2.2/P-77.2.2: force only the actual suffix-mapped O;
         // another neutral OH cannot preselect this ionic source parent.
         let parent_qualified=match context {
+            OrganicParentContext::Neutral if hydroxy=>hydroxy_parent_map_qualified(&graph,&principal_group,&ast),
             OrganicParentContext::Neutral=>super::plan::source_parent_path_qualified(&graph,ast.carbons),
             OrganicParentContext::OxygenAnion=>match &principal_group {
                 Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,oxygen),
@@ -292,6 +305,14 @@ fn interpret_mapped_organic_ast_in_context(
             },
         };
         ast.unqualified_syntax |= !parent_qualified;
+    }
+    // P-63.1 introduction/P-63.1.2 method2: this source method is
+    // restricted to a simple aliphatic organyl and one actual OH. A compound
+    // residue cannot acquire permission just because its syntax was parsed.
+    if ast.source_method==OrganicSourceMethod::AlcoholFunctionalClass {
+        ast.unqualified_syntax |= graph.atoms.iter().filter(|a|a.atomic_number==8).count()!=1
+            ||graph.atoms.iter().any(|a|!matches!(a.atomic_number,6|8))
+            ||graph.bonds.iter().any(|b|!matches!(b.kind,BondKind::Single|BondKind::Double|BondKind::Triple));
     }
     Ok(ParsedOrganicName {
         ast,
@@ -310,26 +331,143 @@ pub(crate) fn interpret_acyl_projection_ast(ast:OrganicNameAst)->Result<ParsedOr
 // P-12.4/P-29.3.2.1: lexical/grammar interpretation is shared; endpoint
 // substituent numbering is a separate semantic domain from a complete parent.
 pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, NamingFailure> {
-    parse_organic_ast_with_suffix_sites(name, None, 0)
+    parse_organic_ast_with_suffix_sites(name, None, 0, OrganicParentContext::Neutral)
 }
 // P-62.6.1/P-73.1.2.1/P-14.3.4: charged N has one more H slot.
 // The source prefix AST must use that context before private NH2 construction.
 pub(crate) fn parse_organic_ast_for_aminium(
     name: &str,
 ) -> Result<Option<OrganicNameAst>, NamingFailure> {
-    parse_organic_ast_with_suffix_sites(name, None, 1)
+    parse_organic_ast_with_suffix_sites(name, None, 1, OrganicParentContext::Neutral)
 }
 // P-14.3.4.2/.4/.5: omissions are evaluated on the final suffix-bearing
 // structure, not on the private neutral hydride reference.
+// P-14.3/P-31.1.1: local hydride-word spelling shared by functional
+// suffixes and rooted children; it never constructs a graph or chooses a name.
+fn hydride_parent_word_qualified(written:&str,ast:&super::parser::EnglishHydrocarbonNameAst)->bool {
+    let (n,cycle)=match ast.parent {super::EnglishHydrocarbonParentAst::Acyclic{carbons}=>(carbons,false),super::EnglishHydrocarbonParentAst::Monocycle{carbons}=>(carbons,true),_=>return false};
+    let bonds=ast.double_bonds.iter().map(|l|(l.lower,BondKind::Double)).chain(ast.triple_bonds.iter().map(|l|(l.lower,BondKind::Triple))).collect::<Vec<_>>();
+        let numbers=written.split(|c:char|!c.is_ascii_digit()).filter(|t|!t.is_empty()).collect::<Vec<_>>();
+    let numeric=numbers.iter().all(|t|t.parse::<usize>().is_ok_and(|n|n>0&&*t==n.to_string()))&&!written.contains('+');
+    let ascending=ast.double_bonds.windows(2).all(|w|w[0].lower<w[1].lower)&&ast.triple_bonds.windows(2).all(|w|w[0].lower<w[1].lower);
+    // P-14.3.4.4, PDF70: ethen/ethyn has no independent
+    // variable bond position, including a locanted attached group.
+    let positions=if n==2&&!bonds.is_empty() {numbers.is_empty()}else{numbers.len()==bonds.len()};
+    // P-31.1.1.1/.2: check only this lexical hydride unit
+    // against its AST morphology (connector a, ene before yne,
+    // final-e elision). No graph candidate or complete name is rendered.
+    let lexical_parent=ALKANE_ROOTS.get(n).and_then(|root| {
+        if bonds.is_empty() {Some(format!("{}{root}ane",if cycle {"cyclo"}else{""}))}
+        else if n==2 {Some(format!("{root}{}e",if bonds[0].1==BondKind::Double {"en"}else{"yn"}))}
+        else {super::advanced::unsaturation_ending(root,&ast.double_bonds.iter().map(|l|l.lower).collect::<Vec<_>>(),&ast.triple_bonds.iter().map(|l|l.lower).collect::<Vec<_>>()).ok()}
+    });
+    let morphology=lexical_parent.is_some_and(|w|w==written);
+    numeric&&ascending&&positions&&morphology
+}
+
+// P-63.1.2/P-14.2/P-14.3: suffix morphology binds written OH sites.
+// Parent hydride AST provides bonds; no complete graph/namer is consulted.
+fn hydroxy_parent_tokens(body:&str,context:OrganicParentContext)->Result<Option<(String,ParentFamily,usize,Vec<usize>,Vec<(usize,BondKind)>,bool)>,NamingFailure> {
+    fn count(term:&str)->Option<usize> {
+        if term.is_empty(){return Some(1);}
+        super::fundamentals::parse_basic_numerical_term(term).ok()
+            .or_else(||super::fundamentals::parse_basic_numerical_term(&format!("{term}a")).ok()).filter(|n|*n>=2)
+    }
+    fn parent(stem:&str)->Option<(String,ParentFamily,usize,Vec<(usize,BondKind)>,bool)> {
+        for (offset,_) in stem.char_indices() {
+            if &stem[offset..]=="benzene" {return Some((stem[..offset].into(),ParentFamily::BenzeneParent,6,vec![],true));}
+            let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
+            if !ast.substituents.is_empty(){continue;}
+            let (n,cycle)=match ast.parent {super::EnglishHydrocarbonParentAst::Acyclic{carbons}=>(carbons,false),super::EnglishHydrocarbonParentAst::Monocycle{carbons}=>(carbons,true),_=>continue};
+            if cycle&&(!ast.double_bonds.is_empty()||!ast.triple_bonds.is_empty()){continue;}
+            let mut bonds=vec![];
+            for (locants,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {for l in locants {if l.higher.is_some(){return None;}bonds.push((l.lower,kind));}}
+            let family=if cycle {ParentFamily::SaturatedCarbonRing}else if bonds.is_empty(){ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain};
+            let qualified=hydride_parent_word_qualified(&stem[offset..],&ast);
+            return Some((stem[..offset].into(),family,n,bonds,qualified));
+        }
+        None
+    }
+    let Some(word)=body.strip_suffix("ol") else {return Ok(None);};
+    if let Some((head,term))=word.rsplit_once('-') {
+        if let Some(count)=count(term) {
+            if let Some((stem,numbers))=head.rsplit_once('-') {
+                let restored=if stem.ends_with('e') {stem.into()}else{format!("{stem}e")};
+                if let Some((prefix,family,n,bonds,parent_qualified))=parent(&restored) {
+                    if family==ParentFamily::BenzeneParent&&count==1 {return Ok(None);}
+                    let locants=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("polyol suffix locant is not an integer"))?;
+                    if count!=locants.len()||locants.iter().any(|&l|l==0||l>n) {return Err(invalid("OH suffix count and actual parent sites disagree"));}
+                    let mut qualified=parent_qualified&&numbers.split(',').zip(&locants).all(|(s,n)|s==n.to_string())
+                        &&stem.ends_with('e')==(count>1)
+                        &&(count==1||super::fundamentals::basic_numerical_term(count).is_ok_and(|v|term==v.trim_end_matches('a')));
+                    // P-14.3.4: C1 positions are omitted; benzene full OH
+                    // occupation has no positional isomer. Other units keep sites.
+                    let maximum=match family {ParentFamily::BenzeneParent=>n,ParentFamily::SaturatedCarbonRing=>2*n,_=>(2*n+2).checked_sub(2*bonds.iter().map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>()).ok_or_else(||invalid("parent multiple-bond operations exceed carbon valence capacity"))?};
+                    // P-72.2.2.2/P-63.8.1: retained anion words use an
+                    // explicitly mapped private neutral reference. Its scalar
+                    // OH suffix position is not supplied neutral-name writing;
+                    // raw numeric/prefix/child flags above remain untouched.
+                    if matches!(context,OrganicParentContext::Neutral)||count!=1 {
+                        qualified &= n!=1&&!(prefix.is_empty()&&count==maximum)
+                            &&!(count==1&&prefix.is_empty()&&(family==ParentFamily::SaturatedCarbonRing||family==ParentFamily::UnsaturatedCarbonChain&&n==2));
+                    }
+                    return Ok(Some((prefix,family,n,locants,bonds,qualified)));
+                }
+            }
+        }
+    }
+    // P-14.3.4.2/.4/.5: infer only unique mononuclear, simple C2,
+    // monosubstituted ring or fully occupied parent-H positions.
+    for offset in word.char_indices().map(|(i,_)|i).chain(std::iter::once(word.len())) {
+        let term=&word[offset..];let Some(count)=count(term) else {continue;};
+        let stem=&word[..offset];let restored=if stem.ends_with('e') {stem.into()}else{format!("{stem}e")};
+        let Some((prefix,family,n,bonds,parent_qualified))=parent(&restored) else {continue;};
+        if family==ParentFamily::BenzeneParent&&count==1 {continue;}
+        let mut slots=if family==ParentFamily::BenzeneParent {vec![1;n]}
+            else if family==ParentFamily::SaturatedCarbonRing {vec![2;n]}
+            else if n==1 {vec![4]}else{(0..n).map(|i|if i==0||i+1==n {3}else{2}).collect::<Vec<usize>>()};
+        for &(lower,kind) in &bonds {let extra=if kind==BondKind::Double {1}else{2};
+            if lower==0||lower>=n||slots[lower-1]<extra||slots[lower]<extra {return Err(invalid("hydroxy parent has contradictory multiple-bond sites"));}
+            slots[lower-1]-=extra;slots[lower]-=extra;}
+        let sites=if n==1 {vec![1;count]}
+            else if count==1&&(family==ParentFamily::SaturatedCarbonRing||n==2) {vec![1]}
+            else if slots.iter().sum::<usize>()==count {slots.iter().enumerate().flat_map(|(i,&h)|std::iter::repeat_n(i+1,h)).collect()}
+            else{continue;};
+        let proper_term=count==1||super::fundamentals::basic_numerical_term(count).is_ok_and(|v|term==v.trim_end_matches('a'));
+        let parent_qualified=if prefix.is_empty()&&n==3&&bonds.len()==1&&slots.iter().sum::<usize>()==count {
+            // P-14.3.4.5/P-31.1.1: all H positions have the same
+            // replacement; the single-unsaturation C3 core is unambiguous.
+            restored==format!("{}{}e",ALKANE_ROOTS[n],if bonds[0].1==BondKind::Double {"en"}else{"yn"})
+        }else{parent_qualified};
+        let qualified=parent_qualified&&proper_term&&stem.ends_with('e')==(count>1)
+            &&(count!=1||prefix.is_empty()||family==ParentFamily::SaturatedCarbonChain&&n<=2);
+        return Ok(Some((prefix,family,n,sites,bonds,qualified)));
+    }
+    Ok(None)
+}
+
 fn parse_organic_ast_with_suffix_sites(
     name: &str,
     removed_h_sites: Option<&[usize]>,
     amine_charge: usize,
+    context: OrganicParentContext,
 ) -> Result<Option<OrganicNameAst>, NamingFailure> {
     // P-62.2.1.2/.2.1: general N parent methods have their own source AST.
     // No graph generator decides admission or input designation.
     if let Some(ast) = super::amine_parser::general_amine_ast(name, 0)? {
         return Ok(Some(ast));
+    }
+    // P-63.1.2 method2: an actual organyl AST supplies the alcohol
+    // attachment site. This is not a retained whole-compound answer.
+    if matches!(context,OrganicParentContext::Neutral) && let Some(word)=name.strip_suffix(" alcohol") {
+        if let Some(parsed)=parse_carbon_residue_word(word)? {
+            if let MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,order:crate::graph::FreeValenceOrderV1::Single,prefixes}=parsed.unit {
+                return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::AlcoholFunctionalClass,
+                    family:if parent_multiple_bonds.is_empty(){ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},carbons,parent_multiple_bonds,
+                    principal:OrganicPrincipalAst::Alcohol {locant:attachment_locant},prefixes,nitrogen_children:vec![],general_form:true,unqualified_syntax:!parsed.syntax_qualified}));
+            }
+        }
+        return Ok(None);
     }
     // P-65.6.3.3.7.1/P-65.1.5.2: parse the actual carrier locant and
     // double-chalcogen suffix before reusing ordinary acid-parent grammar.
@@ -389,6 +527,12 @@ fn parse_organic_ast_with_suffix_sites(
     let mut parent = None;
     let mut carbonyl_spelling=None;
     let mut parent_multiple_bonds=Vec::new();
+    if alkyl.is_none() {
+        if let Some((prefix,family,n,locants,bonds,qualified))=hydroxy_parent_tokens(body,context)? {
+            parent=Some((prefix,family,n,if locants.len()==1 {OrganicPrincipalAst::Alcohol {locant:locants[0]}}else{OrganicPrincipalAst::Polyol {locants}},false));
+            parent_multiple_bonds=bonds;ester_frame_qualified &= qualified;
+        }
+    }
     // P-66.1.1.1.1/.2: vocabulary and suffix operations identify a parent,
     // never a complete-compound answer. Actual O/N bonds are assembled later.
     if alkyl.is_none() {
@@ -654,7 +798,7 @@ fn parse_organic_ast_with_suffix_sites(
     }
     // P-62.2.4.1.2/P-16.3: the suffix count and its full locant list
     // are grammar, not a request to look up or regenerate a complete name.
-    if alkyl.is_none() {
+    if alkyl.is_none() && parent.is_none() {
         let mut parents = (1..=20)
             .map(|n| {
                 (
@@ -978,7 +1122,8 @@ fn finish_selected_organic_ast(
             let mapped_ring=matches!(principal,OrganicPrincipalAst::ExternalAldehyde {..})
                 && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
                 ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1})
-                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..});
+                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..})
+                ||matches!(principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..})&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent);
             if principal==OrganicPrincipalAst::Hydride && removed_h_sites.is_none()
                 || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring {return Ok(None);}
             // P-66.1.1.3: retained dimethylformamide and related source
@@ -1394,7 +1539,7 @@ fn finish_selected_organic_ast(
     }
     // P-66.6.1.1.3/P-14.3.5: repeated carrier locants are required
     // for distinct external groups at the same saturated ring atom.
-    if let OrganicPrincipalAst::ExternalAldehyde {ref locants}=principal {syntax_qualified &= locants.windows(2).all(|w|w[0]<=w[1]);}
+    if let OrganicPrincipalAst::ExternalAldehyde {ref locants}|OrganicPrincipalAst::Polyol {ref locants}=principal {syntax_qualified &= locants.windows(2).all(|w|w[0]<=w[1]);}
     let ast = OrganicNameAst {
         carbonyl_spelling,
         source_method:OrganicSourceMethod::Substitutive,
@@ -1507,7 +1652,7 @@ fn interpret_organic_ast_with_group(
     if ast.family == ParentFamily::BenzoicParent
         && matches!(
             ast.principal,
-            OrganicPrincipalAst::Alcohol { .. }
+            OrganicPrincipalAst::Alcohol { .. } | OrganicPrincipalAst::Polyol { .. }
                 | OrganicPrincipalAst::Amine { .. }
                 | OrganicPrincipalAst::Polyamine { .. }
                 | OrganicPrincipalAst::Hydride
@@ -1537,7 +1682,7 @@ fn interpret_organic_ast_with_group(
     // P-65.6.3.3.1/P-31: ester anion suffix formation keeps the acid
     // parent's actual unsaturation rather than manufacturing a saturated stem.
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
@@ -1671,6 +1816,13 @@ fn interpret_organic_ast_with_group(
                 carbon: g.atoms[locant - 1].id.clone(),
                 oxygen: g.atoms[o].id.clone(),
             });
+        }
+        OrganicPrincipalAst::Polyol {ref locants} => {
+            // P-63.1.2: geminal OH repeats a carbon locant, not an O atom.
+            if locants.len()<2||locants.iter().any(|&l|l==0||l>ast.carbons) {return Err(invalid("polyol count/site outside its actual parent"));}
+            let mut sites=vec![];
+            for &locant in locants {let o=add(&mut g,8);bond(&mut g,locant-1,o,BondKind::Single);sites.push((g.atoms[locant-1].id.clone(),g.atoms[o].id.clone()));}
+            principal_group=Some(OrganicPrincipalGroupAtoms::Polyol {sites});
         }
         OrganicPrincipalAst::Amine { locant } => {
             // P-62.2.1.2: an actual standard-valence N-C bond, never a tag.
@@ -2049,7 +2201,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
             OrganicPrincipalAst::Alcohol { locant } | OrganicPrincipalAst::Amine { locant } => {
                 vec![position(locant)]
             }
-            OrganicPrincipalAst::Polyamine { ref locants } => {
+            OrganicPrincipalAst::Polyamine { ref locants }|OrganicPrincipalAst::Polyol {ref locants} => {
                 locants.iter().map(|&n| position(n)).collect()
             }
             OrganicPrincipalAst::Polyacid {ref locants,..}=>locants.iter().map(|&n|position(n)).collect(),
@@ -2165,6 +2317,42 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     Some(Some(if matches!(name,"formaldehyde"|"acetaldehyde"|"benzaldehyde") {D::RetainedPreferred}else{D::Preferred}))
 }
 
+// P-63.1.2/P-44/P-14: exact actual OH atoms and a complete numbered
+// graph prove the source parent; no generated word/string is an admission gate.
+fn hydroxy_parent_map_qualified(graph:&ChemicalGraphV1,group:&Option<OrganicPrincipalGroupAtoms>,ast:&OrganicNameAst)->bool {
+    let expected=match group {
+        Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>std::collections::BTreeSet::from([oxygen.clone()]),
+        Some(OrganicPrincipalGroupAtoms::Polyol {sites})=>sites.iter().map(|(_,o)|o.clone()).collect(),
+        _=>return false,
+    };
+    let Ok(Some(plan))=plan_organic_graph(graph) else{return false;};let Some(p)=plan.structure else{return false;};
+    if p.groups().iter().any(|g|g.role.is_principal()&&g.role!=super::plan::GroupRole::PrincipalAlcohol) {return false;}
+    let selected=p.groups().iter().filter(|g|g.role==super::plan::GroupRole::PrincipalAlcohol).filter_map(|g|
+        if let crate::chemistry::FunctionalOccurrence::Hydroxy {oxygen,..}=&g.occurrence {Some(oxygen.clone())}else{None}).collect::<std::collections::BTreeSet<_>>();
+    if expected!=selected {return false;}
+    let full=super::plan::hydroxy_fully_occupied(&p);
+    // P-14.3.4.5: an unlocanted, fully OH-occupied unique C3 parent
+    // does not assert the assembler's arbitrary implicit site orientation.
+    if full&&ast.carbons==3&&ast.family==ParentFamily::UnsaturatedCarbonChain&&ast.parent_multiple_bonds.len()==1&&ast.prefixes.is_empty() {
+        let written=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect::<std::collections::BTreeSet<_>>();
+        return p.numbering().iter().map(|n|n.atom.clone()).collect::<std::collections::BTreeSet<_>>()==written;
+    }
+    super::plan::source_parent_plan_qualified(&p,graph,ast.carbons)
+}
+pub(crate) fn hydroxy_name_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
+    use super::general::NameDesignation as D;
+    if !name.ends_with("ol") {return None;}
+    let ast=parse_organic_ast(name).ok()??;
+    if !matches!(ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..}) {return None;}
+    let parsed=match interpret_mapped_organic_ast(ast) {Ok(p)=>p,Err(_)=>return Some(None)};
+    if parsed.ast.unqualified_syntax {return Some(None);}
+    if parsed.ast.general_form {return Some(Some(D::GeneralSystematic));}
+    // P-12.1/.3/P-63.1.1.1: reuse the existing retained-name profile;
+    // identifying a retained mother does not create a second name classifier.
+    if parsed.ast.family==ParentFamily::PhenolParent {return None;}
+    Some(Some(D::Preferred))
+}
+
 // P-12/P-44/P-45: migrated branched source properties follow actual
 // written parent maps, independently of re-rendered name-string equality.
 pub(crate) fn branched_parent_name_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
@@ -2197,10 +2385,10 @@ pub(super) fn analyze_parsed_organic_name(
             })
             .and_then(|p| p.structure.as_ref().unwrap().render()),
     }};
-    let input_is_preferred = preferred
-        .as_ref()
-        .ok()
-        .map(|r| !parsed.ast.unqualified_syntax && !parsed.ast.general_form && r.name == name);
+    // P-63.1.2/P-44/P-14: the OH source is proved by its typed
+    // suffix identities, selected parent map and independent writing rules.
+    let hydroxy=matches!(parsed.ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..});
+    let input_is_preferred=preferred.as_ref().ok().map(|r|!parsed.ast.unqualified_syntax&&!parsed.ast.general_form&&(hydroxy||r.name==name));
     OrganicNameAnalysis {
         parsed,
         preferred,
@@ -2398,7 +2586,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
         if *locant==0 || *locant>=carbons || !matches!(kind,BondKind::Double|BondKind::Triple) {return Err(invalid("invalid rooted carbon multiple bond"));}
         for _ in 0..if *kind==BondKind::Double {1}else{2} {sites.extend([*locant,locant+1]);}
     }
-    let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",ALKANE_ROOTS[carbons]),Some(&sites),0)? else {return Ok(None);};
+    let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",ALKANE_ROOTS[carbons]),Some(&sites),0,OrganicParentContext::Neutral)? else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
@@ -2920,13 +3108,14 @@ pub(crate) fn retained_amino_ast_preference_pending(ast:&OrganicNameAst)->bool {
 // detachable prefix stream, not an inventory of candidate molecular graphs.
 fn parse_unsaturated_carbon_residue(unit:&str)->Result<Option<ParsedCarbonResidueWord>,NamingFailure> {
     use crate::graph::FreeValenceOrderV1 as Order;
-    let written=if let Some(prefix)=unit.strip_suffix("ethenyl") {Some((format!("{prefix}ethene"),1,Order::Single))}
-        else if let Some(prefix)=unit.strip_suffix("ethynyl") {Some((format!("{prefix}ethyne"),1,Order::Single))}
+    let written=if let Some(prefix)=unit.strip_suffix("ethenyl") {Some((format!("{prefix}ethene"),1,Order::Single,true))}
+        else if let Some(prefix)=unit.strip_suffix("ethynyl") {Some((format!("{prefix}ethyne"),1,Order::Single,true))}
         else {[("ylidyne",Order::Triple),("ylidene",Order::Double),("yl",Order::Single)].into_iter().find_map(|(ending,order)| {
             let stem=unit.strip_suffix(&format!("-{ending}"))?;let (body,number)=stem.rsplit_once('-')?;
-            Some((format!("{body}e"),number.parse::<usize>().ok()?,order))
+            let root=number.parse::<usize>().ok()?;
+            Some((format!("{body}e"),root,order,number==root.to_string()))
         })};
-    let Some((written,root,order))=written else {return Ok(None);};
+    let Some((written,root,order,root_qualified))=written else {return Ok(None);};
     for (offset,_) in written.char_indices() {
         let Ok(parent)=super::parser::parse_hydrocarbon_ast(&written[offset..]) else {continue;};
         let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=parent.parent else {continue;};
@@ -2937,7 +3126,8 @@ fn parse_unsaturated_carbon_residue(unit:&str)->Result<Option<ParsedCarbonResidu
         }
         bonds.sort_by_key(|(l,_)|*l);
         let implicit_c2=carbons==2 && (unit.ends_with("ethenyl")||unit.ends_with("ethynyl"));
-        let qualified=!(implicit_c2 && written[..offset].chars().any(|c|c.is_ascii_digit()));
+        let qualified=root_qualified&&hydride_parent_word_qualified(&written[offset..],&parent)
+            &&!(implicit_c2 && written[..offset].chars().any(|c|c.is_ascii_digit()));
         return parsed_carbon_residue(carbons,root,order,&bonds,&written[..offset],false,qualified);
     }
     Ok(None)

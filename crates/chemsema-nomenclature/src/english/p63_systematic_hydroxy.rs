@@ -28,14 +28,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "[N+](=O)([O-])C1=C(C=CC=C1O)O",
         "method (1)",
     ),
-    pin("methanol", "CO", "method (1)"),
-    general("methyl alcohol", "CO", "method (2)"),
-    pin("2-methylpropan-2-ol", "CC(C)(C)O", "method (1)"),
-    general("tert-butyl alcohol", "CC(C)(C)O", "method (2)"),
-    pin("butane-1,3-diol", "C(CC(C)O)O", "method (1)"),
-    pin("pent-2-ene-1,5-diol", "OCC=CCCO", "method (1)"),
-    pin("cyclopentanol", "OC1CCCC1", "method (1)"),
-    pin("benzenehexol", "C1(=C(C(=C(C(=C1O)O)O)O)O)O", "method (1)"),
     pin("bicyclo[4.2.0]octan-3-ol", "C12CC(CCC2CC1)O", "method (1)"),
     pin("quinolin-8-ol", "N1=CC=CC2=CC=CC(=C12)O", "method (1)"),
     pin(
@@ -195,6 +187,16 @@ pub(crate) fn parse_p63_1_2_source(
             message: format!("P-63.1.2 explicitly excludes `{name}`"),
         });
     }
+    // P-12.4/P-63.1.2: source graph and its qualification are obtained
+    // directly, before any optional preferred output analysis.
+    if let Some(analysis)=super::organic_parser::analyze_organic_name(name)? {
+        if matches!(analysis.parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Alcohol {..}|super::organic_parser::OrganicPrincipalAst::Polyol {..}) {
+            let designation=super::organic_parser::hydroxy_name_designation(name).flatten();
+            if designation.is_none_or(|d|requested_kind.is_some_and(|kind|!d.satisfies(kind))) {return Err(unsupported("hydroxy source lacks requested name qualification"));}
+            let mut named=analysis.preferred?;named.name=name.into();named.kind=if designation.unwrap().satisfies(NameKind::Preferred) {NameKind::Preferred}else{NameKind::Systematic};
+            return Ok((analysis.parsed.graph,named));
+        }
+    }
     let source = SOURCE_NAMES
         .iter()
         .filter(|source| source.name == name)
@@ -214,6 +216,14 @@ pub(crate) fn p63_1_2_rejected_name(name: &str) -> bool {
 
 fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-63.1.2: migrated consumers use actual parent/organyl plans;
+    // source inventory rows cannot override that construction or its failures.
+    if kind==NameKind::Systematic {
+        if let Some(named)=super::plan::name_hydroxy_functional_class(graph)? {return Ok(named);}
+    }
+    if let Some(plan)=super::plan::plan_organic_graph(graph)? {
+        if plan.structure.as_ref().is_some_and(|p|p.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAlcohol)) {return plan.structure.unwrap().render();}
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         let target = source_graph(source)?;
         if graph.is_isomorphic_to(&target).map_err(invalid)? {
@@ -445,5 +455,23 @@ mod tests {
                 candidate.kind == source.kind && candidate.name == named.name
             }));
         }
+    }
+}
+
+#[cfg(test)]
+mod mapped_owner_tests {
+    use super::*;
+    #[test]
+    fn real_hydroxy_consumers_do_not_need_migrated_answer_rows() {
+        for (smiles,name) in [("CO","methanol"),("CC(C)(C)O","2-methylpropan-2-ol"),("OCCC(O)C","butane-1,3-diol"),("OCC=CCCO","pent-2-ene-1,5-diol"),("OC1CCCC1","cyclopentanol"),("Oc1c(O)c(O)c(O)c(O)c1O","benzenehexol"),("OCC(N)CO","2-aminopropane-1,3-diol")] {
+            let target=crate::smiles::parse_smiles(smiles).unwrap();let (graph,source)=parse_p63_1_2_source(name,Some(NameKind::Preferred)).unwrap();
+            assert!(graph.is_isomorphic_to(&target).unwrap());assert_eq!(source.name,name);assert_eq!(name_p63_1_2_preferred(&target).unwrap().name,name);
+        }
+        for (smiles,name) in [("CO","methyl alcohol"),("CC(C)(C)O","tert-butyl alcohol")] {
+            let target=crate::smiles::parse_smiles(smiles).unwrap();let (graph,source)=parse_p63_1_2_source(name,Some(NameKind::Systematic)).unwrap();
+            assert!(graph.is_isomorphic_to(&target).unwrap());assert_eq!(source.kind,NameKind::Systematic);assert_eq!(name_p63_1_2_systematic(&target).unwrap().name,name);
+            assert!(parse_p63_1_2_source(name,Some(NameKind::Preferred)).is_err());
+        }
+        assert!(parse_p63_1_2_source("but-02-ene-1,4-diol",Some(NameKind::Preferred)).is_err());
     }
 }

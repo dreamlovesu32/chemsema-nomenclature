@@ -11,63 +11,9 @@ fn carbon_cycle(
     if g.bonds.len() != g.atoms.len() {
         return None;
     }
-    let mut core = carbons.clone();
-    loop {
-        let leaves = core
-            .iter()
-            .filter(|id| {
-                neighbors(g, id)
-                    .iter()
-                    .filter(|(n, _)| core.contains(*n))
-                    .count()
-                    < 2
-            })
-            .cloned()
-            .collect::<Vec<_>>();
-        if leaves.is_empty() {
-            break;
-        }
-        for id in leaves {
-            core.remove(&id);
-        }
-    }
-    if !(3..=20).contains(&core.len())
-        || core.iter().any(|id| {
-            neighbors(g, id)
-                .iter()
-                .filter(|(n, _)| core.contains(*n))
-                .count()
-                != 2
-        })
-    {
-        return None;
-    }
-    let first = core.iter().next().unwrap().clone();
-    let mut path = vec![first.clone()];
-    let mut previous = String::new();
-    let mut current = first.clone();
-    loop {
-        let next = neighbors(g, &current)
-            .into_iter()
-            .filter(|(n, _)| core.contains(*n) && *n != previous)
-            .map(|(n, _)| n.to_string())
-            .min();
-        let Some(next) = next else {
-            return None;
-        };
-        if next == first {
-            break;
-        }
-        if path.contains(&next) {
-            return None;
-        }
-        path.push(next.clone());
-        previous = current;
-        current = next;
-    }
-    if path.len() != core.len() {
-        return None;
-    }
+    let path=crate::chemistry::simple_carbon_cycle(g,carbons).ok()??;
+    if !(3..=20).contains(&path.len()) {return None;}
+    let core=path.iter().cloned().collect::<BTreeSet<_>>();
     let saturated = g
         .bonds
         .iter()

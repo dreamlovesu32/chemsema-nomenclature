@@ -471,11 +471,11 @@ fn inverse_grammar_rejects_impossible_locants_and_valence_and_exposes_unmigrated
             .unwrap()
             .is_none()
     );
-    assert!(
-        parse_organic_name("2-chloroethane-1,2-diol")
-            .unwrap()
-            .is_none()
-    );
+    // P-63.1.2: polyol grammar now owns this structure. Its inferior
+    // prefix direction remains a spelling qualification issue, not graph loss.
+    let polyol=parse_organic_name("2-chloroethane-1,2-diol").unwrap().unwrap();
+    let target=chemsema_nomenclature::smiles::parse_smiles("OCC(O)Cl").unwrap();
+    assert!(polyol.graph.is_isomorphic_to(&target).unwrap());assert!(polyol.ast.unqualified_syntax);
     assert!(matches!(
         parse_organic_name("chloroethanol"),
         Err(NamingFailure::Unsupported { .. })

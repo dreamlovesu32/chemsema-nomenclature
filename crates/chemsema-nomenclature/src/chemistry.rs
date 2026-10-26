@@ -1,6 +1,35 @@
 //! Language-independent local connectivity facts. No suffix or parent priority is assigned here.
 use crate::graph::{BondKind, ChemicalGraphV1};
 
+/// Extract one physical cycle in an induced carbon skeleton, pruning its
+/// pendant carbon trees. Start/direction carry no chemical numbering priority.
+/// Two cycles (connected or disconnected) are not silently reduced to one.
+pub fn simple_carbon_cycle(graph:&ChemicalGraphV1,allowed:&std::collections::BTreeSet<String>)->Result<Option<Vec<String>>,String> {
+    graph.validate()?;
+    let atoms=graph.atoms.iter().map(|a|(a.id.as_str(),a.atomic_number)).collect::<std::collections::HashMap<_,_>>();
+    if allowed.iter().any(|id|atoms.get(id.as_str())!=Some(&6)) {return Err("carbon skeleton contains an absent or noncarbon atom".into());}
+    let mut adjacency=allowed.iter().map(|id|(id.clone(),Vec::new())).collect::<std::collections::BTreeMap<_,_>>();
+    for bond in &graph.bonds {
+        if bond.atoms.iter().all(|id|allowed.contains(id)) {
+            adjacency.get_mut(&bond.atoms[0]).unwrap().push(bond.atoms[1].clone());
+            adjacency.get_mut(&bond.atoms[1]).unwrap().push(bond.atoms[0].clone());
+        }
+    }
+    let mut core=allowed.clone();
+    loop {
+        let leaves=core.iter().filter(|id|adjacency[*id].iter().filter(|n|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();
+        if leaves.is_empty(){break;}for id in leaves {core.remove(&id);}
+    }
+    if core.len()<3||core.iter().any(|id|adjacency[id].iter().filter(|n|core.contains(*n)).count()!=2) {return Ok(None);}
+    let first=core.iter().next().unwrap().clone();let mut path=vec![first.clone()];
+    while path.len()<core.len() {
+        let next=adjacency[path.last().unwrap()].iter().find(|n|core.contains(*n)&&!path.contains(*n));
+        let Some(next)=next else{return Ok(None);};path.push(next.clone());
+    }
+    if !adjacency[path.last().unwrap()].contains(&first) {return Ok(None);}
+    Ok(Some(path))
+}
+
 /// Daylight SMILES 3.4.2/3.4.3: aromatic notation and a valid Kekule
 /// assignment can represent the same neutral mancude monocycle. This is a
 /// representation comparison, not parent selection or tautomer normalization.
@@ -379,5 +408,21 @@ mod benzene_representation_tests {
         for text in ["c1ccccc1C=O","S=CC1=CC=CCC1"] {let other=crate::smiles::parse_smiles(text).unwrap();assert!(!same_benzene_core_representation(&aromatic,&other).unwrap());}
         let mut changed=kekule.clone();changed.atoms[0].formal_charge=1;assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
         let mut changed=kekule.clone();changed.atoms[0].isotope=Some(13);assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
+    }
+}
+
+#[cfg(test)]
+mod carbon_cycle_fact_tests {
+    use super::*;
+    #[test]
+    fn physical_cycle_has_actual_edges_and_cannot_choose_one_of_two_cycles() {
+        let g=crate::smiles::parse_smiles("OCC1CCCC1C").unwrap();
+        let allowed=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect();
+        let cycle=simple_carbon_cycle(&g,&allowed).unwrap().unwrap();assert_eq!(cycle.len(),5);
+        assert_eq!(cycle.iter().collect::<std::collections::BTreeSet<_>>().len(),cycle.len());
+        for i in 0..cycle.len() {assert!(g.bonds.iter().any(|b|b.atoms.contains(&cycle[i])&&b.atoms.contains(&cycle[(i+1)%cycle.len()])));}
+        for text in ["CC(C)CC","C1CC1.C1CCC1","C1CC2CCC1C2"] {
+            let g=crate::smiles::parse_smiles(text).unwrap();let allowed=g.atoms.iter().map(|a|a.id.clone()).collect();assert!(simple_carbon_cycle(&g,&allowed).unwrap().is_none(),"{text}");
+        }
     }
 }

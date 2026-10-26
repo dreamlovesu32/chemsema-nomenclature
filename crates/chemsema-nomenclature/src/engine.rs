@@ -2651,6 +2651,12 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
+        // P-63.1.2 method2: a General request may select the actual
+        // simple hydrocarbon organyl + alcohol construction. Its complete
+        // closed domain contains no competing higher functional class.
+        if options.kind==NameKind::Systematic {
+            if let Some(named)=crate::english::plan::name_hydroxy_functional_class(graph)? {return finish_verified_name_result(named);}
+        }
         // P-65.2.1/P-65.6.3.3.7.2.1/.5.1: these closed, fully mapped
         // owner domains exclude senior/other ester classes and do not compete
         // with acyl attachments or ionic species. Consume their construction

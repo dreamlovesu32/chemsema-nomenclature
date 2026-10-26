@@ -250,6 +250,14 @@ impl ChemicalGraphV2 {
             return Ok(false);
         }
 
+        // P-12: with no multicenter interactions, V2 has exactly the
+        // chemical identity already proved by V1, including all stereo,
+        // component counts, dative directions and atomic attributes. Do not
+        // enumerate a second unconstrained mapping for ordinary molecules.
+        if self.interactions.is_empty() {
+            return Ok(true);
+        }
+
         // V1 deliberately does not expose its mapping.  V2 graphs used for interaction-bearing
         // structures are normally small, so enumerate attribute-compatible mappings and require
         // both pairwise bonds and normalized interactions to match.
