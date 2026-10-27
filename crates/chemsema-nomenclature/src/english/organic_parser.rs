@@ -244,6 +244,7 @@ fn contains_ester_prefix(prefixes:&[OrganicPrefixAst])->bool {
 // detect the AST operation, including an incorporated amino+oxo C site.
 fn contains_amide_prefix(prefixes:&[OrganicPrefixAst])->bool {
     prefixes.iter().any(|p|match p {
+        OrganicPrefixAst::SubstitutedAmino {children,..}=>children.iter().any(|c|matches!(c,super::amine_parser::AmineNSubstituentAst::Acyl {..})),
         OrganicPrefixAst::Carbamoyl {..}=>true,
         OrganicPrefixAst::Oxo {locant}=>prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:l}|OrganicPrefixAst::SubstitutedAmino {locant:l,..} if l==locant)),
         OrganicPrefixAst::CarbonChild {unit,..}|OrganicPrefixAst::ChalcogenEther {unit,..}|OrganicPrefixAst::Alkoxycarbonyl {unit,..}=>match unit.as_ref() {
@@ -429,6 +430,7 @@ pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, Na
         ast.nitrogen_children.push(super::amine_parser::AmineNSubstituentAst::Hydroxy);
         ast.general_form=true;return Ok(Some(ast));
     }
+    if let Some(ast)=super::plan::amido_prefix::parse_small_amino_ast(name)? {return Ok(Some(ast));}
     if let Some(ast)=super::plan::carbamoyl_prefix::parse_oxamic_ast(name)? {return Ok(Some(ast));}
     parse_organic_ast_with_suffix_sites(name, None, 0, OrganicParentContext::Neutral)
 }
@@ -1360,6 +1362,15 @@ fn finish_selected_organic_ast(
         // parent's actual substitutable positions, not its generated spelling.
         let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons).is_some();
         let later_simple=unlocanted && !citation_words.is_empty();
+        // P-66.1.1.4.3: a complete amido source is the same actual
+        // substituted N node with an acid-derived carbonyl child.
+        if let Some(token)=super::plan::amido_prefix::parse_token(word,unlocanted)? {
+            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;token.count]}else{return Err(unsupported("amido prefix requires actual parent locants"));};
+            if positions.len()!=token.count {return Err(invalid("amido multiplier and locants disagree"));}
+            syntax_qualified &= token.syntax_qualified;general_form |= token.general_form;citation_words.push(token.citation_word.clone());
+            for locant in positions {prefixes.push(OrganicPrefixAst::SubstitutedAmino {locant,children:token.children.clone(),citation_word:token.citation_word.clone()});}
+            rest=token.tail.strip_prefix('-').unwrap_or(token.tail);continue;
+        }
         if let Some(token)=super::plan::carbamoyl_prefix::parse_token(word,unlocanted)? {
             let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;token.count]}else{return Err(unsupported("carbamoyl prefix requires actual parent locants"));};
             if positions.len()!=token.count {return Err(invalid("carbamoyl count and locants disagree"));}
@@ -2740,7 +2751,9 @@ pub(crate) fn amide_name_designation(name:&str)->Option<Option<super::general::N
     if parsed.ast.general_form {return Some(Some(D::GeneralSystematic));}
     if !parsed.ast.nitrogen_children.is_empty() {
         if matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {count} if count>1) {return Some(Some(D::Preferred));}
-        return Some(super::amide_plan::plan_substituted_amide(&parsed.graph).ok().flatten().and_then(|p|p.render().ok()).filter(|r|r.name==name).map(|_|D::Preferred));
+        // P-66.1.1.3/P-66.1.2/P-14.4: the complete original graph,
+        // suffix atoms and written numbering establish source qualification.
+        return Some(terminal_parent_map_qualified(&parsed.graph,&parsed.principal_group,&parsed.ast).then_some(D::Preferred));
     }
     let plan=match plan_organic_graph(&parsed.graph) {Ok(Some(p))=>p.structure.unwrap(),_=>return Some(None)};
     if !plan.render().is_ok_and(|r|r.name==name) {return Some(None);}
@@ -2894,7 +2907,7 @@ pub(super) fn analyze_parsed_organic_name(
     // P-63.1.2/P-44/P-14: the OH source is proved by its typed
     // suffix identities, selected parent map and independent writing rules.
     let hydroxy=matches!(parsed.ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..});
-    let terminal=parsed.ast.principal.external_terminal_role().is_some()||matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {count} if count>1)&&!parsed.ast.nitrogen_children.is_empty()
+    let terminal=parsed.ast.principal.external_terminal_role().is_some()||matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..})&&!parsed.ast.nitrogen_children.is_empty()
         ||contains_ester_prefix(&parsed.ast.prefixes)||contains_amide_prefix(&parsed.ast.prefixes);
     let input_is_preferred=preferred.as_ref().ok().map(|r|!parsed.ast.unqualified_syntax&&!parsed.ast.general_form&&(hydroxy||terminal||r.name==name));
     OrganicNameAnalysis {
@@ -3632,7 +3645,7 @@ pub(crate) fn retained_amino_ast_preference_pending(ast:&OrganicNameAst)->bool {
         && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:2}))
         && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..}
             if (*locant==3 || ast.carbons==5&&*locant==4) && matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,parent_multiple_bonds,prefixes,order:crate::graph::FreeValenceOrderV1::Single,..} if parent_multiple_bonds.is_empty()&&prefixes.is_empty())));
-    diacid || mono
+    diacid || mono || super::plan::amido_prefix::beta_acyl_source_pending(ast)
 }
 
 // P-32.1.1/P-29: recognize one supplied unsaturated root and its own

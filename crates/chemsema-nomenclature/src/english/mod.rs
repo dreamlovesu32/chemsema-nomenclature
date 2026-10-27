@@ -623,7 +623,7 @@ pub(crate) use p66_primary_amides::{
     parse_p66_1_1_1_2,
 };
 pub(crate) use p66_secondary_hidden_amides::{
-    name_p66_1_2_3_preferred, name_p66_1_2_3_systematic, p66_1_2_3_rejected_name, parse_p66_1_2_3,
+    name_p66_1_2_3_preferred, name_p66_1_2_3_systematic, p66_1_2_3_rejected_name, parse_p66_1_2_3, parse_direct_carbon_amide_public,
 };
 pub(crate) use p66_substituted_primary_amides::{
     name_p66_1_1_3_preferred, p66_1_1_3_rejected_name, parse_p66_1_1_3,

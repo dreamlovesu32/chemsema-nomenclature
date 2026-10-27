@@ -34,16 +34,7 @@ struct SourceName {
 const SOURCE_NAMES: &[SourceName] = &[
     // P-66.1.1.4.3: change amide -> amido (and carboxamide ->
     // carboxamido); acylamino is a general alternative.
-    pin(
-        "4-formamidobenzoic acid",
-        "O=CNC1=CC=C(C(=O)O)C=C1",
-        Method::AmidoPreferred,
-    ),
-    general(
-        "4-(formylamino)benzoic acid",
-        "O=CNC1=CC=C(C(=O)O)C=C1",
-        Method::AcylaminoGeneral,
-    ),
+    // Closed C/O/N amido compositions are owned by the shared mapped plan.
     pin(
         "(4-acetamido-3-methylphenyl)arsonic acid",
         "CC(=O)NC1=C(C)C=C([As](=O)(O)O)C=C1",
@@ -242,6 +233,12 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         };
         return Ok(generated_amido_result(&name, kind));
     }
+    // P-66.1.1.4.3: migrated closed N-acyl chemistry uses the same
+    // structural owner as the public engine, without an example match.
+    if let Some(named)=mapped_amido_result(graph)? {
+        if kind==NameKind::Preferred&&named.kind!=NameKind::Preferred {return Err(unsupported("P-100 defers PIN choice for this retained biological parent"));}
+        return Ok(named);
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -293,6 +290,16 @@ pub(crate) fn parse_p66_1_1_4_3_5(
             kind,
         });
     }
+    // P-12/P-66.1.1.4.3: source qualification precedes optional
+    // realization; no regenerated string admits the interpreted graph.
+    if let Some(designation)=super::organic_parser::carbamoyl_name_designation(name) {
+        if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+            if let Some(named)=mapped_amido_result(&parsed.graph)? {
+                if !designation.is_some_and(|d|d.satisfies(kind)){return Err(unsupported("amido source lacks its requested designation"));}
+                return Ok(P6611435ParseResult {graph:parsed.graph,canonical_name:name.into(),decisions:named.decisions,kind});
+            }
+        }
+    }
     let source = SOURCE_NAMES
         .iter()
         .find(|source| source.name == name && source.kind == kind)
@@ -305,6 +312,13 @@ pub(crate) fn parse_p66_1_1_4_3_5(
         decisions: named.decisions,
         kind,
     })
+}
+
+// P-66.1.1.4.3: delegate only actual mapped N-acyl prefixes.
+fn mapped_amido_result(g:&ChemicalGraphV1)->Result<Option<NamingResult>,NamingFailure> {
+    let Some(p)=super::plan::plan_organic_graph(g)?.and_then(|p|p.structure)else{return Ok(None);};
+    if !p.substituents().iter().any(|s|matches!(&s.structure,super::plan::SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})))){return Ok(None);}
+    p.render().map(Some)
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

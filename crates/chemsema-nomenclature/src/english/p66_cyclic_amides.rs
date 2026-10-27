@@ -390,6 +390,13 @@ fn saturated_lactam_ring_size(graph: &ChemicalGraphV1) -> Result<Option<usize>, 
     {
         return Ok(None);
     }
+    // P-66.1.5.1: every skeletal atom of the unmodified lactam
+    // must lie on the same actual cycle. Edge count alone also admits
+    // an N-acyl smaller ring with a pendant carbonyl/alkyl branch.
+    if core.iter().any(|id|indexed.adjacency[*id].iter().filter(|n|core.contains(n)).count()!=2) {return Ok(None);}
+    let mut reached=std::collections::HashSet::new();let mut pending=vec![carbonyl];
+    while let Some(id)=pending.pop(){if !reached.insert(id){continue;}pending.extend(indexed.adjacency[id].iter().copied().filter(|n|core.contains(n)));}
+    if reached!=core {return Ok(None);}
     let ring_edges = graph
         .bonds
         .iter()
@@ -439,6 +446,25 @@ fn general_lactam_name(ring_size: usize) -> Option<String> {
         "{}o-{carbon_count}-lactam",
         alkane.strip_suffix('e').expect("alkane ends in e")
     ))
+}
+
+// P-66.1.5.1/P-22.2: intrinsic simple ring stems and the acid-class
+// morphology construct the actual ring; no forward-name enumeration admits input.
+pub(super) fn direct_simple_lactam_source(name: &str) -> Result<Option<(ChemicalGraphV1, super::general::NameDesignation)>, NamingFailure> {
+    use super::general::NameDesignation as D;
+    let size = name.strip_suffix("-2-one").and_then(|stem| match stem {
+        "aziridin" => Some(3), "azetidin" => Some(4), "pyrrolidin" => Some(5),
+        "piperidin" => Some(6), "azepan" => Some(7), "azocan" => Some(8), _ => None,
+    });
+    if let Some(size) = size {return Ok(Some((saturated_lactam_graph(size)?, D::Preferred)));}
+    let Some(body) = name.strip_suffix("-lactam") else {return Ok(None);};
+    let Some((acid, locant)) = body.rsplit_once('-') else {return Ok(None);};
+    let Some(root) = acid.strip_suffix("ano") else {return Ok(None);};
+    let Some(count) = super::alkane::parse_alkane_root(root) else {return Ok(None);};
+    // P-66.1.5.1: this source operation closes terminal N to the acid
+    // carbon. Internal/substituted closures belong to the general ring plan.
+    if !(2..=7).contains(&count) || locant != count.to_string() {return Ok(None);}
+    Ok(Some((saturated_lactam_graph(count + 1)?, D::GeneralSystematic)))
 }
 
 fn saturated_lactam_graph(ring_size: usize) -> Result<ChemicalGraphV1, NamingFailure> {

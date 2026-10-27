@@ -41,33 +41,8 @@ const SOURCE_NAMES: &[SourceName] = &[
     // acyl group at nitrogen. Azane/amine-parent and old di-/tri-amide names
     // are explicitly displaced for these structures.
     pin(
-        "N-formylformamide",
-        "C(=O)NC=O",
-        Method::SecondaryOrTertiary,
-    ),
-    pin(
-        "N-acetylbenzamide",
-        "C(C)(=O)NC(C1=CC=CC=C1)=O",
-        Method::SecondaryOrTertiary,
-    ),
-    pin(
         "N-(furan-2-carbonyl)furan-2-carboxamide",
         "O1C(=CC=C1)C(=O)NC(=O)C=1OC=CC1",
-        Method::SecondaryOrTertiary,
-    ),
-    pin(
-        "N,N-dicyclohexanecarbonylcyclohexanecarboxamide",
-        "C1(CCCCC1)C(=O)N(C(=O)C1CCCCC1)C(=O)C1CCCCC1",
-        Method::SecondaryOrTertiary,
-    ),
-    pin(
-        "N-acetyl-N-(3-chloropropanoyl)benzamide",
-        "C(C)(=O)N(C(C1=CC=CC=C1)=O)C(CCCl)=O",
-        Method::SecondaryOrTertiary,
-    ),
-    pin(
-        "N-acetyl-N-cyclopentylacetamide",
-        "C(C)(=O)N(C(C)=O)C1CCCC1",
         Method::SecondaryOrTertiary,
     ),
     pin(
@@ -172,6 +147,11 @@ pub(crate) fn name_p66_1_2_3_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.1.2: mapped carbon-acyl N composition owns its complete
+    // actual domain before any remaining unmigrated source inventory.
+    if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {
+        if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {return plan.render();}
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -231,6 +211,19 @@ pub(crate) fn parse_p66_1_2_3(
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly displaced by P-66.1.2"),
         });
+    }
+    // P-12/P-66.1.2: covered carbon-acyl sources construct a full
+    // typed graph and prove their suffix/N mapping. The legacy generated
+    // string-equality admission below is not used for this migrated domain.
+    if let Some(designation)=super::organic_parser::amide_name_designation(name).or_else(||super::organic_parser::external_terminal_name_designation(name)) {
+        if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+            if let Some(plan)=super::amide_plan::plan_substituted_amide(&parsed.graph)? {
+                if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {
+                    if !designation.is_some_and(|d|d.satisfies(kind)){return Err(unsupported("mapped N-acyl source does not meet the requested designation"));}
+                    return Ok(P66123ParseResult {graph:parsed.graph,canonical_name:name.into(),decisions:plan.render()?.decisions,kind});
+                }
+            }
+        }
     }
     if p66_1_2_3_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
@@ -366,6 +359,45 @@ enum ParentSeniorityProfile {
         skeletal_atoms: usize,
         heteroatom_counts_by_seniority: Vec<usize>,
     },
+}
+
+// P-66.1.2/P-44: expose the existing structural primary-parent
+// comparison to the mapped N-child owner. No whole-name comparison selects
+// the source parent; equivalent primary graphs may share one representative.
+pub(crate) fn mapped_carbon_multiacyl_center(g:&ChemicalGraphV1,nitrogen:&str)->Result<Option<String>,NamingFailure> {
+    let indexed=IndexedGraph::from_chemical_graph(g).map_err(invalid)?;
+    let Some(n)=indexed.atoms.iter().position(|a|a.id==nitrogen)else{return Ok(None);};
+    let centers=indexed.adjacency[n].iter().copied().filter_map(|c|perceive_acyl_center(&indexed,n,c).map(|kind|(c,kind))).collect::<Vec<_>>();
+    if !(2..=3).contains(&centers.len())||centers.iter().any(|(_,k)|*k!=AcylCenterKind::Carbonyl){return Ok(None);}
+    let mut claimed=std::collections::HashSet::from([n]);let mut candidates=Vec::new();
+    for (c,_) in &centers {
+        let branch=branch_without_atom(&indexed,*c,n);
+        // P-12.4/P-66.1.3/.5: prove separate original N components
+        // before restoring any precursor H. A cyclic imide can reconnect
+        // to another N neighbor and would leave its other cut site invalid.
+        if indexed.adjacency[n].iter().any(|other|*other!=*c&&branch.contains(other)){return Ok(None);}
+        if branch.iter().any(|id|!claimed.insert(*id)){return Ok(None);}
+        let primary=induced_primary_amide_graph(g,&indexed,*c,&branch)?;
+        // P-44/P-66.1.2: retain the actual common parent map; halogen
+        // and other detachable atoms are not skeletal parent atoms. A parent
+        // outside this migrated carbon family remains with its existing owner.
+        let Some(parent)=super::plan::plan_organic_graph(&primary)?.and_then(|p|p.structure)else{return Ok(None);};
+        use super::plan::ParentFamily as F;
+        let profile=match parent.parent_family() {
+            F::SaturatedCarbonChain|F::UnsaturatedCarbonChain=>ParentSeniorityProfile::Chain {acyclic_heteroatoms:0,skeletal_atoms:parent.numbering().len(),heteroatom_counts_by_seniority:vec![]},
+            F::BenzamideParent|F::SaturatedCarbonRing=>ParentSeniorityProfile::Ring {has_nitrogen:false,earliest_non_nitrogen_heteroatom:usize::MAX,ring_count:1,skeletal_atoms:parent.numbering().len(),heteroatom_count:0,heteroatom_counts_by_seniority:vec![]},
+            _=>return Ok(None),
+        };
+        candidates.push((primary,profile));
+    }
+    let mut best=0;
+    for i in 1..candidates.len(){if compare_parent_seniority_profiles(&candidates[i].1,&candidates[best].1).is_lt(){best=i;}}
+    for (i,(graph,profile)) in candidates.iter().enumerate(){
+        if i!=best&&compare_parent_seniority_profiles(profile,&candidates[best].1).is_eq()&&!graph.is_isomorphic_to(&candidates[best].0).map_err(invalid)? {
+            return Err(NamingFailure::Unresolved {message:"non-equivalent N-acyl primary parents remain tied under the implemented P44 profile".into(),rule_area:"P-66.1.2/P-44".into(),causes:vec![]});
+        }
+    }
+    Ok(Some(indexed.atoms[centers[best].0].id.clone()))
 }
 
 // P-66.1.2: recognize a complete carbonyl or chalcogen multiacyl nitrogen
@@ -506,6 +538,14 @@ fn generated_hidden_amide_name(graph: &ChemicalGraphV1) -> Result<Option<String>
             continue;
         }
         let (carbonyl, acyl_kind) = acyl_centres[0];
+        // P-66.1.3/P-41/P-64.7.1: the original N-ring carbonyl is
+        // a pseudoketone. Its private primary amide cannot outrank an
+        // actual senior suffix on the whole molecule.
+        if acyl_kind == AcylCenterKind::Carbonyl {
+            let facts=crate::chemistry::functional_occurrences(graph).map_err(invalid)?;
+            if super::plan::has_noncarbon_oxoacid(graph)
+                || super::plan::principal_functional_class(graph,&facts)!=Some("ketones") {continue;}
+        }
         let ring_branch = branch_without_atom(&indexed, nitrogen, carbonyl);
         let ring_set = ring_branch
             .iter()
@@ -1680,6 +1720,70 @@ fn generated_hidden_amide_general_result(name: &str) -> NamingResult {
         }],
         warnings: Vec::new(),
     }
+}
+
+// P-66.1.3/P-64.3/P-12.4: direct source grammar owns qualification.
+// The primary-amide AST is a structural reference, not a generator admission test.
+fn direct_hidden_carbon_amide_source(name: &str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>)>, NamingFailure> {
+    use super::general::NameDesignation as D;
+    let (primary_name, fragment, preferred_form, writing) = if let Some(body) = name.strip_prefix("1-(") {
+        let Some((prefix, tail)) = body.split_once(')') else {return Ok(None);};
+        let Some(fragment) = parse_saturated_aza_monocycle_prefix(prefix)? else {return Ok(None);};
+        let parent = tail.strip_prefix('-').unwrap_or(tail);
+        let Some(primary) = terminal_ketone_parent_to_primary_amide(parent) else {return Ok(None);};
+        // P-16.5: a numeric following parent needs the intervening hyphen;
+        // an alphabetic parent follows the closed prefix without that hyphen.
+        let writing = tail.starts_with('-') == parent.starts_with(|c:char| c.is_ascii_digit());
+        (primary, fragment, true, writing)
+    } else if let Some(body) = name.strip_prefix("1-") {
+        let Some((size, acyl)) = (3..=8).find_map(|size| body.strip_suffix(saturated_aza_monocycle_parent_name(size)?).map(|acyl|(size,acyl))) else {return Ok(None);};
+        let inner = strip_prefix_enclosure(acyl);
+        let Some(primary) = acyl_prefix_to_primary_amide(inner) else {return Ok(None);};
+        let fragment = parse_saturated_aza_monocycle_prefix(saturated_aza_monocycle_prefix_name(size).expect("same intrinsic parent domain"))?.expect("known intrinsic prefix");
+        let writing = if simple_acyl_prefix(inner) {acyl == inner} else {acyl == format!("({inner})")};
+        (primary, fragment, false, writing)
+    } else {return Ok(None);};
+    let Some(ast) = super::organic_parser::parse_organic_ast(&primary_name)? else {return Ok(None);};
+    // P-66.1.3: this operation replaces a single actual primary-amide N
+    // by a saturated ring N. Multiple amide sites/N children need their own map.
+    if !matches!(ast.principal, super::organic_parser::OrganicPrincipalAst::Amide {count:1}) || !ast.nitrogen_children.is_empty() {return Ok(None);}
+    let parsed = super::organic_parser::interpret_mapped_organic_ast(ast)?;
+    let qualified = writing && !parsed.ast.unqualified_syntax
+        && super::plan::source_parent_path_qualified(&parsed.graph, parsed.ast.carbons);
+    let general_form=parsed.ast.general_form;
+    let graph=replace_primary_amide_nitrogen(parsed.graph, &fragment)?;
+    // P-41/P-66.1.3/P-64.7.1: assess the original hidden-amide
+    // pseudoketone role after reattachment, not only the private amide.
+    let facts=crate::chemistry::functional_occurrences(&graph).map_err(invalid)?;
+    let qualified=qualified&&!super::plan::has_noncarbon_oxoacid(&graph)
+        &&super::plan::principal_functional_class(&graph,&facts)==Some("ketones");
+    let designation = if !qualified {None} else if preferred_form && !general_form {Some(D::Preferred)} else {Some(D::GeneralSystematic)};
+    Ok(Some((graph, designation)))
+}
+
+// P-66.1.3/.5.1: the disjoint lexical domains distinguish a carbonyl
+// inside the N ring from an actual exterior N-acyl bond before any selection.
+fn direct_carbon_amide_source(name:&str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>, bool)>, NamingFailure> {
+    if let Some((graph,d)) = super::p66_cyclic_amides::direct_simple_lactam_source(name)? {return Ok(Some((graph,Some(d),true)));}
+    Ok(direct_hidden_carbon_amide_source(name)?.map(|(g,d)|(g,d,false)))
+}
+
+pub(super) fn carbon_amide_source_designation(name:&str) -> Option<Option<super::general::NameDesignation>> {
+    direct_carbon_amide_source(name).ok().flatten().map(|(_,d,_)|d)
+}
+
+pub(crate) fn parse_direct_carbon_amide_public(input:&crate::NameInput, evidence:&mut Option<crate::name_analysis::NameEvidence>) -> Result<Option<crate::NameParseResult>, NamingFailure> {
+    let Some((graph,designation,lactam)) = direct_carbon_amide_source(&input.name)? else {return Ok(None);};
+    // P-12.4: optional selected-name analysis cannot reject a constructed
+    // permitted General source or confer its own properties on that source.
+    let selected = if lactam {super::p66_cyclic_amides::name_p66_1_5_preferred(&graph)} else {name_p66_1_2_3_preferred(&graph)};
+    *evidence = Some(crate::name_analysis::NameEvidence::from_selection(&input.name,designation,Some(false),&selected,"P-66.1.3/P-66.1.5.1/P-64.3/P-12.4"));
+    if input.kind.is_some_and(|kind| !designation.is_some_and(|d|d.satisfies(kind))) {return Err(unsupported("direct carbon-amide source does not establish the requested name qualification"));}
+    let (canonical_name,kind,decisions,warnings) = match selected {
+        Ok(n)=>(n.name,n.kind,n.decisions,n.warnings),
+        Err(e)=>(input.name.clone(),NameKind::Systematic,vec![],vec![format!("carbon-amide structure interpreted; selected-name analysis unavailable: {e:?}")]),
+    };
+    Ok(Some(crate::NameParseResult {graph,canonical_name,kind,decisions,warnings,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN}))
 }
 
 fn parse_generated_hidden_amide_general_name(

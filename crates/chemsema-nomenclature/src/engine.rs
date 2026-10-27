@@ -3654,6 +3654,10 @@ impl EnglishIupac2013Engine {
         // carries source properties independently of optional PIN output.
         if let Some(parsed)=crate::english::parse_mapped_ring_chalcogen_source(input,evidence)? {return Ok(parsed);}
 
+        // P-66.1.3/.5.1/P-12.4: direct simple cyclic-amide source grammar
+        // carries its own properties before legacy compatibility parse routes.
+        if let Some(parsed)=crate::english::parse_direct_carbon_amide_public(input,evidence)? {return Ok(parsed);}
+
         // P-14.3.3/P-65.1.1: interpret the migrated inverse grammar before
         // optional PIN analysis. A legal general spelling is not rejected just
         // because the generator prefers the retained or fully locanted name.
@@ -3661,7 +3665,12 @@ impl EnglishIupac2013Engine {
             let retained_amino_pending=crate::english::organic_parser::retained_amino_ast_preference_pending(&analysis.parsed.ast);
             // P-12/P-14.3.3/P-65.1.1: only exact selected spelling inherits
             // the selected designation; a distinct admitted general AST does not.
-            let designation = if analysis.parsed.ast.unqualified_syntax {
+            // P-100/P-103/P-12: the supplied retained amino-acid spelling has its
+            // own retained/general status; structural parent equivalence cannot
+            // copy the selected semisystematic name's designation onto it.
+            let designation = if let Some(source)=crate::english::plan::amido_prefix::small_amino_designation(&input.name) {
+                source
+            } else if analysis.parsed.ast.unqualified_syntax {
                 None
             } else if analysis.parsed.ast.general_form {
                 if matches!(analysis.parsed.ast.principal,crate::english::organic_parser::OrganicPrincipalAst::Polyacid {..}) {
@@ -3686,7 +3695,7 @@ impl EnglishIupac2013Engine {
                     if let Err(e)=&analysis.preferred {return Err(e.clone());}
                 }
             }
-            if input.kind == Some(NameKind::Preferred) && analysis.input_is_preferred != Some(true)
+            if input.kind == Some(NameKind::Preferred) && !designation.is_some_and(|d|d.satisfies(NameKind::Preferred))
             {
                 return Err(NamingFailure::Unsupported {
                     feature:

@@ -115,7 +115,8 @@ fn p66151_saturated_lactams_are_generated_across_ring_sizes() {
             .unwrap_or_else(|error| panic!("{smiles}: {error:?}"));
         for (kind, expected) in [
             (NameKind::Preferred, preferred),
-            (NameKind::Systematic, general),
+            // P-12: a General-use request also admits the selected PIN.
+            (NameKind::Systematic, preferred),
         ] {
             let named = EnglishIupac2013Engine
                 .name_graph(
@@ -129,6 +130,9 @@ fn p66151_saturated_lactams_are_generated_across_ring_sizes() {
             assert_eq!(named.name, expected, "{smiles}");
             assert!(graph(expected, kind).is_isomorphic_to(&input).unwrap());
         }
+        // Keep the independent acid-class/oxide source check: changing the
+        // request contract does not discard the valid General spelling.
+        assert!(graph(general,NameKind::Systematic).is_isomorphic_to(&input).unwrap());
     }
 }
 
@@ -208,7 +212,8 @@ fn p661521_saturated_sultams_are_generated_across_ring_sizes() {
             .unwrap_or_else(|error| panic!("{smiles}: {error:?}"));
         for (kind, expected) in [
             (NameKind::Preferred, preferred),
-            (NameKind::Systematic, general),
+            // P-12: a General-use request also admits the selected PIN.
+            (NameKind::Systematic, preferred),
         ] {
             let named = EnglishIupac2013Engine
                 .name_graph(
@@ -222,6 +227,9 @@ fn p661521_saturated_sultams_are_generated_across_ring_sizes() {
             assert_eq!(named.name, expected, "{smiles}");
             assert!(graph(expected, kind).is_isomorphic_to(&input).unwrap());
         }
+        // Keep the independent acid-class/oxide source check: changing the
+        // request contract does not discard the valid General spelling.
+        assert!(graph(general,NameKind::Systematic).is_isomorphic_to(&input).unwrap());
     }
 }
 
@@ -243,7 +251,8 @@ fn p661522_sultim_class_names_and_large_ring_pins_are_generated() {
                 },
             )
             .unwrap_or_else(|error| panic!("{smiles}: {error:?}"));
-        assert_eq!(named.name, general, "{smiles}");
+        let preferred=EnglishIupac2013Engine.name_graph(&input,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+        assert_eq!(named.name, preferred.name, "{smiles}");
         assert!(
             graph(general, NameKind::Systematic)
                 .is_isomorphic_to(&input)
@@ -345,7 +354,8 @@ fn p661523_saturated_cyclic_sulfinamides_stay_in_heterocycle_nomenclature() {
             .unwrap_or_else(|error| panic!("{smiles}: {error:?}"));
         for (kind, expected) in [
             (NameKind::Preferred, preferred),
-            (NameKind::Systematic, general),
+            // P-12: a General-use request also admits the selected PIN.
+            (NameKind::Systematic, preferred),
         ] {
             let named = EnglishIupac2013Engine
                 .name_graph(
@@ -360,5 +370,8 @@ fn p661523_saturated_cyclic_sulfinamides_stay_in_heterocycle_nomenclature() {
             assert!(!named.name.contains("sultam"));
             assert!(graph(expected, kind).is_isomorphic_to(&input).unwrap());
         }
+        // Keep the independent acid-class/oxide source check: changing the
+        // request contract does not discard the valid General spelling.
+        assert!(graph(general,NameKind::Systematic).is_isomorphic_to(&input).unwrap());
     }
 }

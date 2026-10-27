@@ -161,7 +161,7 @@ impl MappedFunctionalAcyl {
             }
             let text = render_prefix_groups(&group_substituents(&prefixes))
                 .ok_or_else(|| unsupported("mixed acyl prefix realization"))?;
-            return Ok(format!("{text}{}ane-1,{n}-diyl", ALKANE_ROOTS[n]));
+            return Ok(format!("{text}{}ane-1,{n}-diyl", super::plan::carbon_root(n)?));
         }
         // P-65.1.7.2.2/.3/.4: functional replacement removes the retained
         // all-oxygen root exception; each represented site keeps its actual kind.
@@ -204,24 +204,24 @@ impl MappedFunctionalAcyl {
                 super::fundamentals::basic_numerical_term(self.sites.len()).map_err(unsupported)?;
             format!(
                 "{}ane{positions}{count}{}",
-                ALKANE_ROOTS[n],
+                super::plan::carbon_root(n)?,
                 kind.external_suffix()
             )
         } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
             && self.sites.len() == 1
         {
             if kind == FunctionalAcylKind::Imino {
-                format!("{}animidoyl", ALKANE_ROOTS[n])
+                format!("{}animidoyl", super::plan::carbon_root(n)?)
             } else {
-                format!("{}ane{}", ALKANE_ROOTS[n], kind.suffix())
+                format!("{}ane{}", super::plan::carbon_root(n)?, kind.suffix())
             }
         } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
             && self.sites.len() == 2
         {
             if kind == FunctionalAcylKind::Imino {
-                format!("{}anediimidoyl", ALKANE_ROOTS[n])
+                format!("{}anediimidoyl", super::plan::carbon_root(n)?)
             } else {
-                format!("{}anebis({})", ALKANE_ROOTS[n], kind.suffix())
+                format!("{}anebis({})", super::plan::carbon_root(n)?, kind.suffix())
             }
         } else {
             return Err(unsupported("functional acyl suffix family"));
@@ -369,6 +369,18 @@ pub struct ParsedFunctionalAcyl {
     pub(crate) reference: ParsedCarboacyl,
     pub(crate) source_issue: Option<NamingFailure>,
     kinds: Vec<FunctionalAcylKind>,
+}
+// P-65.1.7/P-66: reuse the typed acid AST when the same source
+// acyl unit has both C and N locants. Do not recover a graph from a word.
+pub(crate) fn oxo_source_from_acid_ast(ast:&super::organic_parser::OrganicNameAst)->Result<ParsedFunctionalAcyl,NamingFailure> {
+    let (fragment,carbon)=super::plan::amido_prefix::acyl_graph(ast)?;
+    let oxygen=fragment.bonds.iter().filter(|b|b.kind==BondKind::Double&&b.atoms.contains(&carbon))
+        .filter_map(|b|b.atoms.iter().find(|id|*id!=&carbon))
+        .find(|id|fragment.atoms.iter().any(|a|&a.id==*id&&a.atomic_number==8)).cloned()
+        .ok_or_else(||invalid("acid-derived acyl lacks its actual oxo atom"))?;
+    Ok(ParsedFunctionalAcyl {reference:ParsedCarboacyl {acid_ast:ast.clone(),fragment,
+        sites:vec![(carbon,oxygen)],general:ast.general_form,qualified:!ast.unqualified_syntax,compound:!ast.prefixes.is_empty()},
+        source_issue:None,kinds:vec![FunctionalAcylKind::Oxo]})
 }
 impl ParsedFunctionalAcyl {
     pub fn kinds(&self) -> &[FunctionalAcylKind] {

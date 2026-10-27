@@ -78,6 +78,8 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    if let Some(designation)=super::p66_secondary_hidden_amides::carbon_amide_source_designation(name) {return designation;}
+    if let Some(designation)=super::plan::amido_prefix::small_amino_designation(name) {return designation;}
     if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}

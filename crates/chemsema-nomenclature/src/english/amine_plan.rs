@@ -485,6 +485,11 @@ pub(crate) fn subordinate_amino_children(
         if let Some(child)=oxygen_n_child(g,nitrogen,&start,&atoms)? {
             children.push(child);continue;
         }
+        // P-66.1.1.4.3/P-66.1.2: a real N-C(=O) bond is an
+        // acyl child. Never project its carbonyl away as an N-alkyl.
+        if let Some(plan)=super::functional_acyl::plan_acyl_substituent(g,&start,&atoms)? {
+            children.push(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:start.clone(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}});continue;
+        }
         // P-29/P-62.2.3: classify an actual rooted child before any
         // closed-molecule principal group could displace its attachment.
         if let Some(child) = super::rooted_residue::carbon_child(g, nitrogen, &start, &atoms, 0)? {
@@ -617,7 +622,11 @@ pub(crate) fn append_n_children(
         // P-29.2/P-62.2.2/.3/P-66.1.1.3.1.1: one real carbon AST
         // constructor preserves ring closures and every subordinate branch.
         use super::organic_parser::MononuclearSubstituentAst as Carbon;
+        let (mut residue,mut root)=if let Child::Acyl {acid}=child {
+            super::plan::amido_prefix::acyl_graph(acid)?
+        }else {
         let unit = match child {
+            Child::Acyl {..}=>unreachable!("acyl handled by its typed constructor"),
             Child::Oxy {unit}=>unit.as_ref().clone(),
             Child::Hydroxy=>unreachable!("hydroxy constructed above"),
             Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
@@ -629,7 +638,8 @@ pub(crate) fn append_n_children(
                 carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),
                 order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
         };
-        let (mut residue,mut root)=super::organic_parser::carbon_child_ast_graph(&unit)?;
+        super::organic_parser::carbon_child_ast_graph(&unit)?
+        };
         if matches!(child,Child::Oxy {..}) {
             let mut carrier=format!("oxygen-carrier-{}",residue.atoms.len());
             while residue.atoms.iter().any(|a|a.id==carrier) {carrier.push('o');}

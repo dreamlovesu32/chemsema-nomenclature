@@ -1,0 +1,199 @@
+//! P-66.1.1.4.3: one real N-acyl operation shared by senior functional parents.
+use super::*;
+use super::super::organic_parser::{OrganicNameAst, OrganicPrincipalAst as Principal, OrganicPrincipalGroupAtoms as Binding};
+use super::super::amine_parser::{AmineNSubstituentAst as Child, ParsedAminoPrefix};
+use crate::graph::*;
+
+// P-66.1.1.4.3 method1: select the actual primary amide precursor,
+// retain every other N child, then perform the prescribed final e -> o.
+// The precursor is private; it never replaces the original molecular graph.
+pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,NamingFailure> {
+    let acyls=children.iter().filter_map(|c|match &c.structure {SubstituentStructure::Acyl {plan}=>Some((c,plan)),_=>None}).collect::<Vec<_>>();
+    // P-66.1.2: the two acyl children may themselves form a secondary
+    // amide-derived prefix. Restore only the severed N-H in a private graph,
+    // then reuse the same structural primary-parent selection as whole amides.
+    if acyls.len()==2 {
+        let nitrogen=&acyls[0].0.parent_atom;
+        let mut graph=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:vec![AtomV1 {id:nitrogen.clone(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1}],bonds:vec![],components:vec![],stereo:vec![],assumptions:vec![]};
+        for (i,(_,acyl)) in acyls.iter().enumerate() {
+            if acyl.fragment().atoms.iter().any(|a|graph.atoms.iter().any(|b|a.id==b.id)){return Err(unsupported("N-acyl prefix components reconnect"));}
+            graph.atoms.extend(acyl.fragment().atoms.clone());graph.bonds.extend(acyl.fragment().bonds.clone());
+            let mut id=format!("amido-N-link-{i}");while graph.bonds.iter().any(|b|b.id==id){id.push('x');}
+            graph.bonds.push(BondV1 {id,atoms:[nitrogen.clone(),acyl.carbon().into()],kind:BondKind::Single,dative_direction:None});
+        }
+        graph.components.push(ComponentV1 {id:"amido-reference".into(),atoms:graph.atoms.iter().map(|a|a.id.clone()).collect(),count:1});
+        let Some(plan)=super::super::amide_plan::plan_substituted_amide(&graph)?else{return Err(unsupported("secondary amido parent remains outside the mapped operation"));};
+        let name=plan.render()?.name;
+        return Ok(Some(format!("{}o",name.strip_suffix('e').ok_or_else(||NamingFailure::Internal {message:"secondary amide lacks terminal e".into()})?)));
+    }
+    let [(attachment,acyl)]=acyls.as_slice() else {
+        if acyls.is_empty(){return Ok(None);}
+        return Err(unsupported("multiple N-acyl prefix seniority requires P-66.1.2 comparison"));
+    };
+    let nitrogen=&attachment.parent_atom;
+    let mut precursor=acyl.fragment().clone();
+    if precursor.atoms.iter().any(|a|&a.id==nitrogen) {return Err(unsupported("N-acyl prefix reconnects to its own nitrogen"));}
+    precursor.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![]}).map_err(|message|NamingFailure::InvalidInput {message})?;
+    precursor.atoms.push(AtomV1 {id:nitrogen.clone(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});
+    precursor.components[0].atoms.push(nitrogen.clone());
+    let mut bond_id="amido-reference-bond".to_owned();
+    while precursor.bonds.iter().any(|b|b.id==bond_id){bond_id.push('x');}
+    precursor.bonds.push(BondV1 {id:bond_id,atoms:[acyl.carbon().into(),nitrogen.clone()],kind:BondKind::Single,dative_direction:None});
+    let Some(parent)=plan_organic_graph(&precursor)?.and_then(|p|p.structure) else {return Err(unsupported("N-acyl prefix has no mapped primary amide parent"));};
+    let others=children.iter().filter(|c|!std::ptr::eq(*c,*attachment)).cloned().collect::<Vec<_>>();
+    let named=parent.render_amide_with_substituents(nitrogen,&others)?;
+    let Some(stem)=named.name.strip_suffix('e') else{return Err(NamingFailure::Internal {message:"mapped primary amide lacks terminal e".into()});};
+    Ok(Some(format!("{stem}o")))
+}
+
+// P-16.3/.5: the simple amido stem is not a compound amino prefix.
+// N modifiers and real acyl-side substitution still require enclosure.
+pub(super) fn complex(children:&[SubstituentAttachment])->bool {
+    children.len()!=1||children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if plan.complex()))
+}
+
+// P-65.1.7/P-66.1.1.4.3: an acid AST specifies the complete
+// carbonyl fragment; remove only its exact OH and expose its actual C site.
+// P-44/P-45/P-14.4: a written N-acyl parent has its own complete
+// structural choice, independent of the enclosing senior functional parent.
+pub(crate) fn acyl_source_qualified(ast:&OrganicNameAst)->Result<bool,NamingFailure> {
+    let (graph,_)=super::super::organic_parser::interpret_suffix_parent_ast(ast)?;
+    Ok(super::super::plan::source_parent_path_qualified(&graph,ast.carbons))
+}
+
+pub(crate) fn acyl_graph(ast:&OrganicNameAst)->Result<(ChemicalGraphV1,String),NamingFailure> {
+    let (mut graph,binding)=super::super::organic_parser::interpret_suffix_parent_ast(ast)?;
+    let (carbon,hydroxy)=match binding {
+        Some(Binding::Acid {carbon,hydroxy,..})=>(carbon,hydroxy),
+        Some(Binding::Polyacid {sites}) if sites.len()==1=>(sites[0].0.clone(),sites[0].2.clone()),
+        _=>return Err(unsupported("N-acyl AST requires one actual carboxylic site")),
+    };
+    graph.atoms.retain(|a|a.id!=hydroxy);graph.bonds.retain(|b|!b.atoms.contains(&hydroxy));
+    graph.components[0].atoms.retain(|a|a!=&hydroxy);
+    graph.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:carbon.clone(),order:FreeValenceOrderV1::Single}]}).map_err(|message|NamingFailure::InvalidInput {message})?;
+    Ok((graph,carbon))
+}
+
+// P-66.1.1.4.3/P-13: amido is a grammar operation on a complete
+// amide AST, not a stored compound name or a forward-name equality test.
+pub(crate) fn parse_token(text:&str,unlocanted:bool)->Result<Option<ParsedAminoPrefix<'_>>,NamingFailure> {
+    for (count,term) in super::super::orthography::source_multipliers(text) {
+        let Some(body)=text.strip_prefix(term) else{continue;};
+        let (inner,tail,outer)=if let Some((word,tail,mark))=super::super::orthography::split_source_enclosure(body).map_err(|message|NamingFailure::InvalidInput {message})? {(word,tail,Some(mark))}
+            else {let Some(end)=body.find("amido").map(|i|i+5) else{continue;};
+                // P-16.5: an unframed simple amido unit cannot swallow
+                // another locanted prefix. Compound amido sources are enclosed.
+                if !body[..end].chars().all(|c|c.is_ascii_alphabetic()){continue;}
+                (&body[..end],&body[end..],None)};
+        if !tail.is_empty()&&!tail.starts_with('-')&&!unlocanted {continue;}
+        let Some(stem)=inner.strip_suffix('o').filter(|s|s.ends_with("amid")) else{continue;};
+        let Some(mut ast)=super::super::organic_parser::parse_organic_ast(&format!("{stem}e"))? else{continue;};
+        // P-66.1.2/P-44/P-14.4: source qualification includes the
+        // whole written amide precursor and its N-acyl competition, not only
+        // the carbon path obtained after removing N children.
+        let source_qualified=if ast.nitrogen_children.len()<=1 {
+            !super::super::organic_parser::interpret_mapped_organic_ast(ast.clone())?.ast.unqualified_syntax
+        }else{false};
+        let mut children=std::mem::take(&mut ast.nitrogen_children);
+        if children.len()>1 {return Err(NamingFailure::InvalidInput {message:"amido prefix N has only one additional monovalent child".into()});}
+        ast.principal=match &ast.principal {
+            Principal::Amide {count:1}=>Principal::Acid,
+            Principal::ExternalAmide {locants} if locants.len()==1=>Principal::Polyacid {locants:locants.clone(),external:true},
+            _=>continue,
+        };
+        if ast.family==ParentFamily::BenzamideParent {ast.family=ParentFamily::BenzoicParent;}
+        let complex=!children.is_empty()||!ast.prefixes.is_empty()||!ast.parent_multiple_bonds.is_empty();
+        let expected=if count==1 {String::new()}else if complex {super::super::fundamentals::complex_numerical_term(count).map_err(|message|NamingFailure::InvalidInput {message})?}else {super::super::fundamentals::basic_numerical_term(count).map_err(|message|NamingFailure::InvalidInput {message})?};
+        let qualified=source_qualified&&!ast.unqualified_syntax&&acyl_source_qualified(&ast)?&&term==expected&&outer.is_some()==complex
+            &&outer.is_none_or(|mark|mark==super::super::plan::derived_residue_marks(inner).0);
+        let general=ast.general_form;
+        children.insert(0,Child::Acyl {acid:Box::new(ast)});
+        return Ok(Some(ParsedAminoPrefix {tail,count,children,citation_word:inner.into(),syntax_qualified:qualified,general_form:general}));
+    }
+    Ok(None)
+}
+
+// P-103.1.1.1 Table10.4/P-103.2: recognize a complete ordinary
+// amino-acid parent, not an arbitrary amino-acid fragment of a larger parent.
+fn amino_parent_parts(p:&MappedNamePlan,carbons:usize,position:usize)->Option<(&[SubstituentAttachment],Option<&str>)> {
+    if p.family!=ParentFamily::SaturatedCarbonChain||p.numbering.len()!=carbons||!p.parent_multiple_bonds().is_empty(){return None;}
+    let principals=p.groups.iter().filter(|g|g.role.is_principal()).collect::<Vec<_>>();
+    let [principal]=principals.as_slice() else{return None;};
+    if principal.parent_atom!=p.numbering[0].atom{return None;}
+    let ester=match (&principal.occurrence,principal.role) {
+        (FunctionalOccurrence::Carboxyl {..},GroupRole::PrincipalAcid)=>None,
+        (FunctionalOccurrence::Ester {oxygen,..},GroupRole::PrincipalEster)=>Some(oxygen.as_str()),_=>return None,
+    };
+    let amino=p.substituents.iter().find(|s|s.parent_atom==p.numbering[position-1].atom)?;
+    let children=match &amino.structure {SubstituentStructure::Amino {..}=>&[][..],SubstituentStructure::SubstitutedAmino {children,..}=>children.as_slice(),_=>return None};
+    if p.substituents.len()!=1+usize::from(ester.is_some()){return None;}
+    Some((children,ester))
+}
+
+// P-100/P-103.1.1.1/P-103.2.3/.6: glycine and alanine are real
+// retained functional parents with permitted N substitution/esterification.
+// Selection of their semisystematic vs systematic PIN is explicitly deferred.
+pub(super) fn small_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
+    let Some((stem,(children,ester)))=amino_parent_parts(p,2,2).map(|x|("glycin",x)).or_else(||amino_parent_parts(p,3,2).map(|x|("alanin",x)))else{return Ok(None);};
+    let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
+    let base=format!("{units}{stem}{}",if ester.is_some(){"ate"}else{"e"});
+    let name=if let Some(oxygen)=ester {
+        let Some(child)=p.substituents.iter().find(|s|s.parent_atom==oxygen)else{return Ok(None);};
+        let word=residue_branch_word(child)?;
+        let word=if residue_branch_complex(child)||word.chars().any(|c|c.is_ascii_digit()){enclose_derived_residue(&word)}else{word};
+        format!("{word} {base}")
+    }else{base};
+    Ok(Some(NamingResult {name,kind:NameKind::Systematic,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions:vec![RuleDecision {rule_id:"en.iupac2013.p-103.small-amino-parent.mapped".into(),source_section:"P-100/P-103.1.1.1/P-103.2.3/P-103.2.6".into(),summary:"recognized the complete glycine/alanine carboxyl/amino skeleton with every mapped N child and any ester organyl; did not invent a deferred PIN choice".into()}],
+        warnings:vec!["P-100: the frozen 2013 rules defer PIN selection between semisystematic natural-product names and systematic names".into()]}))
+}
+
+// P-100/P-66.1.1.4.3/P-103.1.1.2 Table10.5: beta-alanine is also
+// a retained amino acid. P66 explicitly labels one N-sulfonyl example PIN,
+// but does not resolve the overlap for all N-carbon-acyl derivatives. Keep
+// general construction while reporting that precise unresolved applicability.
+pub(super) fn beta_acyl_pin_pending(p:&MappedNamePlan)->bool {
+    amino_parent_parts(p,3,3).is_some_and(|(children,_)|children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))
+}
+pub(crate) fn beta_acyl_source_pending(ast:&OrganicNameAst)->bool {
+    use super::super::organic_parser::OrganicPrefixAst as Prefix;
+    ast.family==ParentFamily::SaturatedCarbonChain&&ast.carbons==3&&ast.parent_multiple_bonds.is_empty()
+        &&matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
+        &&ast.prefixes.len()==1&&matches!(&ast.prefixes[0],Prefix::SubstitutedAmino {locant:3,children,..} if children.iter().any(|c|matches!(c,Child::Acyl {..})))
+}
+
+// P-103/P-13: construct the actual retained parent AST and every N
+// attachment directly. This vocabulary stores parents, never compound answers.
+pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,NamingFailure> {
+    use super::super::organic_parser::*;
+    for (acid,ester,carbons) in [("glycine","glycinate",2),("alanine","alaninate",3)] {
+        let (n_word,principal,mut qualified,mut general)=if let Some(head)=name.strip_suffix(acid) {(head,Principal::Acid,true,false)}
+            else if let Some(head)=name.strip_suffix(ester) {
+                let Some((organyl,nword))=head.split_once(' ')else{return Ok(None);};
+                let Some((tail,count,unit,_,q,g))=carbon_branch_token(organyl,false,false)?else{return Ok(None);};
+                if count!=1||!tail.is_empty(){return Err(NamingFailure::InvalidInput {message:"one amino-acid ester requires one monovalent organyl".into()});}
+                (nword,Principal::Ester {organyl:Box::new(unit),double_chalcogen:8,carrier:8},q,g)
+            }else{continue;};
+        let units=super::super::amine_parser::n_units(n_word)?;
+        if !units.tail.is_empty()||!units.carbon_prefixes.is_empty()||units.nodes.len()>2{return Ok(None);}
+        qualified &=units.syntax_qualified&&units.citation_words.windows(2).all(|p|super::super::preferred::compare_iupac_alphanumerical_names(&p[0],&p[1]).is_lt());
+        general |=units.general_form;
+        let amino=if units.nodes.is_empty(){OrganicPrefixAst::Amino {locant:2}}else{OrganicPrefixAst::SubstitutedAmino {locant:2,children:units.nodes,citation_word:"amino".into()}};
+        return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::Substitutive,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes:vec![amino],nitrogen_children:vec![],general_form:general,unqualified_syntax:!qualified}));
+    }
+    Ok(None)
+}
+
+// P-100/P-12: source properties belong to the written retained or
+// systematic parent, not to the name selected for its interpreted graph.
+pub(crate) fn small_amino_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
+    use super::super::organic_parser::*;
+    if !["glycine","glycinate","alanine","alaninate","acetic acid","acetate","ethanoic acid","ethanoate","propanoic acid","propanoate"].iter().any(|end|name.ends_with(end)){return None;}
+    let p=parse_organic_name(name).ok()??;let ast=&p.ast;
+    if ast.family!=ParentFamily::SaturatedCarbonChain||!matches!(ast.carbons,2|3)||!ast.parent_multiple_bonds.is_empty()
+        ||!matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
+        ||ast.prefixes.len()!=1||!matches!(ast.prefixes[0],OrganicPrefixAst::Amino {locant:2}|OrganicPrefixAst::SubstitutedAmino {locant:2,..}) {return None;}
+    if ast.unqualified_syntax{return Some(None);}
+    let retained=["glycine","glycinate","alanine","alaninate"].iter().any(|end|name.ends_with(end));
+    Some(Some(if retained{super::super::general::NameDesignation::RetainedGeneral}else{super::super::general::NameDesignation::GeneralSystematic}))
+}

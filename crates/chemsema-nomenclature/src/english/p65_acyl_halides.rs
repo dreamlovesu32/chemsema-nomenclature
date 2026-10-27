@@ -234,7 +234,7 @@ fn linear_monoacyl_halide_name(
 ) -> Result<String, NamingFailure> {
     Ok(format!(
         "{} {}",
-        linear_monoacyl_name(acid_carbons),
+        linear_monoacyl_name(acid_carbons)?,
         render_class_words(&[class])?
     ))
 }
@@ -246,7 +246,7 @@ fn linear_diacyl_halide_name(
 ) -> Result<String, NamingFailure> {
     Ok(format!(
         "{} {}",
-        linear_diacyl_name(acid_carbons),
+        linear_diacyl_name(acid_carbons)?,
         render_class_words(&[left, right])?
     ))
 }

@@ -2762,7 +2762,7 @@ fn p68_4_1_3_spec(
         P68413Terminal::Acyl(other_carbons) => (
             format!(
                 "1-({}{monovalent}){parent_name}",
-                linear_monoacyl_name(other_carbons)
+                linear_monoacyl_name(other_carbons).ok()?
             ),
             None,
         ),

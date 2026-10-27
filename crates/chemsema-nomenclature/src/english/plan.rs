@@ -61,6 +61,8 @@ pub(crate) mod chalcogen_residue;
 pub(crate) mod ester_prefix;
 #[path="carbamoyl_prefix.rs"]
 pub(crate) mod carbamoyl_prefix;
+#[path="amido_prefix.rs"]
+pub(crate) mod amido_prefix;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
 #[path="carbon_cycle_parent.rs"]
@@ -262,6 +264,9 @@ impl MappedNamePlan {
         if children.is_empty() || children.len() > 2 {
             return Err(unsupported("subordinate N requires one or two mapped R groups"));
         }
+        // P-66.1.1.4.3: an actual N-acyl child uses amido before
+        // any ordinary amine retained-prefix competition.
+        if let Some(word)=amido_prefix::word(children)? {return Ok(word);}
         // P-62.2.1.1.1/.3/P-14.5: anilino is a substitutable retained
         // prefix. Ring and N modifiers belong to one typed citation stream;
         // identical modifiers at both kinds of site form one multiplied unit.
@@ -913,8 +918,7 @@ impl MappedNamePlan {
                     locant: self.locant(&s.parent_atom),
                     base_name: word.clone(),
                     alphabet_key: word.clone(),
-                    complex: complex || residue_branch_complex(s) || (matches!(&s.structure, SubstituentStructure::ChalcogenEther { .. }) && !matches!(word.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")) || matches!(&s.structure,
-                        SubstituentStructure::SubstitutedAmino { .. }) && word != "anilino",
+                    complex: complex || residue_branch_complex(s) || (matches!(&s.structure, SubstituentStructure::ChalcogenEther { .. }) && !matches!(word.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
                 })
             })
             .collect()
@@ -993,17 +997,23 @@ impl MappedNamePlan {
             && self.substituents.len()==2 && self.substituents.iter().any(|s|
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
-        diacid || mono
+        diacid || mono || amido_prefix::beta_acyl_pin_pending(self)
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        if self.retained_amino_parent_preference_pending() {return Err(NamingFailure::Unresolved {
-            message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
-            rule_area:"P-65.1.2/P-103.1.1 common amino parents".into(),causes:vec![]});}
+        if self.retained_amino_parent_preference_pending() {
+            let beta=amido_prefix::beta_acyl_pin_pending(self);
+            return Err(NamingFailure::Unresolved {
+                message:if beta {"P-100/P-66 applicability for this N-carbon-acyl beta-alanine derivative is not resolved by the frozen evidence; verified general construction remains available"}else{"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available"}.into(),
+                rule_area:if beta {"P-100/P-66.1.1.4.3/P-103.1.1.2"}else{"P-65.1.2/P-103.1.1 common amino parents"}.into(),causes:vec![]});
+        }
         let mut named=self.render_with_n_substituents(&[])?;
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.5".into(),summary:"retained the actual N-O substituted amino prefix below the senior characteristic group".into()});
+        }
+        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.4.3.mapped".into(),source_section:"P-66.1.1.4.3".into(),summary:"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children".into()});
         }
         Ok(named)
     }
@@ -1012,6 +1022,10 @@ impl MappedNamePlan {
     pub(crate) fn render_general_amino_parent(&self)->Result<NamingResult,NamingFailure> {
         let mut result=self.render_with_n_substituents(&[])?;
         if self.retained_amino_parent_preference_pending() {result.kind=NameKind::Systematic;}
+        if amido_prefix::beta_acyl_pin_pending(self) {
+            result.warnings.push("P-100/P-66.1.1.4.3: general N-carbon-acyl beta-alanine construction is verified; strict PIN applicability remains unresolved".into());
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-100-p66.beta-acyl-applicability".into(),source_section:"P-100/P-66.1.1.4.3/P-103.1.1.2".into(),summary:"kept the full general amido construction without extending a source-labelled beta-sulfonamido PIN to every beta-carbon-acyl derivative".into()});
+        }
         Ok(result)
     }
 
@@ -1040,6 +1054,7 @@ impl MappedNamePlan {
         }
         let principal = self.groups.iter().find(|g| g.role.is_principal());
         let principal_role = principal.map(|g| g.role);
+        if let Some(retained)=amido_prefix::small_amino_parent(self)? {return Ok(retained);}
         if let Some(retained)=carbamoyl_prefix::oxamic_parent(self)? {return Ok(retained);}
         // P-22.1.3/P-53: these real retained hydrocarbon parents have
         // narrower substitution policies than benzene. Match full structure.
@@ -1955,12 +1970,49 @@ pub(crate) fn classical_carbonyl_class(graph:&ChemicalGraphV1,fact:&FunctionalOc
         }
 }
 
+// P-41/P-65.3/P-67: real noncarbon oxoacid sites have senior acid
+// ownership. The carboxylic C/O/N terminal operation does not own their
+// full parent grammar; preserve them for that domain before local projection.
+pub(crate) fn has_noncarbon_oxoacid(g:&ChemicalGraphV1)->bool {
+    g.atoms.iter().filter(|a|a.atomic_number!=6&&a.atomic_number!=8).any(|a| {
+        let links=neighbors(g,&a.id);
+        links.iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|o|o.id==*id&&o.atomic_number==8))
+            &&links.iter().any(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|o|o.id==*id&&o.atomic_number==8&&o.implicit_hydrogens==1))
+    })
+}
+
 // P-41 Table4.1: this existing bounded functional-occurrence vocabulary
 // has one class order for source qualification and mapped parent generation.
+// P-41 class11/16/P-66.1.3/.5: a ring nitrogen belongs to a
+// heterocyclic pseudoketone operation, not an ordinary amide suffix.
+fn nitrogen_in_ring(graph:&ChemicalGraphV1,nitrogen:&str)->bool {
+    let adjacent=neighbors(graph,nitrogen).into_iter().map(|(id,_)|id).collect::<Vec<_>>();
+    for (i,start) in adjacent.iter().enumerate() {
+        let mut seen=std::collections::BTreeSet::new();
+        let mut pending=vec![*start];
+        while let Some(id)=pending.pop() {
+            if !seen.insert(id) {continue;}
+            if adjacent[i+1..].contains(&id) {return true;}
+            pending.extend(neighbors(graph,id).into_iter().map(|(next,_)|next).filter(|next|*next!=nitrogen));
+        }
+    }
+    false
+}
+
 pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[FunctionalOccurrence])->Option<&'static str> {
     facts
         .iter()
         .filter_map(|f| match f {
+            // P-41 classes11/16/P-66.1.3/.5/P-64.7.1: ordinary
+            // N-substituted amides keep amide seniority; an N already in
+            // a ring instead supplies the actual pseudoketone class.
+            FunctionalOccurrence::Carbonyl {carbon,oxygen} if neighbors(graph,carbon).iter().any(|(id,k)|
+                *id!=oxygen&&*k==BondKind::Single&&graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==7&&a.formal_charge==0&&a.radical==RadicalState::None))=> {
+                let ordinary=neighbors(graph,carbon).iter().any(|(id,k)|*id!=oxygen&&*k==BondKind::Single
+                    &&graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==7&&a.formal_charge==0&&a.radical==RadicalState::None)
+                    &&!nitrogen_in_ring(graph,id));
+                Some(if ordinary {"amides"} else {"ketones"})
+            },
             FunctionalOccurrence::Carbonyl {..} => classical_carbonyl_class(graph,f),
             FunctionalOccurrence::PrimaryCarboxamide {..} => Some("amides"),
             FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
@@ -1987,6 +2039,7 @@ fn plan_organic_graph_on_path(
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     crate::engine::validate_public_graph_semantics(graph)?;
+    if has_noncarbon_oxoacid(graph) {return Ok(None);}
     // P-12.4/P-29.2/P-56.4: a typed open attachment belongs to a
     // substituent graph, not the closed molecular plan migrated here.
     if !graph
@@ -2052,6 +2105,16 @@ fn plan_organic_graph_on_path(
         if esters.iter().any(|e|matches!(e,FunctionalOccurrence::Ester {carbon:c,..}|FunctionalOccurrence::ChalcogenEster {carbon:c,..} if c==carbon)))) {return Ok(None);}
     // P-65.1.2.1/.2.1: keep every neutral principal acid; ionic partial
     // acid references retain their separate actual site operation.
+    // P-44/P-45.1.2: senior acids in separate C-C components need
+    // a genuine multiparent/heteroskeletal operation. Do not make a terminal
+    // amido prefix by hiding another principal acid in its private child.
+    if acids.len()>1&&ionic_oxygen.is_none()&&ionic_nitrogens.is_none() {
+        let FunctionalOccurrence::Carboxyl {carbon:first,..}=acids[0]else{unreachable!()};
+        let mut component=BTreeSet::new();let mut pending=vec![first.clone()];
+        while let Some(id)=pending.pop(){if !component.insert(id.clone()){continue;}
+            pending.extend(neighbors(graph,&id).into_iter().filter(|(n,_)|graph.atoms.iter().any(|a|a.id==*n&&a.atomic_number==6)).map(|(n,_)|n.to_owned()));}
+        if acids.iter().any(|a|matches!(a,FunctionalOccurrence::Carboxyl {carbon,..} if !component.contains(carbon))){return Ok(None);}
+    }
     let neutral_polyacids=acids.len()>1 && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
     // P-41/P-65.6.3.2.3/.3.5: free acid groups remain principal;
     // ordinary ester occurrences are subordinate mapped operations.
@@ -2441,8 +2504,8 @@ fn plan_organic_graph_on_path(
             if attachment_path.is_some_and(|path|!path.contains(attached[0])) {continue;}
             // P-62.2.3/P-66: carbonyl-bound N is not an ordinary amine;
             // a reconnecting/cyclic N is not a detachable amino prefix.
-            if attached.len() != 1 || attached_atoms.iter().any(|id| facts.iter().any(|f|
-                matches!(f, FunctionalOccurrence::Carbonyl { carbon, .. } if carbon == id))) {
+            if attached.len() != 1 || facts.iter().any(|f|
+                matches!(f, FunctionalOccurrence::Carbonyl { carbon, .. } if carbon == attached[0])) {
                 return Ok(None);
             }
             let Some((children, atoms)) = super::amine_plan::subordinate_amino_children(
@@ -3752,6 +3815,8 @@ impl MappedNamePlan {
     // enclosure class independently of the parent atom carrying its locant.
     fn n_child_word(child:&SubstituentAttachment)->Result<(String,bool,bool),NamingFailure> {
             let word = match &child.structure {
+                // P-66.1.2: preserve the actual carbonyl-bound N child.
+                SubstituentStructure::Acyl {plan}=>(plan.word()?,plan.complex(),plan.acid_reference_parent().parent_family()==ParentFamily::SaturatedCarbonRing),
                 // P-65.1.3.4/P-68.3.1.1.1: a real N-O carrier
                 // keeps its complete mapped carbon child through rendering.
                 SubstituentStructure::Hydroxy {..}=>("hydroxy".into(),false,false),
@@ -3910,7 +3975,7 @@ pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
         SubstituentStructure::CarbonRing {branches,..}=>!branches.is_empty(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
         // simple even though its graph contains a real N-bound phenyl child.
-        SubstituentStructure::SubstitutedAmino {children,..}=>MappedNamePlan::substituted_amino_word(children).is_ok_and(|w|w!="anilino"),
+        SubstituentStructure::SubstitutedAmino {children,..}=>if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})) {amido_prefix::complex(children)}else {MappedNamePlan::substituted_amino_word(children).is_ok_and(|w|w!="anilino")},
         SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..}=>
             (!branches.is_empty() || atoms.first()!=Some(&b.attachment_atom) || !parent_multiple_bonds.is_empty() && atoms.len()>2) && residue_branch_word(b).is_ok_and(|w|!matches!(w.as_str(),"tert-butyl"|"benzyl"|"benzylidene"|"benzylidyne")),
         _=>false,

@@ -108,7 +108,7 @@ fn cases() -> Vec<(ChemicalGraphV1, &'static str)> {
             chain(2, false, false, &[(0, 7), (1, 8)]),
             "2-aminoethan-1-ol",
         ),
-        (chain(3, true, false, &[(1, 7)]), "2-aminopropanoic acid"),
+        (chain(3, true, false, &[(1, 7)]), "alanine"),
         (
             chain(3, true, false, &[(0, 7), (1, 8)]),
             "3-amino-2-hydroxypropanoic acid",
@@ -164,7 +164,7 @@ fn amino_roles_compose_through_one_atom_mapped_plan() {
                     input,
                     &NamingOptions {
                         language: NamingLanguage::English,
-                        kind: NameKind::Preferred
+                        kind: if name=="alanine" {NameKind::Systematic}else{NameKind::Preferred}
                     }
                 )
                 .unwrap()
@@ -196,7 +196,7 @@ fn amino_inverse_ast_matches_independent_targets_before_pin_generation() {
         let public = name_to_structure(&NameInput {
             name: name.into(),
             language: NamingLanguage::English,
-            kind: Some(NameKind::Preferred),
+            kind: Some(if name=="alanine" {NameKind::Systematic}else{NameKind::Preferred}),
         })
         .unwrap();
         assert!(
@@ -365,28 +365,28 @@ fn substituted_cases() -> Vec<(ChemicalGraphV1, &'static str)> {
     vec![
         (
             n_residues(chain(3, true, false, &[(1, 7)]), &[vec![(1, vec![])]]),
-            "2-(methylamino)propanoic acid",
+            "N-methylalanine",
         ),
         (
             n_residues(
                 chain(3, true, false, &[(1, 7)]),
                 &[vec![(1, vec![]), (1, vec![])]],
             ),
-            "2-(dimethylamino)propanoic acid",
+            "N,N-dimethylalanine",
         ),
         (
             n_residues(
                 chain(3, true, false, &[(1, 7)]),
                 &[vec![(2, vec![]), (1, vec![])]],
             ),
-            "2-[ethyl(methyl)amino]propanoic acid",
+            "N-ethyl-N-methylalanine",
         ),
         (
             n_residues(
                 chain(3, true, false, &[(1, 7)]),
                 &[vec![(2, vec![(2, 17)]), (1, vec![])]],
             ),
-            "2-[(2-chloroethyl)(methyl)amino]propanoic acid",
+            "N-(2-chloroethyl)-N-methylalanine",
         ),
         (
             n_residues(
@@ -400,7 +400,7 @@ fn substituted_cases() -> Vec<(ChemicalGraphV1, &'static str)> {
                 chain(3, true, true, &[(1, 7)]),
                 &[vec![(1, vec![]), (1, vec![])]],
             ),
-            "methyl 2-(dimethylamino)propanoate",
+            "methyl N,N-dimethylalaninate",
         ),
         (
             n_residues(
@@ -427,7 +427,7 @@ fn substituted_cases() -> Vec<(ChemicalGraphV1, &'static str)> {
                 chain(3, true, false, &[(1, 7)]),
                 &[vec![(0, vec![]), (1, vec![])]],
             ),
-            "2-(N-methylanilino)propanoic acid",
+            "N-methyl-N-phenylalanine",
         ),
     ]
 }
@@ -435,6 +435,23 @@ fn substituted_cases() -> Vec<(ChemicalGraphV1, &'static str)> {
 fn substituted_amino_children_join_the_same_real_mother_plan() {
     use chemsema_nomenclature::english::plan::SubstituentStructure;
     for (g, name) in substituted_cases() {
+        // Preserve every former systematic-source target after adding the
+        // real retained alanine parent; P100 changes qualification, not graph.
+        let alias=match name {
+            "N-methylalanine"=>"2-(methylamino)propanoic acid",
+            "N,N-dimethylalanine"=>"2-(dimethylamino)propanoic acid",
+            "N-ethyl-N-methylalanine"=>"2-[ethyl(methyl)amino]propanoic acid",
+            "N-(2-chloroethyl)-N-methylalanine"=>"2-[(2-chloroethyl)(methyl)amino]propanoic acid",
+            "methyl N,N-dimethylalaninate"=>"methyl 2-(dimethylamino)propanoate",
+            "N-methyl-N-phenylalanine"=>"2-(N-methylanilino)propanoic acid",
+            other=>other,
+        };
+        if alias!=name {
+            let a=chemsema_nomenclature::analyze_name(&NameInput {name:alias.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{alias}");
+            assert_eq!(a.supplied.designation,Some(chemsema_nomenclature::english::general::NameDesignation::GeneralSystematic));
+            assert!(a.input_requirement.is_ok());
+        }
         let direct = parse_organic_name(name)
             .unwrap_or_else(|e| panic!("direct {name}: {e:?}"))
             .unwrap_or_else(|| panic!("direct {name}"));
@@ -460,7 +477,7 @@ fn substituted_amino_children_join_the_same_real_mother_plan() {
                     graph,
                     &NamingOptions {
                         language: NamingLanguage::English,
-                        kind: NameKind::Preferred
+                        kind: if name.ends_with("alanine")||name.ends_with("alaninate") {NameKind::Systematic}else{NameKind::Preferred}
                     }
                 )
                 .unwrap()
@@ -472,7 +489,7 @@ fn substituted_amino_children_join_the_same_real_mother_plan() {
                     &chemsema_nomenclature::ChemicalGraphV2::from_v1(graph),
                     &NamingOptions {
                         language: NamingLanguage::English,
-                        kind: NameKind::Preferred
+                        kind: if name.ends_with("alanine")||name.ends_with("alaninate") {NameKind::Systematic}else{NameKind::Preferred}
                     }
                 )
                 .unwrap()
@@ -483,7 +500,7 @@ fn substituted_amino_children_join_the_same_real_mother_plan() {
         let parsed = name_to_structure(&NameInput {
             name: name.into(),
             language: NamingLanguage::English,
-            kind: Some(NameKind::Preferred),
+            kind: Some(if name.ends_with("alanine")||name.ends_with("alaninate") {NameKind::Systematic}else{NameKind::Preferred}),
         })
         .unwrap();
         assert!(

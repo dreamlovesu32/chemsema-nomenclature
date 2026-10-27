@@ -30,6 +30,9 @@ impl MappedAmidePlan {
             let oxy=self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"preserved actual N-OH or N-O-organyl substitution on the senior amide, including complete oxygen-bound children".into()});
         }
+        if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped".into(),source_section:"P-66.1.2".into(),summary:"selected the senior actual primary-amide component by the shared P44 profile and retained every junior acyl as a mapped N child".into()});
+        }
         Ok(named)
     }
     pub fn nitrogen_locants(&self)->&std::collections::BTreeMap<String,super::fundamentals::Locant>{&self.nitrogen_locants}
@@ -72,6 +75,12 @@ pub fn plan_substituted_amide(
         return Ok(None);
     }
     crate::engine::validate_public_graph_semantics(g)?;
+    // P-66.1.1.4/P-66.1.2: open amido fragments have a different
+    // operation; a closed primary precursor must not inherit their free sites.
+    if !g.free_valence_topology().map_err(|message|NamingFailure::InvalidInput {message})?.sites.is_empty(){return Ok(None);}
+    // P-41/P-65.3/P-67: the original senior noncarbon acid is not
+    // erased by constructing an amide precursor.
+    if super::plan::has_noncarbon_oxoacid(g) {return Ok(None);}
     let facts = crate::chemistry::functional_occurrences(g)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     let carbonyls = facts
@@ -102,8 +111,7 @@ pub fn plan_substituted_amide(
         }
     }
     use std::collections::BTreeSet;
-    if sites.is_empty() || sites.iter().map(|(c,_)|*c).collect::<BTreeSet<_>>().len()!=sites.len()
-        ||sites.iter().map(|(_,n)|&n.id).collect::<BTreeSet<_>>().len()!=sites.len() {return Ok(None);}
+    if sites.is_empty() || sites.iter().map(|(c,_)|*c).collect::<BTreeSet<_>>().len()!=sites.len() {return Ok(None);}
     // P-41: a private NH2 precursor cannot erase a senior occurrence from
     // an N child. Compare the original graph, including actual class-10 acyl
     // halide/pseudohalide sites which the ordinary suffix facts do not cover.
@@ -111,6 +119,15 @@ pub fn plan_substituted_amide(
     if super::plan::principal_functional_class(g,&facts).is_some_and(|class|
         super::preferred::p41_seniority_class_rank(class).is_some_and(|rank|rank<amide_rank))
         || !super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty() {return Ok(None);}
+    // P-66.1.2: two/three acyl groups on one nitrogen use the senior
+    // primary amide as parent. Junior carbonyls remain complete typed N
+    // children; the original graph and all its senior groups stay unchanged.
+    let unique_n=sites.iter().map(|(_,n)|n.id.clone()).collect::<BTreeSet<_>>();
+    if unique_n.len()!=sites.len() {
+        if unique_n.len()!=1{return Ok(None);}
+        let Some(carbon)=super::p66_secondary_hidden_amides::mapped_carbon_multiacyl_center(g,unique_n.first().unwrap())?else{return Ok(None);};
+        sites.retain(|(c,_)|**c==carbon);
+    }
     let site_atoms=sites.iter().flat_map(|(c,n)|[(*c).clone(),n.id.clone()]).collect::<BTreeSet<_>>();
     let mut all_children=Vec::new();let mut removed=BTreeSet::new();
     for (carbon,n) in &sites {

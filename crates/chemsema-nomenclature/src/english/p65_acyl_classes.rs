@@ -1,6 +1,6 @@
 //! P-65.5/Table 6.3 halide and pseudohalide class vocabulary and topology.
 
-use super::alkane::ALKANE_ROOTS;
+use super::alkane::{alkane_root,parse_alkane_root};
 use crate::NamingFailure;
 use crate::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
@@ -46,33 +46,16 @@ pub(crate) const PSEUDOHALIDE_SENIORITY: &[AcylLeavingClass] = &[
     AcylLeavingClass::Isotellurocyanate,
 ];
 
-pub(crate) fn linear_monoacyl_name(carbons: usize) -> String {
-    match carbons {
-        1 => "formyl".into(),
-        2 => "acetyl".into(),
-        count => format!("{}anoyl", ALKANE_ROOTS[count]),
-    }
+// P-21.2.1/P-14.2.1/P-65.1.7: use shared numerical stems,
+// retaining only the source-defined formyl/acetyl/oxalyl exceptions.
+pub(crate) fn linear_monoacyl_name(carbons: usize) -> Result<String,NamingFailure> {
+    Ok(match carbons {1=>"formyl".into(),2=>"acetyl".into(),n=>format!("{}anoyl",alkane_root(n).ok_or_else(||NamingFailure::Unsupported {feature:"acyl carbon count exceeds the numerical grammar".into(),rule_area:"P-21.2.1/P-65.1.7".into()})?)})
 }
-
 pub(crate) fn parse_linear_monoacyl_name(name: &str) -> Option<usize> {
-    match name {
-        "formyl" => Some(1),
-        "acetyl" => Some(2),
-        _ => {
-            let root = name.strip_suffix("anoyl")?;
-            ALKANE_ROOTS
-                .iter()
-                .position(|candidate| *candidate == root)
-                .filter(|count| *count >= 3)
-        }
-    }
+    match name {"formyl"=>Some(1),"acetyl"=>Some(2),_=>parse_alkane_root(name.strip_suffix("anoyl")?).filter(|n|*n>=3)}
 }
-
-pub(crate) fn linear_diacyl_name(carbons: usize) -> String {
-    match carbons {
-        2 => "oxalyl".into(),
-        count => format!("{}anedioyl", ALKANE_ROOTS[count]),
-    }
+pub(crate) fn linear_diacyl_name(carbons: usize) -> Result<String,NamingFailure> {
+    Ok(if carbons==2 {"oxalyl".into()}else{format!("{}anedioyl",alkane_root(carbons).ok_or_else(||NamingFailure::Unsupported {feature:"diacyl carbon count exceeds the numerical grammar".into(),rule_area:"P-21.2.1/P-65.1.7".into()})?)})
 }
 
 /// P-65.1.7.1: an actual open acyl fragment with a mapped acid reference.
@@ -105,7 +88,7 @@ impl MappedMonoacyl {
         if let Some(word)=super::plan::carbamoyl_prefix::oxamoyl_word(&self.parent)? {return Ok(word);}
         let root = match self.parent.parent_family() {
             ParentFamily::SaturatedCarbonChain => {
-                linear_monoacyl_name(self.parent.numbering().len())
+                linear_monoacyl_name(self.parent.numbering().len())?
             }
             // P-65.1.7.4.1/P-31.1.1: derive oyl from the mapped
             // unsaturated hydride stem, retaining every original ene/yne site.
@@ -113,7 +96,7 @@ impl MappedMonoacyl {
                 let multiple=self.parent.parent_multiple_bonds();
                 let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                 let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
-                let hydride=super::advanced::unsaturation_ending(ALKANE_ROOTS[self.parent.numbering().len()],&doubles,&triples).map_err(invalid)?;
+                let hydride=super::advanced::unsaturation_ending(&super::plan::carbon_root(self.parent.numbering().len())?,&doubles,&triples).map_err(invalid)?;
                 format!("{}oyl",hydride.strip_suffix('e').unwrap_or(&hydride))
             }
             ParentFamily::BenzoicParent => "benzoyl".into(),
@@ -201,7 +184,7 @@ impl MappedCarboacyl {
         }
         // External sites already use the shared mapped carbonyl operation above.
         let root = if self.sites.len() == 2 {
-            linear_diacyl_name(self.parent.numbering().len())
+            linear_diacyl_name(self.parent.numbering().len())?
         } else {
             return Err(invalid("mixed incorporated/external acyl suffix mode"));
         };
@@ -522,10 +505,7 @@ pub(crate) fn parse_linear_diacyl_name(name: &str) -> Option<usize> {
         return Some(2);
     }
     let root = name.strip_suffix("anedioyl")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 3)
+    parse_alkane_root(root).filter(|count|*count>=3)
 }
 
 pub(crate) fn render_class_words(classes: &[AcylLeavingClass]) -> Result<String, NamingFailure> {
