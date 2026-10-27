@@ -450,6 +450,31 @@ impl MappedNamePlan {
         } else {winner.selection=SelectionState::Unique;}
         Ok(winner)
     }
+
+    // P-15.3.1.3/P-15.3.2.1: retain the identical parent unit's
+    // numbering; among its equivalent numberings lower the actual junction.
+    pub(crate) fn with_multiplicative_attachment(&self,root:&str)->Result<Self,NamingFailure> {
+        if !self.numbering.iter().any(|n|n.atom==root) {return Err(unsupported("multiplicative junction lies outside its mapped parent"));}
+        let cyclic=matches!(self.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent|ParentFamily::BenzoicParent);
+        if !cyclic&&!matches!(self.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {return Err(unsupported("multiplicative parent numbering family"));}
+        let mut candidates=Vec::new();
+        for reverse in [false,true] {
+            let mut entries=self.numbering.clone();if reverse {entries.reverse();}
+            for shift in 0..if cyclic {entries.len()}else{1} {
+                let mut p=self.clone();p.numbering=entries.iter().cycle().skip(shift).take(entries.len()).cloned().collect();
+                for (i,n) in p.numbering.iter_mut().enumerate(){n.locant=Locant::Arabic(i+1);}
+                candidates.push(p);
+            }
+        }
+        let key=|p:&Self|(p.numbering_key(),p.locant(root));
+        let mut winner=candidates.remove(0);
+        for p in candidates {match key(&p).cmp(&key(&winner)) {
+            std::cmp::Ordering::Less=>winner=p,
+            std::cmp::Ordering::Equal if winner.equivalent_pattern()!=p.equivalent_pattern()=>return Err(NamingFailure::Unresolved {message:"identical-parent numbering leaves distinct mapped patterns".into(),rule_area:"P-15.3.1.3/P-14.4".into(),causes:vec![]}),
+            _=>(),
+        }}
+        Ok(winner)
+    }
     // Structural prefix records remain mapped until the final realization.
     pub(super) fn suffix_operation_prefix_records(&self)->Vec<Substituent>{self.prefixes()}
 
@@ -1014,6 +1039,17 @@ impl MappedNamePlan {
         }
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.4.3.mapped".into(),source_section:"P-66.1.1.4.3".into(),summary:"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children".into()});
+        }
+        Ok(named)
+    }
+    // P-15.3.2.1/P-14.3.4: a real junction is additional substitution
+    // even though its H-capped private reference has no such prefix.
+    pub(crate) fn render_multiplicative_acid_parent(&self)->Result<NamingResult,NamingFailure> {
+        let mut named=self.render()?;
+        if self.family==ParentFamily::SaturatedCarbonRing&&terminal_suffix_parent::external_role(self)==Some(GroupRole::PrincipalAcid) {
+            let prefix=self.suffix_operation_prefixes(false)?;
+            let word=terminal_suffix_parent::word_with_substitution(self,"carboxylic acid",true)?;
+            named.name=format!("{prefix}{word}");
         }
         Ok(named)
     }

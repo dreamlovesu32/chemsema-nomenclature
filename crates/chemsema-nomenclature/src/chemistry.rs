@@ -134,11 +134,14 @@ pub fn benzene_core_atoms(graph:&ChemicalGraphV1)->Result<Option<std::collection
 /// individually proved isolated benzene encodings, without changing input.
 pub fn same_benzene_core_representation(left:&ChemicalGraphV1,right:&ChemicalGraphV1)->Result<bool,String> {
     if left.is_isomorphic_to(right)? {return Ok(true);}
+    normalized_benzene_representation(left)?.is_isomorphic_to(&normalized_benzene_representation(right)?)
+}
+
+pub(crate) fn normalized_benzene_representation(g:&ChemicalGraphV1)->Result<ChemicalGraphV1,String> {
     // Daylight SMILES3.4.2: several benzene cores may be separated
     // by heteroatom bridges. Certify each physical six-cycle; a fused or
     // interconnected carbon core is deliberately left unchanged. This is
     // encoding equivalence, never a license to alter H/charge/stereo.
-    fn normalized(g:&ChemicalGraphV1)->Result<ChemicalGraphV1,String> {
         use std::collections::BTreeSet;
         g.validate()?;let mut result=g.clone();
         if !g.stereo.is_empty()||g.atoms.iter().any(|a|a.formal_charge!=0||a.isotope.is_some()||a.radical!=crate::graph::RadicalState::None) {return Ok(result);}
@@ -158,8 +161,6 @@ pub fn same_benzene_core_representation(left:&ChemicalGraphV1,right:&ChemicalGra
             for b in &mut result.bonds {if b.atoms.iter().all(|a|ring.contains(a)) {b.kind=BondKind::Aromatic;}}
         }
         Ok(result)
-    }
-    normalized(left)?.is_isomorphic_to(&normalized(right)?)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

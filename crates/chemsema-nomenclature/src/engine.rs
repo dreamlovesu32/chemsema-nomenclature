@@ -2700,6 +2700,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // the original neutral graph never becomes a fictitious cation.
         // P-66.1.1.3/P-41: actual amide N substitution retains the acid-derived
         // parent and all rooted children before legacy whole-name routes.
+        // P-41/P-66.1.1.4.4/P-45.1: complete senior acid parents
+        // across N are selected before projecting a private amide reference.
+        if let Some(plan)=crate::english::n_parent_link::plan_n_acyl_parent_links(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
             return finish_public_name_result(plan.render()?,options.kind);
         }
@@ -3657,6 +3662,9 @@ impl EnglishIupac2013Engine {
         // P-66.1.3/.5.1/P-12.4: direct simple cyclic-amide source grammar
         // carries its own properties before legacy compatibility parse routes.
         if let Some(parsed)=crate::english::parse_direct_carbon_amide_public(input,evidence)? {return Ok(parsed);}
+        // P-15.3/P-66.1.1.4.4: source parent copies and N-acyl links
+        // carry independent structural and naming-property evidence.
+        if let Some(parsed)=crate::english::n_parent_link::parse_public(input,evidence)? {return Ok(parsed);}
 
         // P-14.3.3/P-65.1.1: interpret the migrated inverse grammar before
         // optional PIN analysis. A legal general spelling is not rejected just

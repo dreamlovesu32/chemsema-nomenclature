@@ -123,18 +123,23 @@ pub(super) fn external_role(p:&MappedNamePlan)->Option<GroupRole> {
 // mapped hydride/sites. Acid-derived acyl consumers change the operation,
 // not the graph or the chemical parent selection.
 pub(super) fn word(p:&MappedNamePlan,suffix:&str)->Result<String,NamingFailure> {
+    word_with_substitution(p,suffix,false)
+}
+// P-14.3.4/P-15.3.2.1: the private completed parent omits the
+// real external linker, whose additional substitution requires suffix locants.
+pub(super) fn word_with_substitution(p:&MappedNamePlan,suffix:&str,additional_substitution:bool)->Result<String,NamingFailure> {
     let role=external_role(p).ok_or_else(||unsupported("external terminal suffix requires actual carrier map"))?;
     let mut locants=p.groups.iter().filter(|a|a.role==role).map(|a|p.locant(&a.parent_atom)).collect::<Vec<_>>();locants.sort_unstable();let count=locants.len();
     let benzene=matches!(p.family,ParentFamily::BenzeneParent|ParentFamily::BenzoicParent|ParentFamily::BenzamideParent);
         let parent=if benzene {"benzene".into()}else if p.family==ParentFamily::SaturatedCarbonRing {format!("cyclo{}ane",carbon_root(p.numbering.len())?)}else if p.family==ParentFamily::UnsaturatedCarbonChain {
             let bonds=p.parent_multiple_bonds();super::super::advanced::unsaturation_ending(&carbon_root(p.numbering.len())?,&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>(),&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>()).map_err(|e|unsupported(&e))?
         }else{format!("{}ane",carbon_root(p.numbering.len())?)};
-        let exhaustive=p.substituents.is_empty()&&p.numbering.iter().enumerate().all(|(i,n)|{
+        let exhaustive=!additional_substitution&&p.substituents.is_empty()&&p.numbering.iter().enumerate().all(|(i,n)|{
             let added=p.parent_multiple_bonds().iter().filter(|(l,_)|*l==i||*l==i+1).map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>();
             let capacity:usize=if benzene {1}else if p.family==ParentFamily::SaturatedCarbonRing {2}else if p.numbering.len()==1 {4}else if i==0||i+1==p.numbering.len(){3}else{2};
             p.groups.iter().filter(|a|a.role==role&&a.parent_atom==n.atom).count()==capacity.saturating_sub(added)
         });
-        let sites=if p.numbering.len()==1||exhaustive||count==1&&p.substituents.is_empty(){String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
+        let sites=if p.numbering.len()==1||exhaustive||count==1&&p.substituents.is_empty()&&!additional_substitution{String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
         let term=if count==1 {String::new()}else{super::super::fundamentals::basic_numerical_term(count).map_err(|e|unsupported(&e))?};
     Ok(format!("{parent}{sites}{term}{suffix}"))
 }

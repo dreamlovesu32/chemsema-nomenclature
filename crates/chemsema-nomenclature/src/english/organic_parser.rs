@@ -332,7 +332,8 @@ pub(crate) fn interpret_mapped_organic_ast_for_ionic_anion(ast:OrganicNameAst)->
 // P-12.4/P-72.2.2.2: source construction and parent eligibility use the
 // enclosing operation. Syntax/child qualification remains on the original AST.
 #[derive(Clone, Copy)]
-enum OrganicParentContext { Neutral, OxygenAnion }
+enum OrganicParentContext { Neutral, OxygenAnion, MultiplicativeParent }
+impl OrganicParentContext {fn is_neutral(self)->bool {!matches!(self,Self::OxygenAnion)}}
 fn interpret_mapped_organic_ast_in_context(
     mut ast: OrganicNameAst,
     context: OrganicParentContext,
@@ -365,20 +366,20 @@ fn interpret_mapped_organic_ast_in_context(
         // P-72.2.2.2/P-77.2.2: force only the actual suffix-mapped O;
         // another neutral OH cannot preselect this ionic source parent.
         let parent_qualified=match context {
-            OrganicParentContext::Neutral if hydroxy=>hydroxy_parent_map_qualified(&graph,&principal_group,&ast),
-            OrganicParentContext::Neutral if terminal=>terminal_parent_map_qualified(&graph,&principal_group,&ast),
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if hydroxy=>hydroxy_parent_map_qualified(&graph,&principal_group,&ast),
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if terminal=>terminal_parent_map_qualified(&graph,&principal_group,&ast),
             // P-41/P-65.6.3.2.3: a lower ketone/amine suffix cannot
             // borrow PIN merely because its ester prefix parsed correctly.
             // The full multi-acid ester operation has its own later proof.
-            OrganicParentContext::Neutral if ester_prefix||amide_prefix=>false,
-            OrganicParentContext::Neutral=>super::plan::source_parent_path_qualified(&graph,ast.carbons),
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if ester_prefix||amide_prefix=>false,
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent=>super::plan::source_parent_path_qualified(&graph,ast.carbons),
             OrganicParentContext::OxygenAnion=>match &principal_group {
                 Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,oxygen),
                 Some(OrganicPrincipalGroupAtoms::Acid {hydroxy,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,hydroxy),
                 _=>false,
             },
         };
-        if !parent_qualified&&matches!(context,OrganicParentContext::Neutral)
+        if !parent_qualified&&context.is_neutral()
             &&matches!(ast.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
             &&general_chain_alternative_qualified(&graph,&ast,&principal_group) {
             // P-52.2.8: eligible alternative chain is General, not PIN.
@@ -433,6 +434,11 @@ pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, Na
     if let Some(ast)=super::plan::amido_prefix::parse_small_amino_ast(name)? {return Ok(Some(ast));}
     if let Some(ast)=super::plan::carbamoyl_prefix::parse_oxamic_ast(name)? {return Ok(Some(ast));}
     parse_organic_ast_with_suffix_sites(name, None, 0, OrganicParentContext::Neutral)
+}
+// P-15.3.2.1/P-14.3.4: the real external junction counts as carbon
+// substitution for suffix locants; other source General flags remain intact.
+pub(crate) fn parse_multiplicative_parent_ast(name:&str)->Result<Option<OrganicNameAst>,NamingFailure> {
+    parse_organic_ast_with_suffix_sites(name,None,0,OrganicParentContext::MultiplicativeParent)
 }
 // P-62.6.1/P-73.1.2.1/P-14.3.4: charged N has one more H slot.
 // The source prefix AST must use that context before private NH2 construction.
@@ -538,7 +544,7 @@ fn carbon_parent_tokens(stem:&str)->Option<(String,ParentFamily,usize,Vec<(usize
 // external suffixes share lexical parent/locant/multiplicity operations.
 // Family-specific retained-name and principal-class properties remain outside.
 struct ExternalSuffixToken {prefix:String,family:ParentFamily,carbons:usize,locants:Vec<usize>,bonds:Vec<(usize,BondKind)>,qualified:bool,general:bool}
-fn external_suffix_tokens(body:&str,suffix:&str,extra_atoms:usize)->Result<Vec<ExternalSuffixToken>,NamingFailure> {
+fn external_suffix_tokens_with_substitution(body:&str,suffix:&str,extra_atoms:usize,additional_substitution:bool)->Result<Vec<ExternalSuffixToken>,NamingFailure> {
     let mut sources=Vec::new();
     if let Some(p)=locanted_counted_suffix(body,suffix)? {sources.push((p.parent.to_owned(),p.locants,p.count,true,p.qualified));}
     else if let Some(head)=body.strip_suffix(suffix) {
@@ -568,7 +574,7 @@ fn external_suffix_tokens(body:&str,suffix:&str,extra_atoms:usize)->Result<Vec<E
         // P-14.3.4/P-66.1.1.3: N-only substitution does not make
         // the sole ring-carbon suffix position ambiguous. Mixed C/N units
         // retain their actual carbon modifiers from the shared source grammar.
-        let carbon_modified=super::amine_parser::n_units(&prefix).map_or(!prefix.is_empty(),|p|!p.tail.trim_start_matches('-').is_empty()||!p.carbon_prefixes.is_empty());
+        let carbon_modified=additional_substitution||super::amine_parser::n_units(&prefix).map_or(!prefix.is_empty(),|p|!p.tail.trim_start_matches('-').is_empty()||!p.carbon_prefixes.is_empty());
         let general=family==ParentFamily::BenzeneParent&&count==1
             ||family==ParentFamily::SaturatedCarbonRing&&count==1&&explicit!=carbon_modified;
         out.push(ExternalSuffixToken {prefix,family,carbons,locants,bonds,qualified,general});
@@ -599,7 +605,7 @@ fn hydroxy_parent_tokens(body:&str,context:OrganicParentContext)->Result<Option<
                     // explicitly mapped private neutral reference. Its scalar
                     // OH suffix position is not supplied neutral-name writing;
                     // raw numeric/prefix/child flags above remain untouched.
-                    if matches!(context,OrganicParentContext::Neutral)||count!=1 {
+                    if context.is_neutral()||count!=1 {
                         qualified &= n!=1&&!(prefix.is_empty()&&count==maximum)
                             &&!(count==1&&prefix.is_empty()&&(family==ParentFamily::SaturatedCarbonRing||family==ParentFamily::UnsaturatedCarbonChain&&n==2));
                     }
@@ -651,7 +657,7 @@ fn parse_organic_ast_with_suffix_sites(
     }
     // P-63.1.2 method2: an actual organyl AST supplies the alcohol
     // attachment site. This is not a retained whole-compound answer.
-    if matches!(context,OrganicParentContext::Neutral) && let Some(word)=name.strip_suffix(" alcohol") {
+    if context.is_neutral() && let Some(word)=name.strip_suffix(" alcohol") {
         if let Some(parsed)=parse_carbon_residue_word(word)? {
             let unit=match parsed.unit {
                 MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,order:crate::graph::FreeValenceOrderV1::Single,prefixes}=>Some((carbons,attachment_locant,if parent_multiple_bonds.is_empty(){ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},parent_multiple_bonds,prefixes)),
@@ -741,7 +747,7 @@ fn parse_organic_ast_with_suffix_sites(
         }
         for (suffix,extra,kind) in [("carboxylic acid",3,0),("carboxamide",3,1),("carbonitrile",2,2)] {
             if parent.is_some(){break;}
-            if let Some(t)=external_suffix_tokens(body,suffix,extra)?.into_iter().next() {
+            if let Some(t)=external_suffix_tokens_with_substitution(body,suffix,extra,matches!(context,OrganicParentContext::MultiplicativeParent))?.into_iter().next() {
                 source_writing_qualified &= t.qualified;parent_multiple_bonds=t.bonds;
                 let principal=match kind {0=>OrganicPrincipalAst::Polyacid {locants:t.locants,external:true},1=>OrganicPrincipalAst::ExternalAmide {locants:t.locants},_=>OrganicPrincipalAst::ExternalNitrile {locants:t.locants}};
                 parent=Some((t.prefix,t.family,t.carbons,principal,t.general));break;

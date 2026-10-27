@@ -128,11 +128,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     // P-66.1.1.4.4: divalent/trivalent N groups use acyl +
     // azanediyl/imino rather than amido.
     pin(
-        "4,4′-(acetylazanediyl)dibenzoic acid",
-        "CC(=O)N(C1=CC=C(C(=O)O)C=C1)C1=CC=C(C(=O)O)C=C1",
-        Method::AzanediylOrImino,
-    ),
-    pin(
         "methyl 4-[(methanesulfonyl)imino]cyclohexane-1-carboxylate",
         "CS(=O)(=O)N=C1CCC(CC1)C(=O)OC",
         Method::AzanediylOrImino,
@@ -201,6 +196,9 @@ pub(crate) fn name_p66_1_1_4_3_5_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.1.1.4.4/P-45.1: covered acid-parent multiplication now
+    // delegates to actual mapped N/acyl ports rather than a source answer row.
+    if let Some(plan)=super::n_parent_link::plan_n_acyl_parent_links(graph)? {return plan.render(kind);}
     // P-66.1.1.4.5.1-.2 gives connectivity-specific oxamide fragments,
     // including distinctions that cannot be recovered from a plain radical
     // count. Resolve their typed free-valence topology before the simpler
@@ -256,6 +254,11 @@ pub(crate) fn parse_p66_1_1_4_3_5(
     name: &str,
     kind: NameKind,
 ) -> Result<P6611435ParseResult, NamingFailure> {
+    // P-12.4/P-15.3/P-66.1.1.4.4: retain direct source construction
+    // and its qualification even for internal compatibility consumers.
+    if let Some(p)=super::n_parent_link::parse_public(&crate::NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(kind)},&mut None)? {
+        return Ok(P6611435ParseResult {graph:p.graph,canonical_name:p.canonical_name,decisions:p.decisions,kind:p.kind});
+    }
     if p66_1_1_4_3_5_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly rejected by P-66.1.1.4.3-.5"),
