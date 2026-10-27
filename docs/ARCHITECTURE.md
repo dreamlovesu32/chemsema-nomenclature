@@ -96,6 +96,18 @@ Internal naming operations may use explicit private contexts or reference views.
 
 Migrate one declared structural domain through shared facts, candidates, plan, generation and direct parsing, retiring the same-domain legacy route. Family-specific algorithms may differ, but they must consume compatible structured objects and preserve failure reasons. A fallback must distinguish not-applicable from applicable-but-unimplemented, ambiguity, unresolved selection, resource limits and internal errors.
 
+## Decision ownership and operation boundaries
+
+An applicable naming domain has one owner for candidate comparison and qualification. Family-specific candidate generators may differ; dispatch order cannot replace their comparison when the domains overlap. Reuse existing typed attempt outcomes when migrating legacy routes, preserving the distinction between not applicable, unresolved, unimplemented, invalid input, resource exhaustion and internal failure. A boolean eligibility helper must not hide a failure that can change preferred-name status.
+
+Operation contexts distinguish whole-molecule selection from source-bound prefix interpretation and private reference views. A context binds its original graph, relevant atom domain and attachment roles; it is not a user-controlled exemption. Principal-group and retained-parent competition must account for every relevant original arm, including arms outside the selected carbon parent. A prefix-local qualification cannot certify the complete molecule as a PIN.
+
+Parsing, supplied-name designation and optional canonical naming are separate operations. Failure of the last operation must remain visible without discarding a uniquely constructed graph or transferring the canonical result's designation to the supplied name.
+
+Refactoring follows one executable domain at a time: establish independent graph expectations, extract a real shared responsibility, migrate its consumers and retire the same-domain duplicate path. Splitting files or adding forwarding wrappers alone does not establish these boundaries. Immutable graph-context caches may reuse topology and subgraph facts; they must not store fixture answers or use incidental labels as chemical identity.
+
+These are implementation constraints, not a declaration that all existing routes already conform. Current findings and proposed changes belong in the separate engineering-advice documents reached through the development workflow; progress remains in its own status documents.
+
 ## Documentation boundaries
 
 This file defines architecture, not a support matrix or development log. Dated migration notes and test results are in [development records](DEVELOPMENT_LOG.zh-CN.md); current work and limitations are reached through [status](PROGRESS.zh-CN.md). Update architectural contracts in place when they change rather than appending a checkpoint broadcast.
