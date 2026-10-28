@@ -370,9 +370,14 @@ fn interpret_mapped_organic_ast_in_context(
     if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && (ast.principal!=OrganicPrincipalAst::Hydride||hydride_cycle_source_ast(&ast)) && (hydroxy||terminal||ester_prefix||amide_prefix||hydride_cycle_source_ast(&ast)||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}))) {
         // P-72.2.2.2/P-77.2.2: force only the actual suffix-mapped O;
         // another neutral OH cannot preselect this ionic source parent.
+        let mut general_parent_alternative=false;
         let parent_qualified=match context {
             OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if hydroxy=>hydroxy_parent_map_qualified(&graph,&principal_group,&ast),
-            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if terminal=>terminal_parent_map_qualified(&graph,&principal_group,&ast),
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if terminal=>match terminal_parent_map_qualification(&graph,&principal_group,&ast) {
+                ParentMapQualification::Preferred=>true,
+                ParentMapQualification::GeneralAlternative=>{general_parent_alternative=true;false},
+                ParentMapQualification::Unqualified=>false,
+            },
             // P-41/P-65.6.3.2.3: a lower ketone/amine suffix cannot
             // borrow PIN merely because its ester prefix parsed correctly.
             // The full multi-acid ester operation has its own later proof.
@@ -385,8 +390,8 @@ fn interpret_mapped_organic_ast_in_context(
             },
         };
         if !parent_qualified&&context.is_neutral()
-            &&matches!(ast.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
-            &&general_chain_alternative_qualified(&graph,&ast,&principal_group) {
+            &&(general_parent_alternative||matches!(ast.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
+            &&general_chain_alternative_qualified(&graph,&ast,&principal_group)) {
             // P-52.2.8: eligible alternative chain is General, not PIN.
             ast.general_form=true;
         }else {ast.unqualified_syntax |= !parent_qualified;}
@@ -2715,14 +2720,17 @@ pub fn analyze_organic_name(name: &str) -> Result<Option<OrganicNameAnalysis>, N
 // P-44/P-65.1.2.2/P-66.1.1.1/P-66.5.1.1: bind the exact supplied
 // suffix atoms and written parent numbering to the selected actual plan.
 // No generated word or name comparison is used as an interpretation gate.
-fn terminal_parent_map_qualified(graph:&ChemicalGraphV1,group:&Option<OrganicPrincipalGroupAtoms>,ast:&OrganicNameAst)->bool {
+// P-45.5: preference loss alone does not invalidate a complete source map.
+#[derive(Clone,Copy)]
+enum ParentMapQualification {Preferred,GeneralAlternative,Unqualified}
+fn terminal_parent_map_qualification(graph:&ChemicalGraphV1,group:&Option<OrganicPrincipalGroupAtoms>,ast:&OrganicNameAst)->ParentMapQualification {
     use super::plan::GroupRole as R;
     let Some(role)=ast.principal.external_terminal_role().or_else(||match ast.principal {
         OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}=>Some(R::PrincipalAcid),
         OrganicPrincipalAst::Ester {..}=>Some(R::PrincipalEster),
         OrganicPrincipalAst::Amide {..}=>Some(R::PrincipalAmide),
         OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile=>Some(R::PrincipalNitrile),_=>None,
-    }) else{return false;};
+    }) else{return ParentMapQualification::Unqualified;};
     let expected=match group {
         Some(OrganicPrincipalGroupAtoms::Polyacid {sites})=>sites.iter().map(|(c,_,_)|c.clone()).collect::<std::collections::BTreeSet<_>>(),
         Some(OrganicPrincipalGroupAtoms::Acid {carbon,..})=>std::collections::BTreeSet::from([carbon.clone()]),
@@ -2731,21 +2739,23 @@ fn terminal_parent_map_qualified(graph:&ChemicalGraphV1,group:&Option<OrganicPri
         Some(OrganicPrincipalGroupAtoms::ExternalNitrile {sites})=>sites.iter().map(|(c,_)|c.clone()).collect(),
         Some(OrganicPrincipalGroupAtoms::Dinitrile {sites})=>sites.iter().map(|(c,_)|c.clone()).collect(),
         Some(OrganicPrincipalGroupAtoms::Nitrile {carbon,..})=>std::collections::BTreeSet::from([carbon.clone()]),
-        _=>return false,
+        _=>return ParentMapQualification::Unqualified,
     };
     // P-66.1.1.3: a unique actual N-substituted amide uses the
     // existing complete N-child/primary-reference plan. Only this parent
     // reference participates in numbering; the returned source graph stays full.
     let p=if !ast.nitrogen_children.is_empty()&&role==R::PrincipalAmide {
-        let Ok(Some(plan))=super::amide_plan::plan_substituted_amide(graph) else{return false;};
-        let Some(OrganicPrincipalGroupAtoms::Amide {sites})=group else{return false;};
-        return plan.source_numbering_qualified(ast.carbons,sites);
-    }else {let Ok(Some(plan))=plan_organic_graph(graph) else{return false;};let Some(p)=plan.structure else{return false;};p};
-    if p.groups().iter().any(|a|a.role.is_principal()&&a.role!=role){return false;}
+        let Ok(Some(plan))=super::amide_plan::plan_substituted_amide(graph) else{return ParentMapQualification::Unqualified;};
+        let Some(OrganicPrincipalGroupAtoms::Amide {sites})=group else{return ParentMapQualification::Unqualified;};
+        return if plan.source_numbering_qualified(ast.carbons,sites) {ParentMapQualification::Preferred}else{ParentMapQualification::Unqualified};
+    }else {let Ok(Some(plan))=plan_organic_graph(graph) else{return ParentMapQualification::Unqualified;};let Some(p)=plan.structure else{return ParentMapQualification::Unqualified;};p};
+    if p.groups().iter().any(|a|a.role.is_principal()&&a.role!=role){return ParentMapQualification::Unqualified;}
     let selected=p.groups().iter().filter(|a|a.role==role).filter_map(|a|match &a.occurrence {
         crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..}|crate::chemistry::FunctionalOccurrence::Ester {carbon,..}|crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide {carbon,..}|crate::chemistry::FunctionalOccurrence::Nitrile {carbon,..}=>Some(carbon.clone()),_=>None,
     }).collect::<std::collections::BTreeSet<_>>();
-    selected==expected&&super::plan::source_parent_plan_qualified(&p,graph,ast.carbons)
+    if selected==expected&&super::plan::source_parent_plan_qualified(&p,graph,ast.carbons) {ParentMapQualification::Preferred}
+    else if p.p45_general_parent_map(graph,ast.carbons,role,&expected) {ParentMapQualification::GeneralAlternative}
+    else {ParentMapQualification::Unqualified}
 }
 
 // P-12.1/P-65.1.2.2/P-66.1.1.1/P-66.5.1.1: qualification belongs
@@ -2771,7 +2781,11 @@ pub(crate) fn amide_name_designation(name:&str)->Option<Option<super::general::N
         if matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {count} if count>1) {return Some(Some(D::Preferred));}
         // P-66.1.1.3/P-66.1.2/P-14.4: the complete original graph,
         // suffix atoms and written numbering establish source qualification.
-        return Some(terminal_parent_map_qualified(&parsed.graph,&parsed.principal_group,&parsed.ast).then_some(D::Preferred));
+        return Some(match terminal_parent_map_qualification(&parsed.graph,&parsed.principal_group,&parsed.ast) {
+            ParentMapQualification::Preferred=>Some(D::Preferred),
+            ParentMapQualification::GeneralAlternative=>Some(D::GeneralSystematic),
+            ParentMapQualification::Unqualified=>None,
+        });
     }
     let plan=match plan_organic_graph(&parsed.graph) {Ok(Some(p))=>p.structure.unwrap(),_=>return Some(None)};
     if !plan.render().is_ok_and(|r|r.name==name) {return Some(None);}

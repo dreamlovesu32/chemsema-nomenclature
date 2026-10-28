@@ -238,17 +238,38 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
     ];
     let outcome = run_decision_program(&plans, &criteria)
         .map_err(|message| NamingFailure::Internal { message })?;
-    let mut selected = outcome.winners[0].clone();
-    for other in &outcome.winners[1..] {
+    let mut finalists=outcome.winners.iter().map(|p|(*p).clone()).collect::<Vec<_>>();
+    let mut general_maps=Vec::new();
+    steps.extend(outcome.steps);
+    // P-45.3/P-45.4/P-45.5: only after earlier criteria are tied,
+    // and no nonstandard bonding/isotope comparison remains applicable,
+    // compare complete realized names using the existing normative key.
+    // Rendering is fallible and never runs inside an infallible comparator.
+    if finalists.iter().skip(1).any(|p|!equivalent(&finalists[0],p))&&p45_5_simple_domain(g) {
+        general_maps=finalists.iter().map(|p|GeneralParentMap {family:p.family,path:p.numbering.iter().map(|n|n.atom.clone()).collect(),principals:p.groups.iter().filter(|g|g.role.is_principal()).cloned().collect()}).collect();
+        let realized=finalists.into_iter().map(|p| {
+            // This is word realization, not a new graph-to-name request or
+            // a grant of PIN. All pending qualifications stay on the plan.
+            let word=p.render_with_n_substituents(&[])?.name;
+            Ok((p,word))
+        }).collect::<Result<Vec<_>,NamingFailure>>()?;
+        let last=run_decision_program(&realized,&[DecisionCriterion {
+            rule_id:"en.iupac2013.p45.5",
+            compare:|a,b|super::super::preferred::compare_iupac_alphanumerical_names(&a.1,&b.1),
+        }]).map_err(|message|NamingFailure::Internal {message})?;
+        finalists=last.winners.iter().map(|p|p.0.clone()).collect();steps.extend(last.steps);
+    }
+    let mut selected = finalists[0].clone();
+    for other in &finalists[1..] {
         if !equivalent(&selected, other) {
             return Err(NamingFailure::Unresolved {message:"non-equivalent functional parent mappings remain tied under applicable implemented criteria".into(),rule_area:"P-44/P-45".into(),causes:vec![]});
         }
     }
-    steps.extend(outcome.steps);
     selected.parent_steps = steps;
-    if outcome.winners.len() > 1 {
+    selected.p45_general_maps=general_maps;
+    if finalists.len() > 1 {
         selected.selection = SelectionState::SymmetryEquivalent {
-            candidates: outcome.winners.len(),
+            candidates: finalists.len(),
         };
     }
     Ok(Some(NameConstructionPlan {
@@ -259,6 +280,22 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
         unsaturation: None,
         suffix: None,
     }))
+}
+
+// P-45.3/.4 precede P-45.5. In this neutral isotope-free ordinary
+// C/N/O/halogen domain, every atom must have its standard bonding number.
+// Other substituent domains retain Unresolved until their prior criteria
+// are joined; name order cannot silently stand in for lambda/isotope rules.
+fn p45_5_simple_domain(g:&ChemicalGraphV1)->bool {
+    g.stereo.is_empty()&&g.atoms.iter().all(|a| {
+        a.isotope.is_none()&&a.formal_charge==0&&a.radical==RadicalState::None
+            &&matches!(a.atomic_number,6|7|8|9|17|35|53)
+            // Twice the bond-order sum keeps aromatic carbon integral;
+            // delocalized heteroatom valence retains its separate owner.
+            &&neighbors(g,&a.id).iter().try_fold(2*usize::from(a.implicit_hydrogens),|sum,(_,k)| {
+                Some(sum+match k {BondKind::Single=>2,BondKind::Double=>4,BondKind::Triple=>6,BondKind::Aromatic if a.atomic_number==6=>3,_=>return None})
+            })==Some(match a.atomic_number {6=>8,7=>6,8=>4,_=>2})
+    })
 }
 
 // P-44/P-45: the complete ordinary tree, with numbered parent-position

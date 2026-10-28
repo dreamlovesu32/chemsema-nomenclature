@@ -66,16 +66,19 @@ pub(super) fn numbered_equivalent(p: &MappedNamePlan, written: &[String]) -> boo
         .iter()
         .map(|n| n.atom.clone())
         .collect::<Vec<_>>();
+    numbered_mapping_equivalent(&p.graph,p.family,&selected,written)
+}
+pub(super) fn numbered_mapping_equivalent(graph:&ChemicalGraphV1,family:ParentFamily,selected:&[String],written:&[String])->bool {
     if selected.len() != written.len()
         || selected.iter().collect::<BTreeSet<_>>() != written.iter().collect::<BTreeSet<_>>()
     {
         return false;
     }
     let core = selected.iter().cloned().collect::<BTreeSet<_>>();
-    let mut reference=p.graph.clone();
+    let mut reference=graph.clone();
     // P-22.1.2: only a validated actual benzene core receives the private
     // encoding certificate. Neither H/charge nor original edges are repaired.
-    if matches!(p.family,ParentFamily::BenzeneParent|ParentFamily::PhenolParent) {
+    if matches!(family,ParentFamily::BenzeneParent|ParentFamily::PhenolParent) {
         if benzene_cycle(&reference,&core,&selected[0]).is_none() {return false;}
         for bond in &mut reference.bonds {if bond.atoms.iter().all(|a|core.contains(a)) {bond.kind=BondKind::Aromatic;}}
     }

@@ -81,7 +81,10 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p45.2.1", "P-45.2.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p45.2.2", "P-45.2.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p45.2.3", "P-45.2.3", RuleDirection::Both),
-    verified_rule("en.iupac2013.p45.5.1", "P-45.5.1", RuleDirection::Both),
+    // P-45.5 (PDF417): the paragraph has no .1 subsection in the
+    // frozen source. The mapped organic consumer uses this exact section.
+    partial_rule("en.iupac2013.p45.5", "P-45.5", RuleDirection::Both),
+    extraction_artifact_rule("en.iupac2013.p45.5.1", "P-45.5.1", RuleDirection::Both),
     rule(
         "en.iupac2013.p46.1",
         "P-46.1",
@@ -744,7 +747,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-45.4.1", "P-45.4.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-45.4.2", "P-45.4.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-45.4.3", "P-45.4.3", RuleDirection::Both),
-    verified_rule("en.iupac2013.p-45.5.1", "P-45.5.1", RuleDirection::Both),
+    extraction_artifact_rule("en.iupac2013.p-45.5.1", "P-45.5.1", RuleDirection::Both),
     extraction_artifact_rule("en.iupac2013.p-45.5.2", "P-45.5.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-45.6.1", "P-45.6.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-45.6.2", "P-45.6.2", RuleDirection::Both),

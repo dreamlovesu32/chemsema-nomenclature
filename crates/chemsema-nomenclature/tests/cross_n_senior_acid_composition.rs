@@ -2,6 +2,29 @@
 use chemsema_nomenclature::*;
 const UNEQUAL:&str="CC(=O)N(c1ccccc1C(=O)O)c1ccc(C(=O)O)cc1";
 const NAME:&str="2-[N-(4-carboxyphenyl)acetamido]benzoic acid";
+#[test]
+fn complete_name_order_resolves_a_real_equal_parent_tie_after_earlier_criteria() {
+    // P-45.5, PDF417: the complete letter stream carboxybenzamido
+    // precedes carboxyphenylcarbamoyl after acid count/parent/locants tie.
+    let target=smiles::parse_smiles("O=C(O)c1ccc(C(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+    let source="4-(4-carboxybenzamido)benzoic acid";
+    for graph in [target.clone(),interleaved(&target)] {
+        let named=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{e:?}"));
+        assert_eq!(named.name,source);
+        assert!(named.decisions.iter().any(|d|d.rule_id=="en.iupac2013.p45.5"),"missing actual decision: {:?}",named.decisions);
+    }
+    let parsed=name_to_structure(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&parsed.graph,&target).unwrap());
+    let general="4-[(4-carboxyphenyl)carbamoyl]benzoic acid";
+    let a=analyze_name(&NameInput {name:general.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+    assert!(a.input_requirement.is_ok(),"{:?}",a.supplied);
+    assert_eq!(a.supplied.general_use,Some(true));assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
+    let malformed="4-[(04-carboxyphenyl)carbamoyl]benzoic acid";
+    let bad=analyze_name(&NameInput {name:malformed.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&bad.parsed.graph,&target).unwrap());
+    assert!(bad.input_requirement.is_err(),"a General parent map cannot erase child syntax: {:?}",bad.supplied);
+}
 fn interleaved(g:&ChemicalGraphV1)->ChemicalGraphV1 {
     let mut p=g.clone();
     let ids=p.atoms.iter().enumerate().map(|(i,a)|(a.id.clone(),format!("bridge-{}",i*19+3))).collect::<std::collections::BTreeMap<_,_>>();

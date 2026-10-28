@@ -803,8 +803,12 @@ fn evidence_v2_p_45_4_3() {
 }
 
 #[test]
-fn evidence_v2_p_45_5_1() {
-    verified("en.iupac2013.p-45.5.1", "P-45.5.1");
+fn evidence_v2_p_45_5_actual_source_heading_and_comparator() {
+    // PDF417 contains P-45.5, without the old extracted .1 heading.
+    // The real mapped consumer remains partial outside its declared domain.
+    let record=rule_record("en.iupac2013.p45.5").unwrap();
+    assert_eq!(record.source_section,"P-45.5");
+    assert_eq!(record.status,RuleStatus::PartiallyImplemented);
     assert_eq!(
         compare_p45_name_selection_profiles(
             &p45_name("2-bromo-4-chloro-N-(2,4-dibromophenyl)aniline", vec![]),
@@ -817,6 +821,8 @@ fn evidence_v2_p_45_5_1() {
 
 #[test]
 fn evidence_v2_p_45_extraction_artifact_sections_are_not_verified_rules() {
+    extraction_artifact("en.iupac2013.p45.5.1", "P-45.5.1");
+    extraction_artifact("en.iupac2013.p-45.5.1", "P-45.5.1");
     extraction_artifact("en.iupac2013.p-45.5.2", "P-45.5.2");
     extraction_artifact("en.iupac2013.p-45.6.4", "P-45.6.4");
 }

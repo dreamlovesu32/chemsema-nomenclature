@@ -242,10 +242,24 @@ pub struct MappedNamePlan {
     parent_steps: Vec<crate::rules::DecisionStep>,
     // Obligations belong to the complete graph, including unselected arms.
     preferred_issues: Vec<NamingFailure>,
+    // P-45.5: valid original-graph maps surviving every earlier criterion
+    // remain General source alternatives; these are atom maps, not answers.
+    p45_general_maps: Vec<GeneralParentMap>,
 }
+#[derive(Debug,Clone,PartialEq,Eq)]
+pub(super) struct GeneralParentMap {family:ParentFamily,path:Vec<String>,principals:Vec<GroupAssignment>}
 
 impl MappedNamePlan {
     pub(crate) fn preferred_parent_issue(&self)->Option<&NamingFailure> {self.preferred_issues.first()}
+    pub(crate) fn p45_general_parent_map(&self,graph:&ChemicalGraphV1,carbons:usize,role:GroupRole,sites:&BTreeSet<String>)->bool {
+        let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+        self.p45_general_maps.iter().any(|m| {
+            let selected=m.principals.iter().filter_map(|g|terminal_suffix_parent::parts(g).map(|(c,_)|c.to_owned())).collect::<BTreeSet<_>>();
+            m.principals.iter().all(|g|g.role==role)&&&selected==sites&&if matches!(m.family,ParentFamily::PhenolParent|ParentFamily::AnilineParent|ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent) {
+                ring_aldehyde_parent::numbered_mapping_equivalent(graph,m.family,&m.path,&written)
+            }else{super::rooted_residue::numbered_graph_equivalent(graph,&m.path,&written)}
+        })
+    }
     // P-66.6.1: the original Carbonyl and its mapped carrier encode this
     // operation without duplicating or changing any chemical graph fact.
     pub fn aldehyde_suffix_operation(&self)->Option<AldehydeSuffixOperation> {
@@ -2956,6 +2970,7 @@ fn plan_organic_graph_on_path(
         selection: SelectionState::Unique,
         parent_steps:vec![],
             preferred_issues:vec![],
+            p45_general_maps:vec![],
     };
     // P-62.2.3/P-16: validate each typed child realization before the
     // otherwise infallible numbering-key construction uses its citation word.
@@ -3171,6 +3186,7 @@ fn plan_acyclic_ether(
                 selection: SelectionState::Unique,
         parent_steps:vec![],
             preferred_issues:vec![],
+            p45_general_maps:vec![],
             });
         }
     }
@@ -3459,6 +3475,7 @@ pub(crate) fn plan_mononuclear_halogen_graph(
             selection: SelectionState::Unique,
         parent_steps:vec![],
             preferred_issues:vec![],
+            p45_general_maps:vec![],
         }),
         stereodescriptors: vec![],
         prefixes: vec![],
@@ -3703,6 +3720,7 @@ pub(crate) fn plan_homogeneous_halogen_graph(
             selection,
             parent_steps:vec![],
             preferred_issues:vec![],
+            p45_general_maps:vec![],
         }),
         stereodescriptors: vec![],
         prefixes: vec![],
