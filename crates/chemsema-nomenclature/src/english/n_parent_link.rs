@@ -61,6 +61,9 @@ fn acid_parent_ports(g:&ChemicalGraphV1,d:&super::preferred::P451RepeatedParentD
         let reference=capped_parent(g,ids,&ids[0])?;
         let Some(parent)=super::plan::plan_organic_graph(&reference)?.and_then(|p|p.structure) else{return Ok(None);};
         if parent.groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAcid)||!parent.groups().iter().any(|g|g.role==GroupRole::PrincipalAcid){return Ok(None);}
+        // P-15.3.1.1: an atom outside the selected parent belongs to
+        // the connecting group, not to this parent's numbered junction.
+        if !parent.numbering().iter().any(|a|a.atom==ids[0]){return Ok(None);}
         let parent=parent.with_multiplicative_attachment(&ids[0])?;
         parents.push(AcidParentPort {root:ids[0].clone(),parent});
     }
@@ -183,7 +186,7 @@ impl NAcylParentLinkPlan {
 struct SourceLink {graph:ChemicalGraphV1,designation:Option<super::general::NameDesignation>,qualified:bool,pin_issue:Option<NamingFailure>}
 // P-15.3/P-66: a closed private precursor plus exact N ports. Repeated
 // entries represent two bonds to one N; distinct entries retain two N atoms.
-enum SourceCoreRole {AcylBridge,AmidoPorts,CarbonylParentPorts}
+enum SourceCoreRole {AcylBridge,AmidoPorts,CarbonylParentPorts,ExternalCarbonylPorts}
 struct SourceCore<'a> {graph:ChemicalGraphV1,ports:Vec<String>,tail:&'a str,qualified:bool,general:bool,role:SourceCoreRole}
 fn shared_source_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure> {
     let Some((link,tail,frame))=super::orthography::split_source_enclosure(body).map_err(invalid)? else{return Ok(None);};
@@ -263,9 +266,9 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
         let root=ids[root].clone();
         let a=g.atoms.iter_mut().find(|a|a.id==root).unwrap();
         a.implicit_hydrogens=a.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("acid-parent junction has no replaceable hydrogen"))?;
-        let nitrogen=central_ids[&core.ports[i]].clone();
-        let n=g.atoms.iter_mut().find(|a|a.id==nitrogen).unwrap();n.implicit_hydrogens=n.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("source N port has no replaceable hydrogen"))?;
-        g.bonds.push(BondV1 {id:format!("parent-link-{i}"),atoms:[nitrogen,root.clone()],kind:BondKind::Single,dative_direction:None});source_roots.push(root);
+        let port=central_ids[&core.ports[i]].clone();
+        let a=g.atoms.iter_mut().find(|a|a.id==port).unwrap();a.implicit_hydrogens=a.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("source centre port has no replaceable hydrogen"))?;
+        g.bonds.push(BondV1 {id:format!("parent-link-{i}"),atoms:[port,root.clone()],kind:BondKind::Single,dative_direction:None});source_roots.push(root);
     }
     g.components.push(ComponentV1 {id:"linked-acids".into(),atoms:g.atoms.iter().map(|a|a.id.clone()).collect(),count:1});g.validate().map_err(invalid)?;
     // P-66.1.2: this aza source owner joins actual carbonyl-bearing
@@ -273,6 +276,10 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     // their separate owner, even when they share the azanediyl lexeme.
     if matches!(core.role,SourceCoreRole::CarbonylParentPorts)&&source_roots.iter().enumerate().any(|(i,root)|
         !super::plan::cross_n_acid::is_acyl_attachment(&g,root,&central_ids[&core.ports[i]])) {return Ok(None);}
+    if matches!(core.role,SourceCoreRole::ExternalCarbonylPorts)&&core.ports.iter().any(|port| {
+        let carbon=&central_ids[port];
+        !adjacent(&g,carbon).iter().any(|(n,_)|central_ids.values().any(|id|id==*n)&&g.atoms.iter().any(|a|&a.id==*n&&a.atomic_number==7)&&super::plan::cross_n_acid::is_acyl_attachment(&g,carbon,n))
+    }) {return Ok(None);}
     // P-45/P-14.4: preserve the source graph even if the written point
     // of attachment has a lower equivalent numbering. Qualification uses
     // actual maps and eligibility, never a generated whole-name equality.

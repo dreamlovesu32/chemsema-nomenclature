@@ -160,7 +160,7 @@ fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssign
     // P-44.3.2/P-44.4.1.1/.2: lower criteria cannot rescue a shorter
     // or less unsaturated eligible parent in this carbon-only domain.
     let rank = |p: &Vec<String>| {
-        let bonds = p
+        let mut bonds = p
             .windows(2)
             .map(|pair| {
                 neighbors(g, &pair[0])
@@ -170,6 +170,15 @@ fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssign
                     .1
             })
             .collect::<Vec<_>>();
+        let cyclic=p.len()>=3&&neighbors(g,&p[0]).iter().any(|(id,_)|*id==p[p.len()-1]);
+        if cyclic {bonds.push(neighbors(g,&p[p.len()-1]).into_iter().find(|(id,_)|*id==p[0]).unwrap().1);}
+        // P-44.4.1.1/.2: a certified mancude benzene parent has
+        // three noncumulative double bonds, in either aromatic or Kekule
+        // encoding. Count the ring closure too; storage traversal is not
+        // the chemical unsaturation criterion.
+        let (multiple,doubles)=if cyclic&&benzene_cycle(g,&p.iter().cloned().collect(),&p[0]).is_some(){(3,3)}else{
+            (bonds.iter().filter(|k|matches!(k,BondKind::Double|BondKind::Triple)).count(),bonds.iter().filter(|k|**k==BondKind::Double).count())
+        };
         (
             if !groups.is_empty()&&groups.iter().all(|g|g.role==GroupRole::PrincipalAldehyde) {
                 super::aldehyde_parent::projection(g,p,groups).map_or(0,|(_,a)|a.len())
@@ -177,11 +186,8 @@ fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssign
                 super::terminal_suffix_parent::projection(g,p,groups).map_or(0,|a|a.len())
             }else{principals.iter().filter(|a|p.contains(&a.parent_atom)).count()},
             p.len(),
-            bonds
-                .iter()
-                .filter(|k| matches!(k, BondKind::Double | BondKind::Triple))
-                .count(),
-            bonds.iter().filter(|k| **k == BondKind::Double).count(),
+            multiple,
+            doubles,
         )
     };
     struct PathCandidate {

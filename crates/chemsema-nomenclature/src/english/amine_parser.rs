@@ -172,9 +172,11 @@ fn qualified_group_word(
             AmineNSubstituentAst::Hydrocarbyl {prefixes,..}|AmineNSubstituentAst::CarbonRing {prefixes,..}=>!prefixes.is_empty(),
             _=>false,
         };
-    // P-66.1.2/P-16.3.4: a cycloalkanecarbonyl unit retains
-    // its implicit external attachment position when multiplied (di(...)).
-    if matches!(node,AmineNSubstituentAst::Acyl {acid} if acid.family==ParentFamily::SaturatedCarbonRing) {
+    // P-66.1.2/P-16.3.4: an unsubstituted cycloalkanecarbonyl
+    // retains its implicit attachment position when multiplied (di(...)).
+    // P-16.3.5(a): real ring substitution instead makes a compound
+    // acyl unit, with bis/tris and its complete enclosure.
+    if !compound&&matches!(node,AmineNSubstituentAst::Acyl {acid} if acid.family==ParentFamily::SaturatedCarbonRing) {
         let expected=if count==1 {None}else{super::fundamentals::basic_numerical_term(count).ok()};
         return framed&&(count==1&&term.is_none()||count>1&&term==expected.as_deref());
     }
