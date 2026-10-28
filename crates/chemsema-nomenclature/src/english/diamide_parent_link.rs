@@ -45,7 +45,8 @@ pub(super) fn parse_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure
     use super::super::organic_parser::{OrganicPrincipalAst as P,OrganicPrincipalGroupAtoms as B};
     let (word,tail,frame)=if let Some((w,t,m))=super::super::orthography::split_source_enclosure(body).map_err(invalid)? {(w,t,Some(m))}
         else {let Some(end)=body.find("amido").map(|i|i+5) else{return Ok(None);};(&body[..end],&body[end..],None)};
-    let (graph,ports,qualified,general,complex)=if let Some(acyl_word)=word.strip_suffix("bis(azanediyl)") {
+    let (graph,ports,qualified,general,complex)=if let Some(source_acyl)=word.strip_suffix("bis(azanediyl)") {
+      let (acyl_word,acyl_frame)=if let Some((inner,rest,mark))=super::super::orthography::split_source_enclosure(source_acyl).map_err(invalid)? {if !rest.is_empty(){return Ok(None);}(inner,Some(mark))}else{(source_acyl,None)};
       if let Some(parsed)=super::super::p65_acyl_classes::parse_mapped_carboacyl(acyl_word)? {
         if parsed.sites.len()!=2{return Ok(None);}
         let mut graph=parsed.fragment.clone();graph.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![]}).map_err(invalid)?;
@@ -55,9 +56,16 @@ pub(super) fn parse_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure
             let n=format!("diamide-source-N-{i}");graph.atoms.push(AtomV1 {id:n.clone(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});
             graph.components[0].atoms.push(n.clone());graph.bonds.push(BondV1 {id:format!("diamide-source-link-{i}"),atoms:[carbon.clone(),n.clone()],kind:BondKind::Single,dative_direction:None});ports.push(n);
         }
-        let q=parsed.qualified&&super::super::plan::amido_prefix::acyl_source_qualified(&parsed.acid_ast)?;
+        // P-16.5.1.1: source acyl component frames are qualified
+        // from their own AST, not from the subsequently selected amide.
+        let inner_qualified=if oxamide {acyl_frame.is_none()}else {
+            // General P-16.5 permits unambiguous omission for the simple
+            // unsaturated acyl component; substitution stays explicitly scoped.
+            (!parsed.compound||acyl_frame.is_some())&&acyl_frame.is_none_or(|m|m==super::super::plan::derived_residue_marks(acyl_word).0)
+        };
+        let q=parsed.qualified&&super::super::plan::amido_prefix::acyl_source_qualified(&parsed.acid_ast)?&&inner_qualified;
         (graph,ports,q,parsed.general||!oxamide,true)
-      }else if let Some((graph,ports,qualified))=compound_diamide_core(acyl_word)? {(graph,ports,qualified,true,true)}else{return Ok(None);}
+      }else if let Some((graph,ports,qualified))=compound_diamide_core(acyl_word)? {(graph,ports,qualified&&acyl_frame.is_none(),true,true)}else{return Ok(None);}
     }else {
         let Some(stem)=word.strip_suffix('o').filter(|s|s.ends_with("amid")) else{return Ok(None);};
         let Some(ast)=super::super::organic_parser::parse_organic_ast(&format!("{stem}e"))? else{return Ok(None);};

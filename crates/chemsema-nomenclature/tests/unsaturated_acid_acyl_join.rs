@@ -69,7 +69,7 @@ fn storage_permutation_preserves_unsaturated_parent_and_recursive_child() {
 }
 
 #[test]
-fn unjoined_unsaturated_diacyl_is_typed_unsupported_without_losing_its_graph() {
+fn unsaturated_diacyl_retains_both_mapped_open_sites_and_multiple_bonds() {
     let mut g=cases().remove(3).0;
     let hydroxyl=g.atoms.iter().filter(|a|a.atomic_number==8&&a.implicit_hydrogens==1).map(|a|a.id.clone()).collect::<Vec<_>>();
     let sites=hydroxyl.iter().map(|o|FreeValenceSiteV1 {atom:g.bonds.iter().find(|b|b.atoms.contains(o)).unwrap().atoms.iter().find(|a|*a!=o).unwrap().clone(),order:FreeValenceOrderV1::Single}).collect();
@@ -77,5 +77,5 @@ fn unjoined_unsaturated_diacyl_is_typed_unsupported_without_losing_its_graph() {
     g.set_free_valence_topology(FreeValenceTopologyV1 {sites}).unwrap();g.validate().unwrap();
     let direct=english::functional_acyl::parse_functional_acyl_structure("but-2-enedioyl").unwrap().unwrap();
     assert!(direct.graph().is_isomorphic_to(&g).unwrap());
-    assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Substituent),Err(NamingFailure::Unsupported {..})));
+    assert_eq!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Substituent).unwrap().name,"but-2-enedioyl");
 }

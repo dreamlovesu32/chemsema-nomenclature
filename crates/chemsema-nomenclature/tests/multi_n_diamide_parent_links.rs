@@ -16,6 +16,9 @@ fn variable_primary_diamide_cores_keep_both_original_n_ports() {
         ("O=C(O)c1ccc(NC(=O)C(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-[oxalylbis(azanediyl)]dibenzoic acid","4,4′-[ethanedioylbis(azanediyl)]dibenzoic acid"),
         ("O=C(O)C1CCC(NC(=O)CCC(=O)NC2CCC(C(=O)O)CC2)CC1","4,4′-butanediamidodi(cyclohexane-1-carboxylic acid)","4,4′-[butanedioylbis(azanediyl)]di(cyclohexane-1-carboxylic acid)"),
         ("O=C(O)CCCCNC(=O)CCC(=O)NCCCCC(=O)O","5,5′-butanediamidodi(pentanoic acid)","5,5′-[butanedioylbis(azanediyl)]di(pentanoic acid)"),
+        ("O=C(O)c1ccc(NC(=O)C=CC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(but-2-enediamido)dibenzoic acid","4,4′-[(but-2-enedioyl)bis(azanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(NC(=O)C#CC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(but-2-ynediamido)dibenzoic acid","4,4′-[(but-2-ynedioyl)bis(azanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(NC(=O)C(Cl)C(Cl)C(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(2,3-dichlorobutanediamido)dibenzoic acid","4,4′-[(2,3-dichlorobutanedioyl)bis(azanediyl)]dibenzoic acid"),
     ] {
         let target=smiles::parse_smiles(structure).unwrap();
         let plan=english::n_parent_link::plan_n_parent_links(&target).unwrap_or_else(|e|panic!("{preferred}: {e:?}")).expect("actual two-N link");
@@ -77,4 +80,15 @@ fn source_graph_survives_bad_marks_and_nonidentical_general_junctions() {
         let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());assert_eq!(a.input_requirement.is_ok(),allowed,"{source}: {:?}",a.supplied);assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
     }
+}
+
+#[test]
+fn unsaturated_general_component_keeps_unambiguous_omission_and_core_symmetry_boundary() {
+    let target=smiles::parse_smiles("O=C(O)c1ccc(NC(=O)C=CC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+    for source in ["4,4′-[but-2-enedioylbis(azanediyl)]dibenzoic acid","4,4′-[(but-2-enedioyl)bis(azanediyl)]dibenzoic acid"] {
+        let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());assert!(a.input_requirement.is_ok());assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
+    }
+    let asymmetric=smiles::parse_smiles("O=C(O)c1ccc(NC(=O)C(Cl)CC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+    assert!(english::n_parent_link::plan_n_parent_links(&asymmetric).unwrap().is_none(),"single halo breaks the equivalent central attachment sites; cannot borrow a multiplicative PIN");
 }

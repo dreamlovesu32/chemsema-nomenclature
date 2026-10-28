@@ -185,16 +185,19 @@ impl MappedCarboacyl {
             let root=self.parent.external_carbonyl_word()?;
             return Ok(format!("{}{root}",self.parent.suffix_operation_prefixes(complete_uniform_acyl_halogenation(&self.parent,&self.fragment))?));
         }
-        if self.parent.parent_family() != super::plan::ParentFamily::SaturatedCarbonChain {
-            // P-65.1.7.4.1: new unsaturated acid references do not
-            // authorize a saturated multiacyl root or invalid-input claim.
-            return Err(NamingFailure::Unsupported {feature:"mapped unsaturated/nonchain multiacyl realization is not joined".into(),rule_area:"P-65.1.7.4.1".into()});
-        }
-        // External sites already use the shared mapped carbonyl operation above.
-        let root = if self.sites.len() == 2 {
-            linear_diacyl_name(self.parent.numbering().len())?
-        } else {
-            return Err(invalid("mixed incorporated/external acyl suffix mode"));
+        // P-65.1.7.4.1/P-31.1.1: both incorporated terminal acid
+        // sites use dioyl, preserving the mapped ene/yne locants. External
+        // carbonyl sites keep their separate operation above.
+        let root = match (self.parent.parent_family(),self.sites.len()) {
+            (super::plan::ParentFamily::SaturatedCarbonChain,2)=>linear_diacyl_name(self.parent.numbering().len())?,
+            (super::plan::ParentFamily::UnsaturatedCarbonChain,2)=>{
+                let multiple=self.parent.parent_multiple_bonds();
+                let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+                let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+                let hydride=super::advanced::unsaturation_ending(&super::plan::carbon_root(self.parent.numbering().len())?,&doubles,&triples).map_err(invalid)?;
+                format!("{hydride}dioyl")
+            },
+            _=>return Err(NamingFailure::Unsupported {feature:"mixed incorporated/external or nonchain multiacyl suffix mode".into(),rule_area:"P-65.1.7.4.1/.4.2".into()}),
         };
         // P-14.3.4.3: a monosubstituted propanedioyl carbon skeleton has one position.
         let sole = self.parent.numbering().len() == 3
