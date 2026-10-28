@@ -20,6 +20,16 @@ fn has_amino_prefix(s:&SubstituentAttachment)->bool {
         _=>false,
     }
 }
+// P-68.3.1.1.1.5: carrier orientation is semantic. Here the
+// senior carbon parent binds O, then the complete amino/amido N child.
+fn has_aminooxy_prefix(s:&SubstituentAttachment)->bool {
+    match &s.structure {
+        SubstituentStructure::ChalcogenEther {atomic_number:8,child,..} if matches!(child.structure,SubstituentStructure::Amino {..}|SubstituentStructure::SubstitutedAmino {..})=>true,
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>has_aminooxy_prefix(child),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_aminooxy_prefix),
+        _=>false,
+    }
+}
 // P-66.5.1.1.4: a cyano occurrence remains subordinate when its
 // carrier is in a recursively numbered child rather than the main parent.
 fn has_cyano_prefix(s:&SubstituentAttachment)->bool {
@@ -165,7 +175,8 @@ pub enum SubstituentStructure {
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
     Chalcogenylidene {atom:String,kind:super::functional_acyl::FunctionalAcylKind},
     Cyano {carbon:String,nitrogen:String},
-    /// P-63.2.2: real divalent carrier and its rooted carbon component.
+    /// P-63.2.2/P-68.3.1.1.1.5: real divalent carrier and rooted
+    /// component; an aminooxy interface retains N and its complete children.
     ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String>, atomic_number:u8, child:Box<SubstituentAttachment> },
     /// P-65.6.2.3.1: the complete actual free carboxy group is a prefix.
     Carboxy {
@@ -1054,8 +1065,8 @@ impl MappedNamePlan {
         let mut named=self.render_with_n_substituents(&[])?;
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
-        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {
-            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.5".into(),summary:"retained the actual N-O substituted amino prefix below the senior characteristic group".into()});
+        if self.substituents.iter().any(|s|has_aminooxy_prefix(s)||matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.5".into(),summary:"retained the actual N-O or O-N amino/amido prefix and complete children below the senior characteristic group".into()});
         }
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.4.3.mapped".into(),source_section:"P-66.1.1.4.3".into(),summary:"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children".into()});
@@ -2404,7 +2415,11 @@ fn plan_organic_graph_on_path(
         // P-62.2.4.1.2: retain the complete primary-amino suffix set.
         let amino = facts
             .iter()
-            .filter(|f| matches!(f, FunctionalOccurrence::Amino { .. }))
+            // P-62.2/P-68.3.1.1.1.5: this carbon-parent suffix
+            // owns C-bound amino N. An O-bound NH2 remains the complete
+            // aminooxy prefix; its shared local fact is not a second
+            // amine suffix on an oxygen masquerading as parent carbon.
+            .filter(|f| matches!(f, FunctionalOccurrence::Amino {attached_atom,..} if graph.atoms.iter().any(|a|&a.id==attached_atom&&a.atomic_number==6)))
             .collect::<Vec<_>>();
         // P-73.1.2.1/P-77.1.2: the private ionic reference designates
         // the complete charged suffix set among the neutral amino groups.

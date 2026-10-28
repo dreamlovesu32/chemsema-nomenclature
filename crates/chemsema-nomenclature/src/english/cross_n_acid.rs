@@ -4,7 +4,11 @@ use super::*;
 // This certificate is built only from real connected components after
 // deleting the actual acyclic amide-N ports. It is never a caller-supplied preferred-name hint.
 pub(super) struct AcidRoleDomain {components:Vec<BTreeSet<String>>}
-struct AminoParentReference {atoms:BTreeSet<String>,nitrogens:Vec<String>}
+// P-13/P-15/P-103: private acid references cap the actual cut
+// interface. An N-O-C port is capped at O, not replaced by amino N.
+#[derive(Clone)]
+enum AcidArmCap {Nitrogen(String),Oxygen(String)}
+struct AcidArmReference {atoms:BTreeSet<String>,caps:Vec<AcidArmCap>}
 impl AcidRoleDomain {
     pub(super) fn component_for(&self,path:&[String])->Option<&BTreeSet<String>> {
         self.components.iter().find(|set|path.iter().all(|id|set.contains(id)))
@@ -30,11 +34,17 @@ fn component(g:&ChemicalGraphV1,root:&str,cut:Option<&str>,carbon_only:bool)->BT
 
 // P-103: restore all actual amino ports on one complete acid arm,
 // not a fragment with another intrinsic amino group silently omitted.
-fn amino_parent_issues(g:&ChemicalGraphV1,arm:&AminoParentReference)->Result<Vec<NamingFailure>,NamingFailure> {
-    let mut ids=arm.atoms.clone();ids.extend(arm.nitrogens.iter().cloned());
+fn amino_parent_issues(g:&ChemicalGraphV1,arm:&AcidArmReference)->Result<Vec<NamingFailure>,NamingFailure> {
+    let mut ids=arm.atoms.clone();ids.extend(arm.caps.iter().filter_map(|cap|if let AcidArmCap::Nitrogen(n)=cap {Some(n.clone())}else{None}));
     let mut reference=g.clone();reference.atoms.retain(|a|ids.contains(&a.id));
     reference.bonds.retain(|b|b.atoms.iter().all(|id|ids.contains(id)));
-    for n in &arm.nitrogens {reference.atoms.iter_mut().find(|a|&a.id==n).unwrap().implicit_hydrogens=2;}
+    for cap in &arm.caps {match cap {
+        AcidArmCap::Nitrogen(n)=>reference.atoms.iter_mut().find(|a|&a.id==n).unwrap().implicit_hydrogens=2,
+        AcidArmCap::Oxygen(o)=>{
+            let a=reference.atoms.iter_mut().find(|a|&a.id==o).unwrap();
+            a.implicit_hydrogens=a.implicit_hydrogens.checked_add(1).ok_or_else(||NamingFailure::InvalidInput {message:"acid-arm oxygen H cap overflow".into()})?;
+        },
+    }}
     reference.components[0].atoms.retain(|id|ids.contains(id));
     reference.validate().map_err(|message|NamingFailure::InvalidInput {message})?;
     let Some(p)=super::plan_organic_graph(&reference)?.and_then(|p|p.structure) else {
@@ -57,7 +67,7 @@ fn amino_parent_issues(g:&ChemicalGraphV1,arm:&AminoParentReference)->Result<Vec
 // certify the quotient as a tree. Carbon rings inside a component remain
 // intact. A reconnecting N/O path is not an independently detachable arm.
 fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&FunctionalOccurrence])
-    ->Option<(AcidRoleDomain,Vec<AminoParentReference>)> {
+    ->Option<(AcidRoleDomain,Vec<AcidArmReference>)> {
     let cut=ns.iter().map(|n|n.id.clone()).collect::<BTreeSet<_>>();
     let mut seen=cut.clone();let mut components=Vec::new();
     for atom in &g.atoms {
@@ -67,7 +77,7 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
             pending.extend(neighbors(g,&id).into_iter().filter(|(id,_)|!cut.contains(*id)).map(|(id,_)|id.to_owned()));}
         seen.extend(part.iter().cloned());components.push(part);
     }
-    let mut edges=0;let mut amino_ports=vec![Vec::new();components.len()];
+    let mut edges=0;let mut caps=vec![Vec::new();components.len()];
     for n in ns {
         let links=neighbors(g,&n.id);
         if links.iter().filter(|(id,_)|is_acyl_attachment(g,id,&n.id)).count()==0{return None;}
@@ -78,7 +88,7 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
             // Restore the complete acid scaffold including primary-amide
             // N ports. Intrinsic amino groups may occur on the acyl side
             // (glutamine); the local prefix reference cannot erase them.
-            amino_ports[i].push(n.id.clone());
+            caps[i].push(if g.atoms.iter().any(|a|a.id==root&&a.atomic_number==8) {AcidArmCap::Oxygen(root.into())}else{AcidArmCap::Nitrogen(n.id.clone())});
             edges+=1;
         }
     }
@@ -89,17 +99,23 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
         if acid_sites.is_empty(){continue;}
         let cc=component(g,acid_sites[0],None,true);
         if acid_sites.iter().any(|id|!cc.contains(*id)){return None;}
-        // The acid scaffold must really attach by carbon to every incident
-        // N. O-linked/carbonic-acid domains keep their own chemical owner.
+        // P-68.3.1.1.1.5/P-41: ordinary N-O-C is a real acid
+        // interface too. Preserve its carbon scaffold and cap O only in
+        // the private reference. O-acyl/carbonic domains keep their owner.
         for n in ns {for (root,_) in neighbors(g,&n.id).into_iter().filter(|(id,_)|arm.contains(*id)) {
-            if !cc.contains(root)||acid_sites.iter().any(|id|id.as_str()==root){return None;}
+            if g.atoms.iter().any(|a|a.id==root&&a.atomic_number==8) {
+                let links=neighbors(g,root);let other=links.iter().filter(|(id,_)|*id!=n.id).collect::<Vec<_>>();
+                let [(carbon,k)]=other.as_slice()else{return None;};
+                if *k!=BondKind::Single||!cc.contains(*carbon)||acid_sites.iter().any(|id|id.as_str()==*carbon)
+                    ||neighbors(g,carbon).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)){return None;}
+            }else if !cc.contains(root)||acid_sites.iter().any(|id|id.as_str()==root){return None;}
         }}
-        if !amino_ports[i].is_empty(){amino_refs.push(AminoParentReference {atoms:arm,nitrogens:amino_ports[i].clone()});}
+        if !caps[i].is_empty(){amino_refs.push(AcidArmReference {atoms:arm,caps:caps[i].clone()});}
         parts.push(cc);
     }
     (parts.len()>=2).then_some((AcidRoleDomain {components:parts},amino_refs))
 }
-struct AcidRoleContext {domain:AcidRoleDomain,amino_refs:Vec<AminoParentReference>,acids:Vec<FunctionalOccurrence>}
+struct AcidRoleContext {domain:AcidRoleDomain,amino_refs:Vec<AcidArmReference>,acids:Vec<FunctionalOccurrence>}
 fn recognize(g:&ChemicalGraphV1)->Result<Option<AcidRoleContext>,NamingFailure> {
     // P-66.1.1.4: establish this real N-acyl operation before any
     // computation budget or parent role can affect an unrelated graph.
@@ -123,7 +139,7 @@ fn recognize(g:&ChemicalGraphV1)->Result<Option<AcidRoleContext>,NamingFailure> 
     check_mapped_atom_budget(g.atoms.len())?;
     Ok(Some(AcidRoleContext {domain,amino_refs,acids:acid_facts.into_iter().cloned().collect()}))
 }
-fn reference_issues(g:&ChemicalGraphV1,refs:&[AminoParentReference])->Result<Vec<NamingFailure>,NamingFailure> {
+fn reference_issues(g:&ChemicalGraphV1,refs:&[AcidArmReference])->Result<Vec<NamingFailure>,NamingFailure> {
     let mut issues=Vec::new();for arm in refs {issues.extend(amino_parent_issues(g,arm)?);}Ok(issues)
 }
 // Shared qualification of the complete original acid arms; consumers cannot

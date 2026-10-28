@@ -33,6 +33,25 @@ pub(super) fn render(z:u8,child:&SubstituentAttachment)->Result<String,NamingFai
     Ok(format!("{word}{suffix}"))
 }
 
+// P-68.3.1.1.1.5/P-66.1.1.4.3: O-N is a real prefix
+// interface under a senior suffix. Reuse complete amino/amido children;
+// do not reclassify the N atom or discard its other acyl arms.
+fn aminooxy_attachment(g:&ChemicalGraphV1,parent:&str,oxygen:&str,allowed:&BTreeSet<String>)
+    ->Result<Option<SubstituentAttachment>,NamingFailure> {
+    let Some(o)=g.atoms.iter().find(|a|a.id==oxygen&&a.atomic_number==8&&a.implicit_hydrogens==0&&a.formal_charge==0&&a.isotope.is_none()&&a.radical==crate::graph::RadicalState::None)else{return Ok(None);};
+    if !g.stereo.is_empty(){return Ok(None);}
+    let links=neighbors(g,&o.id);if links.len()!=2||links.iter().any(|(_,k)|*k!=BondKind::Single)||!links.iter().any(|(id,_)|*id==parent){return Ok(None);}
+    let n=links.iter().find_map(|(id,_)|g.atoms.iter().find(|a|a.id==*id&&a.atomic_number==7));let Some(n)=n else{return Ok(None);};
+    // P-68.3.1.1.1.2/.4: an O-acyl/carbonic junction is a
+    // separately owned operation, not an ordinary carbon-prefix interface.
+    if neighbors(g,parent).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)){return Ok(None);}
+    let ns=neighbors(g,&n.id);if n.formal_charge!=0||n.isotope.is_some()||n.radical!=crate::graph::RadicalState::None||ns.len()+usize::from(n.implicit_hydrogens)!=3||ns.iter().any(|(_,k)|*k!=BondKind::Single){return Ok(None);}
+    let Some((children,atoms))=super::super::amine_plan::subordinate_amino_children(g,&n.id,oxygen)?else{return Ok(None);};
+    if children.len()>2||children.len()+usize::from(n.implicit_hydrogens)!=2||!atoms.is_subset(allowed)||atoms.contains(parent)||atoms.contains(oxygen){return Ok(None);}
+    let child=SubstituentAttachment {parent_atom:oxygen.into(),attachment_atom:n.id.clone(),structure:if children.is_empty(){SubstituentStructure::Amino {nitrogen:n.id.clone()}}else{SubstituentStructure::SubstitutedAmino {nitrogen:n.id.clone(),children}}};
+    Ok(Some(SubstituentAttachment {parent_atom:parent.into(),attachment_atom:oxygen.into(),structure:SubstituentStructure::ChalcogenEther {chalcogen:oxygen.into(),root:n.id.clone(),atoms:atoms.into_iter().collect(),atomic_number:8,child:Box::new(child)}}))
+}
+
 // P-63.2.2/P-57.4: bind one local bridge occurrence to a mapped root.
 // A chemical occurrence may overlap an ester; the principal owner excludes
 // its atoms. A carbonyl child or cyclic reconnection cannot become an ether.
@@ -41,7 +60,7 @@ pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BT
     let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let Some(carbons)=facts.iter().find_map(|f|match f {
         FunctionalOccurrence::DivalentChalcogenBridge {chalcogen,carbons} if chalcogen==carrier=>Some(carbons),_=>None,
-    }) else {return Ok(None);};
+    }) else {return aminooxy_attachment(g,parent,carrier,allowed);};
     let Some(root)=carbons.iter().find(|c|c.as_str()!=parent).filter(|_|carbons.iter().any(|c|c==parent)) else {return Ok(None);};
     let atom=g.atoms.iter().find(|a|a.id==carrier).unwrap();
     if atom.isotope.is_some() || !g.stereo.is_empty() {return Ok(None);}
@@ -68,21 +87,31 @@ pub(super) fn attachments(g:&ChemicalGraphV1,anchor:&str,excluded:&BTreeSet<Stri
     }
     let allowed=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
     let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
-    let mut result=Vec::new();let mut used=BTreeSet::new();
+    let mut junctions=Vec::new();
     for fact in facts {
         let FunctionalOccurrence::DivalentChalcogenBridge {chalcogen,carbons}=fact else {continue;};
         if excluded.contains(&chalcogen) {continue;}
         let inner=carbons.iter().filter(|id|mother.contains(*id)).collect::<Vec<_>>();
         if inner.is_empty() {continue;}
         if inner.len()!=1 {return Ok(None);}
-        // P-44/P-46/P-57.4/P-63.2.2: a carrier on an off-path carbon
-        // belongs to that recursive carbon child, not the mother's prefix list.
-        if numbered_path.is_some_and(|path|!path.contains(inner[0])) {continue;}
-        let Some(child)=attachment(g,inner[0],&chalcogen,&allowed,0)? else {return Ok(None);};
-        let SubstituentStructure::ChalcogenEther {atoms,..}=&child.structure else {unreachable!()};
-        if atoms.iter().any(|a|used.contains(a)||mother.contains(a)||excluded.contains(a)) {return Ok(None);}
-        used.extend(atoms.iter().cloned());used.insert(chalcogen);
-        result.push(child);
+        junctions.push((inner[0].clone(),chalcogen));
+    }
+    // P-68.3.1.1.1.5: the oxygen's other endpoint may be N,
+    // so the carbon-carbon ether occurrence alone cannot discover it.
+    for o in g.atoms.iter().filter(|a|a.atomic_number==8&&!excluded.contains(&a.id)) {
+        let links=neighbors(g,&o.id);
+        if links.len()!=2||links.iter().any(|(_,k)|*k!=BondKind::Single)||!links.iter().any(|(id,_)|g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==7)){continue;}
+        if let Some((parent,_))=links.iter().find(|(id,_)|mother.contains(*id)){junctions.push(((*parent).into(),o.id.clone()));}
+    }
+    let mut result=Vec::new();let mut used=BTreeSet::new();
+    for (parent,chalcogen) in junctions {
+        // P-44/P-46: off-path carriers belong to their complete
+        // recursive carbon child, through this same attachment operation.
+        if numbered_path.is_some_and(|path|!path.contains(&parent)){continue;}
+        let Some(child)=attachment(g,&parent,&chalcogen,&allowed,0)?else{return Ok(None);};
+        let SubstituentStructure::ChalcogenEther {atoms,..}=&child.structure else{unreachable!()};
+        if atoms.iter().any(|a|used.contains(a)||mother.contains(a)||excluded.contains(a)){return Ok(None);}
+        used.extend(atoms.iter().cloned());used.insert(chalcogen);result.push(child);
     }
     Ok(Some(result))
 }
@@ -95,6 +124,25 @@ pub(crate) struct ParsedToken<'a> {
     pub unit:super::super::organic_parser::MononuclearSubstituentAst,
     pub qualified:bool,
     pub general:bool,
+}
+pub(crate) struct ParsedAminoOxy<'a> {pub tail:&'a str,pub citation_word:&'a str,pub count:usize,pub children:Vec<super::super::amine_parser::AmineNSubstituentAst>,pub qualified:bool,pub general:bool}
+// P-68.3.1.1.1.5/P-66.1.1.4.3: concatenate an independently
+// interpreted amino/amido free-N operation with the real oxygen carrier.
+pub(crate) fn aminooxy_source(text:&str)->Result<Option<ParsedAminoOxy<'_>>,NamingFailure> {
+    for (count,term) in super::super::orthography::source_multipliers(text) {
+        let Some(body)=text.strip_prefix(term)else{continue;};
+        let (unit,tail,outer)=if let Some((unit,tail,mark))=enclosed(body)?{(unit,tail,Some(mark))}
+            else if let Some(tail)=body.strip_prefix("aminooxy"){("aminooxy",tail,None)}else{continue;};
+        let Some(n_source)=unit.strip_suffix("oxy")else{continue;};
+        let (children,syntax,general)=if n_source=="amino"{(vec![],true,false)}
+            else if let Some(p)=super::amido_prefix::parse_token(n_source,false)? {if p.count!=1||!p.tail.is_empty(){continue;}(p.children,p.syntax_qualified,p.general_form)}
+            else if let Some(p)=super::super::amine_parser::amino_prefix_token(n_source,false)? {if p.count!=1||!p.tail.is_empty(){continue;}(p.children,p.syntax_qualified,p.general_form)}
+            else{continue;};
+        let expected=if count==1{String::new()}else{super::super::fundamentals::complex_numerical_term(count).map_err(|message|NamingFailure::InvalidInput {message})?};
+        let qualified=syntax&&term==expected&&outer==Some(derived_residue_marks(unit).0);
+        return Ok(Some(ParsedAminoOxy {tail,citation_word:unit,count,children,qualified,general}));
+    }
+    Ok(None)
 }
 // P-16.5: all source carrier units share the balanced group scanner.
 fn enclosed(text:&str)->Result<Option<(&str,&str,char)>,NamingFailure> {
