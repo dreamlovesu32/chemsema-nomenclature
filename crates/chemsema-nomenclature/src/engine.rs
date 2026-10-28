@@ -2732,8 +2732,15 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 let structure = plan.structure.as_ref().ok_or_else(|| NamingFailure::Internal { message: "owning organic/mononuclear plan omitted its mapped structure".into() })?;
                 // P-65.1.2/P-103.1.1: General construction survives an
                 // unresolved preferred retained-parent competition.
-                if options.kind==NameKind::Systematic && structure.retained_amino_parent_preference_pending() {
+                if options.kind==NameKind::Systematic && structure.requires_general_amino_parent_result() {
                     return finish_verified_name_result(structure.render_general_amino_parent()?);
+                }
+                // P-100/P-103/P-12: a valid retained General name stays
+                // available even though this edition has not selected its PIN.
+                if options.kind==NameKind::Retained {
+                    if let Some(result)=crate::english::plan::amido_prefix::retained_beta_amino_parent(structure)? {
+                        return finish_public_name_result(result,options.kind);
+                    }
                 }
                 let result = structure.render()?;
                 // P-12.3: a retained PIN is the same result for either request.
@@ -3671,6 +3678,7 @@ impl EnglishIupac2013Engine {
         // because the generator prefers the retained or fully locanted name.
         if let Some(analysis) = crate::english::organic_parser::analyze_organic_name(&input.name)? {
             let retained_amino_pending=crate::english::organic_parser::retained_amino_ast_preference_pending(&analysis.parsed.ast);
+            let beta_pin_unassigned=crate::english::plan::amido_prefix::beta_amino_source_without_selected_pin(&analysis.parsed.ast);
             // P-12/P-14.3.3/P-65.1.1: only exact selected spelling inherits
             // the selected designation; a distinct admitted general AST does not.
             // P-100/P-103/P-12: the supplied retained amino-acid spelling has its
@@ -3680,6 +3688,8 @@ impl EnglishIupac2013Engine {
                 source
             } else if analysis.parsed.ast.unqualified_syntax {
                 None
+            } else if beta_pin_unassigned {
+                Some(crate::english::general::NameDesignation::GeneralSystematic)
             } else if analysis.parsed.ast.general_form {
                 if matches!(analysis.parsed.ast.principal,crate::english::organic_parser::OrganicPrincipalAst::Polyacid {..}) {
                     Some(crate::english::general::retained_acid_designation(&input.name).unwrap_or(crate::english::general::NameDesignation::GeneralSystematic))

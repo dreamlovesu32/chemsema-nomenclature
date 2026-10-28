@@ -3767,7 +3767,7 @@ pub(crate) fn retained_amino_ast_preference_pending(ast:&OrganicNameAst)->bool {
         && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:2}))
         && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..}
             if (*locant==3 || ast.carbons==5&&*locant==4) && matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,parent_multiple_bonds,prefixes,order:crate::graph::FreeValenceOrderV1::Single,..} if parent_multiple_bonds.is_empty()&&prefixes.is_empty())));
-    diacid || mono || super::plan::amido_prefix::beta_acyl_source_pending(ast)
+    diacid || mono || super::plan::amido_prefix::beta_amino_source_without_selected_pin(ast)
 }
 
 // P-32.1.1/P-29: recognize one supplied unsaturated root and its own

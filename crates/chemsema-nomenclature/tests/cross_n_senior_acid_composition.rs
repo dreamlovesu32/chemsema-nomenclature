@@ -187,16 +187,19 @@ fn acid_parent_choice_is_independent_of_atom_ids_and_arbitrary_storage() {
 
 #[test]
 fn unselected_amino_acid_arms_keep_their_retained_parent_obligation() {
-    for (structure,source) in [
+    for (i,(structure,source)) in [
         ("CC(=O)N(CC(=O)O)c1ccc(C(=O)O)cc1","4-[N-(carboxymethyl)acetamido]benzoic acid"),
         ("CC(=O)N(C(C)C(=O)O)c1ccc(C(=O)O)cc1","4-[N-(1-carboxyethyl)acetamido]benzoic acid"),
         ("CC(=O)N(CCC(=O)O)c1ccc(C(=O)O)cc1","4-[N-(2-carboxyethyl)acetamido]benzoic acid"),
         ("CC(=O)N(C(CO)C(=O)O)c1ccc(C(=O)O)cc1","4-[N-(1-carboxy-2-hydroxyethyl)acetamido]benzoic acid"),
         ("CC(=O)N(CC(O)C(=O)O)c1ccc(C(=O)O)cc1","4-[N-(2-carboxy-2-hydroxyethyl)acetamido]benzoic acid"),
-    ] {
+    ].into_iter().enumerate() {
         let target=smiles::parse_smiles(structure).unwrap();
         let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
-        assert!(matches!(preferred,Err(NamingFailure::Unresolved {..})),"selected aromatic mother erased an amino-acid arm: {source}: {preferred:?}");
+        // P-100: only the complete plain beta parent has a known
+        // edition-scope issue here; alpha/C-substituted rules stay unresolved.
+        let expected_issue=|e:&NamingFailure|if i==2 {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}else{matches!(e,NamingFailure::Unresolved {..})};
+        assert!(preferred.as_ref().is_err_and(expected_issue),"selected aromatic mother erased an amino-acid arm: {source}: {preferred:?}");
         let general=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
         assert_eq!(general.name,source);
         let input=NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
@@ -204,7 +207,7 @@ fn unselected_amino_acid_arms_keep_their_retained_parent_obligation() {
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
         assert!(a.input_requirement.is_err(),"{source}: {:?}",a.supplied);
         assert_eq!(a.supplied.general_use,Some(true),"{source}: {:?}",a.supplied);
-        assert!(matches!(a.supplied.qualification_issue,Some(NamingFailure::Unresolved {..})));
+        assert!(a.supplied.qualification_issue.as_ref().is_some_and(expected_issue));
         assert_eq!(english::general::qualified_public_name_designation(source,NameKind::Systematic),Some(english::general::NameDesignation::GeneralSystematic));
         assert!(a.requested_output.unwrap().is_err());
         let g=name_to_structure(&NameInput {kind:Some(NameKind::Systematic),..input}).unwrap();
@@ -217,7 +220,7 @@ fn retained_amino_sources_do_not_have_to_choose_the_systematic_ring_parent() {
     for (structure,source) in [
         ("CC(=O)N(CC(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)glycine"),
         ("CC(=O)N(C(C)C(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)alanine"),
-        ("CC(=O)N(CCC(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)β-alanine"),
+        ("CC(=O)N(CCC(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)-β-alanine"),
     ] {
         let target=smiles::parse_smiles(structure).unwrap();
         let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();

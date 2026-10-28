@@ -1063,7 +1063,7 @@ impl MappedNamePlan {
     /// P-62.2.1/.3/P-63.1.2/P-65.1.1/P-65.6.3.2.1: render only after atom-role and numbering selection.
     // P-103.1.1: common amino-diacid retained competition is a real
     // candidate obligation, not proof that generic construction is a PIN.
-    pub(crate) fn retained_amino_parent_preference_pending(&self)->bool {
+    pub(crate) fn requires_general_amino_parent_result(&self)->bool {
         let diacid=self.family==ParentFamily::SaturatedCarbonChain && matches!(self.numbering.len(),4|5)
             && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2
             && self.groups.iter().any(|g|g.role==GroupRole::AminoPrefix);
@@ -1075,17 +1075,21 @@ impl MappedNamePlan {
             && self.substituents.len()==2 && self.substituents.iter().any(|s|
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
-        diacid || mono || amido_prefix::beta_acyl_pin_pending(self) || !self.preferred_issues.is_empty()
+        diacid || mono || amido_prefix::beta_amino_parent_without_selected_pin(self) || !self.preferred_issues.is_empty()
             || self.substituents.iter().any(|s|substituent_preferred_issue(s).is_some())
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        // P-100: an edition without a selected PIN must not report
+        // an implementation/candidate Unresolved for this certified domain.
+        if amido_prefix::beta_amino_parent_without_selected_pin(self) {
+            if let Some(issue)=super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin){return Err(issue);}
+        }
         if let Some(issue)=self.preferred_issues.first() {return Err(issue.clone());}
         if let Some(issue)=self.substituents.iter().find_map(substituent_preferred_issue) {return Err(issue);}
-        if self.retained_amino_parent_preference_pending() {
-            let beta=amido_prefix::beta_acyl_pin_pending(self);
+        if self.requires_general_amino_parent_result() {
             return Err(NamingFailure::Unresolved {
-                message:if beta {"P-100/P-66 applicability for this N-carbon-acyl beta-alanine derivative is not resolved by the frozen evidence; verified general construction remains available"}else{"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available"}.into(),
-                rule_area:if beta {"P-100/P-66.1.1.4.3/P-103.1.1.2"}else{"P-65.1.2/P-103.1.1 common amino parents"}.into(),causes:vec![]});
+                message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
+                rule_area:"P-65.1.2/P-103.1.1 common amino parents".into(),causes:vec![]});
         }
         let mut named=self.render_with_n_substituents(&[])?;
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
@@ -1122,9 +1126,9 @@ impl MappedNamePlan {
     // of whether the retained-parent preferred comparison is implemented.
     pub(crate) fn render_general_amino_parent(&self)->Result<NamingResult,NamingFailure> {
         let mut result=self.render_with_n_substituents(&[])?;
-        if self.retained_amino_parent_preference_pending() {result.kind=NameKind::Systematic;}
+        if self.requires_general_amino_parent_result() {result.kind=NameKind::Systematic;}
         for issue in &self.preferred_issues {
-            result.warnings.push(format!("complete-graph preferred-parent choice remains unresolved: {issue:?}"));
+            result.warnings.push(format!("complete-graph preferred-parent status: {issue:?}"));
         }
         for issue in self.substituents.iter().filter_map(substituent_preferred_issue) {
             result.warnings.push(format!("subordinate preferred-parent choice remains unresolved: {issue:?}"));
@@ -1136,9 +1140,9 @@ impl MappedNamePlan {
                 summary:"preserved retained amino-parent obligations from every actual N-linked acid arm, independently of the selected carbon parent".into(),
             });
         }
-        if amido_prefix::beta_acyl_pin_pending(self) {
-            result.warnings.push("P-100/P-66.1.1.4.3: general N-carbon-acyl beta-alanine construction is verified; strict PIN applicability remains unresolved".into());
-            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-100-p66.beta-acyl-applicability".into(),source_section:"P-100/P-66.1.1.4.3/P-103.1.1.2".into(),summary:"kept the full general amido construction without extending a source-labelled beta-sulfonamido PIN to every beta-carbon-acyl derivative".into()});
+        if amido_prefix::beta_amino_parent_without_selected_pin(self) {
+            result.warnings.push("P-100/P-103: the frozen edition has not selected an overall PIN for this beta-alanine parent domain; the complete General construction is verified".into());
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p100.beta-amino-pin-scope".into(),source_section:"P-100/P-103.1.1.2/P-103.2.3/P-103.2.6".into(),summary:"retained the complete permitted General construction while distinguishing unassigned edition PIN scope from an unimplemented selection rule".into()});
         }
         Ok(result)
     }

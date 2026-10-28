@@ -182,7 +182,7 @@ pub(super) fn amino_reference_rule(p:&MappedNamePlan,nitrogen:&str)->Option<&'st
         Some("P-100/P-103.1.1/P-103.2.3")
     }else if amino_at(3) {
         Some("P-100/P-103.1.1.2/P-66.1.1.4.3")
-    }else if p.retained_amino_parent_preference_pending() {
+    }else if p.requires_general_amino_parent_result() {
         Some("P-103.1.1 retained amino-parent candidate comparison")
     }else{None}
 }
@@ -192,8 +192,23 @@ pub(super) fn amino_reference_rule(p:&MappedNamePlan,nitrogen:&str)->Option<&'st
 // Selection of their semisystematic vs systematic PIN is explicitly deferred.
 pub(super) fn small_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
     let Some((stem,(children,ester)))=amino_parent_parts(p,2,2).map(|x|("glycin",x)).or_else(||amino_parent_parts(p,3,2).map(|x|("alanin",x)))else{return Ok(None);};
+    render_retained_amino_parent(p,stem,children,ester)
+}
+
+// P-103.1.1.2 Table10.5/P-103.2.3/.6: the actual beta parent uses
+// the same mapped N-child and ester operations as glycine/alanine.
+// This is an explicit retained request, not automatic PIN selection.
+pub(crate) fn retained_beta_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
+    let Some((children,ester))=amino_parent_parts(p,3,3)else{return Ok(None);};
+    render_retained_amino_parent(p,"β-alanin",children,ester)
+}
+
+// P-103.2.3/.6/P-16.2.4.1: retain every actual N/ester child and
+// separate the following Greek locant from the preceding N prefix.
+fn render_retained_amino_parent(p:&MappedNamePlan,stem:&str,children:&[SubstituentAttachment],ester:Option<&str>)->Result<Option<NamingResult>,NamingFailure> {
     let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
-    let base=format!("{units}{stem}{}",if ester.is_some(){"ate"}else{"e"});
+    let separator=if stem.starts_with('β')&&!units.is_empty(){"-"}else{""};
+    let base=format!("{units}{separator}{stem}{}",if ester.is_some(){"ate"}else{"e"});
     let name=if let Some(oxygen)=ester {
         let Some(child)=p.substituents.iter().find(|s|s.parent_atom==oxygen)else{return Ok(None);};
         let word=residue_branch_word(child)?;
@@ -201,22 +216,27 @@ pub(super) fn small_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>
         format!("{word} {base}")
     }else{base};
     Ok(Some(NamingResult {name,kind:NameKind::Systematic,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions:vec![RuleDecision {rule_id:"en.iupac2013.p-103.small-amino-parent.mapped".into(),source_section:"P-100/P-103.1.1.1/P-103.2.3/P-103.2.6".into(),summary:"recognized the complete glycine/alanine carboxyl/amino skeleton with every mapped N child and any ester organyl; did not invent a deferred PIN choice".into()}],
+        decisions:vec![RuleDecision {rule_id:"en.iupac2013.p-103.small-amino-parent.mapped".into(),source_section:"P-100/P-103.1.1.1/P-103.1.1.2/P-103.2.3/P-103.2.6".into(),summary:"recognized the complete retained amino-acid carboxyl/amino skeleton with every mapped N child and any ester organyl; did not invent a deferred PIN choice".into()}],
         warnings:vec!["P-100: the frozen 2013 rules defer PIN selection between semisystematic natural-product names and systematic names".into()]}))
 }
 
-// P-100/P-66.1.1.4.3/P-103.1.1.2 Table10.5: beta-alanine is also
-// a retained amino acid. P66 explicitly labels one N-sulfonyl example PIN,
-// but does not resolve the overlap for all N-carbon-acyl derivatives. Keep
-// general construction while reporting that precise unresolved applicability.
-pub(super) fn beta_acyl_pin_pending(p:&MappedNamePlan)->bool {
-    amino_parent_parts(p,3,3).is_some_and(|(children,_)|children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))
+// P-100/P-103.1.1.2/.2.3/.2.6: this actual complete beta-alanine
+// parent and its supported N/ester operations have General names; the
+// frozen edition defers overall PIN assignment, not their construction.
+pub(super) fn beta_amino_parent_without_selected_pin(p:&MappedNamePlan)->bool {
+    amino_parent_parts(p,3,3).is_some()
 }
-pub(crate) fn beta_acyl_source_pending(ast:&OrganicNameAst)->bool {
+pub(crate) fn beta_amino_source_without_selected_pin(ast:&OrganicNameAst)->bool {
     use super::super::organic_parser::OrganicPrefixAst as Prefix;
     ast.family==ParentFamily::SaturatedCarbonChain&&ast.carbons==3&&ast.parent_multiple_bonds.is_empty()
         &&matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
-        &&ast.prefixes.len()==1&&matches!(&ast.prefixes[0],Prefix::SubstitutedAmino {locant:3,children,..} if children.iter().any(|c|matches!(c,Child::Acyl {..})))
+        &&ast.prefixes.len()==1&&matches!(&ast.prefixes[0],Prefix::Amino {locant:3}|Prefix::SubstitutedAmino {locant:3,..})
+}
+pub(crate) fn beta_amino_source_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
+    use super::super::{organic_parser::OrganicSourceMethod as M,general::NameDesignation as D};
+    let p=super::super::organic_parser::parse_organic_name(name).ok()??;
+    if !beta_amino_source_without_selected_pin(&p.ast){return None;}
+    Some((!p.ast.unqualified_syntax).then_some(if p.ast.source_method==M::RetainedAminoAcid {D::RetainedGeneral}else{D::GeneralSystematic}))
 }
 
 // P-103/P-13: construct the actual retained parent AST and every N
@@ -231,6 +251,11 @@ pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,Na
                 if count!=1||!tail.is_empty(){return Err(NamingFailure::InvalidInput {message:"one amino-acid ester requires one monovalent organyl".into()});}
                 (nword,Principal::Ester {organyl:Box::new(unit),double_chalcogen:8,carrier:8},q,g)
             }else{continue;};
+        // P-16.2.4.1/P-103.1.1.2: beta is a following locant.
+        // Consume its boundary here, leaving internal N punctuation to n_units.
+        let n_word=if position==3&&!n_word.is_empty() {
+            if let Some(word)=n_word.strip_suffix('-'){word}else{qualified=false;n_word}
+        }else{n_word};
         let units=super::super::amine_parser::n_units(n_word)?;
         if !units.tail.is_empty()||!units.carbon_prefixes.is_empty()||units.nodes.len()>2{return Ok(None);}
         qualified &=units.syntax_qualified&&units.citation_words.windows(2).all(|p|super::super::preferred::compare_iupac_alphanumerical_names(&p[0],&p[1]).is_lt());

@@ -84,6 +84,7 @@ pub fn qualified_public_name_designation(
     if let Some(designation)=super::organic_parser::amido_method_designation(name) {return designation;}
     if let Some(designation)=super::p66_secondary_hidden_amides::carbon_amide_source_designation(name) {return designation;}
     if let Some(designation)=super::plan::amido_prefix::small_amino_designation(name) {return designation;}
+    if let Some(designation)=super::plan::amido_prefix::beta_amino_source_designation(name) {return designation;}
     if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}
@@ -429,6 +430,16 @@ pub const fn preferred_name_designation_for_domain(
         // recommendations.
         PreferredNameDomain::NaturalProductWithoutSelectedPin => None,
     }
+}
+// P-12.1/.2/P-100: edition scope is not an unimplemented candidate
+// comparison. Reuse the same domain designation for strict request failure.
+pub(crate) fn preferred_name_domain_issue(domain:PreferredNameDomain)->Option<crate::NamingFailure> {
+    if preferred_name_designation_for_domain(domain).is_some_and(|d|d.satisfies(crate::NameKind::Preferred)){return None;}
+    let (feature,section)=match domain {
+        PreferredNameDomain::NaturalProductWithoutSelectedPin=>("the frozen 2013 edition has not selected an overall PIN between semisystematic and systematic names for this natural-product parent domain; verified general nomenclature remains available","P-100/P-103.1.1.2/P-103.2/P-12.1 frozen-edition PIN scope"),
+        _=>("the selected domain supplies a preselected component rather than an organic PIN","P-12.1/P-12.2"),
+    };
+    Some(crate::NamingFailure::Unsupported {feature:feature.into(),rule_area:section.into()})
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

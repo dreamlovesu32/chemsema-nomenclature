@@ -63,8 +63,8 @@ fn exterior_ring_n_acyl_source_properties_are_independent_of_selected_name() {
     assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("CC(=O)N1CC1").unwrap()).unwrap());
     assert_eq!(a.supplied.designation,None);assert!(a.input_requirement.is_err());
 }
-// Explicit fixture qualification metadata: these listed unmodified C3
-// beta-carbon-acyl parents have the P100/P66 applicability conflict.
+// P-100/P-103: these complete beta-alanine parent operations have
+// General constructions but no selected overall PIN in the frozen edition.
 fn target_kind(name:&str)->NameKind {
     if name.starts_with("3-")&&name.ends_with("propanoic acid")||name=="methyl 3-benzamidopropanoate" {NameKind::Systematic}else{NameKind::Preferred}
 }
@@ -82,7 +82,7 @@ fn senior_acid_and_ester_retain_the_complete_n_acyl_operation() {
         let plan=english::plan::plan_organic_graph(&g).unwrap_or_else(|e|panic!("{s}: {e:?}")).unwrap_or_else(||panic!("no shared plan {s}"));
         let mapped=plan.structure.unwrap();assert!(mapped.graph().is_isomorphic_to(&g).unwrap());
         let kind=target_kind(n);
-        if kind==NameKind::Preferred {assert_eq!(mapped.render().unwrap().name,n);}else {assert!(matches!(mapped.render(),Err(NamingFailure::Unresolved {..})));}
+        if kind==NameKind::Preferred {assert_eq!(mapped.render().unwrap().name,n);}else {assert!(matches!(mapped.render(),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));}
         assert_eq!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind}).unwrap().name,n);
         let parsed=english::organic_parser::parse_organic_name(n).unwrap_or_else(|e|panic!("{n}: {e:?}")).unwrap();
         assert!(parsed.graph.is_isomorphic_to(&g).unwrap(),"{n}");
@@ -175,7 +175,9 @@ fn original_amide_seniority_and_closed_n_links_are_not_erased() {
     let acid=smiles::parse_smiles("O=C(O)CCNC(=O)CCC(=O)O").unwrap();
     let source="4-[(2-carboxyethyl)amino]-4-oxobutanoic acid";
     assert_eq!(structure_to_name(&acid,&NamingOptions {kind:NameKind::Systematic,..o.clone()}).unwrap().name,source);
-    assert!(matches!(structure_to_name(&acid,&o),Err(NamingFailure::Unresolved {..})));
+    // P-100/P-103: the complete original beta-amino acid arm remains
+    // present even when the other acid supplies the systematic parent.
+    assert!(matches!(structure_to_name(&acid,&o),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
     let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&acid).unwrap());assert!(a.input_requirement.is_ok());
     for s in ["O=C(O)C1CCN(C(C)=O)C1"] {
@@ -240,14 +242,14 @@ fn lactam_requires_a_real_carbonyl_ring_not_just_equal_edge_and_atom_counts() {
 }
 
 #[test]
-fn beta_acyl_source_keeps_general_use_separate_from_unresolved_pin_applicability() {
+fn beta_acyl_source_keeps_general_use_separate_from_unselected_edition_pin() {
     for (smiles,name) in [("CC(=O)NCCC(=O)O","3-acetamidopropanoic acid"),("COC(=O)CCNC(=O)c1ccccc1","methyl 3-benzamidopropanoate")] {
         let g=smiles::parse_smiles(smiles).unwrap();let input=NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
         let a=analyze_name(&input,&Default::default()).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
-        assert_eq!(a.supplied.designation,None);assert_eq!(a.supplied.general_use,Some(true));assert!(a.input_requirement.is_err());
-        assert!(matches!(&a.supplied.qualification_issue,Some(NamingFailure::Unresolved {..})));
-        assert!(matches!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {rule_area,..}) if rule_area.contains("P-100")));
+        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));assert_eq!(a.supplied.general_use,Some(true));assert!(a.input_requirement.is_err());
+        assert!(matches!(&a.supplied.qualification_issue,Some(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
+        assert!(matches!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
         assert!(name_to_structure(&NameInput {kind:Some(NameKind::Systematic),..input}).unwrap().graph.is_isomorphic_to(&g).unwrap());
     }
 }

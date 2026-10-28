@@ -1,0 +1,79 @@
+//! P-100/P-103: a frozen edition's unassigned PIN is distinct from
+//! missing implementation; real General constructions remain available.
+use chemsema_nomenclature::*;
+use english::general::NameDesignation as D;
+fn is_scope_issue(e:&NamingFailure)->bool {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}
+#[test]
+fn beta_amino_parent_scope_is_known_without_inventing_a_pin() {
+    for (sm,word) in [
+        ("NCCC(=O)O","3-aminopropanoic acid"),
+        ("COC(=O)CCN","methyl 3-aminopropanoate"),
+        ("CC(=O)NCCC(=O)O","3-acetamidopropanoic acid"),
+        ("COC(=O)CCNC(=O)c1ccccc1","methyl 3-benzamidopropanoate"),
+    ] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(a.supplied.designation,Some(D::GeneralSystematic));
+        assert_eq!(a.supplied.general_use,Some(true));
+        assert!(a.supplied.qualification_issue.as_ref().is_some_and(is_scope_issue));
+        assert!(a.input_requirement.as_ref().is_err_and(is_scope_issue));
+        assert!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).as_ref().is_err_and(is_scope_issue));
+        let n=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
+        assert_eq!(n.name,word);assert_eq!(n.kind,NameKind::Systematic);
+        assert!(n.warnings.iter().any(|w|w.contains("P-100")));
+    }
+}
+#[test]
+fn explicit_chapter_six_pin_and_nonamino_acid_are_not_demoted() {
+    for (sm,word) in [("CS(=O)(=O)NCCC(=O)O","3-(methanesulfonamido)propanoic acid"),("CCC(=O)O","propanoic acid")] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        assert_eq!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,word);
+    }
+}
+#[test]
+fn retained_beta_names_keep_their_identity_and_complete_graph() {
+    for (sm,word) in [("NCCC(=O)O","β-alanine"),("COC(=O)CCN","methyl β-alaninate"),("CC(=O)NCCC(=O)O","N-acetyl-β-alanine"),("COC(=O)CCNC(=O)c1ccccc1","methyl N-benzoyl-β-alaninate")] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Retained)},&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(a.supplied.designation,Some(D::RetainedGeneral));assert_eq!(a.supplied.is_retained,Some(true));
+        assert!(a.input_requirement.is_ok());assert!(a.supplied.qualification_issue.as_ref().is_some_and(is_scope_issue));
+        assert!(a.supplied.check(Some(NameKind::Preferred)).as_ref().is_err_and(is_scope_issue));
+        let n=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Retained}).unwrap();
+        assert_eq!(n.name,word);assert_eq!(n.iupac_designation(),Some(D::RetainedGeneral));
+    }
+}
+#[test]
+fn edition_scope_does_not_authorize_bad_source_n_substitution() {
+    let word="3-(acetylmethylamino)propanoic acid";
+    let target=smiles::parse_smiles("CC(=O)N(C)CCC(=O)O").unwrap();
+    let a=analyze_name(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());assert!(a.input_requirement.is_err());assert_ne!(a.supplied.general_use,Some(true));
+}
+
+#[test]
+fn beta_scope_and_retained_construction_survive_arbitrary_storage() {
+    // Independent SMILES target; odd/even interleaving is neither a
+    // reversal nor a chemically chosen traversal. All references follow IDs.
+    let target=smiles::parse_smiles("COC(=O)CCNC(=O)c1ccccc1").unwrap();
+    let mut g=target.clone();
+    let ids=g.atoms.iter().enumerate().map(|(i,a)|(a.id.clone(),format!("beta-{}",i*37+9))).collect::<std::collections::BTreeMap<_,_>>();
+    for a in &mut g.atoms {a.id=ids[&a.id].clone();}
+    for b in &mut g.bonds {for a in &mut b.atoms {*a=ids[a].clone();}b.atoms.swap(0,1);}
+    for c in &mut g.components {for a in &mut c.atoms {*a=ids[a].clone();}c.atoms.reverse();}
+    let n=g.atoms.len();let atoms=g.atoms.clone();g.atoms=(0..n).step_by(2).chain((1..n).step_by(2)).map(|i|atoms[i].clone()).collect();g.bonds.reverse();
+    g.assumptions.push(graph::GraphAssumptionV1 {code:"fixture-name".into(),detail:Some("methane".into())});
+    assert!(g.is_isomorphic_to(&target).unwrap());
+    for (kind,word) in [(NameKind::Systematic,"methyl 3-benzamidopropanoate"),(NameKind::Retained,"methyl N-benzoyl-β-alaninate")] {
+        assert_eq!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind}).unwrap().name,word);
+    }
+    assert!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).as_ref().is_err_and(is_scope_issue));
+}
+#[test]
+fn greek_parent_boundary_does_not_erase_bad_source_writing() {
+    let target=smiles::parse_smiles("CC(=O)NCCC(=O)O").unwrap();
+    let a=analyze_name(&NameInput {name:"N-acetylβ-alanine".into(),language:NamingLanguage::English,kind:Some(NameKind::Retained)},&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(a.input_requirement.is_err());assert_ne!(a.supplied.general_use,Some(true));
+}

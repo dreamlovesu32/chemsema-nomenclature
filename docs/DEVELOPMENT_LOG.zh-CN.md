@@ -4,6 +4,12 @@
 
 ## 实现记录
 
+### 2026-10-29 β-amino一般名、保留名与冻结版PIN范围
+
+完整plain β-alanine酸/酯及既有N取代操作保留General；严格Preferred用现有域语义报告P100/P103该版未选定整体PIN，跨N另一酸母体胜出也不丢原酸臂义务。显式Retained复用glycine/alanine映射N孩子与酯构造，直接来源处理β连接符；错误写法保留结构而不获资格。P66明示磺酰胺PIN保持。其他alpha/C取代实现未决与完整P103义务保留。
+
+终版baa086b3通过fresh全目标编译、化学2/端口3及native4一般结构组/2PIN控制/26来源请求。12消费者共110检查：最后仅一个测试文件改旧断言并重跑9项，其余11组按逐文件输入一致证明复用，不宣称同一全树身份全跑。一轮Astra定向规则咨询、一轮Sol代码审查，无进度评估。来源P100/P103/P12/P16，完整证据见work/runs/20261029-beta-amino-pin-scope/acceptance.md；不表示W4-N或英文完成。
+
 ### 2026-10-29 非对称oxamide的方法选择与真实oxamoylamino
 
 真实不等N后继证明乘法首选方法不适用后，FamilyAttempt释放该方法，由既有完整P44/P45取代式比较选择；构造/同构/词干等有主错误继续传播。公共命名、来源canonical和P66共用同一选择入口。真实oxamoylamino保留两个N的独立孩子，共用oxamic结构及直接acyl AST；普通amino/oxo acyl/amido来源保持General，错误N括号不借新首选身份。原乘法General名称保留。

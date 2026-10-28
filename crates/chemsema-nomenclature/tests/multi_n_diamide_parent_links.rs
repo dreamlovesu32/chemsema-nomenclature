@@ -140,14 +140,17 @@ fn real_amide_seniority_and_known_amino_parent_competition_are_preserved() {
     assert_eq!(p.render().unwrap().name,"N¹,N²-bis(cyanomethyl)oxamide");
     // P-103.2.3: the actual beta-alanine arm can be C-substituted.
     // A root atC3 is not the certified C4+ nonretained chain domain.
-    for structure in [
+    for (i,structure) in [
         "O=C(O)CCNC(=O)CCC(=O)NCCC(=O)O",
         "O=C(O)CC(C)NC(=O)CCC(=O)NC(C)CC(=O)O",
-    ] {
+    ].into_iter().enumerate() {
         let g=smiles::parse_smiles(structure).unwrap();
         let p=english::n_parent_link::plan_n_parent_links(&g).unwrap().expect("complete amino-chain link");
         assert!(p.graph().is_isomorphic_to(&g).unwrap());
-        assert!(matches!(p.render(NameKind::Preferred),Err(NamingFailure::Unresolved {..})));
+        let preferred=p.render(NameKind::Preferred);
+        // P-100/P-103: complete plain beta vs still-unimplemented C substitution.
+        if i==0 {assert!(matches!(preferred,Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));}
+        else {assert!(matches!(preferred,Err(NamingFailure::Unresolved {..})));}
         assert!(p.render(NameKind::Systematic).is_ok());
         let named=structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
         let source=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();

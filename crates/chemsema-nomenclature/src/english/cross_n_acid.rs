@@ -57,10 +57,16 @@ fn amino_parent_issues(g:&ChemicalGraphV1,arm:&AcidArmReference)->Result<Vec<Nam
         // An incorporated primary amide can render as amino+oxo; it is
         // not an alpha/beta amino-acid nitrogen merely by that text role.
         .filter(|n|!neighbors(&reference,&n.id).iter().any(|(root,_)|is_acyl_attachment(&reference,root,&n.id)))
-        .filter_map(|n|amido_prefix::amino_reference_rule(&p,&n.id).map(|rule|NamingFailure::Unresolved {
+        .filter_map(|n|amido_prefix::amino_reference_rule(&p,&n.id).map(|rule| {
+            // P-100/P-103: preserve a certified complete beta-alanine
+            // arm's edition scope even when another original parent wins.
+            if amido_prefix::beta_amino_parent_without_selected_pin(&p) {
+                if let Some(issue)=super::super::general::preferred_name_domain_issue(super::super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin){return issue;}
+            }
+            NamingFailure::Unresolved {
         message:format!("original N-linked acid arm retains its complete amino-parent obligation at {} even when another carbon parent wins; semisystematic/systematic PIN selection has not been established",n.id),
         rule_area:rule.into(),causes:vec![],
-    })).collect())
+    }})).collect())
 }
 
 // P-41/P-44/P-66: remove actual amide N ports simultaneously, then
