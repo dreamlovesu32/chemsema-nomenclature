@@ -333,6 +333,15 @@ pub(crate) struct ParsedGroupUnits {
     pub general_form: bool,
     pub citation_words: Vec<String>,
 }
+// P-13/P-16.5: a caller with exactly one actual modifier port may
+// interpret one complete elementary residue without its required frame.
+// Preserve its graph/AST; missing source marks do not acquire PIN syntax.
+pub(crate) fn single_unframed_group(word:&str)->Result<Option<ParsedGroupUnits>,NamingFailure> {
+    Ok(residue_word(word)?.map(|source| {
+        let syntax_qualified=source.syntax_qualified&&qualified_group_word(&source.node,word,1,None,false);
+        ParsedGroupUnits {nodes:vec![source.node],citation_words:vec![word.into()],syntax_qualified,general_form:source.general_form}
+    }))
+}
 pub(crate) fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
     let mut groups = Vec::new();
     let mut citation_words=Vec::new();

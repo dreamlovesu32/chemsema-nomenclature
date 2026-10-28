@@ -659,7 +659,7 @@ pub(crate) fn append_n_children(
 // P-65.1.3.4/P-68.3.1.1.1: validate a complete actual N-OH/O-R
 // cut component. Cyclic reconnection, peroxide or noncarbon second roots
 // belong to distinct owners; neither missing atoms nor charge is repaired.
-fn oxygen_n_child(g:&ChemicalGraphV1,nitrogen:&str,oxygen:&str,allowed:&std::collections::BTreeSet<String>)->Result<Option<SubstituentAttachment>,NamingFailure> {
+pub(crate) fn oxygen_n_child(g:&ChemicalGraphV1,nitrogen:&str,oxygen:&str,allowed:&std::collections::BTreeSet<String>)->Result<Option<SubstituentAttachment>,NamingFailure> {
     let Some(o)=g.atoms.iter().find(|a|a.id==oxygen&&a.atomic_number==8) else{return Ok(None);};
     if o.isotope.is_some()||o.formal_charge!=0||o.radical!=RadicalState::None {return Ok(None);}
     let links=g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==oxygen)).collect::<Vec<_>>();

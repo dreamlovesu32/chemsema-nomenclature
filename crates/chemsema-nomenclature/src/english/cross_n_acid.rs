@@ -104,7 +104,9 @@ fn recognize(g:&ChemicalGraphV1)->Result<Option<AcidRoleContext>,NamingFailure> 
     // P-66.1.1.4: establish this real N-acyl operation before any
     // computation budget or parent role can affect an unrelated graph.
     let ns=g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens<=1&&n.formal_charge==0&&n.radical==RadicalState::None).filter(|n| {
-        let links=neighbors(g,&n.id);links.len()+usize::from(n.implicit_hydrogens)==3&&links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))
+        // P-68.3.1.1.1/P-66.1.1.3.2: a real oxygen child does not
+        // erase the two carbon-acyl acid arms or change neutral N valence.
+        let links=neighbors(g,&n.id);links.len()+usize::from(n.implicit_hydrogens)==3&&links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|a.id==*id&&matches!(a.atomic_number,6|8)))
             &&links.iter().any(|(id,_)|is_acyl_attachment(g,id,&n.id))
             &&links.iter().enumerate().all(|(i,(root,_))|links[i+1..].iter().all(|(other,_)|!component(g,root,Some(&n.id),false).contains(*other)))
     }).collect::<Vec<_>>();

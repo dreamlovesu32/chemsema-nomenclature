@@ -25,14 +25,20 @@ impl AzaneParentLinkPlan {
         if kind==NameKind::Retained{return Err(unsupported("a complete multiacyl-N multiplicative acid name is not a retained parent"));}
         let issue=self.pin_issue();if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let (link,complex)=self.link()?;
+        let mut decisions=vec![RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped-acid-n-ports".into(),source_section:"P-15.3/P-45.1/P-51.3/P-66.1.2".into(),summary:"retained the actual two/three N-carbonyl acid ports and complete acid-arm qualification before multiplying the independently numbered senior acid parents".into()}];
+        if self.modifier.as_ref().is_some_and(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            decisions.push(RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.1/.3/.5".into(),summary:"kept the actual N-hydroxy or N-O-organyl child in the complete multiplicative prefix under the senior acid suffix".into()});
+        }
         Ok(NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-            decisions:vec![RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped-acid-n-ports".into(),source_section:"P-15.3/P-45.1/P-51.3/P-66.1.2".into(),summary:"retained the actual two/three N-carbonyl acid ports and complete acid-arm qualification before multiplying the independently numbered senior acid parents".into()}],warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()})
+            decisions,warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()})
     }
 }
 fn central_n<'a>(g:&'a ChemicalGraphV1,d:&super::super::preferred::P451RepeatedParentDecomposition)->Option<(&'a AtomV1,AzanePorts,BTreeSet<String>)> {
     for n in g.atoms.iter().filter(|n|n.atomic_number==7&&d.center_atom_ids.contains(&n.id)&&n.implicit_hydrogens<=1) {
         let links=adjacent(g,&n.id);
-        if links.len()+usize::from(n.implicit_hydrogens)!=3||!links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|&a.id==*id&&a.atomic_number==6)){continue;}
+        // P-68.3.1.1.1.5/P-66: actual C/O ligands retain neutral
+        // trivalent N; the modifier owner proves the complete oxygen child.
+        if links.len()+usize::from(n.implicit_hydrogens)!=3||!links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|&a.id==*id&&matches!(a.atomic_number,6|8))){continue;}
         let mut occupied=BTreeSet::from([n.id.clone()]);
         if d.occurrence_atom_ids.iter().all(|ids|links.iter().any(|(id,_)|**id==ids[0])&&super::super::plan::cross_n_acid::is_acyl_attachment(g,&ids[0],&n.id)) {return Some((n,AzanePorts::Nitrogen,occupied));}
         let mut carbons=Vec::new();
@@ -70,7 +76,9 @@ pub(super) fn plan(original:&ChemicalGraphV1)->Result<Option<AzaneParentLinkPlan
         let modifier=if ids.is_empty(){None}else {
             if parents.len()!=2{continue;}
             let roots=adjacent(g,&n.id).into_iter().filter(|(id,_)|ids.contains(*id)).collect::<Vec<_>>();let [(root,_)]=roots.as_slice()else{continue;};
-            let child=if let Some(plan)=super::super::functional_acyl::plan_acyl_substituent(g,root,&ids)? {Some(SubstituentAttachment {parent_atom:n.id.clone(),attachment_atom:(*root).clone(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}})}else{super::super::rooted_residue::carbon_child(g,&n.id,root,&ids,0)?};
+            let child=if g.atoms.iter().any(|a|&a.id==*root&&a.atomic_number==8) {
+                super::super::amine_plan::oxygen_n_child(g,&n.id,root,&ids)?
+            }else if let Some(plan)=super::super::functional_acyl::plan_acyl_substituent(g,root,&ids)? {Some(SubstituentAttachment {parent_atom:n.id.clone(),attachment_atom:(*root).clone(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}})}else{super::super::rooted_residue::carbon_child(g,&n.id,root,&ids,0)?};
             let Some(child)=child else{return Err(NamingFailure::Unresolved {message:"a senior repeated acid parent has an unrepresented actual N-centre child".into(),rule_area:"P-44/P-45.1/P-66.1.2".into(),causes:vec![]});};Some(child)
         };
         let Some(issues)=super::super::plan::cross_n_acid::preferred_issues(g)?else{return Err(NamingFailure::Unresolved {message:"actual multiacyl-N acid arms lack a complete retained-parent qualification certificate".into(),rule_area:"P-41/P-44/P-103".into(),causes:vec![]});};
@@ -97,7 +105,9 @@ pub(super) fn parse_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure
     let (count,modifier)=if central=="nitrilo" {(3,"")}else if let Some(p)=central.strip_suffix("azanediyl"){(2,p)}else{return Ok(None);};
     if external.is_some_and(|(_,ports,_)|ports!=count){return Err(invalid("outward carbonyl count differs from actual nitrogen valence ports"));}
     let (children,syntax,general)=if modifier.is_empty(){(vec![],true,false)}else {
-        let Some(p)=super::super::amine_parser::group_units(modifier,1)?else{return Ok(None);};(p.nodes,p.syntax_qualified,p.general_form)
+        let parsed=super::super::amine_parser::group_units(modifier,1)?;
+        let parsed=match parsed {Some(p)=>Some(p),None=>super::super::amine_parser::single_unframed_group(modifier)?};
+        let Some(p)=parsed else{return Ok(None);};(p.nodes,p.syntax_qualified,p.general_form)
     };
     let mut graph=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:vec![AtomV1 {id:"source-N-core".into(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:3}],bonds:vec![],components:vec![ComponentV1 {id:"source-N-core".into(),atoms:vec!["source-N-core".into()],count:1}],stereo:vec![],assumptions:vec![]};
     super::super::amine_plan::append_n_children(&mut graph,"source-N-core",&children,0)?;
