@@ -1,9 +1,9 @@
 //! P15.3.1.2.2/P29.4.2/P65.6.3.3.3: real central/terminal carbon domains.
 use super::*;
 #[derive(Debug,Clone)]
-pub(super) struct CompoundArm {pub central:String,pub path:Vec<String>,pub oxygen:String}
+pub(crate) struct CompoundArm {pub central:String,pub path:Vec<String>,pub oxygen:String}
 #[derive(Debug,Clone)]
-pub(super) struct CompoundOrganyl {pub central:MappedNamePlan,pub arms:Vec<CompoundArm>}
+pub(crate) struct CompoundOrganyl {pub central:MappedNamePlan,pub arms:Vec<CompoundArm>}
 impl CompoundOrganyl {
  pub fn numbering(&self)->Vec<String> {self.central.numbering().iter().map(|a|a.atom.clone()).chain(self.arms.iter().flat_map(|a|a.path.iter().rev().cloned())).collect()}
  pub fn word(&self)->Result<String,NamingFailure> {

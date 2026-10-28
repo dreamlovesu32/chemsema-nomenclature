@@ -1,0 +1,5134 @@
+{
+  "source": "Manual chemical structures; RDKit2026.03.4 complete graphs. P65.6.3.3.4.1 plus P29/P16 mapped component operations; not product parser targets.",
+  "cases": [
+    {
+      "smiles": "COC(=O)CCC(=O)OCC(C)COC(=O)CCC(=O)OC",
+      "name": "dimethyl 2-methylpropane-1,3-diyl dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-10",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-18",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)OC1CC1OC(=O)CCC(=O)OC",
+      "name": "dimethyl cyclopropane-1,2-diyl dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-13",
+              "target-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-15",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-17",
+              "target-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-19",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-11",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)Oc1ccc(OC(=O)CCC(=O)OC)cc1",
+      "name": "dimethyl 1,4-phenylene dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-18",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-12",
+              "target-22"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-22",
+              "target-23"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-23",
+            "atoms": [
+              "target-23",
+              "target-9"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC",
+      "name": "trimethyl propane-1,2,3-triyl tributanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-24",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-25",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-26",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-27",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-28",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-29",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-12",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-15",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-16",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-10",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-21",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-22",
+              "target-23"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-23",
+            "atoms": [
+              "target-22",
+              "target-24"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-24",
+            "atoms": [
+              "target-24",
+              "target-25"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-25",
+            "atoms": [
+              "target-25",
+              "target-26"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-26",
+            "atoms": [
+              "target-26",
+              "target-27"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-27",
+            "atoms": [
+              "target-26",
+              "target-28"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-28",
+            "atoms": [
+              "target-28",
+              "target-29"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23",
+              "target-24",
+              "target-25",
+              "target-26",
+              "target-27",
+              "target-28",
+              "target-29"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)OCC(O)COC(=O)CCC(=O)OC",
+      "name": "dimethyl 2-hydroxypropane-1,3-diyl dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-10",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-18",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "CC(C)OC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC(C)C",
+      "name": "di(propan-2-yl) ethane-1,2-diyl dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-1",
+              "target-3"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-3",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-4",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-7",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-8",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-18",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-21",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-21",
+              "target-23"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)OCCCc1ccccc1CCCOC(=O)CCC(=O)OC",
+      "name": "dimethyl 1,2-phenylenedi(propane-3,1-diyl) dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-24",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-25",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-26",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-27",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-28",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-29",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-15",
+              "target-16"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-19",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-21",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-22",
+              "target-23"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-23",
+            "atoms": [
+              "target-22",
+              "target-24"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-24",
+            "atoms": [
+              "target-24",
+              "target-25"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-25",
+            "atoms": [
+              "target-25",
+              "target-26"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-26",
+            "atoms": [
+              "target-26",
+              "target-27"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-27",
+            "atoms": [
+              "target-26",
+              "target-28"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-28",
+            "atoms": [
+              "target-28",
+              "target-29"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-29",
+            "atoms": [
+              "target-17",
+              "target-12"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23",
+              "target-24",
+              "target-25",
+              "target-26",
+              "target-27",
+              "target-28",
+              "target-29"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CCC(=O)OCC(Cl)COC(=O)CCC(=O)OC",
+      "name": "dimethyl 2-chloropropane-1,3-diyl dibutanedioate",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 17,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-10",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-18",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CC(C)CC(=O)OCCOC(=O)CC(C)CC(=O)OC",
+      "name": "dimethyl ethane-1,2-diyl bis(3-methylpentanedioate)",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-5",
+              "target-7"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-7",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-8",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-14",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-17",
+              "target-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-19",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-20",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-22",
+              "target-23"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    },
+    {
+      "smiles": "COC(=O)CC(C(C)C)CC(=O)OCCOC(=O)CC(C(C)C)CC(=O)OC",
+      "name": "dimethyl ethane-1,2-diyl bis[3-(propan-2-yl)pentanedioate]",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-24",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-25",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-26",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-27",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-6",
+              "target-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-5",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-10",
+              "target-11"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-10",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-15",
+              "target-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-16",
+              "target-17"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-16",
+              "target-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-19",
+              "target-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-20",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-19",
+              "target-23"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-23",
+            "atoms": [
+              "target-23",
+              "target-24"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-24",
+            "atoms": [
+              "target-24",
+              "target-25"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-25",
+            "atoms": [
+              "target-24",
+              "target-26"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-26",
+            "atoms": [
+              "target-26",
+              "target-27"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23",
+              "target-24",
+              "target-25",
+              "target-26",
+              "target-27"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    }
+  ],
+  "general_only": [
+    {
+      "smiles": "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)c1",
+      "name": "dimethyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "target-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-10",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-11",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "target-14",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-16",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-17",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-23",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-24",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "target-25",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "target-26",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "target-27",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          }
+        ],
+        "bonds": [
+          {
+            "id": "b-0",
+            "atoms": [
+              "target-0",
+              "target-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-1",
+            "atoms": [
+              "target-1",
+              "target-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-2",
+            "atoms": [
+              "target-2",
+              "target-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-3",
+            "atoms": [
+              "target-2",
+              "target-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-4",
+            "atoms": [
+              "target-4",
+              "target-5"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-5",
+            "atoms": [
+              "target-5",
+              "target-6"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-6",
+            "atoms": [
+              "target-6",
+              "target-7"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-7",
+            "atoms": [
+              "target-7",
+              "target-8"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-8",
+            "atoms": [
+              "target-8",
+              "target-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-9",
+            "atoms": [
+              "target-9",
+              "target-10"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-10",
+            "atoms": [
+              "target-9",
+              "target-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-11",
+            "atoms": [
+              "target-11",
+              "target-12"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-12",
+            "atoms": [
+              "target-12",
+              "target-13"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-13",
+            "atoms": [
+              "target-13",
+              "target-14"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-14",
+            "atoms": [
+              "target-14",
+              "target-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-15",
+            "atoms": [
+              "target-15",
+              "target-16"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-16",
+            "atoms": [
+              "target-15",
+              "target-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-17",
+            "atoms": [
+              "target-17",
+              "target-18"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-18",
+            "atoms": [
+              "target-18",
+              "target-19"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-19",
+            "atoms": [
+              "target-19",
+              "target-20"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-20",
+            "atoms": [
+              "target-20",
+              "target-21"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-21",
+            "atoms": [
+              "target-21",
+              "target-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-22",
+            "atoms": [
+              "target-22",
+              "target-23"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-23",
+            "atoms": [
+              "target-22",
+              "target-24"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-24",
+            "atoms": [
+              "target-24",
+              "target-25"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-25",
+            "atoms": [
+              "target-21",
+              "target-26"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-26",
+            "atoms": [
+              "target-8",
+              "target-27"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-27",
+            "atoms": [
+              "target-27",
+              "target-4"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "b-28",
+            "atoms": [
+              "target-26",
+              "target-17"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "components": [
+          {
+            "id": "m",
+            "atoms": [
+              "target-0",
+              "target-1",
+              "target-2",
+              "target-3",
+              "target-4",
+              "target-5",
+              "target-6",
+              "target-7",
+              "target-8",
+              "target-9",
+              "target-10",
+              "target-11",
+              "target-12",
+              "target-13",
+              "target-14",
+              "target-15",
+              "target-16",
+              "target-17",
+              "target-18",
+              "target-19",
+              "target-20",
+              "target-21",
+              "target-22",
+              "target-23",
+              "target-24",
+              "target-25",
+              "target-26",
+              "target-27"
+            ],
+            "count": 1
+          }
+        ],
+        "stereo": [],
+        "assumptions": []
+      }
+    }
+  ]
+}

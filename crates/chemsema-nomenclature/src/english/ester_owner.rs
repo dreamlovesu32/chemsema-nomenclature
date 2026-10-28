@@ -27,7 +27,6 @@ pub use cyclic::{CyclicEsterPlan,plan_cyclic};
 
 #[path="ester_assembly.rs"]
 pub(crate) mod ester_assembly;
-pub(crate) use super::p65_polyesters_multiple::plan_linear_network;
 pub(crate) fn multiplied_organyl_word(word:&str,child:&SubstituentAttachment,count:usize)->Result<String,NamingFailure>{carboxylic_polyester::organyl_word(word,child,count)}
 
 #[path="carboxylic_polyester.rs"]
@@ -37,14 +36,20 @@ pub use carboxylic_polyester::{CarboxylicPolyesterPlan, EsterSite, plan_carboxyl
 #[path="alcohol_polyester.rs"]
 mod alcohol_polyester;
 pub use alcohol_polyester::{AlcoholPolyesterPlan,PolyolAcidArm,plan_alcohol_polyester};
+pub(crate) use alcohol_polyester::{AlcoholOrganylPlan,plan_alcohol_organyl,written_alcohol,top_words};
+
+#[path="polyester_network.rs"]
+mod polyester_network;
+pub use polyester_network::EsterNetworkPlan;
+pub(crate) use polyester_network::{plan_network,analyze_source as analyze_network_source};
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,LinearNetwork}
+pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network}
 #[derive(Debug,Clone)]
-pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),LinearNetwork(super::p65_polyesters_multiple::LinearEsterNetworkPlan)}
+pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan)}
 impl EsterOwnerConstruction {
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::LinearNetwork(p)=>p.render(kind)}}
-    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::LinearNetwork(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::Network(p)=>p.render(kind)}}
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::Network(p)=>p.graph()}}
     fn mapping_evidence(&self)->RuleDecision {
         // P-12.4/P-65: carry the actual construction map into the existing
         // source-evidence consumer; mapping does not itself grant source PIN.
@@ -53,7 +58,7 @@ impl EsterOwnerConstruction {
             Self::Cyclic(p)=>p.mapping_decision(),
             Self::CarboxylicPolyester(p)=>p.mapping_decision(),
             Self::AlcoholPolyester(p)=>p.mapping_decision(),
-            Self::LinearNetwork(p)=>p.mapping_decision(),
+            Self::Network(p)=>p.mapping_decision(),
         }
     }
 }
@@ -247,7 +252,7 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
-    if let Some(source)=super::p65_polyesters_multiple::analyze_linear_source(name)? {return Ok(Some(source));}
+    if let Some(source)=polyester_network::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=carbonic_source(name)? {return Ok(Some(source));}
     if let Some(source)=alcohol_polyester::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=alcohol_polyester::analyze_substitutive_source(name)? {return Ok(Some(source));}

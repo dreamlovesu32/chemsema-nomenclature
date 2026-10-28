@@ -434,6 +434,10 @@ pub(crate) fn interpret_acyl_projection_ast(ast:OrganicNameAst)->Result<ParsedOr
 
 // P-12.4/P-29.3.2.1: lexical/grammar interpretation is shared; endpoint
 // substituent numbering is a separate semantic domain from a complete parent.
+// P65.1.1.1/.1.2.2: one source vocabulary drives parsing and
+// retained-parent policy; General child prefixes are a separate dimension.
+const RETAINED_DIACID_PARENTS:[(&str,usize,bool);4]=[("oxalic acid",2,false),("malonic acid",3,true),("succinic acid",4,true),("glutaric acid",5,true)];
+pub(crate) fn retained_diacid_source_parent(word:&str)->Option<&'static str>{RETAINED_DIACID_PARENTS.iter().find_map(|(name,_,_)|word.ends_with(name).then_some(*name))}
 pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, NamingFailure> {
     // P-65.1.3.4: the General hydroxamic suffix specifies an actual
     // N-OH amide operation. Expand source grammar into the same AST, never
@@ -1013,7 +1017,7 @@ fn parse_organic_ast_with_suffix_sites(
     }
     // P-65.1.2.1/.2.1: count and all suffix locants are direct operations.
     if alkyl.is_none() {
-        for (suffix,n,general) in [("oxalic acid",2,false),("malonic acid",3,true),("succinic acid",4,true),("glutaric acid",5,true)] {
+        for (suffix,n,general) in RETAINED_DIACID_PARENTS {
             if let Some(prefix)=body.strip_suffix(suffix) {
                 parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,
                     OrganicPrincipalAst::Polyacid {locants:vec![1,n],external:false},general));break;

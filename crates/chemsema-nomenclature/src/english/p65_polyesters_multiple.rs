@@ -1,6 +1,6 @@
 //! P-65.6.3.3.4 polyesters from multiple acid and alcoholic components.
 
-use crate::graph::{BondKind, ChemicalGraphV1, RadicalState};
+use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 #[derive(Debug)]
@@ -246,7 +246,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         }
     }
     if kind == NameKind::Preferred {
-        if let Some(plan) = plan_linear_network(graph)? {return plan.render(kind);}
+        if let Some(plan) = super::ester_owner::plan_network(graph)? {return plan.render(kind);}
     }
     Err(unsupported(
         "graph is not a reviewed P-65.6.3.3.4 polyester",
@@ -262,18 +262,12 @@ pub(crate) fn parse_p65_6_3_3_4(
             message: format!("{name} is rejected by P-65.6.3.3.4.2 parent or seniority selection"),
         });
     }
-    if kind == NameKind::Preferred {
-        if let Some((terminal, diol, acid)) = parse_symmetric_linear_name(name) {
-            let graph = symmetric_linear_graph(terminal, diol, acid)?;
-            let plan=plan_linear_network(&graph)?.ok_or_else(||unsupported("source components lack a complete linear certificate"))?;
-            let named=plan.render(NameKind::Preferred)?;
-            return Ok(P656334ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
+    // P65.6.3.3.4.1/P12: the migrated domain uses the same direct
+    // component AST and source qualification as the public owner.
+    if let Some(source)=super::ester_owner::analyze_network_source(name)? {
+        let permitted=match source.designation {Some(super::general::NameDesignation::Preferred)=>kind!=NameKind::Retained,Some(super::general::NameDesignation::GeneralSystematic)=>kind==NameKind::Systematic,_=>false};
+        if !permitted{return Err(unsupported("source network spelling does not satisfy its requested designation"));}
+        let named=source.selected?;return Ok(P656334ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind});
     }
     let source = SOURCE_NAMES
         .iter()
@@ -287,140 +281,6 @@ pub(crate) fn parse_p65_6_3_3_4(
         decisions: named.decisions,
         kind,
     })
-}
-
-// P13.6/P65.6.3.3.4.1: reuse the numerical stem grammar rather
-// than indexing a C20 vocabulary. Source counts denote actual components.
-fn alkyl_count(name:&str)->Option<usize> {super::alkane::parse_alkane_root(name.strip_suffix("yl")?).filter(|n|*n>0)}
-fn diol_count(name:&str)->Option<usize> {
- let (root,locants)=name.split_once("ane-1,")?;let terminal=locants.strip_suffix("-diyl")?.parse::<usize>().ok()?;
- super::alkane::parse_alkane_root(root).filter(|n|*n>=2&&*n==terminal)
-}
-// P65.1.1/P72: existing acid AST supplies retained and systematic
-// component vocabulary; it does not select a complete molecular name.
-fn diacid_source(name:&str)->Option<(usize,bool)>{
- let ast=super::organic_parser::parse_organic_ast(&format!("{}ic acid",name.strip_suffix("ate")?)).ok()??;
- if !ast.prefixes.is_empty()||!ast.parent_multiple_bonds.is_empty(){return None;}
- match &ast.principal {super::organic_parser::OrganicPrincipalAst::Polyacid {locants,external:false} if locants==&vec![1,ast.carbons]&&ast.carbons>=2=>Some((ast.carbons,ast.general_form)),_=>None}
-}
-fn diacid_count(name:&str)->Option<usize>{diacid_source(name).map(|a|a.0)}
-// P16.3.4(c,d): lexical enclosure is independent of component size.
-fn counted_component(word:&str,parse:fn(&str)->Option<usize>)->Option<(usize,bool)>{let body=word.strip_prefix("di")?;let enclosed=body.starts_with('(');let unit=if enclosed{body.strip_prefix('(')?.strip_suffix(')')?}else{body};let count=parse(unit)?;Some((count,enclosed==super::ester_owner::multiplied_simple_enclosure(unit)))}
-fn counted_terminal(word:&str)->Option<(usize,bool)>{counted_component(word,alkyl_count)}
-fn counted_acid(word:&str)->Option<(usize,bool)>{counted_component(word,diacid_count)}
-fn parse_symmetric_linear_name(name: &str) -> Option<(usize, usize, usize)> {
-    let parts = name.split_whitespace().collect::<Vec<_>>();
-    let [terminal, diol, acid] = parts.as_slice() else {
-        return None;
-    };
-    Some((
-        counted_terminal(terminal)?.0,
-        diol_count(diol)?,
-        counted_acid(acid)?.0,
-    ))
-}
-
-fn symmetric_linear_graph(
-    terminal: usize,
-    diol: usize,
-    acid: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.6.3.3.4.1: the terminal organyl constituent belongs inside the
-    // multiplied anion component.  Build the complete symmetric alternating
-    // ester chain rather than two stored monoester examples.
-    super::plan::check_mapped_atom_budget(2*terminal+diol+2*acid+8)?;
-    let acid_inner = "C".repeat(acid - 2);
-    let smiles = format!(
-        "{}OC(=O){acid_inner}C(=O)O{}OC(=O){acid_inner}C(=O)O{}",
-        "C".repeat(terminal),
-        "C".repeat(diol),
-        "C".repeat(terminal)
-    );
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-// P65.6.3.3.4.1: a real five-component path certificate. Counts
-// realize vocabulary only; original ester ports remain in the plan.
-#[derive(Debug,Clone)]
-pub struct LinearEsterNetworkPlan {graph:ChemicalGraphV1,diol:usize,acid_parent:super::plan::MappedNamePlan,components:super::ester_owner::ester_assembly::EsterComponents,path:Vec<usize>,terminal_organyl:super::plan::SubstituentAttachment}
-impl LinearEsterNetworkPlan {
- pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
- pub(crate) fn mapping_decision(&self)->RuleDecision {RuleDecision {rule_id:"en.iupac2013.p65.linear-ester-component-map".into(),source_section:"P-65.6.3.3.4.1/P-12.4".into(),summary:format!("retained actual ester-cut component path {:?} and C/oxo/O/organyl ports {:?}",self.path,self.components.sites.iter().map(|s|(&s.carbon,&s.oxo,&s.oxygen,&s.organyl)).collect::<Vec<_>>())}}
- pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure>{if kind==NameKind::Retained{return Err(unsupported("a complete multiple-component functional-class name is not a retained parent"));}let word=super::plan::residue_branch_word(&self.terminal_organyl)?;let terminal=super::ester_owner::multiplied_organyl_word(&word,&self.terminal_organyl,2)?;
- let acid=self.acid_parent.render()?;let stem=acid.name.strip_suffix("ic acid").ok_or_else(||unsupported("selected real acid has no carboxylate morphology"))?;let anion=format!("{stem}ate");let anion=if super::ester_owner::multiplied_simple_enclosure(&anion){format!("di({anion})")}else{format!("di{anion}")};
- let mut n=generated_symmetric_result(&format!("{terminal} {}ane-1,{}-diyl {anion}",super::plan::carbon_root(self.diol)?,self.diol));n.decisions.extend(acid.decisions);n.decisions.push(self.mapping_decision());Ok(n)}
-}
-// P65.6.3.3.4.1/P14/P16: direct component-count grammar, with supplied
-// designation independent of the selected PIN. Frozen28May2024 keeps bis.
-pub(crate) fn analyze_linear_source(name:&str)->Result<Option<super::ester_owner::OwnerSource>,NamingFailure>{
- let (counts,mut general,syntax)=if let Some(c)=parse_symmetric_linear_name(name){
-  let pieces=name.split_whitespace().collect::<Vec<_>>();let locants=pieces[1].split_once("ane-1,").unwrap().1.strip_suffix("-diyl").unwrap();
-  (c,false,name.split(' ').count()==3&&!name.contains(['\t','\n','\r'])&&locants==c.1.to_string()&&counted_terminal(pieces[0]).unwrap().1&&counted_acid(pieces[2]).unwrap().1)
- }else{
-  let Some((central,tail))=name.split_once(' ')else{return Ok(None);};let Some(diol)=diol_count(central)else{return Ok(None);};
-  let (inner,term)=if let Some(s)=tail.strip_prefix("bis(").and_then(|s|s.strip_suffix(')')){(s,"bis")}else if let Some(s)=tail.strip_prefix("di(").and_then(|s|s.strip_suffix(')')){(s,"di")}else{return Ok(None);};
-  let Some((organyl,anion))=inner.split_once(' ')else{return Ok(None);};let (Some(terminal),Some(acid))=(alkyl_count(organyl),diacid_count(anion))else{return Ok(None);};
-  let locants=central.split_once("ane-1,").unwrap().1.strip_suffix("-diyl").unwrap();((terminal,diol,acid),true,term=="bis"&&locants==diol.to_string()&&!inner.contains("  "))
- };
- if !general {let pieces=name.split_whitespace().collect::<Vec<_>>();let unit=pieces[2].strip_prefix("di").unwrap();let unit=unit.strip_prefix('(').and_then(|s|s.strip_suffix(')')).unwrap_or(unit);general |= diacid_source(unit).is_some_and(|(_,g)|g);}
- let graph=symmetric_linear_graph(counts.0,counts.1,counts.2)?;let Some(plan)=plan_linear_network(&graph)?else{return Err(unsupported("written linear polyester components lack a complete physical path certificate"));};
- let selected=plan.render(NameKind::Preferred);let designation=syntax.then_some(if general{super::general::NameDesignation::GeneralSystematic}else{super::general::NameDesignation::Preferred});
- Ok(Some(super::ester_owner::OwnerSource {family:super::ester_owner::EsterOwnerFamily::LinearNetwork,graph,construction:Some(super::ester_owner::EsterOwnerConstruction::LinearNetwork(plan)),designation,selected,section:"P-65.6.3.3.4.1/P-13.6/P-14/P-16"}))
-}
-// P65.6.3.3.4.1/P12.4: prove the complete linear component
-// topology before reducing it to counts. Rings, descriptors and extra OH
-// require their actual operations; they cannot become an unlabelled chain.
-pub(crate) fn plan_linear_network(g:&ChemicalGraphV1)->Result<Option<LinearEsterNetworkPlan>,NamingFailure> {
- if g.components.len()!=1||g.components[0].count!=1||!g.stereo.is_empty()
-  ||!g.free_valence_topology().map_err(invalid)?.sites.is_empty()
-  ||g.atoms.iter().any(|a|!matches!(a.atomic_number,6|8)||a.formal_charge!=0||a.isotope.is_some()||a.radical!=RadicalState::None){return Ok(None);}
- let facts=crate::chemistry::functional_occurrences(g).map_err(invalid)?;
- let Some(parts)=super::ester_owner::ester_assembly::EsterComponents::from_facts(g,&facts)?else{return Ok(None);};
- if parts.components.len()!=5||parts.sites.len()!=4{return Ok(None);}
- let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<std::collections::BTreeSet<_>>();
- let oxygens=g.atoms.iter().filter(|a|a.atomic_number==8).map(|a|a.id.clone()).collect::<std::collections::BTreeSet<_>>();
- let actual_o=parts.sites.iter().flat_map(|s|[s.oxo.clone(),s.oxygen.clone()]).collect::<std::collections::BTreeSet<_>>();
- if actual_o.len()!=8||oxygens!=actual_o{return Ok(None);}
- let mut links=vec![std::collections::BTreeSet::new();5];let mut acid_sites=vec![Vec::new();5];let mut alcohol_sites=vec![Vec::new();5];
- for site in &parts.sites {let a=site.acid_component;let b=site.alcohol_component;if a==b{return Ok(None);}links[a].insert(b);links[b].insert(a);acid_sites[a].push(site.carbon.clone());alcohol_sites[b].push(site.organyl.clone());}
- let mut counts=Vec::new();
- for (i,ids) in parts.components.iter().enumerate(){
-  let cs=ids.intersection(&carbons).cloned().collect::<std::collections::BTreeSet<_>>();if cs.is_empty(){return Ok(None);}
-  let bonds=g.bonds.iter().filter(|b|b.atoms.iter().all(|a|cs.contains(a))).collect::<Vec<_>>();
-  if bonds.len()!=cs.len()-1||bonds.iter().any(|b|b.kind!=BondKind::Single){return Ok(None);}
-  let degree=|id:&str|bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id)).count();
-  if cs.iter().any(|id|degree(id)>2){return Ok(None);}
-  // Every acid carbon and alcohol carrier must be a real chain end.
-  // The separate central-methylene operation is not fabricated as a diol.
-  if acid_sites[i].iter().chain(alcohol_sites[i].iter()).any(|id|degree(id)>1){return Ok(None);}
-  if acid_sites[i].iter().collect::<std::collections::BTreeSet<_>>().len()!=acid_sites[i].len(){return Ok(None);}
-  counts.push(cs.len());
- }
- let ends=(0..5).filter(|i|links[*i].len()==1).collect::<Vec<_>>();if ends.len()!=2||links.iter().filter(|l|l.len()==2).count()!=3{return Ok(None);}
- let mut path=vec![ends[0]];while path.len()<5{let current=*path.last().unwrap();let previous=path.get(path.len().wrapping_sub(2));let Some(next)=links[current].iter().find(|i|Some(*i)!=previous).copied()else{return Ok(None);};if path.contains(&next){return Ok(None);}path.push(next);}
- if path[4]!=ends[1]||path.iter().enumerate().any(|(i,j)|acid_sites[*j].len()!=if i%2==1{2}else{0})||alcohol_sites[path[2]].len()!=2||alcohol_sites[path[0]].len()!=1||alcohol_sites[path[4]].len()!=1{return Ok(None);}
- let terminal=counts[path[0]];let acid=counts[path[1]];let diol=counts[path[2]];
- if diol<2||counts[path[4]]!=terminal||counts[path[3]]!=acid||alcohol_sites[path[2]][0]==alcohol_sites[path[2]][1]{return Ok(None);}
- super::plan::check_mapped_atom_budget(g.atoms.len())?;
- let site=parts.sites.iter().find(|s|s.alcohol_component==path[0]).unwrap();let mut allowed=parts.components[path[0]].clone();allowed.remove(&site.oxygen);
- let Some(terminal_organyl)=super::rooted_residue::carbon_child(g,&site.oxygen,&site.organyl,&allowed,0)?else{return Err(unsupported("actual terminal organyl lacks its complete rooted plan"));};
- let acid_reference=parts.acid_reference(g,path[1])?;let Some(acid_parent)=super::plan::plan_organic_graph(&acid_reference)?.and_then(|p|p.structure)else{return Err(unsupported("actual acid component lacks its mapped acid parent"));};
- Ok(Some(LinearEsterNetworkPlan {graph:g.clone(),diol,acid_parent,components:parts,path,terminal_organyl}))
-}
-
-fn generated_symmetric_result(name: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p65.6.3.3.4.1.symmetric-multiplicative".into(),
-            source_section: "P-65.6.3.3.4.1/P-13.6.2".into(),
-            summary: "recognized a symmetric five-component polyester path and included the identical terminal organyl constituents in the multiplied diacid-anion construction".into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
