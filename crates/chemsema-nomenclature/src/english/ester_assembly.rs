@@ -3,14 +3,14 @@ use super::*;
 use std::collections::BTreeMap;
 const SECTION:&str="P-65.6.3.3/P-14.3/P-16";
 #[derive(Debug,Clone)]
-pub(super) struct EsterCut {pub carbon:String,pub oxo:String,pub oxygen:String,pub organyl:String,pub acid_component:usize,pub alcohol_component:usize}
+pub(crate) struct EsterCut {pub carbon:String,pub oxo:String,pub oxygen:String,pub organyl:String,pub acid_component:usize,pub alcohol_component:usize}
 #[derive(Debug,Clone)]
-pub(super) struct EsterComponents {pub sites:Vec<EsterCut>,pub components:Vec<BTreeSet<String>>}
+pub(crate) struct EsterComponents {pub sites:Vec<EsterCut>,pub components:Vec<BTreeSet<String>>}
 impl EsterComponents {
     // P-65.6.3.3: cut every actual C(acyl)-O(alcohol) connection once.
     // The component graph preserves all original atoms and can distinguish
     // one-acid, one-alcohol and genuinely cyclic/multi-component operations.
-    pub(super) fn from_facts(g:&ChemicalGraphV1,facts:&[crate::chemistry::FunctionalOccurrence])->Result<Option<Self>,NamingFailure> {
+    pub(crate) fn from_facts(g:&ChemicalGraphV1,facts:&[crate::chemistry::FunctionalOccurrence])->Result<Option<Self>,NamingFailure> {
         let sites=facts.iter().filter_map(|f|if let crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl}=f {Some((carbon.clone(),oxo.clone(),oxygen.clone(),organyl.clone()))}else{None}).collect::<Vec<_>>();
         if sites.len()<2{return Ok(None);}
         let cuts=sites.iter().map(|(c,_,o,_)|BTreeSet::from([c.clone(),o.clone()])).collect::<BTreeSet<_>>();
@@ -20,6 +20,18 @@ impl EsterComponents {
         while let Some(root)=remaining.first().cloned() {let mut todo=vec![root];let mut component=BTreeSet::new();while let Some(id)=todo.pop(){if remaining.remove(&id){todo.extend(neighbours[&id].iter().cloned());owner.insert(id.clone(),components.len());component.insert(id);}}components.push(component);}
         let sites=sites.into_iter().map(|(carbon,oxo,oxygen,organyl)|EsterCut {acid_component:owner[&carbon],alcohol_component:owner[&oxygen],carbon,oxo,oxygen,organyl}).collect();
         Ok(Some(Self {sites,components}))
+    }
+    // P65.1/P65.6: a private acid reference restores each actual ester
+    // oxygen as OH. That oxygen also belongs to its own alcohol reference;
+    // these views are not disjoint pieces of the original molecule.
+    pub(crate) fn acid_reference(&self,g:&ChemicalGraphV1,index:usize)->Result<ChemicalGraphV1,NamingFailure>{
+        let ids=&self.components[index];let (mut f,_)=fragment(g,ids,"");f.assumptions.clear();
+        for site in self.sites.iter().filter(|s|s.acid_component==index){
+            let mut oxygen=g.atoms.iter().find(|a|a.id==site.oxygen).ok_or_else(||invalid("actual acid port oxygen missing"))?.clone();oxygen.implicit_hydrogens=1;
+            if f.atoms.iter().any(|a|a.id==oxygen.id){return Err(invalid("acid reference has overlapping ester oxygen roles"));}f.atoms.push(oxygen);
+            let bond=g.bonds.iter().find(|b|b.atoms.contains(&site.carbon)&&b.atoms.contains(&site.oxygen)).ok_or_else(||invalid("actual acid port bond missing"))?;f.bonds.push(bond.clone());
+        }
+        f.components[0].atoms=f.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&f)?;Ok(f)
     }
     // This private hydrolysis reference caps only the severed oxygen bond.
     // It is not substituted for the original whole graph in qualification.

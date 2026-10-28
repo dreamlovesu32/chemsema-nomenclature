@@ -66,7 +66,7 @@ impl CarboxylicPolyesterPlan {
 
 // P-16.3.2/.4/.5: structural substitution and enclosure are separate
 // properties. A simple internal/unsaturated root does not require bis/tris.
-fn organyl_word(word:&str,child:&SubstituentAttachment,count:usize)->Result<String,NamingFailure> {
+pub(super) fn organyl_word(word:&str,child:&SubstituentAttachment,count:usize)->Result<String,NamingFailure> {
     let retained=matches!(word,"tert-butyl"|"benzyl"|"vinyl"|"allyl"|"isopropyl"|"isopropenyl");
     let compound=!retained&&matches!(&child.structure,SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..} if !branches.is_empty());
     let multiplier=super::super::alkane::prefix_multiplier(count,compound).ok_or_else(||failure("organyl multiplicative word exceeds the reviewed numerical grammar"))?;
@@ -110,11 +110,7 @@ pub fn plan_carboxylic_polyester(g:&ChemicalGraphV1)->Result<Option<CarboxylicPo
         removed.extend(atoms.iter().cloned());
         mapped.push(EsterSite {carbon:carbon.clone(),oxo:oxo.clone(),oxygen:oxygen.clone(),organyl:child,organyl_atoms:atoms});
     }
-    let mut acid_graph=g.clone();acid_graph.atoms.retain(|a|!removed.contains(&a.id));
-    acid_graph.bonds.retain(|b|b.atoms.iter().all(|a|!removed.contains(a)));
-    for a in &mut acid_graph.atoms {if mapped.iter().any(|s|s.oxygen==a.id) {a.implicit_hydrogens=1;}}
-    for c in &mut acid_graph.components {c.atoms.retain(|a|!removed.contains(a));}
-    crate::engine::validate_public_graph_semantics(&acid_graph)?;
+    let acid_graph=partition.acid_reference(g,partition.sites[0].acid_component)?;
     let Some(parent)=super::super::plan::plan_organic_graph(&acid_graph)? else{return Ok(None);};
     let Some(acid)=parent.structure else{return Ok(None);};
     let actual=acid.groups().iter().filter(|a|a.role==GroupRole::PrincipalAcid).filter_map(|a|match &a.occurrence {
