@@ -46,6 +46,9 @@ impl AcylNitrogenPlan {
     // P-103.1.1/.2.5: common short-chain amino-acyl retained profiles
     // also apply. Full preferred competition with that vocabulary is open;
     // preserve the verified P65 general construction without a silent PIN.
+    // P-12/P-65.1.7/P-103.2.5: retain the selected parent's actual
+    // cause in both strict rendering and independent source qualification.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {self.acyl.preferred_issue()}
     pub fn pin_is_resolved(&self) -> bool {
         self.acyl.pin_is_resolved()
     }
@@ -55,23 +58,18 @@ impl AcylNitrogenPlan {
         if kind == NameKind::Retained {
             return Err(unsupported("no retained whole acyl/N-ion name established"));
         }
-        if kind == NameKind::Preferred && !self.pin_is_resolved() {
-            return Err(NamingFailure::Unresolved {message:"preferred common amino-acyl retained/systematic profile comparison remains unimplemented; complete general construction is available".into(),rule_area:"P-65.1.7/P-103.2.5 acyl profiles".into(),causes:vec![]});
-        }
+        if kind==NameKind::Preferred {if let Some(issue)=self.preferred_issue(){return Err(issue);}}
         let mut child = self.acyl.word()?;
         if self.acyl.is_compound() {
             // P-16.5.1.1/.4: enclose the actual compound child, not
             // a separate substituent on N. Nesting concerns final text only.
-            let enclosure = if child.contains('[') {
-                super::orthography::Enclosure::Curly
-            } else if child.contains('(') {
-                super::orthography::Enclosure::Square
-            } else {
-                super::orthography::Enclosure::Round
-            };
-            child = super::orthography::enclose(&child, enclosure).map_err(invalid)?;
+            // P-16.5.4: this mapped chain/monocycle family has only
+            // derived marks; use the existing outward round/square/curly cycle.
+            let (open,close)=super::plan::derived_residue_marks(&child);
+            child=format!("{open}{child}{close}");
         }
         let mut decisions = vec![
+            super::plan::decision("P-41","selected the actual N anion/radical-anion characteristic-group parent above acids while preserving other groups on the mapped acyl child"),
             super::plan::decision(
                 "P-65.1.7.1",
                 "used the actual mapped carbonyl attachment and private acid parent to construct the acyl child",
@@ -296,17 +294,9 @@ pub(crate) fn parse_direct(name: &str) -> Result<Option<ParsedAcylNitrogen>, Nam
             "acyl child is outside the shared mapped acid grammar",
         ));
     };
-    let expected = if parsed.compound {
-        Some(if word.contains('[') {
-            '{'
-        } else if word.contains('(') {
-            '['
-        } else {
-            '('
-        })
-    } else {
-        None
-    };
+    // P-16.5.4: source framing uses the same typed residue cycle,
+    // independent of whether a preferred whole-name selection is available.
+    let expected=parsed.compound.then(||super::plan::derived_residue_marks(word).0);
     let qualified = parsed.qualified && frame == expected;
     let mut graph = parsed.fragment;
     graph
@@ -403,8 +393,10 @@ pub(crate) fn parse_public(
     }
     // P-12.4: a failed/unimplemented preferred analysis cannot erase
     // an independently interpreted actual child and N site.
+    let mut preferred_issue=None;
     let (selected, pin_resolved) = match plan_acyl_nitrogen(&parsed.graph) {
         Ok(Some(plan)) => {
+            preferred_issue=plan.preferred_issue();
             let resolved = plan.pin_is_resolved();
             (
                 // P-12.4/P-103.2.5: only the explicitly unresolved
@@ -444,19 +436,17 @@ pub(crate) fn parse_public(
     );
     if parsed.ast.syntax_qualified && parsed.ast.general_use_proven {
         proof.supplied.general_use = Some(true);
-        if parsed.ast.preferred_profile_pending && !parsed.ast.general_form {
-            proof.supplied.designation = None;
-            proof.supplied.qualification_issue=Some(NamingFailure::Unresolved {
-                message:"supplied acyl/N construction has established General use but preferred profile is unresolved".into(),
-                rule_area:"P-65.1.7/P-103.2.5 source qualification".into(),causes:vec![]});
+        // P-12/P-103: the actual mapped status also covers long or
+        // aromatic acyls with nested children; a short-name flag cannot own it.
+        if !pin_resolved {
+            proof.supplied.designation = Some(super::general::NameDesignation::GeneralSystematic);
+            proof.supplied.qualification_issue=preferred_issue.clone().or_else(||selected.as_ref().err().cloned());
         }
     }
     // P-12.1/.4: actual selected General use survives unknown PIN status.
     if selected.is_ok() && !pin_resolved {
         proof.canonical.general_use=Some(true);
-        proof.canonical.qualification_issue=Some(NamingFailure::Unresolved {
-            message:"selected acyl/N General construction has unresolved preferred profile".into(),
-            rule_area:"P-65.1.7/P-103.2.5 source qualification".into(),causes:vec![]});
+        proof.canonical.qualification_issue=preferred_issue.clone();
     }
     proof.supplied.check(input.kind)?;
     *evidence = Some(proof);

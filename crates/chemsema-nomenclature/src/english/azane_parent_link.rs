@@ -7,7 +7,7 @@ enum AzanePorts {Nitrogen,ExternalCarbonyl(Vec<String>)}
 pub struct AzaneParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,ports:AzanePorts,modifier:Option<SubstituentAttachment>,issues:Vec<NamingFailure>}
 impl AzaneParentLinkPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
-    pub(super) fn pin_issue(&self)->Option<NamingFailure> {self.issues.first().cloned().or_else(||self.modifier.as_ref().and_then(super::super::plan::substituent_preferred_issue))}
+    pub(super) fn pin_issue(&self)->Option<NamingFailure> {super::super::general::select_preferred_issue(self.issues.iter().cloned().chain(self.modifier.as_ref().and_then(super::super::plan::substituent_preferred_issue)))}
     fn link(&self)->Result<(String,bool),NamingFailure> {
         let prefix=if let Some(child)=&self.modifier {MappedNamePlan::ordinary_n_prefix_stem(std::slice::from_ref(child))?}else{String::new()};
         let central=if self.parents.len()==3 {"nitrilo".into()}else{format!("{prefix}azanediyl")};

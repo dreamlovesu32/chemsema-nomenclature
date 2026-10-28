@@ -47,6 +47,9 @@ impl AcylRolePlan {
         &self.acyl.base.parent
     }
     // P-103.2.5: the same amino-acyl competition applies in every consumer.
+    // P-12/P-65.1.7/P-103.2.5: retain the selected parent's actual
+    // cause in both strict rendering and independent source qualification.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {self.acyl.preferred_issue()}
     pub fn pin_is_resolved(&self) -> bool {
         self.acyl.pin_is_resolved()
     }
@@ -90,9 +93,7 @@ impl AcylRolePlan {
         } else {
             self.acyl.word()?
         };
-        if kind == NameKind::Preferred && !self.pin_is_resolved() {
-            return Err(unresolved());
-        }
+        if kind==NameKind::Preferred {if let Some(issue)=self.preferred_issue(){return Err(issue);}}
         let section = if self.role == CarbonYlRole::Molecular {
             "P-71.3.1"
         } else {
@@ -291,8 +292,10 @@ pub(crate) fn parse_public(
     }
     graph.validate().map_err(invalid)?;
     crate::engine::validate_public_graph_semantics(&graph)?;
+    let mut preferred_issue=None;
     let (selected, resolved) = match plan_acyl_role(&graph, true) {
         Ok(Some(plan)) => {
+            preferred_issue=plan.preferred_issue();
             let resolved = plan.pin_is_resolved();
             (
                 plan.render(if resolved {
@@ -311,11 +314,12 @@ pub(crate) fn parse_public(
         ),
         Err(e) => (Err(e), false),
     };
+    let mixed=parsed.acid_ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
     let designation = if !parsed.qualified {
         None
     } else if let Some(d) = retained_root_designation(&input.name) {
         Some(d)
-    } else if parsed.general {
+    } else if parsed.general || !resolved&&!mixed {
         Some(super::general::NameDesignation::GeneralSystematic)
     } else if resolved && selected.is_ok() {
         Some(super::general::NameDesignation::Preferred)
@@ -336,17 +340,17 @@ pub(crate) fn parse_public(
         .prefixes
         .iter()
         .any(|p| matches!(p, super::organic_parser::OrganicPrefixAst::Carboxy { .. }));
-    if parsed.qualified && !mixed {
+    if parsed.qualified && (!mixed || parsed.general) {
         proof.supplied.general_use = Some(true);
-        if !resolved && !parsed.general {
-            proof.supplied.qualification_issue = Some(unresolved());
+        if !resolved {
+            proof.supplied.qualification_issue = preferred_issue.clone().or_else(||selected.as_ref().err().cloned());
         }
     }
     // P-12.1/.4: a verified selected General construction retains its
     // permission even when the preferred designation is still unresolved.
     if selected.is_ok() && !resolved {
         proof.canonical.general_use = Some(true);
-        proof.canonical.qualification_issue = Some(unresolved());
+        proof.canonical.qualification_issue = preferred_issue.clone();
     }
     // P-65.1.8.1/.3: construction success cannot grant General permission
     // to an explicitly excluded source spelling. Preserve its exact reason.
@@ -395,9 +399,6 @@ fn unsupported(feature: &str) -> NamingFailure {
         rule_area: "P-65.1.7/P-71.3.1 mapped acyl roles".into(),
     }
 }
-fn unresolved() -> NamingFailure {
-    NamingFailure::Unresolved {message:"common amino-acyl retained/systematic preferred comparison remains unimplemented; general construction is available".into(),rule_area:"P-65.1.7/P-103.1/P-103.2.5 acyl profiles".into(),causes:vec![]}
-}
 
 // P-12.1/P-65.1.7/P-103.2.5: classify the actual acyl grammar of an
 // already produced spelling; unknown preferred competition stays unknown.
@@ -416,8 +417,8 @@ pub(crate) fn supplied_designation(name: &str) -> Option<Option<super::general::
         plan_acyl_role(&parsed.fragment, false)
             .ok()
             .flatten()
-            .filter(|p| p.pin_is_resolved())
-            .map(|_| super::general::NameDesignation::Preferred),
+            .and_then(|p|if p.pin_is_resolved(){Some(super::general::NameDesignation::Preferred)}
+                else if !parsed.acid_ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..})){Some(super::general::NameDesignation::GeneralSystematic)}else{None}),
     )
 }
 

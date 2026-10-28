@@ -346,15 +346,15 @@ fn source_general_use_and_unresolved_pin_are_independent_for_the_complete_salt()
     .unwrap();
     assert!(result.parsed.graph.is_isomorphic_to(&expected).unwrap());
     assert!(result.input_requirement.is_ok());
-    assert_eq!(result.supplied.designation, None);
+    assert_eq!(result.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert_eq!(result.supplied.general_use, Some(true));
     assert!(matches!(
         result.supplied.qualification_issue,
-        Some(NamingFailure::Unresolved { .. })
+        Some(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
     ));
     assert!(matches!(
         result.requested_output.unwrap(),
-        Err(NamingFailure::Unresolved { .. })
+        Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
     ));
     let named = structure_to_name_with_context(
         &expected,
@@ -373,7 +373,7 @@ fn source_general_use_and_unresolved_pin_are_independent_for_the_complete_salt()
     )
     .unwrap();
     assert!(v2.input_requirement.is_ok());
-    assert_eq!(v2.supplied.designation, None);
+    assert_eq!(v2.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert_eq!(v2.supplied.general_use, Some(true));
     assert!(
         v2.parsed

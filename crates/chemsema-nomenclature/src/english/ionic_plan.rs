@@ -1389,6 +1389,12 @@ pub fn analyze_ionic_name(name: &str) -> Result<Option<IonicNameAnalysis>, Namin
     // P-12/P-77: component spelling properties stay in component ASTs.
     // Without an applicable outer rule they establish neither PIN nor a
     // general/retained designation of the complete multiword compound.
+    let has_acyl_n=parsed.component_asts.iter().any(|a|matches!(a,IonicComponentAst::AcylNitrogen{..}));
+    let proven_acyl_n_general=has_acyl_n&&whole_form_qualification&&parsed.whole_syntax_qualified
+        &&super::orthography::validate_complete_name_orthography(name).is_ok()
+        &&parsed.component_asts.iter().all(|a|a.syntax_qualified()
+            &&!matches!(a,IonicComponentAst::AcylNitrogen{ast,..} if !ast.general_use_proven))
+        &&parsed.hydrohalide_adduct.as_ref().is_none_or(|a|a.source_qualified);
     let supplied_designation = if !whole_form_qualification
         || !parsed.whole_syntax_qualified
         || super::orthography::validate_complete_name_orthography(name).is_err()
@@ -1419,22 +1425,15 @@ pub fn analyze_ionic_name(name: &str) -> Result<Option<IonicNameAnalysis>, Namin
         || parsed.retained_acid_basis
     {
         Some(super::general::NameDesignation::RetainedGeneral)
-    } else if parsed.general_form || parsed.retained_general_anion {
+    } else if parsed.general_form || parsed.retained_general_anion || proven_acyl_n_general {
         Some(super::general::NameDesignation::GeneralSystematic)
     } else {
         None
     };
     // P-12.1/.4/P-77.1.1: permission for this complete General
     // construction does not prove or disprove its unresolved PIN status.
-    let has_acyl_n=parsed.component_asts.iter().any(|a|matches!(a,IonicComponentAst::AcylNitrogen{..}));
-    let supplied_general_use=if supplied_designation.is_some() {Some(true)} else if has_acyl_n && whole_form_qualification
-        && parsed.whole_syntax_qualified
-        && super::orthography::validate_complete_name_orthography(name).is_ok()
-        && parsed.component_asts.iter().all(|a|a.syntax_qualified()
-            && !matches!(a,IonicComponentAst::AcylNitrogen{ast,..} if !ast.general_use_proven))
-        && parsed.hydrohalide_adduct.as_ref().is_none_or(|a|a.source_qualified)
-    {Some(true)} else {None};
-    let qualification_issue=if supplied_designation.is_none() && supplied_general_use==Some(true) {
+    let supplied_general_use=if supplied_designation.is_some()||proven_acyl_n_general{Some(true)}else{None};
+    let qualification_issue=if supplied_general_use==Some(true)&&(supplied_designation.is_none()||proven_acyl_n_general&&preferred.is_err()) {
         Some(preferred.as_ref().err().cloned().unwrap_or_else(||NamingFailure::Unresolved {
             message:"complete General ionic construction has no proved preferred designation for this spelling".into(),
             rule_area:"P-12.1/P-77 source qualification".into(),causes:vec![]}))

@@ -225,7 +225,7 @@ impl NAcylParentLinkPlan {
     fn position(p:&AcidParentPort)->usize {p.parent.numbering().iter().position(|a|a.atom==p.root).unwrap()+1}
     // P-100/P-103: the already identified glycine/alanine/beta-alanine
     // parent domains keep their deferred/overlapping PIN choice under N substitution.
-    fn pin_issue(&self)->Option<NamingFailure> {parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||self.acyl.preferred_issue().cloned())}
+    fn pin_issue(&self)->Option<NamingFailure> {super::general::select_preferred_issue(parent_pin_issue(&self.parents).into_iter().chain(self.issues.iter().cloned()).chain(self.acyl.preferred_issue().cloned()))}
     fn acyl_word(&self)->Result<String,NamingFailure> {let word=self.acyl.word()?;Ok(if self.acyl.complex(){let(a,b)=super::plan::derived_residue_marks(&word);format!("{a}{word}{b}")}else{word})}
     fn name(&self)->Result<String,NamingFailure> {multiplied_acid_name(&self.parents,&format!("{}azanediyl",self.acyl_word()?),true)}
     pub fn render(&self,requested:NameKind)->Result<NamingResult,NamingFailure> {

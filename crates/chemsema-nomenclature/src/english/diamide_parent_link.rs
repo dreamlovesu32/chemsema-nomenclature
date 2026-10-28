@@ -50,7 +50,7 @@ impl DiamideParentLinkPlan {
         Ok(Some(format!("{}azanediyl",MappedNamePlan::ordinary_n_prefix_stem(&children)?)))
     }
     pub(super) fn pin_issue(&self)->Option<NamingFailure> {
-        parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||(!self.acyl.pin_is_resolved()).then(||NamingFailure::Unresolved {message:"central amino-acyl preferred-prefix qualification remains unresolved".into(),rule_area:"P-65.1.7/P-103".into(),causes:vec![]}))
+        super::super::general::select_preferred_issue(parent_pin_issue(&self.parents).into_iter().chain(self.issues.iter().cloned()).chain(self.acyl.preferred_issue()))
     }
     // P-15.3.1.2.2.3/.4/P-66.1.1.4.5.2: proof that this
     // Preferred method is inapplicable is not a failed whole-molecule

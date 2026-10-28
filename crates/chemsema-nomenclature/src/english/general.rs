@@ -4695,3 +4695,15 @@ mod tests {
         );
     }
 }
+
+// P-12/P-44/P-103: display an actual unresolved/unsupported construction
+// before an identical known edition-scope marker; this does not rank names.
+pub(crate) fn select_preferred_issue(issues:impl IntoIterator<Item=crate::NamingFailure>)->Option<crate::NamingFailure> {
+    let scope=preferred_name_domain_issue(PreferredNameDomain::NaturalProductWithoutSelectedPin);
+    let mut first_scope=None;
+    for issue in issues {
+        if scope.as_ref()!=Some(&issue){return Some(issue);}
+        if first_scope.is_none(){first_scope=Some(issue);}
+    }
+    first_scope
+}

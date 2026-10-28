@@ -228,12 +228,12 @@ fn unresolved_retained_amino_acyl_profile_keeps_general_structure_and_counts() {
             .unwrap();
     assert_eq!(result.name, name);
     // P-12.1/.4: a proved General construction does not settle its PIN
-    // status. Keep permission separately rather than guessing a designation.
+    // status. Keep permission separately while preserving its verified General designation.
     assert_eq!(result.kind, NameKind::Systematic);
-    assert_eq!(result.iupac_designation(), None);
+    assert_eq!(result.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
     assert!(matches!(
         structure_to_name_with_context(&graph, &options(), NameInterpretationContext::Molecular),
-        Err(NamingFailure::Unresolved { .. })
+        Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
     ));
     let analysis = analyze_name(
         &input(name, Some(NameKind::Systematic)),
@@ -245,13 +245,13 @@ fn unresolved_retained_amino_acyl_profile_keeps_general_structure_and_counts() {
     .unwrap();
     assert!(analysis.parsed.graph.is_isomorphic_to(&graph).unwrap());
     assert!(analysis.input_requirement.is_ok());
-    assert_eq!(analysis.supplied.designation, None);
+    assert_eq!(analysis.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert_eq!(analysis.supplied.general_use, Some(true));
     assert_eq!(analysis.canonical.general_use, Some(true));
-    assert_eq!(analysis.canonical.designation, None);
+    assert_eq!(analysis.canonical.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert!(matches!(
         analysis.supplied.qualification_issue,
-        Some(NamingFailure::Unresolved { .. })
+        Some(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
     ));
     assert!(analysis.requested_output.unwrap().is_err());
 }
@@ -330,9 +330,14 @@ fn original_ion_and_acyl_maps_survive_component_planning_without_salt_pin_guess(
 }
 
 #[test]
-fn independent_interpretation_survives_unimplemented_mixed_acyl_selection() {
+fn n_electronic_parent_outweighs_a_retained_real_carboxy_group() {
+    // Frozen P41 Table4.1/P72.2.2.2.4/P75.3.2: the N electronic
+    // parent is senior to COOH, which remains on the mapped benzoyl child.
+    // The former negative assertion predated the shared acyl composition.
+    for site in [2,3,4] {for radical in [false,true] {
     let mut expected = target(0, true, &[]);
-    expected.atoms[4].implicit_hydrogens -= 1;
+    expected.atoms[site].implicit_hydrogens -= 1;
+    if !radical {let n=expected.atoms.iter_mut().find(|a|a.formal_charge==-1).unwrap();n.radical=RadicalState::None;n.implicit_hydrogens=1;}
     expected.atoms.extend([
         AtomV1 {
             id: "acid-carbon".into(),
@@ -359,8 +364,9 @@ fn independent_interpretation_survives_unimplemented_mixed_acyl_selection() {
             radical: RadicalState::None,
         },
     ]);
+    let site_atom=format!("a{site}");
     for (i, left, right, kind) in [
-        (0, "a4", "acid-carbon", BondKind::Single),
+        (0, site_atom.as_str(), "acid-carbon", BondKind::Single),
         (1, "acid-carbon", "acid-oxo", BondKind::Double),
         (2, "acid-carbon", "acid-oh", BondKind::Single),
     ] {
@@ -377,8 +383,9 @@ fn independent_interpretation_survives_unimplemented_mixed_acyl_selection() {
         "acid-oh".into(),
     ]);
     expected.validate().unwrap();
+    let word=format!("({site}-carboxybenzoyl){}",if radical{"azanidyl"}else{"azanide"});
     let analysis = analyze_name(
-        &input("(4-carboxybenzoyl)azanidyl", None),
+        &input(&word, Some(NameKind::Preferred)),
         &NameAnalysisOptions {
             context: NameInterpretationContext::Molecular,
             output_request: Some(NameKind::Preferred),
@@ -386,11 +393,13 @@ fn independent_interpretation_survives_unimplemented_mixed_acyl_selection() {
     )
     .unwrap();
     assert!(analysis.parsed.graph.is_isomorphic_to(&expected).unwrap());
-    assert!(analysis.requested_output.unwrap().is_err());
-    assert_ne!(
-        analysis.supplied.designation,
-        Some(english::general::NameDesignation::Preferred)
-    );
+    let named=analysis.requested_output.unwrap().unwrap();assert_eq!(named.name,word);
+    assert!(named.decisions.iter().any(|d|d.source_section.contains("P-41")));
+    assert_eq!(analysis.supplied.designation,Some(english::general::NameDesignation::Preferred));assert!(analysis.input_requirement.is_ok());
+    let parsed=name_to_structure_with_context(&input(&word,Some(NameKind::Preferred)),NameInterpretationContext::Molecular).unwrap();assert!(parsed.graph.is_isomorphic_to(&expected).unwrap());
+    let mut shuffled=changed(&expected,31);let atoms=shuffled.atoms.clone();let len=atoms.len();shuffled.atoms=(0..len).step_by(2).chain((1..len).step_by(2)).map(|i|atoms[i].clone()).collect();
+    assert_eq!(structure_to_name_with_context(&shuffled,&options(),NameInterpretationContext::Molecular).unwrap().name,word);
+    }}
 }
 
 #[test]

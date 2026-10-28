@@ -46,6 +46,9 @@ impl AcylClassPlan {
     pub fn parent(&self) -> &MappedNamePlan {
         &self.parent.parent
     }
+    // P-12/P-65.1.7/P-103.2.5: retain the selected parent's actual
+    // cause in both strict rendering and independent source qualification.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {self.parent.preferred_issue()}
     pub fn pin_is_resolved(&self) -> bool {
         self.parent.pin_is_resolved()
     }
@@ -83,9 +86,7 @@ impl AcylClassPlan {
                 "retained identity of the complete acyl-class name is not established",
             ));
         }
-        if kind == NameKind::Preferred && !self.pin_is_resolved() {
-            return Err(unresolved());
-        }
+        if kind==NameKind::Preferred {if let Some(issue)=self.preferred_issue(){return Err(issue);}}
         let (acyl, general) = self.word(kind)?;
         let classes = self.occurrences.iter().map(|o| o.class).collect::<Vec<_>>();
         let section = if self.has_pseudohalide() {
@@ -492,8 +493,10 @@ pub(crate) fn parse_public(
             "complete acyl-class compound is Molecular, not a substituent attachment",
         ));
     }
+    let mut preferred_issue=None;
     let (selected, resolved) = match plan_acyl_class(&parsed.graph) {
         Ok(Some(p)) => {
+            preferred_issue=p.preferred_issue();
             let r = p.pin_is_resolved();
             (
                 p.render(if r {
@@ -514,7 +517,7 @@ pub(crate) fn parse_public(
     };
     let designation = if !parsed.syntax_qualified {
         None
-    } else if parsed.general_form {
+    } else if parsed.general_form || !resolved&&parsed.general_use_proven {
         Some(super::general::NameDesignation::GeneralSystematic)
     } else if resolved {
         Some(super::general::NameDesignation::Preferred)
@@ -530,13 +533,13 @@ pub(crate) fn parse_public(
     );
     if parsed.syntax_qualified && parsed.general_use_proven {
         proof.supplied.general_use = Some(true);
-        if !resolved && !parsed.general_form {
-            proof.supplied.qualification_issue = Some(unresolved());
+        if !resolved {
+            proof.supplied.qualification_issue = preferred_issue.clone().or_else(||selected.as_ref().err().cloned());
         }
     }
     if selected.is_ok() && !resolved {
         proof.canonical.general_use = Some(true);
-        proof.canonical.qualification_issue = Some(unresolved());
+        proof.canonical.qualification_issue = preferred_issue.clone();
     }
     proof.supplied.check(input.kind)?;
     *evidence = Some(proof);
@@ -569,7 +572,7 @@ pub(crate) fn supplied_designation(name: &str) -> Option<Option<super::general::
     if !parsed.syntax_qualified {
         return Some(None);
     }
-    if parsed.general_form {
+    if parsed.general_form || parsed.general_use_proven && !plan_acyl_class(&parsed.graph).ok().flatten().is_some_and(|p|p.pin_is_resolved()) {
         return Some(Some(super::general::NameDesignation::GeneralSystematic));
     }
     Some(
@@ -590,7 +593,4 @@ fn unsupported(feature: &str) -> NamingFailure {
         feature: feature.into(),
         rule_area: "P-65.1.7/P-65.5 mapped acyl-class composition".into(),
     }
-}
-fn unresolved() -> NamingFailure {
-    NamingFailure::Unresolved {message:"preferred common amino-acyl comparison remains unfinished; verified General construction is available".into(),rule_area:"P-65.1.7/P-103.2.5 acyl profiles".into(),causes:vec![]}
 }

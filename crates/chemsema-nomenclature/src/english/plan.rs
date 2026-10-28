@@ -14,10 +14,10 @@ pub(crate) fn has_senior_pseudoketone_suffix(g:&ChemicalGraphV1)->Result<bool,Na
 // Keep a subordinate acyl's unresolved choice on the complete mapped plan.
 pub(crate) fn substituent_preferred_issue(s:&SubstituentAttachment)->Option<NamingFailure> {
     match &s.structure {
-        SubstituentStructure::Acyl {plan}=>plan.preferred_issue().cloned().or_else(||plan.acid_reference_parent().substituents().iter().find_map(substituent_preferred_issue)),
+        SubstituentStructure::Acyl {plan}=>super::general::select_preferred_issue(plan.preferred_issue().cloned().into_iter().chain(plan.acid_reference_parent().substituents().iter().filter_map(substituent_preferred_issue))),
         SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>substituent_preferred_issue(child),
-        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().find_map(substituent_preferred_issue),
-        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().find_map(substituent_preferred_issue),
+        SubstituentStructure::SubstitutedAmino {children,..}|SubstituentStructure::Carbamoyl {children,..}=>super::general::select_preferred_issue(children.iter().filter_map(substituent_preferred_issue)),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>super::general::select_preferred_issue(branches.iter().filter_map(substituent_preferred_issue)),
         _=>None,
     }
 }
@@ -1085,12 +1085,7 @@ impl MappedNamePlan {
             super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin)).flatten();
         let mut issues=self.preferred_issues.clone();
         issues.extend(self.substituents.iter().filter_map(substituent_preferred_issue));
-        // P-12/P-44/P-103: a known edition scope is not evidence that
-        // an independent child construction/comparison is implemented.
-        // Preserve that actual cause before the identical known-scope markers.
-        if let Some(issue)=issues.iter().find(|issue|edition_scope.as_ref()!=Some(*issue)){return Some(issue.clone());}
-        if edition_scope.is_some(){return edition_scope;}
-        if let Some(issue)=issues.into_iter().next(){return Some(issue);}
+        if let Some(issue)=super::general::select_preferred_issue(issues.into_iter().chain(edition_scope)){return Some(issue);}
         if self.requires_general_amino_parent_result() {
             return Some(NamingFailure::Unresolved {
                 message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),

@@ -68,17 +68,10 @@ pub(crate) struct MappedMonoacyl {
     pub parent: super::plan::MappedNamePlan,
 }
 impl MappedMonoacyl {
-    // P-103.2.5: common short amino-acyl retained prefixes still compete
-    // with systematic construction in each consumer of this shared plan.
-    pub fn pin_is_resolved(&self) -> bool {
-        !(self.parent.parent_family() == super::plan::ParentFamily::SaturatedCarbonChain
-            && self.parent.numbering().len() <= 3
-            && self
-                .parent
-                .groups()
-                .iter()
-                .any(|g| g.role == super::plan::GroupRole::AminoPrefix))
-    }
+    // P-65.1.7/P-103.2.5: the original reference owns its exact
+    // cause; compatibility bool queries do not recreate a new failure.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {acyl_reference_issue(&self.parent,1)}
+    pub fn pin_is_resolved(&self)->bool {self.preferred_issue().is_none()}
     // P-65.1.7.2.1/.4.1: select the acyl root structurally; never
     // remove a suffix from an already generated complete acid name.
     pub fn word(&self) -> Result<String, NamingFailure> {
@@ -150,6 +143,16 @@ pub(crate) fn complete_uniform_acyl_halogenation(
             .all(|a| matches!(a.atomic_number, 8 | 16 | 34 | 52) || a.implicit_hydrogens == 0)
 }
 
+// P-65.1.7/P-103.2.5: preserve actual parent/child failures first;
+// a short amino-acyl operation outside certified parents remains unfinished.
+fn acyl_reference_issue(parent:&super::plan::MappedNamePlan,sites:usize)->Option<NamingFailure> {
+    parent.preferred_issue().or_else(|| {
+        (sites==1&&parent.parent_family()==super::plan::ParentFamily::SaturatedCarbonChain
+            &&parent.numbering().len()<=3&&parent.groups().iter().any(|g|g.role==super::plan::GroupRole::AminoPrefix))
+            .then(||NamingFailure::Unresolved {message:"attached amino acyl has an unimplemented retained-parent construction or comparison".into(),rule_area:"P-65.1.7/P-44/P-45/P-103.2.5".into(),causes:vec![]})
+    })
+}
+
 /// P-65.1.7: actual carbonyl sites and one shared neutral acid reference.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct MappedCarboacyl {
@@ -158,18 +161,9 @@ pub(crate) struct MappedCarboacyl {
     pub parent: super::plan::MappedNamePlan,
 }
 impl MappedCarboacyl {
-    // P-65.1.7/P-103.2.5: keep the complete acid reference's typed
-    // issue, including edition scope and subordinate candidate failures.
-    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {
-        self.parent.preferred_issue().or_else(|| {
-            (self.sites.len()==1
-                &&self.parent.parent_family()==super::plan::ParentFamily::SaturatedCarbonChain
-                &&self.parent.numbering().len()<=3
-                &&self.parent.groups().iter().any(|g|g.role==super::plan::GroupRole::AminoPrefix))
-                .then(||NamingFailure::Unresolved {message:"attached amino acyl has an unimplemented retained-parent construction or comparison".into(),rule_area:"P-65.1.7/P-44/P-45/P-103.2.5".into(),causes:vec![]})
-        })
-    }
-    pub fn pin_is_resolved(&self) -> bool {self.preferred_issue().is_none()}
+    // P-65.1.7/P-103.2.5: mono/polyacyl use the same actual cause.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {acyl_reference_issue(&self.parent,self.sites.len())}
+    pub fn pin_is_resolved(&self)->bool {self.preferred_issue().is_none()}
     // P-65.1.7.1/.2.1/.4.1/.4.2: suffix mode follows actual acid roles.
     pub fn word(&self) -> Result<String, NamingFailure> {
         if self.sites.len() == 1 {

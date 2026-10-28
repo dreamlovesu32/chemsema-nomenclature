@@ -210,10 +210,10 @@ fn unresolved_amino_acyl_preference_keeps_general_name_and_real_structure() {
         );
         let n = structure_to_name_with_context(&g, &opts(NameKind::Systematic), context).unwrap();
         assert_eq!(n.name, "2-aminopropanoyl");
-        assert_eq!(n.iupac_designation(), None);
+        assert_eq!(n.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
         assert!(matches!(
             structure_to_name_with_context(&g, &opts(NameKind::Preferred), context),
-            Err(NamingFailure::Unresolved { .. })
+            Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
         ));
         let a = analyze_name(
             &input("2-aminopropanoyl", Some(NameKind::Systematic)),
@@ -225,17 +225,17 @@ fn unresolved_amino_acyl_preference_keeps_general_name_and_real_structure() {
         .unwrap();
         assert!(a.input_requirement.is_ok());
         assert_eq!(a.supplied.general_use, Some(true));
-        assert_eq!(a.supplied.designation, None);
+        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
         assert_eq!(a.canonical.general_use, Some(true));
-        assert_eq!(a.canonical.designation, None);
+        assert_eq!(a.canonical.designation,Some(english::general::NameDesignation::GeneralSystematic));
         assert!(matches!(
             a.supplied.qualification_issue,
-            Some(NamingFailure::Unresolved { .. })
+            Some(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
         ));
         assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
         assert!(matches!(
             a.requested_output.unwrap(),
-            Err(NamingFailure::Unresolved { .. })
+            Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
         ));
     }
 }

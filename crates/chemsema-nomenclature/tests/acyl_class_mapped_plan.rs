@@ -353,13 +353,13 @@ fn source_order_and_general_acyl_word_are_not_selected_output_properties() {
     .unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
     assert!(a.input_requirement.is_ok());
-    assert_eq!(a.supplied.designation, None);
+    assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert_eq!(a.supplied.general_use, Some(true));
-    assert_eq!(a.canonical.designation, None);
+    assert_eq!(a.canonical.designation,Some(english::general::NameDesignation::GeneralSystematic));
     assert_eq!(a.canonical.general_use, Some(true));
     assert!(matches!(
         a.requested_output.unwrap(),
-        Err(NamingFailure::Unresolved { .. })
+        Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
     ));
     assert_eq!(
         structure_to_name_with_context(

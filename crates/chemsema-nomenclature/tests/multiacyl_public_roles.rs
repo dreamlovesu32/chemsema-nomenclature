@@ -271,7 +271,7 @@ fn common_amino_diacyl_retains_general_permission_without_a_fabricated_pin() {
         let n =
             structure_to_name_with_context(&g, &options(NameKind::Systematic), context).unwrap();
         assert_eq!(n.name, name);
-        assert_eq!(n.iupac_designation(), None);
+        assert_eq!(n.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
         assert!(matches!(
             structure_to_name_with_context(&g, &options(NameKind::Preferred), context),
             Err(NamingFailure::Unresolved { .. })
@@ -288,7 +288,7 @@ fn common_amino_diacyl_retains_general_permission_without_a_fabricated_pin() {
         assert!(a.input_requirement.is_ok());
         assert_eq!(a.supplied.general_use, Some(true));
         assert_eq!(a.canonical.general_use, Some(true));
-        assert_eq!(a.supplied.designation, None);
+        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
         assert!(matches!(
             a.supplied.qualification_issue,
             Some(NamingFailure::Unresolved { .. })
