@@ -1100,7 +1100,10 @@ impl MappedNamePlan {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-64.5.2.mapped-aminooxy".into(),source_section:"P-64.3/P-64.5.2.2/P-68.3.1.1.1.2/.5".into(),summary:"preserved the original O-bound carbonyl as an oxo pseudoketone prefix with its complete aminooxy group below the senior suffix".into()});
         }
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))) {
-            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.4.3.mapped".into(),source_section:"P-66.1.1.4.3".into(),summary:"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children".into()});
+            // P-66.1.1.4.5.1: expose the actual special operation in
+            // the public trace as well as in the structural word builder.
+            let oxamoyl=self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if matches!(carbamoyl_prefix::oxamic_parts(plan.acid_reference_parent()),Some((_,None)))))));
+            named.decisions.push(crate::RuleDecision {rule_id:if oxamoyl {"en.iupac2013.p-66.1.1.4.5.1.mapped"}else{"en.iupac2013.p-66.1.1.4.3.mapped"}.into(),source_section:if oxamoyl {"P-66.1.1.4.5.1"}else{"P-66.1.1.4.3"}.into(),summary:if oxamoyl {"used the actual oxamoylamino operation below the senior suffix, retaining independent children on both original amide nitrogens"}else{"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children"}.into()});
         }
         Ok(named)
     }

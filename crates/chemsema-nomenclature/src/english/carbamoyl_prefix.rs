@@ -11,39 +11,59 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<String,NamingFailu
 }
 // P-65.1.1.1/P-66.1.1.3.5: retained oxamic acid is a real C2
 // functional parent permitting N substitution and ester functionalization.
-pub(super) fn oxamic_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
-    if p.family!=ParentFamily::SaturatedCarbonChain||p.numbering.len()!=2||!p.parent_multiple_bonds().is_empty() {return Ok(None);}
-    let principals=p.groups.iter().filter(|g|g.role.is_principal()).collect::<Vec<_>>();let [principal]=principals.as_slice() else{return Ok(None);};
-    if principal.parent_atom!=p.numbering[0].atom {return Ok(None);}
+pub(crate) fn oxamic_parts(p:&MappedNamePlan)->Option<(&[SubstituentAttachment],Option<&str>)> {
+    if p.family!=ParentFamily::SaturatedCarbonChain||p.numbering.len()!=2||!p.parent_multiple_bonds().is_empty() {return None;}
+    let principals=p.groups.iter().filter(|g|g.role.is_principal()).collect::<Vec<_>>();let [principal]=principals.as_slice() else{return None;};
+    if principal.parent_atom!=p.numbering[0].atom {return None;}
     let oxygen=match &principal.occurrence {
         FunctionalOccurrence::Carboxyl {..} if principal.role==GroupRole::PrincipalAcid=>None,
-        FunctionalOccurrence::Ester {oxygen,..} if principal.role==GroupRole::PrincipalEster=>Some(oxygen),_=>return Ok(None),
+        FunctionalOccurrence::Ester {oxygen,..} if principal.role==GroupRole::PrincipalEster=>Some(oxygen.as_str()),_=>return None,
     };
     let inline=p.substituents.iter().filter(|s|s.parent_atom==p.numbering[1].atom).collect::<Vec<_>>();
-    if inline.len()!=2||!inline.iter().any(|s|matches!(s.structure,SubstituentStructure::Oxo {..})) {return Ok(None);}
+    if inline.len()!=2||!inline.iter().any(|s|matches!(s.structure,SubstituentStructure::Oxo {..})) {return None;}
     let children=inline.iter().find_map(|s|match &s.structure {SubstituentStructure::Amino {..}=>Some(&[][..]),SubstituentStructure::SubstitutedAmino {children,..}=>Some(children.as_slice()),_=>None});
-    let Some(children)=children else{return Ok(None);};
+    let children=children?;
+    if p.substituents.len()!=2+usize::from(oxygen.is_some()){return None;}
+    Some((children,oxygen))
+}
+pub(super) fn oxamic_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
+    let Some((children,oxygen))=oxamic_parts(p) else{return Ok(None);};
     let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
     let base=format!("{units}oxam{}",if oxygen.is_some(){"ate"}else{"ic acid"});
     let name=if let Some(o)=oxygen {
-        if p.substituents.len()!=3 {return Ok(None);}
-        let Some(child)=p.substituents.iter().find(|s|&s.parent_atom==o) else{return Ok(None);};
+        let Some(child)=p.substituents.iter().find(|s|s.parent_atom==o) else{return Ok(None);};
         let word=residue_branch_word(child)?;
         let word=if residue_branch_complex(child)||word.chars().any(|c|c.is_ascii_digit()) {enclose_derived_residue(&word)}else{word};
         format!("{word} {base}")
-    }else {if p.substituents.len()!=2 {return Ok(None);}base};
+    }else {base};
     let mut trace=decision("P-65.1.1","selected retained oxamic acid on its actual carbonyl/carboxyl skeleton, preserving original N children and acid/ester roles");trace.source_section="P-65.1.1.1".into();
     Ok(Some(NamingResult {name,kind:NameKind::Preferred,language:crate::NamingLanguage::English,rule_set:crate::RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions:vec![trace],warnings:vec![]}))
 }
 // P-66.1.1.4.1.2/P-65.1.1.1: an acyl operation on this retained
 // acid uses oxamoyl, with original N children. Do not strip an acid string.
 pub(crate) fn oxamoyl_word(p:&MappedNamePlan)->Result<Option<String>,NamingFailure> {
-    if !p.groups.iter().any(|g|g.role==GroupRole::PrincipalAcid)||oxamic_parent(p)?.is_none() {return Ok(None);}
-    let Some(children)=p.substituents.iter().find_map(|s|match &s.structure {
-        SubstituentStructure::Amino {..}=>Some(&[][..]),
-        SubstituentStructure::SubstitutedAmino {children,..}=>Some(children.as_slice()),_=>None,
-    }) else{return Ok(None);};
+    let Some((children,None))=oxamic_parts(p) else{return Ok(None);};
     Ok(Some(format!("{}oxamoyl",MappedNamePlan::ordinary_n_prefix_stem(children)?)))
+}
+// P-66.1.1.4.1.2/.5.1: directly assemble the retained oxamoyl
+// acid reference from its real N children; no generated-name admission.
+pub(crate) fn parse_oxamoyl_ast(word:&str)->Result<Option<super::super::organic_parser::OrganicNameAst>,NamingFailure> {
+    use super::super::organic_parser::*;
+    let Some(before)=word.strip_suffix("oxamoyl") else{return Ok(None);};
+    let (children,qualified,general)=if before.is_empty(){(vec![],true,false)}else {
+        let Some(p)=super::super::amine_parser::group_units(before,2)? else{return Ok(None);};
+        (p.nodes,p.syntax_qualified&&n_stream_qualified(&p.citation_words),p.general_form)
+    };
+    let amino=if children.is_empty(){OrganicPrefixAst::Amino {locant:2}}else{OrganicPrefixAst::SubstitutedAmino {locant:2,children,citation_word:"amino".into()}};
+    Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::Substitutive,family:ParentFamily::SaturatedCarbonChain,carbons:2,parent_multiple_bonds:vec![],principal:OrganicPrincipalAst::Acid,prefixes:vec![amino,OrganicPrefixAst::Oxo {locant:2}],nitrogen_children:vec![],general_form:general,unqualified_syntax:!qualified}))
+}
+// P-66.1.1.4.5.1: the direct acid-reference AST has the same
+// exact C2 amino/oxo operation as oxamic_parts on mapped plans.
+pub(crate) fn oxamoyl_ast_children(ast:&super::super::organic_parser::OrganicNameAst)->Option<&[super::super::amine_parser::AmineNSubstituentAst]> {
+    use super::super::organic_parser::{OrganicPrincipalAst as P,OrganicPrefixAst as X};
+    if ast.family!=ParentFamily::SaturatedCarbonChain||ast.carbons!=2||ast.principal!=P::Acid||!ast.parent_multiple_bonds.is_empty()||!ast.nitrogen_children.is_empty()||ast.prefixes.len()!=2{return None;}
+    if ast.prefixes.iter().filter(|p|matches!(p,X::Oxo {locant:2})).count()!=1{return None;}
+    ast.prefixes.iter().find_map(|p|match p {X::Amino {locant:2}=>Some(&[][..]),X::SubstitutedAmino {locant:2,children,..}=>Some(children.as_slice()),_=>None})
 }
 // P-65.1.1.1/P-13: build the real retained C2/O3/N parent, then
 // attach typed N/organyl units; no complete compound answers are stored.

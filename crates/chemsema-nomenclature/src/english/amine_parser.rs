@@ -121,7 +121,8 @@ fn simple_head(text: &str) -> Option<&str> {
             best = Some(size);
         }
     };
-    for word in ["formyl","acetyl","benzoyl","oxalo","hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
+    // P-66.1.1.4.5.1: bare oxamoyl is one retained acyl token.
+    for word in ["formyl","acetyl","benzoyl","oxalo","oxamoyl","hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -180,7 +181,7 @@ fn qualified_group_word(
 ) -> bool {
     let compound =
         !matches!(word,"tert-butyl"|"benzyl") && match node {
-            AmineNSubstituentAst::Acyl {acid}=>(!super::plan::amido_prefix::is_oxalo_acid_ast(acid)||acid.general_form||acid.unqualified_syntax)&&(!acid.prefixes.is_empty()||!acid.parent_multiple_bonds.is_empty()),
+            AmineNSubstituentAst::Acyl {acid}=>if let Some(children)=super::plan::carbamoyl_prefix::oxamoyl_ast_children(acid).filter(|_|!acid.general_form&&!acid.unqualified_syntax) {!children.is_empty()}else{(!super::plan::amido_prefix::is_oxalo_acid_ast(acid)||acid.general_form||acid.unqualified_syntax)&&(!acid.prefixes.is_empty()||!acid.parent_multiple_bonds.is_empty())},
             AmineNSubstituentAst::Acyloxy {..}=>true,
             AmineNSubstituentAst::Oxy {unit}=>match unit.as_ref() {
                 MononuclearSubstituentAst::Hydrocarbyl {prefixes,attachment_locant,parent_multiple_bonds,..}=>!prefixes.is_empty()||*attachment_locant!=1||!parent_multiple_bonds.is_empty(),
@@ -634,7 +635,7 @@ pub(crate) fn amino_prefix_token(
                                     // P-65.1.7.2.4 retains oxaloamino as
                                     // preferred; ordinary acylamino remains
                                     // P-66.1.1.4.3 method2 General.
-                                    AmineNSubstituentAst::Acyl {acid}=>!super::plan::amido_prefix::is_oxalo_acid_ast(acid),
+                                    AmineNSubstituentAst::Acyl {acid}=>!super::plan::amido_prefix::is_oxalo_acid_ast(acid)&&super::plan::carbamoyl_prefix::oxamoyl_ast_children(acid).is_none(),
                                     AmineNSubstituentAst::Phenyl|AmineNSubstituentAst::CarbonRing {aromatic:true,..}=>true,_=>false,
                                 });
                         (parsed.nodes, parsed.syntax_qualified, general)

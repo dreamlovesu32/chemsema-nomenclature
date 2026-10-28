@@ -2703,7 +2703,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // P-41/P-66.1.1.4.4/P-45.1: complete senior acid parents
         // across N are selected before projecting a private amide reference.
         if let Some(plan)=crate::english::n_parent_link::plan_n_parent_links(graph)? {
-            return finish_verified_name_result(plan.render(options.kind)?);
+            return finish_verified_name_result(crate::english::n_parent_link::name_selected_plan(&plan,options.kind)?);
         }
         if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
             return finish_public_name_result(plan.render_for(options.kind)?,options.kind);

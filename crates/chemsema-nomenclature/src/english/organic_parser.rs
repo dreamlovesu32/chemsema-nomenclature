@@ -2960,6 +2960,10 @@ pub(crate) fn branched_parent_name_designation(name:&str)->Option<Option<super::
 fn amido_multiplicative_parent(parsed:&mut ParsedOrganicName)->Result<Option<super::n_parent_link::NParentLinkPlan>,NamingFailure> {
     if !contains_amide_prefix(&parsed.ast.prefixes) {return Ok(None);}
     let plan=super::n_parent_link::plan_n_parent_links(&parsed.graph)?;
+    if let Some(p)=&plan {match p.preferred_method() {
+        crate::family::FamilyAttempt::NotApplicable=>return Ok(None),
+        crate::family::FamilyAttempt::Owned(result)=>result?,
+    }}
     if plan.is_some()&&!parsed.ast.unqualified_syntax {parsed.ast.general_form=true;}
     Ok(plan)
 }

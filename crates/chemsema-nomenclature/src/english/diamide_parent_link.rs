@@ -50,11 +50,17 @@ impl DiamideParentLinkPlan {
         Ok(Some(format!("{}azanediyl",MappedNamePlan::ordinary_n_prefix_stem(&children)?)))
     }
     pub(super) fn pin_issue(&self)->Option<NamingFailure> {
-        parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||if self.oxamide()&&self.arity==AmideAttachmentArity::Monovalent {match self.azanediyl_branch_word() {
-            Ok(Some(_))=>None,
-            Ok(None)=>Some(NamingFailure::Unresolved {message:"oxamide link has nonidentical successive N components; preferred mixed-port construction remains unresolved".into(),rule_area:"P-15.3.1.2.2.3/P-66.1.1.4.5.2".into(),causes:vec![]}),
-            Err(error)=>Some(error),
-        }}else{None}).or_else(||(!self.acyl.pin_is_resolved()).then(||NamingFailure::Unresolved {message:"central amino-acyl preferred-prefix qualification remains unresolved".into(),rule_area:"P-65.1.7/P-103".into(),causes:vec![]}))
+        parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||(!self.acyl.pin_is_resolved()).then(||NamingFailure::Unresolved {message:"central amino-acyl preferred-prefix qualification remains unresolved".into(),rule_area:"P-65.1.7/P-103".into(),causes:vec![]}))
+    }
+    // P-15.3.1.2.2.3/.4/P-66.1.1.4.5.2: proof that this
+    // Preferred method is inapplicable is not a failed whole-molecule
+    // choice. Other typed failures remain owned and must propagate.
+    pub(super) fn preferred_method(&self)->crate::family::FamilyAttempt<()> {
+        use crate::family::FamilyAttempt as A;
+        if self.oxamide()&&self.arity==AmideAttachmentArity::Monovalent {
+            return match self.azanediyl_branch_word() {Ok(None)=>A::NotApplicable,Ok(Some(_))=>A::Owned(Ok(())),Err(e)=>A::Owned(Err(e))};
+        }
+        A::Owned(Ok(()))
     }
     fn link(&self)->Result<(String,bool),NamingFailure> {
         // P-15.3.1.2.2.1/P-66.1.1.4.5.2: the central acyl
@@ -73,10 +79,13 @@ impl DiamideParentLinkPlan {
     }
     pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {
         if kind==NameKind::Retained{return Err(unsupported("a complete diamide-linked multiplicative name is not a retained parent"));}
+        let general_only=match self.preferred_method() {crate::family::FamilyAttempt::NotApplicable=>true,crate::family::FamilyAttempt::Owned(result)=>{result?;false}};
+        if kind==NameKind::Preferred&&general_only{return Err(unsupported("unlike oxamide N components do not qualify for the concatenated Preferred method"));}
         let issue=self.pin_issue();if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let (link,complex)=self.link()?;
-        let mut named=NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        let mut named=NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some()||general_only {NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
             decisions:vec![RuleDecision {rule_id:if self.oxamide(){"en.iupac2013.p-66.1.1.4.5.2.mapped-diamide-link"}else{"en.iupac2013.p-66.1.1.4.3.mapped-diamide-link"}.into(),source_section:if self.oxamide(){"P-66.1.1.4.5.2/P-15.3/P-45.1"}else{"P-66.1.1.4.3/P-15.3/P-45.1"}.into(),summary:"retained two distinct original amide N/carbonyl ports and proved the repeated acid parents before realizing their mapped central link".into()}],warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()};
+        if general_only {named.warnings.push("P-15.3.1.2.2.3/P-66.1.1.4.5.2: unlike successive N components retain a General amido construction; Preferred selection uses another method".into());}
         if self.amide.nitrogen_children().iter().any(|s|matches!(s.structure,super::super::plan::SubstituentStructure::Hydroxy {..}|super::super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
             let acyl=self.amide.nitrogen_children().iter().any(super::super::plan::is_o_acyl_child);
             named.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped-amide-ports".into(),source_section:if acyl {"P-68.3.1.1.1.2/.3/.5"}else{"P-68.3.1.1.1.1/.3/.5"}.into(),summary:"retained the complete actual N-O modifier on each original amide N port while selecting the shared multiplicative amido method".into()});

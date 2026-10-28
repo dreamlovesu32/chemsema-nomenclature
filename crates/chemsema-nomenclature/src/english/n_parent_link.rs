@@ -43,6 +43,22 @@ impl NParentLinkPlan {
     pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::SharedN(p)=>p.render(kind),Self::Diamide(p)=>p.render(kind),Self::Azane(p)=>p.render(kind)}}
     fn parents(&self)->&[AcidParentPort] {match self {Self::SharedN(p)=>&p.parents,Self::Diamide(p)=>&p.parents,Self::Azane(p)=>&p.parents}}
     fn pin_issue(&self)->Option<NamingFailure> {match self {Self::SharedN(p)=>p.pin_issue(),Self::Diamide(p)=>p.pin_issue(),Self::Azane(p)=>p.pin_issue()}}
+    pub(crate) fn preferred_method(&self)->crate::family::FamilyAttempt<()> {match self {Self::Diamide(p)=>p.preferred_method(),_=>crate::family::FamilyAttempt::Owned(Ok(()))}}
+}
+// P-15.3.4/P-45/P-66.1.1.4.5: only a proved inapplicable
+// Preferred method releases ownership to the existing complete substitutive
+// candidate comparator. Unresolved/unsupported owned choices never disappear.
+pub(crate) fn name_selected_plan(plan:&NParentLinkPlan,kind:NameKind)->Result<NamingResult,NamingFailure> {
+    if kind==NameKind::Preferred {match plan.preferred_method() {
+        crate::family::FamilyAttempt::NotApplicable=>{
+            let Some(p)=super::plan::plan_organic_graph(plan.graph())?.and_then(|p|p.structure) else{return Err(unsupported("inapplicable oxamide multiplication lacks its complete substitutive parent plan"));};
+            let mut named=p.render()?;
+            named.decisions.push(RuleDecision {rule_id:"en.iupac2013.p15.3.4.oxamide-method".into(),source_section:"P-15.3.1.2.2.3/P-15.3.4/P-66.1.1.4.5".into(),summary:"excluded the proved nonidentical successive-N multiplicative method and compared complete substitutive parent maps".into()});
+            return Ok(named);
+        },
+        crate::family::FamilyAttempt::Owned(result)=>result?,
+    }}
+    plan.render(kind)
 }
 pub fn plan_n_parent_links(g:&ChemicalGraphV1)->Result<Option<NParentLinkPlan>,NamingFailure> {
     let mut plans=Vec::new();
@@ -350,7 +366,7 @@ pub(crate) fn parse_public(input:&crate::NameInput,evidence:&mut Option<crate::n
     // while the original complete graph enters substitutive comparison.
     // Its optional result never becomes a parser-admission condition.
     let selected=match plan_n_parent_links(&p.graph) {
-        Ok(Some(plan))=>plan.render(NameKind::Preferred),
+        Ok(Some(plan))=>name_selected_plan(&plan,NameKind::Preferred),
         Ok(None)=>super::plan::plan_organic_graph(&p.graph)
             .and_then(|p|p.and_then(|p|p.structure).ok_or_else(||unsupported("nonidentical parent junctions lack a substitutive parent plan")))
             .and_then(|p|p.render()),

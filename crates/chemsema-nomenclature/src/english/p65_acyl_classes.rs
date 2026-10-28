@@ -448,7 +448,9 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     } else {
         return Ok(None);
     };
-    let Some(mut ast) = parse_organic_ast(&acid)? else {
+    let oxamoyl=super::plan::carbamoyl_prefix::parse_oxamoyl_ast(word)?;
+    let oxamoyl_source=oxamoyl.is_some();
+    let Some(mut ast) = (if oxamoyl.is_some(){oxamoyl}else{parse_organic_ast(&acid)?}) else {
         return Ok(None);
     };
     if oxalo_alias {
@@ -456,6 +458,9 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
         ast.general_form=word=="carboxycarbonyl";
         ast.unqualified_syntax=word=="carboxyformyl";
     }
+    // P-66.1.1.4.1.2/.5.1: an equivalent amino/oxo acyl spelling
+    // does not borrow the retained oxamoyl source's Preferred property.
+    if !oxamoyl_source&&super::plan::carbamoyl_prefix::oxamoyl_ast_children(&ast).is_some(){ast.general_form=true;}
     if ast.principal != OrganicPrincipalAst::Acid
         && !matches!(ast.principal, OrganicPrincipalAst::Polyacid { .. })
     {
@@ -466,9 +471,9 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     // do not turn the original bare vocabulary word into a compound prefix.
     let bare_retained=super::functional::p65_1_7_acyl_group_rule(word).is_ok_and(|r|
         matches!(r.kind,super::functional::P6517AcylGroupKind::RetainedPreferred|super::functional::P6517AcylGroupKind::RetainedGeneralOnly));
-    let compound = word!="oxalo" && !bare_retained && !ast.prefixes.is_empty();
+    let compound = !matches!(word,"oxalo"|"oxamoyl") && !bare_retained && !ast.prefixes.is_empty();
     let general = general || ast.general_form;
-    let partial_acyl=ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
+    let partial_acyl=word.ends_with("oxamoyl")||ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
     // P-65.1.2.2.3/P-65.1.7.1: a partial-acyl source must not
     // inherit whole neutral diacid parent qualification. Compare its exact
     // suffix operation separately; preserve all original syntax/child flags.

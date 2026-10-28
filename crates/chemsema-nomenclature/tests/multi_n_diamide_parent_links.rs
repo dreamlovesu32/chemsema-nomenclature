@@ -193,7 +193,9 @@ fn actual_n_children_do_not_become_identical_successive_components() {
     let p=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
     assert!(chemistry::same_benzene_core_representation(&p.graph,&ordinary).unwrap());
     let oxamide=smiles::parse_smiles("O=C(O)c1ccc(N(C)C(=O)C(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
-    assert!(matches!(structure_to_name(&oxamide,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})),"different N branches cannot borrow an oxalylbis identity witness");
+    // P-15.3.4/P-66.1.1.4.5: unlike branches cannot borrow an
+    // oxalylbis witness; the complete alternative method is now selected.
+    assert_eq!(structure_to_name(&oxamide,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,"4-{[(4-carboxyphenyl)(methyl)oxamoyl]amino}benzoic acid");
     let named=structure_to_name(&oxamide,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
     assert_eq!(named.name,"4,4′-(N¹-methyloxamido)dibenzoic acid");
     let a=analyze_name(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();

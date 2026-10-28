@@ -343,6 +343,9 @@ impl AcylSubstituentPlan {
     pub(crate) fn is_oxalo(&self)->bool {super::p65_acyl_classes::is_oxalo_fragment(self.fragment(),self.carbon())}
     pub(crate) fn complex(&self)->bool {
         if self.is_oxalo(){return false;}
+        // P-66.1.1.4.5.1: intrinsic NH2/oxo does not make bare
+        // oxamoyl compound; actual N children do require their enclosure.
+        if let Some((children,None))=super::plan::carbamoyl_prefix::oxamic_parts(self.acid_reference_parent()){return !children.is_empty();}
         !self.acyl.base.parent.substituents().is_empty() || self.acyl.fragment.bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple) && b.atoms.iter().all(|id|
                 self.acyl.fragment.atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)))

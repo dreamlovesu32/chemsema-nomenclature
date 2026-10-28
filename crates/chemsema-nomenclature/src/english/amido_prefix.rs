@@ -41,7 +41,9 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
     let nitrogen=&attachment.parent_atom;
     // P-65.1.7.2.4 explicitly retains oxaloamino for HOOC-CO-NH-;
     // it does not become a prohibited carboxyformyl-derived prefix.
-    if acyl.is_oxalo() {return Ok(Some(format!("{}amino",MappedNamePlan::ordinary_n_prefix_stem(children)?)));}
+    // P-66.1.1.4.5.1: a real oxamide-derived monovalent prefix
+    // uses oxamoylamino, preserving independent children on both Ns.
+    if acyl.is_oxalo()||matches!(super::carbamoyl_prefix::oxamic_parts(acyl.acid_reference_parent()),Some((_,None))) {return Ok(Some(format!("{}amino",MappedNamePlan::ordinary_n_prefix_stem(children)?)));}
     let mut precursor=acyl.fragment().clone();
     if precursor.atoms.iter().any(|a|&a.id==nitrogen) {return Err(unsupported("N-acyl prefix reconnects to its own nitrogen"));}
     precursor.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![]}).map_err(|message|NamingFailure::InvalidInput {message})?;
@@ -60,7 +62,7 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
 // P-16.3/.5: the simple amido stem is not a compound amino prefix.
 // N modifiers and real acyl-side substitution still require enclosure.
 pub(super) fn complex(children:&[SubstituentAttachment])->bool {
-    children.len()!=1||children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if plan.complex()||plan.is_oxalo()))
+    children.len()!=1||children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if plan.complex()||plan.is_oxalo()||matches!(super::carbamoyl_prefix::oxamic_parts(plan.acid_reference_parent()),Some((_,None)))))
 }
 
 // P-65.1.7/P-66.1.1.4.3: an acid AST specifies the complete
@@ -68,15 +70,22 @@ pub(super) fn complex(children:&[SubstituentAttachment])->bool {
 // P-44/P-45/P-14.4: a written N-acyl parent has its own complete
 // structural choice, independent of the enclosing senior functional parent.
 pub(crate) fn acyl_source_qualified(ast:&OrganicNameAst)->Result<bool,NamingFailure> {
+    Ok(acyl_source_status(ast)?.qualified)
+}
+#[derive(Clone,Copy,PartialEq,Eq)]
+enum AcylPrefixFamily {Ordinary,Oxamoyl}
+struct AcylSourceStatus {qualified:bool,family:AcylPrefixFamily}
+fn acyl_source_status(ast:&OrganicNameAst)->Result<AcylSourceStatus,NamingFailure> {
     let (graph,binding)=super::super::organic_parser::interpret_suffix_parent_ast(ast)?;
     let sites=match binding {
         Some(Binding::Acid {carbon,..})=>BTreeSet::from([carbon]),
         Some(Binding::Polyacid {sites})=>sites.into_iter().map(|(c,_,_)|c).collect(),
-        _=>return Ok(false),
+        _=>return Ok(AcylSourceStatus {qualified:false,family:AcylPrefixFamily::Ordinary}),
     };
     // P-65.1.7.1/P-65.1.2.2.3: source acyl qualification compares
     // the exact free-valence parent; remaining carboxy is not a new suffix.
-    Ok(super::plan_acyl_reference(&graph,&sites)?.and_then(|p|p.structure).is_some_and(|p|super::source_parent_plan_qualified(&p,&graph,ast.carbons)))
+    let plan=super::plan_acyl_reference(&graph,&sites)?.and_then(|p|p.structure);
+    Ok(AcylSourceStatus {qualified:plan.as_ref().is_some_and(|p|super::source_parent_plan_qualified(p,&graph,ast.carbons)),family:if plan.as_ref().is_some_and(|p|matches!(super::carbamoyl_prefix::oxamic_parts(p),Some((_,None)))) {AcylPrefixFamily::Oxamoyl}else{AcylPrefixFamily::Ordinary}})
 }
 
 pub(crate) fn acyl_graph(ast:&OrganicNameAst)->Result<(ChemicalGraphV1,String),NamingFailure> {
@@ -129,9 +138,12 @@ pub(crate) fn parse_token(text:&str,unlocanted:bool)->Result<Option<ParsedAminoP
         if ast.family==ParentFamily::BenzamideParent {ast.family=ParentFamily::BenzoicParent;}
         let complex=!children.is_empty()||!ast.prefixes.is_empty()||!ast.parent_multiple_bonds.is_empty();
         let expected=if count==1 {String::new()}else if complex {super::super::fundamentals::complex_numerical_term(count).map_err(|message|NamingFailure::InvalidInput {message})?}else {super::super::fundamentals::basic_numerical_term(count).map_err(|message|NamingFailure::InvalidInput {message})?};
-        let qualified=source_qualified&&!ast.unqualified_syntax&&acyl_source_qualified(&ast)?&&term==expected&&outer.is_some()==complex
+        let acyl_status=acyl_source_status(&ast)?;
+        let qualified=source_qualified&&!ast.unqualified_syntax&&acyl_status.qualified&&term==expected&&outer.is_some()==complex
             &&outer.is_none_or(|mark|mark==super::super::plan::derived_residue_marks(inner).0);
-        let general=ast.general_form;
+        // P-66.1.1.4.5.1: amino(oxo)acetamido remains a General
+        // alternative; its source cannot inherit oxamoylamino preference.
+        let general=ast.general_form||acyl_status.family==AcylPrefixFamily::Oxamoyl;
         children.insert(0,Child::Acyl {acid:Box::new(ast)});
         return Ok(Some(ParsedAminoPrefix {tail,count,children,citation_word:inner.into(),syntax_qualified:qualified,general_form:general}));
     }

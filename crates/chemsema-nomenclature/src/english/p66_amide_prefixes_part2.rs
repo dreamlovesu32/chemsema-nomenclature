@@ -190,7 +190,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     graph.validate().map_err(invalid)?;
     // P-66.1.1.4.4/P-45.1: covered acid-parent multiplication now
     // delegates to actual mapped N/acyl ports rather than a source answer row.
-    if let Some(plan)=super::n_parent_link::plan_n_parent_links(graph)? {return plan.render(kind);}
+    if let Some(plan)=super::n_parent_link::plan_n_parent_links(graph)? {return super::n_parent_link::name_selected_plan(&plan,kind);}
     // P-66.1.1.4.5.1-.2 gives connectivity-specific oxamide fragments,
     // including distinctions that cannot be recovered from a plain radical
     // count. Resolve their typed free-valence topology before the simpler
