@@ -31,7 +31,7 @@ snapshot and targeted revalidation rather than silently changing existing rule e
 ### Frozen local source locations
 
 - PDF: `reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf`.
-- Corrections: the manifest above identifies the local correction caches and exact byte hashes.
+- Corrections: exact byte hashes are in the manifest above. The frozen local HTML files are `tmp/bluebook-corrections-2026-07-20/changes2.html` and `tmp/bluebook-corrections-2026-07-20/BBerrors.html`; verify hashes before use. Copies in a work run can differ and are pointers until byte identity is established.
 - Page references use one-based PDF file pages; printed page labels may differ. Do not assume a universal offset.
 
 Normative scope is established by P-10/P-11/P-12 and the applicable delegated rules. Natural-product nomenclature is included; do not claim PIN where the edition does not define one. Source verification events belong in [development records](DEVELOPMENT_LOG.zh-CN.md), not this source catalog.

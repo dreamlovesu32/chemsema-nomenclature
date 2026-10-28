@@ -1,0 +1,82 @@
+//! P15.3.1.2.2/P29.4.2/P65.6.3.3.3: real central/terminal carbon domains.
+use super::*;
+#[derive(Debug,Clone)]
+pub(super) struct CompoundArm {pub central:String,pub path:Vec<String>,pub oxygen:String}
+#[derive(Debug,Clone)]
+pub(super) struct CompoundOrganyl {pub central:MappedNamePlan,pub arms:Vec<CompoundArm>}
+impl CompoundOrganyl {
+ pub fn numbering(&self)->Vec<String> {self.central.numbering().iter().map(|a|a.atom.clone()).chain(self.arms.iter().flat_map(|a|a.path.iter().rev().cloned())).collect()}
+ pub fn word(&self)->Result<String,NamingFailure> {
+  let mut sites=self.arms.iter().map(|a|locant(&self.central.numbering().iter().map(|a|a.atom.clone()).collect::<Vec<_>>(),&a.central)).collect::<Result<Vec<_>,_>>()?;sites.sort_unstable();
+  let labels=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+  let root=if self.central.parent_family()==ParentFamily::BenzeneParent&&sites.len()==2 {format!("{labels}-phenylene")}else {format!("{}-{labels}-{}yl",self.central.carbon_parent_hydride_word()?,multiplier(sites.len())?)};
+  let prefixes=self.central.suffix_operation_prefixes(false)?;let join=if !prefixes.is_empty()&&root.starts_with(|c:char|c.is_ascii_digit()){ "-" }else{""};
+  // P15.3.1.2.2.4 and frozen24June2020 P65 erratum: terminal
+  // component's low locant faces the multiplied ester; cite that end last.
+  let n=self.arms[0].path.len();let arm=if n==1 {"methylene".into()}else{format!("{}ane-{n},1-diyl",crate::english::plan::carbon_root(n)?)};
+  let term=if n==1 {crate::english::fundamentals::complex_numerical_term(sites.len())}else{crate::english::fundamentals::basic_numerical_term(sites.len())}.map_err(|m|invalid(&m))?;
+  Ok(format!("{prefixes}{join}{root}{term}({arm})"))
+ }
+}
+// Applicability is a graph certificate: one real carbon cycle and identical
+// unbranched saturated terminal arms. No molecule/name pattern table.
+pub(super) fn plan(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<CompoundOrganyl>,NamingFailure> {
+ let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+ let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))?else{return Ok(None);};let core=cycle.iter().cloned().collect::<BTreeSet<_>>();
+ let mut arms=Vec::new();let mut outside=BTreeSet::new();
+ for oxygen in oxygens {
+  let os=adjacent(g,oxygen);let [(end,BondKind::Single)]=os.as_slice()else{return Ok(None);};if end.atomic_number!=6||core.contains(&end.id){return Ok(None);}
+  let mut previous=oxygen.clone();let mut current=end.id.clone();let mut path=Vec::new();
+  let central=loop {
+   if core.contains(&current){break current;}
+   let atom=g.atoms.iter().find(|a|a.id==current).unwrap();if atom.atomic_number!=6||atom.implicit_hydrogens!=2||!outside.insert(current.clone()){return Ok(None);}
+   let next=adjacent(g,&current).into_iter().filter(|(a,_)|a.id!=previous).collect::<Vec<_>>();let [(next,BondKind::Single)]=next.as_slice()else{return Ok(None);};
+   path.push(current.clone());previous=current;current=next.id.clone();
+  };
+  path.reverse();arms.push(CompoundArm {central,path,oxygen:oxygen.clone()});
+ }
+ if arms.len()<2||arms.iter().any(|a|a.path.len()!=arms[0].path.len())||arms.iter().map(|a|&a.central).collect::<BTreeSet<_>>().len()!=arms.len(){return Ok(None);}
+ let retained=g.atoms.iter().filter(|a|core.contains(&a.id)||matches!(a.atomic_number,9|17|35|53)).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+ // Every atom is accounted for; an extra OH/side chain cannot disappear.
+ if g.atoms.iter().any(|a|!retained.contains(&a.id)&&!outside.contains(&a.id)&&!oxygens.contains(&a.id)){return Ok(None);}
+ if g.atoms.iter().filter(|a|retained.contains(&a.id)&&a.atomic_number!=6).any(|a|adjacent(g,&a.id).len()!=1||!adjacent(g,&a.id).iter().all(|(n,k)|core.contains(&n.id)&&*k==BondKind::Single)){return Ok(None);}
+ let mut reference=g.clone();reference.atoms.retain(|a|retained.contains(&a.id));reference.bonds.retain(|b|b.atoms.iter().all(|a|retained.contains(a)));reference.assumptions.clear();
+ let mut sites=BTreeSet::new();
+ for (i,arm) in arms.iter().enumerate(){let mut id=format!("compound-reference-O-{i}");while reference.atoms.iter().any(|a|a.id==id){id.push('_');}sites.insert(id.clone());reference.atoms.push(AtomV1 {id:id.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});let mut bid=format!("compound-reference-b-{i}");while reference.bonds.iter().any(|b|b.id==bid){bid.push('_');}reference.bonds.push(BondV1 {id:bid,atoms:[arm.central.clone(),id],kind:BondKind::Single,dative_direction:None});}
+ reference.components=vec![ComponentV1 {id:"compound-central-reference".into(),atoms:reference.atoms.iter().map(|a|a.id.clone()).collect(),count:1}];
+ crate::engine::validate_public_graph_semantics(&reference)?;
+ let Some(central)=crate::english::plan::plan_alcohol_attachment_reference(&reference,&sites)?.and_then(|p|p.structure)else{return Ok(None);};
+ if !matches!(central.parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing){return Ok(None);}
+ arms.sort_by_key(|a|central.numbering().iter().position(|n|n.atom==a.central).unwrap());
+ Ok(Some(CompoundOrganyl {central,arms}))
+}
+// P15/P29/P65: direct composition AST. Central and arm source syntax are
+// interpreted independently; no generated full name is compared for admission.
+pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
+ let Some((head,inside))=word.split_once('(')else{return Ok(None);};let Some(inside)=inside.strip_suffix(')')else{return Ok(None);};
+ let mut central=None;
+ for (i,_) in head.char_indices().skip(1) {if let Ok(n)=crate::english::fundamentals::parse_basic_numerical_term(&head[i..]).or_else(|_|crate::english::fundamentals::parse_complex_numerical_term(&head[i..])) {if n>=2 {if let Some(c)=written_alcohol(&head[..i])? {if c.sites.len()==n {central=Some((c,n,&head[i..]));break;}}}}}
+ let Some((mut central,n,term))=central else{return Ok(None);};
+ let (length,qualified)=if inside=="methylene" {(1,term==crate::english::fundamentals::complex_numerical_term(n).map_err(|m|invalid(&m))?)}else{
+  let Some(head)=inside.strip_suffix("-diyl")else{return Ok(None);};let Some((parent,labels))=head.rsplit_once('-')else{return Ok(None);};
+  let Some(ast)=parser::parse_organic_ast(&format!("{parent}-1-ol"))?else{return Ok(None);};
+  if ast.carbons<2||parent!=format!("{}ane",crate::english::plan::carbon_root(ast.carbons)?){return Ok(None);}
+  let expected=format!("{},1",ast.carbons);
+  // P15.3.1.2.2.4: a nonterminal locant changes actual topology.
+  // Never silently interpret an unimplemented branch as the terminal chain.
+  if labels!=expected&&labels!=format!("1,{}",ast.carbons){return Err(pending("nonterminal compound arm needs its explicit branched attachment operation"));}
+  (ast.carbons,labels==expected&&term==multiplier(n)?)
+ };
+ crate::english::plan::check_mapped_atom_budget(central.graph.atoms.len()+n*length)?;
+ let mut graph=central.graph.clone();let removed=central.sites.iter().map(|(_,o)|o.clone()).collect::<BTreeSet<_>>();graph.atoms.retain(|a|!removed.contains(&a.id));graph.bonds.retain(|b|b.atoms.iter().all(|a|!removed.contains(a)));
+ let mut numbering=central.numbering.clone();let mut sites=Vec::new();let mut serial=0usize;
+ for (carbon,_) in central.sites {
+  let mut previous=carbon;let mut arm=Vec::new();
+  for _ in 0..length {let id=loop{let s=format!("compound-source-C-{serial}");serial+=1;if !graph.atoms.iter().any(|a|a.id==s){break s;}};graph.atoms.push(AtomV1 {id:id.clone(),atomic_number:6,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});let bid=next_bond_id(&graph);graph.bonds.push(BondV1 {id:bid,atoms:[previous,id.clone()],kind:BondKind::Single,dative_direction:None});previous=id.clone();arm.push(id);}
+  let oxygen=loop{let s=format!("compound-source-O-{serial}");serial+=1;if !graph.atoms.iter().any(|a|a.id==s){break s;}};graph.atoms.push(AtomV1 {id:oxygen.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});let bid=next_bond_id(&graph);graph.bonds.push(BondV1 {id:bid,atoms:[previous.clone(),oxygen.clone()],kind:BondKind::Single,dative_direction:None});sites.push((previous,oxygen));numbering.extend(arm.iter().rev().cloned());
+ }
+ graph.components[0].atoms=graph.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&graph)?;
+ central.qualified &= qualified;
+ Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified:central.qualified}))
+}
+fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bonds.iter().any(|b|b.id==format!("compound-source-b-{n}")){n+=1;}format!("compound-source-b-{n}")}
