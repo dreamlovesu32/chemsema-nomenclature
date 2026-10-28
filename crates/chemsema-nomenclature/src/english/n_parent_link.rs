@@ -304,7 +304,7 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let mut issue=if amino_pending {Some(pending())}else{None};
     if equal_junctions {
         match plan_n_parent_links(&g) {
-            Ok(Some(p))=>{qualified &=(!central_acid||matches!(&p,NParentLinkPlan::Azane(_)))&&p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
+            Ok(Some(p))=>{qualified &=(!central_acid||matches!(&p,NParentLinkPlan::Azane(_)|NParentLinkPlan::Diamide(_)))&&p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
             Ok(None)=>qualified=false,
             Err(e)=>{qualified=false;issue=Some(e);},
         }

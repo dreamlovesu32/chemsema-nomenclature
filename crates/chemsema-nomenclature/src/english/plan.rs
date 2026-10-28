@@ -2,6 +2,29 @@
 //! Candidate generation follows the parent topology, not storage order or a whole-name inventory.
 use std::collections::BTreeSet;
 
+// P-41/P-64.3/P-64.7/P-68.3.1.1.1.5: an O-acyl prefix
+// cannot itself authorize an amine mother over an actual pseudoketone.
+// The original graph, not a capped reference or local source, owns this test.
+pub(crate) fn has_senior_pseudoketone_suffix(g:&ChemicalGraphV1)->Result<bool,NamingFailure> {
+    let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
+    let ketone_rank=super::preferred::p41_seniority_class_rank("ketones").expect("ketone seniority registered");
+    Ok(principal_functional_class(g,&facts).and_then(super::preferred::p41_seniority_class_rank).is_some_and(|rank|rank<ketone_rank))
+}
+// P-12/P-44/P-65/P-103: local realization is not local PIN proof.
+// Keep a subordinate acyl's unresolved choice on the complete mapped plan.
+pub(crate) fn substituent_preferred_issue(s:&SubstituentAttachment)->Option<NamingFailure> {
+    match &s.structure {
+        SubstituentStructure::Acyl {plan}=>plan.preferred_issue().cloned().or_else(||plan.acid_reference_parent().substituents().iter().find_map(substituent_preferred_issue)),
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>substituent_preferred_issue(child),
+        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().find_map(substituent_preferred_issue),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().find_map(substituent_preferred_issue),
+        _=>None,
+    }
+}
+pub(crate) fn is_o_acyl_child(s:&SubstituentAttachment)->bool {
+    matches!(&s.structure,SubstituentStructure::ChalcogenEther {atomic_number:8,child,..} if matches!(child.structure,SubstituentStructure::Acyl {..}))
+}
+
 use super::alkane::{alkane_root, Substituent, group_substituents, render_prefix_groups};
 
 // P-21.2.1/P-14.2.1: one numerical stem grammar for every mapped
@@ -1053,9 +1076,11 @@ impl MappedNamePlan {
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
         diacid || mono || amido_prefix::beta_acyl_pin_pending(self) || !self.preferred_issues.is_empty()
+            || self.substituents.iter().any(|s|substituent_preferred_issue(s).is_some())
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
         if let Some(issue)=self.preferred_issues.first() {return Err(issue.clone());}
+        if let Some(issue)=self.substituents.iter().find_map(substituent_preferred_issue) {return Err(issue);}
         if self.retained_amino_parent_preference_pending() {
             let beta=amido_prefix::beta_acyl_pin_pending(self);
             return Err(NamingFailure::Unresolved {
@@ -1067,6 +1092,12 @@ impl MappedNamePlan {
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
         if self.substituents.iter().any(|s|has_aminooxy_prefix(s)||matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.5".into(),summary:"retained the actual N-O or O-N amino/amido prefix and complete children below the senior characteristic group".into()});
+        }
+        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(is_o_acyl_child))) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.2.mapped-prefix".into(),source_section:"P-68.3.1.1.1.2/.5".into(),summary:"retained a real oxygen-carried acyl on N below the senior suffix, distinct from N-carbon-acyl and ordinary O-organyl".into()});
+        }
+        if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix&&matches!(&g.occurrence,FunctionalOccurrence::Carbonyl {carbon,oxygen} if chalcogen_residue::aminooxy_carbonyl_site(&self.graph,carbon,oxygen))) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-64.5.2.mapped-aminooxy".into(),source_section:"P-64.3/P-64.5.2.2/P-68.3.1.1.1.2/.5".into(),summary:"preserved the original O-bound carbonyl as an oxo pseudoketone prefix with its complete aminooxy group below the senior suffix".into()});
         }
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})))) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.4.3.mapped".into(),source_section:"P-66.1.1.4.3".into(),summary:"used the mapped amido operation below the original senior characteristic group, retaining the complete N-acyl and other N children".into()});
@@ -1091,6 +1122,9 @@ impl MappedNamePlan {
         if self.retained_amino_parent_preference_pending() {result.kind=NameKind::Systematic;}
         for issue in &self.preferred_issues {
             result.warnings.push(format!("complete-graph preferred-parent choice remains unresolved: {issue:?}"));
+        }
+        for issue in self.substituents.iter().filter_map(substituent_preferred_issue) {
+            result.warnings.push(format!("subordinate preferred-parent choice remains unresolved: {issue:?}"));
         }
         if !self.preferred_issues.is_empty() {
             result.decisions.push(RuleDecision {
@@ -2824,7 +2858,8 @@ fn plan_organic_graph_on_path(
                 // retains its real oxygen; principal acid/ester O is excluded.
                 // Heteroatom-bound carbonyls need their own class roles.
                 if neighbors(graph,carbon).iter().any(|(id,_)|*id!=oxygen
-                    && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6))) {return Ok(None);}
+                    && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6)))
+                    && !chalcogen_residue::aminooxy_carbonyl_site(graph,carbon,oxygen) {return Ok(None);}
                 accounted.insert(oxygen.clone());
                 groups.push(GroupAssignment {occurrence:fact.clone(),role:GroupRole::OxoPrefix,parent_atom:carbon.clone()});
                 substituents.push(SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:oxygen.clone(),

@@ -36,15 +36,35 @@ pub(super) fn render(z:u8,child:&SubstituentAttachment)->Result<String,NamingFai
 // P-68.3.1.1.1.5/P-66.1.1.4.3: O-N is a real prefix
 // interface under a senior suffix. Reuse complete amino/amido children;
 // do not reclassify the N atom or discard its other acyl arms.
+// P-64.3/.5.2: actual acyclic aminooxy pseudoketone site. This
+// identifies the interface only; complete child validation/accounting still
+// belongs to aminooxy_attachment and the selected original-graph plan.
+pub(crate) fn aminooxy_carbonyl_site(g:&ChemicalGraphV1,carbon:&str,oxo:&str)->bool {
+    let links=neighbors(g,carbon);
+    let mut found=false;
+    for (root,kind) in links {
+        if root==oxo {if kind!=BondKind::Double{return false;}continue;}
+        if kind!=BondKind::Single{return false;}
+        let Some(a)=g.atoms.iter().find(|a|a.id==root)else{return false;};
+        if a.atomic_number==6{continue;}
+        if a.atomic_number!=8{return false;}
+        let outward=neighbors(g,root).into_iter().filter(|(id,_)|*id!=carbon).collect::<Vec<_>>();
+        let [(n,BondKind::Single)]=outward.as_slice()else{return false;};
+        if !g.atoms.iter().any(|a|a.id==*n&&a.atomic_number==7){return false;}
+        found=true;
+    }
+    found
+}
 fn aminooxy_attachment(g:&ChemicalGraphV1,parent:&str,oxygen:&str,allowed:&BTreeSet<String>)
     ->Result<Option<SubstituentAttachment>,NamingFailure> {
     let Some(o)=g.atoms.iter().find(|a|a.id==oxygen&&a.atomic_number==8&&a.implicit_hydrogens==0&&a.formal_charge==0&&a.isotope.is_none()&&a.radical==crate::graph::RadicalState::None)else{return Ok(None);};
     if !g.stereo.is_empty(){return Ok(None);}
     let links=neighbors(g,&o.id);if links.len()!=2||links.iter().any(|(_,k)|*k!=BondKind::Single)||!links.iter().any(|(id,_)|*id==parent){return Ok(None);}
     let n=links.iter().find_map(|(id,_)|g.atoms.iter().find(|a|a.id==*id&&a.atomic_number==7));let Some(n)=n else{return Ok(None);};
-    // P-68.3.1.1.1.2/.4: an O-acyl/carbonic junction is a
-    // separately owned operation, not an ordinary carbon-prefix interface.
-    if neighbors(g,parent).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)){return Ok(None);}
+    // P-64.3/.5.2/P-68: a senior suffix may subordinate the
+    // actual pseudoketone, but its carbonyl can never disappear.
+    if neighbors(g,parent).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8))
+        && !has_senior_pseudoketone_suffix(g)? {return Ok(None);}
     let ns=neighbors(g,&n.id);if n.formal_charge!=0||n.isotope.is_some()||n.radical!=crate::graph::RadicalState::None||ns.len()+usize::from(n.implicit_hydrogens)!=3||ns.iter().any(|(_,k)|*k!=BondKind::Single){return Ok(None);}
     let Some((children,atoms))=super::super::amine_plan::subordinate_amino_children(g,&n.id,oxygen)?else{return Ok(None);};
     if children.len()>2||children.len()+usize::from(n.implicit_hydrogens)!=2||!atoms.is_subset(allowed)||atoms.contains(parent)||atoms.contains(oxygen){return Ok(None);}

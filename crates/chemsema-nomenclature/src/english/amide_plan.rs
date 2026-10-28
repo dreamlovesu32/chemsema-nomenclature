@@ -21,6 +21,7 @@ impl MappedAmidePlan {
         &self.children
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if let Some(issue)=self.children.iter().find_map(super::plan::substituent_preferred_issue) {return Err(issue);}
         let mut named=if self.nitrogen_locants.len()==1 {
             self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
         }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}?;
@@ -28,7 +29,8 @@ impl MappedAmidePlan {
         // operation in the public trace, independently of amide numbering.
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
             let oxy=self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
-            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"preserved actual N-OH or N-O-organyl substitution on the senior amide, including complete oxygen-bound children".into()});
+            let acyl=self.children.iter().any(super::plan::is_o_acyl_child);
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if acyl {"P-68.3.1.1.1.2/.3"}else if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"preserved actual N-OH, N-O-organyl or distinct O-acyl substitution on the senior amide, including complete oxygen-bound children".into()});
         }
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped".into(),source_section:"P-66.1.2".into(),summary:"selected the senior actual primary-amide component by the shared P44 profile and retained every junior acyl as a mapped N child".into()});

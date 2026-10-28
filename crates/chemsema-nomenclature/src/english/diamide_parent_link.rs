@@ -13,6 +13,7 @@ pub struct DiamideParentLinkPlan {
     pub ports:Vec<AmideLinkPort>,
     amide:super::super::amide_plan::MappedAmidePlan,
     acyl:super::super::functional_acyl::MappedFunctionalAcyl,
+    issues:Vec<NamingFailure>,
 }
 impl DiamideParentLinkPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
@@ -41,7 +42,7 @@ impl DiamideParentLinkPlan {
         Ok(Some(format!("{}azanediyl",MappedNamePlan::ordinary_n_prefix_stem(&children)?)))
     }
     pub(super) fn pin_issue(&self)->Option<NamingFailure> {
-        parent_pin_issue(&self.parents).or_else(||if self.oxamide() {match self.azanediyl_branch_word() {
+        parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||if self.oxamide() {match self.azanediyl_branch_word() {
             Ok(Some(_))=>None,
             Ok(None)=>Some(NamingFailure::Unresolved {message:"oxamide link has nonidentical successive N components; preferred mixed-port construction remains unresolved".into(),rule_area:"P-15.3.1.2.2.3/P-66.1.1.4.5.2".into(),causes:vec![]}),
             Err(error)=>Some(error),
@@ -58,8 +59,13 @@ impl DiamideParentLinkPlan {
         if kind==NameKind::Retained{return Err(unsupported("a complete diamide-linked multiplicative name is not a retained parent"));}
         let issue=self.pin_issue();if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let (link,complex)=self.link()?;
-        Ok(NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-            decisions:vec![RuleDecision {rule_id:if self.oxamide(){"en.iupac2013.p-66.1.1.4.5.2.mapped-diamide-link"}else{"en.iupac2013.p-66.1.1.4.3.mapped-diamide-link"}.into(),source_section:if self.oxamide(){"P-66.1.1.4.5.2/P-15.3/P-45.1"}else{"P-66.1.1.4.3/P-15.3/P-45.1"}.into(),summary:"retained two distinct original amide N/carbonyl ports and proved the repeated acid parents before realizing their mapped central link".into()}],warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()})
+        let mut named=NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions:vec![RuleDecision {rule_id:if self.oxamide(){"en.iupac2013.p-66.1.1.4.5.2.mapped-diamide-link"}else{"en.iupac2013.p-66.1.1.4.3.mapped-diamide-link"}.into(),source_section:if self.oxamide(){"P-66.1.1.4.5.2/P-15.3/P-45.1"}else{"P-66.1.1.4.3/P-15.3/P-45.1"}.into(),summary:"retained two distinct original amide N/carbonyl ports and proved the repeated acid parents before realizing their mapped central link".into()}],warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()};
+        if self.amide.nitrogen_children().iter().any(|s|matches!(s.structure,super::super::plan::SubstituentStructure::Hydroxy {..}|super::super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            let acyl=self.amide.nitrogen_children().iter().any(super::super::plan::is_o_acyl_child);
+            named.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped-amide-ports".into(),source_section:if acyl {"P-68.3.1.1.1.2/.3/.5"}else{"P-68.3.1.1.1.1/.3/.5"}.into(),summary:"retained the complete actual N-O modifier on each original amide N port while selecting the shared multiplicative amido method".into()});
+        }
+        Ok(named)
     }
 }
 
@@ -125,7 +131,7 @@ fn acyl_azanediyl_parts(word:&str)->Result<Option<(&str,usize,Vec<super::super::
             let syntax=term==super::super::fundamentals::complex_numerical_term(count).map_err(invalid)?&&mark==super::super::plan::derived_residue_marks(unit).0;
             if modifier.is_empty(){return Ok(Some((&word[..i],count,vec![],syntax,false)));}
             let Some(parsed)=super::super::amine_parser::group_units(modifier,1)? else{return Ok(None);};
-            if parsed.nodes.len()!=1||parsed.nodes.iter().any(|n|!matches!(n,N::Alkyl {..}|N::Phenyl|N::CarbonRing {..}|N::Hydrocarbyl {..})){return Ok(None);}
+            if parsed.nodes.len()!=1||parsed.nodes.iter().any(|n|!matches!(n,N::Alkyl {..}|N::Phenyl|N::CarbonRing {..}|N::Hydrocarbyl {..}|N::Hydroxy|N::Oxy {..}|N::Acyloxy {..})){return Ok(None);}
             return Ok(Some((&word[..i],count,parsed.nodes,syntax&&parsed.syntax_qualified,parsed.general_form)));
         }
         }
@@ -157,6 +163,44 @@ fn compound_diamide_core(word:&str)->Result<Option<(ChemicalGraphV1,Vec<String>,
     Ok(Some((graph,sites.into_iter().map(|(_,_,n)|n).collect(),syntax&&qualified)))
 }
 
+// P-15.3/P-45/P-66: bind N ports to the same actual amide centre.
+// Cutting its amide N atoms preserves O/other bridges inside the centre;
+// ordinary amino branches are not additional amide attachment slots.
+fn amide_parent_port_groups(g:&ChemicalGraphV1,senior_paths:&[Vec<String>])
+    ->Result<Vec<Vec<super::super::preferred::P451ParentBoundary>>,NamingFailure> {
+    let ns=g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens<=1
+        &&adjacent(g,&n.id).len()+usize::from(n.implicit_hydrogens)==3
+        &&adjacent(g,&n.id).iter().any(|(root,_)|super::super::plan::cross_n_acid::is_acyl_attachment(g,root,&n.id))).collect::<Vec<_>>();
+    let cut=ns.iter().map(|n|n.id.clone()).collect::<BTreeSet<_>>();
+    let mut visited=cut.clone();let mut groups=Vec::new();
+    for a in &g.atoms {
+        if visited.contains(&a.id){continue;}
+        let mut core=BTreeSet::new();let mut pending=vec![a.id.clone()];
+        while let Some(id)=pending.pop(){if cut.contains(&id)||!core.insert(id.clone()){continue;}
+            pending.extend(adjacent(g,&id).into_iter().filter(|(id,_)|!cut.contains(*id)).map(|(id,_)|id.clone()));}
+        visited.extend(core.iter().cloned());
+        let ports=ns.iter().filter(|n|adjacent(g,&n.id).iter().any(|(c,_)|core.contains(*c)&&super::super::plan::cross_n_acid::is_acyl_attachment(g,c,&n.id))).collect::<Vec<_>>();
+        if ports.len()<2{continue;}
+        let mut eligible=Vec::new();
+        for n in ports {
+            let roots=adjacent(g,&n.id).into_iter().filter(|(root,k)|*k==BondKind::Single&&!core.contains(*root)
+                &&g.atoms.iter().any(|a|&a.id==*root&&a.atomic_number==6)
+                &&senior_paths.iter().any(|path|path.contains(*root))).collect::<Vec<_>>();
+            if !roots.is_empty(){eligible.push((n,roots));}
+        }
+        // P-45.1/P-66.1.1.4: establish independent participating N
+        // sites before diagnosing unresolved polyvalence in this method.
+        // One participating N belongs to a different link operation.
+        if eligible.len()<2{continue;}
+        let mut group=Vec::new();
+        for (n,roots) in eligible {
+            if roots.len()>1{return Err(NamingFailure::Unresolved {message:"one actual amide nitrogen has several senior parent ports; its polyvalent amide-link alternatives have not been compared".into(),rule_area:"P-15.3/P-45.1/P-66.1.1.4 polyvalent N ports".into(),causes:vec![]});}
+            group.push(super::super::preferred::P451ParentBoundary {root:roots[0].0.clone(),central_atom:n.id.clone()});
+        }
+        groups.push(group);
+    }
+    Ok(groups)
+}
 pub(super) fn plan(original:&ChemicalGraphV1)->Result<Option<DiamideParentLinkPlan>,NamingFailure> {
     original.validate().map_err(invalid)?;crate::engine::validate_public_graph_semantics(original)?;
     // P-66.1.1.4.3: each independent N port replaces one actual H
@@ -171,22 +215,32 @@ pub(super) fn plan(original:&ChemicalGraphV1)->Result<Option<DiamideParentLinkPl
     if super::super::plan::has_noncarbon_oxoacid(g)||super::super::plan::principal_functional_class(g,&facts)!=Some("acids"){return Ok(None);}
     let acids=facts.iter().filter_map(|f|match f {F::Carboxyl {carbon,..}=>Some(carbon),_=>None}).collect::<BTreeSet<_>>();if acids.len()<2{return Ok(None);}
     super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+    let Some(senior_paths)=super::super::plan::cross_n_acid::senior_acid_paths(g)?else{return Ok(None);};
+    let port_groups=amide_parent_port_groups(g,&senior_paths)?;
     let mut plans=Vec::new();
-    for d in super::super::preferred::p45_1_repeated_parent_structure_candidates(g).map_err(invalid)? {
+    for d in super::super::preferred::p45_1_repeated_parents_at_port_groups(g,&port_groups).map_err(invalid)? {
         if d.occurrence_atom_ids.len()<2||d.linking_bond_kind!=BondKind::Single {continue;}
         let center=d.center_atom_ids.iter().cloned().collect::<BTreeSet<_>>();
-        if acids.iter().any(|id|center.contains(*id)){continue;}
         let mut ports=Vec::new();
         for ids in &d.occurrence_atom_ids {
             let root=&ids[0];if acids.contains(root)||!g.atoms.iter().any(|a|&a.id==root&&a.atomic_number==6){break;}
             let ns=adjacent(g,root).into_iter().filter_map(|(id,k)|g.atoms.iter().find(|a|&a.id==id&&a.atomic_number==7&&a.implicit_hydrogens<=1&&center.contains(id)&&k==BondKind::Single)).collect::<Vec<_>>();
             let [n]=ns.as_slice() else{break;};let links=adjacent(g,&n.id);
-            if links.len()+usize::from(n.implicit_hydrogens)!=3||links.iter().any(|(id,k)|*k!=BondKind::Single||!g.atoms.iter().any(|a|&a.id==*id&&a.atomic_number==6)){break;}
+            // Actual N-OH/O-organyl/O-acyl is a complete third ligand,
+            // not a reason to erase this eligible primary-amide centre.
+            if links.len()+usize::from(n.implicit_hydrogens)!=3||links.iter().any(|(id,k)|*k!=BondKind::Single||!g.atoms.iter().any(|a|&a.id==*id&&matches!(a.atomic_number,6|8))){break;}
             let carbon=links.iter().find_map(|(id,_)|(center.contains(*id)&&facts.iter().any(|f|matches!(f,F::Carbonyl {carbon,..} if carbon==*id))).then_some((*id).clone()));
             let Some(carbonyl)=carbon else{break;};
             ports.push(AmideLinkPort {nitrogen:n.id.clone(),carbonyl,parent_root:root.clone()});
         }
         if ports.len()!=d.occurrence_atom_ids.len()||ports.iter().map(|p|&p.nitrogen).collect::<BTreeSet<_>>().len()!=ports.len()||ports.iter().map(|p|&p.carbonyl).collect::<BTreeSet<_>>().len()!=ports.len(){continue;}
+        let Some(parents)=acid_parent_ports(g,&d)? else{continue;};
+        // P-44 precedes constructing a P-45 central word. An O-child
+        // with a senior acid must not be blocked by an irrelevant amide ref.
+        if !parents.iter().all(|p| {
+            let ids=p.parent.numbering().iter().map(|a|a.atom.as_str()).collect::<BTreeSet<_>>();
+            senior_paths.iter().any(|path|path.iter().map(String::as_str).collect::<BTreeSet<_>>()==ids)
+        }) {continue;}
         let reference=capped_fragment(g,&d.center_atom_ids,&ports.iter().map(|p|p.nitrogen.as_str()).collect::<Vec<_>>())?;
         let sites=ports.iter().map(|p|p.carbonyl.clone()).collect::<BTreeSet<_>>();
         let ns=ports.iter().map(|p|p.nitrogen.clone()).collect::<BTreeSet<_>>();
@@ -199,9 +253,42 @@ pub(super) fn plan(original:&ChemicalGraphV1)->Result<Option<DiamideParentLinkPl
         fragment.set_free_valence_topology(FreeValenceTopologyV1 {sites:sites.iter().map(|id|FreeValenceSiteV1 {atom:id.clone(),order:FreeValenceOrderV1::Single}).collect()}).map_err(invalid)?;
         let Some(acyl)=super::super::functional_acyl::plan_functional_acyl(&fragment)? else{continue;};
         if !acyl.all_oxo()||acyl.sites.len()!=ports.len(){continue;}
-        let Some(parents)=acid_parent_ports(g,&d)? else{continue;};
-        plans.push(DiamideParentLinkPlan {graph:original.clone(),parents,ports,amide,acyl});
+        let Some(issues)=super::super::plan::cross_n_acid::preferred_issues(g)?else{return Err(NamingFailure::Unresolved {message:"actual multi-N acid arms lack complete original parent qualification".into(),rule_area:"P-41/P-44/P-103".into(),causes:vec![]});};
+        plans.push(DiamideParentLinkPlan {graph:original.clone(),parents,ports,amide,acyl,issues});
     }
+    // P-45.1.2: an eligible larger repeated-parent count precedes
+    // a partial construction retaining another same-class acid in its centre.
+    if let Some(count)=plans.iter().map(|p|p.parents.len()).max(){plans.retain(|p|p.parents.len()==count);}
     if plans.len()>1{return Err(NamingFailure::Unresolved {message:"several eligible actual diamide/acid-parent decompositions require further comparison".into(),rule_area:"P-45.1/P-66.1.1.4.3".into(),causes:vec![]});}
     Ok(plans.pop())
+}
+
+#[cfg(test)]
+mod typed_port_tests {
+    use super::*;
+    #[test]
+    fn one_participating_n_does_not_claim_a_multi_n_link() {
+        let g=crate::smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)NC").unwrap();
+        let cs=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<Vec<_>>();
+        let paths=vec![cs[..5].to_vec(),cs[5..10].to_vec()];
+        assert!(amide_parent_port_groups(&g,&paths).unwrap().is_empty());
+    }
+    #[test]
+    fn multiple_participating_ns_preserve_unresolved_polyvalence() {
+        let g=crate::smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)NCCCCC(=O)O").unwrap();
+        let cs=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<Vec<_>>();
+        let paths=vec![cs[..5].to_vec(),cs[5..10].to_vec(),cs[14..].to_vec()];
+        assert!(matches!(amide_parent_port_groups(&g,&paths),Err(NamingFailure::Unresolved {..})));
+    }
+    #[test]
+    fn ordinary_anilino_arm_is_not_a_primary_amide_port() {
+        let g=crate::smiles::parse_smiles("O=C(O)c1ccc(NC(=O)C(Nc2ccc(C(=O)O)cc2)CC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+        let ns=g.atoms.iter().filter(|a|a.atomic_number==7).map(|a|a.id.clone()).collect::<Vec<_>>();
+        // All C roots are eligible for this role-only check; the two
+        // terminal amide N atoms are N0/N2, the middle N1 is anilino.
+        let groups=amide_parent_port_groups(&g,&[g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect()]).unwrap();
+        assert_eq!(groups.len(),1);
+        let actual=groups[0].iter().map(|p|p.central_atom.clone()).collect::<BTreeSet<_>>();
+        assert_eq!(actual,BTreeSet::from([ns[0].clone(),ns[2].clone()]));
+    }
 }

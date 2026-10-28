@@ -7,7 +7,7 @@ enum AzanePorts {Nitrogen,ExternalCarbonyl(Vec<String>)}
 pub struct AzaneParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,ports:AzanePorts,modifier:Option<SubstituentAttachment>,issues:Vec<NamingFailure>}
 impl AzaneParentLinkPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
-    pub(super) fn pin_issue(&self)->Option<NamingFailure> {self.issues.first().cloned()}
+    pub(super) fn pin_issue(&self)->Option<NamingFailure> {self.issues.first().cloned().or_else(||self.modifier.as_ref().and_then(super::super::plan::substituent_preferred_issue))}
     fn link(&self)->Result<(String,bool),NamingFailure> {
         let prefix=if let Some(child)=&self.modifier {MappedNamePlan::ordinary_n_prefix_stem(std::slice::from_ref(child))?}else{String::new()};
         let central=if self.parents.len()==3 {"nitrilo".into()}else{format!("{prefix}azanediyl")};
@@ -27,7 +27,8 @@ impl AzaneParentLinkPlan {
         let (link,complex)=self.link()?;
         let mut decisions=vec![RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped-acid-n-ports".into(),source_section:"P-15.3/P-45.1/P-51.3/P-66.1.2".into(),summary:"retained the actual two/three N-carbonyl acid ports and complete acid-arm qualification before multiplying the independently numbered senior acid parents".into()}];
         if self.modifier.as_ref().is_some_and(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
-            decisions.push(RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.1/.3/.5".into(),summary:"kept the actual N-hydroxy or N-O-organyl child in the complete multiplicative prefix under the senior acid suffix".into()});
+            let acyl=self.modifier.as_ref().is_some_and(super::super::plan::is_o_acyl_child);
+            decisions.push(RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if acyl {"P-68.3.1.1.1.2/.3/.5"}else{"P-68.3.1.1.1.1/.3/.5"}.into(),summary:"kept the actual N-hydroxy, N-O-organyl or distinctly typed O-acyl child in the complete multiplicative prefix under the senior acid suffix".into()});
         }
         Ok(NamingResult {name:multiplied_acid_name(&self.parents,&link,complex)?,kind:if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
             decisions,warnings:issue.map(|e|vec![format!("General construction available; PIN unavailable: {e:?}")]).unwrap_or_default()})
@@ -62,7 +63,20 @@ pub(super) fn plan(original:&ChemicalGraphV1)->Result<Option<AzaneParentLinkPlan
     if super::super::plan::has_noncarbon_oxoacid(g)||super::super::plan::principal_functional_class(g,&facts)!=Some("acids"){return Ok(None);}
     let Some(senior_paths)=super::super::plan::cross_n_acid::senior_acid_paths(g)?else{return Ok(None);};
     let mut plans=Vec::new();
-    for d in super::super::preferred::p45_1_repeated_parent_structure_candidates(g).map_err(invalid)? {
+    // P-15.3/P-45.1/P-66.1.2: first bind a real neutral N's
+    // incorporated or external carbonyl ports. Each group has at most the
+    // three actual valence ports; this is not a powerset of graph branches.
+    let mut port_groups=Vec::new();
+    for n in g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens<=1) {
+        let links=adjacent(g,&n.id);
+        if links.len()+usize::from(n.implicit_hydrogens)!=3 {continue;}
+        let acyls=links.iter().filter(|(id,k)|*k==BondKind::Single&&super::super::plan::cross_n_acid::is_acyl_attachment(g,id,&n.id)).map(|(id,_)|(*id).clone()).collect::<Vec<_>>();
+        if acyls.len()<2 {continue;}
+        port_groups.push(acyls.iter().map(|c|super::super::preferred::P451ParentBoundary {root:c.clone(),central_atom:n.id.clone()}).collect());
+        let external=acyls.iter().flat_map(|c|adjacent(g,c).into_iter().filter(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|&a.id==*id&&a.atomic_number==6)).map(|(root,_)|super::super::preferred::P451ParentBoundary {root:root.clone(),central_atom:c.clone()})).collect::<Vec<_>>();
+        if external.len()>=2 {port_groups.push(external);}
+    }
+    for d in super::super::preferred::p45_1_repeated_parents_at_port_groups(g,&port_groups).map_err(invalid)? {
         if !(2..=3).contains(&d.occurrence_atom_ids.len())||d.linking_bond_kind!=BondKind::Single{continue;}
         let Some((n,ports,occupied))=central_n(g,&d) else{continue;};
         let Some(parents)=acid_parent_ports(g,&d)?else{continue;};

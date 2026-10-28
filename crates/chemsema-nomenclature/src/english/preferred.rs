@@ -12251,14 +12251,23 @@ pub fn p45_1_discover_repeated_parent_decompositions(
 ) -> Result<Vec<P451RepeatedParentDecomposition>, String> {
     discover_repeated_parent_sides(graph,CentralDiscovery::EquivalentSites)
 }
-// P-15.3.1.2.1.2/.2.2.3/P-15.3.3.1/P-45.1.1: an asymmetric
-// central group is allowed. These are structural candidates only; the
-// consumer must prove its central group and identical successive branches.
-// Arbitrary residual atoms are not automatically a valid simple centre.
-pub(crate) fn p45_1_repeated_parent_structure_candidates(
-    graph:&ChemicalGraphV1,
+// P-15.3/P-45.1: a typed centre supplies its actual parent/centre
+// boundary bonds before repeated-side discovery. An identical side on a
+// different chemical port must not greedily absorb or hide these parents.
+pub(crate) struct P451ParentBoundary {pub root:String,pub central_atom:String}
+pub(crate) fn p45_1_repeated_parents_at_port_groups(
+    graph:&ChemicalGraphV1,groups:&[Vec<P451ParentBoundary>],
 )->Result<Vec<P451RepeatedParentDecomposition>,String> {
-    discover_repeated_parent_sides(graph,CentralDiscovery::StructuralCandidates)
+    graph.validate()?;
+    let sides=p45_1_bridge_sides(graph)?;
+    let mut result=Vec::new();
+    for group in groups {
+        let selected=sides.iter().filter(|side|group.iter().any(|p|
+            graph.atoms[side.root].id==p.root&&graph.atoms[side.blocked].id==p.central_atom))
+            .cloned().collect::<Vec<_>>();
+        result.extend(discover_from_bridge_sides(graph,&selected,CentralDiscovery::StructuralCandidates)?);
+    }
+    Ok(result)
 }
 #[derive(Clone,Copy)]
 enum CentralDiscovery {EquivalentSites,StructuralCandidates}
@@ -12267,6 +12276,11 @@ fn discover_repeated_parent_sides(
 )->Result<Vec<P451RepeatedParentDecomposition>,String> {
     graph.validate()?;
     let sides = p45_1_bridge_sides(graph)?;
+    discover_from_bridge_sides(graph,&sides,scope)
+}
+fn discover_from_bridge_sides(
+    graph:&ChemicalGraphV1,sides:&[P451BridgeSide],scope:CentralDiscovery,
+)->Result<Vec<P451RepeatedParentDecomposition>,String> {
     let mut decompositions = Vec::new();
     for seed_index in 0..sides.len() {
         let seed = &sides[seed_index];

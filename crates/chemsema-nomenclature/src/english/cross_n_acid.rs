@@ -101,13 +101,13 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
         if acid_sites.iter().any(|id|!cc.contains(*id)){return None;}
         // P-68.3.1.1.1.5/P-41: ordinary N-O-C is a real acid
         // interface too. Preserve its carbon scaffold and cap O only in
-        // the private reference. O-acyl/carbonic domains keep their owner.
+        // the private reference. An O-acyl port retains its real carbonyl;
+        // its mapped pseudoketone prefix is owned separately from this cap.
         for n in ns {for (root,_) in neighbors(g,&n.id).into_iter().filter(|(id,_)|arm.contains(*id)) {
             if g.atoms.iter().any(|a|a.id==root&&a.atomic_number==8) {
                 let links=neighbors(g,root);let other=links.iter().filter(|(id,_)|*id!=n.id).collect::<Vec<_>>();
                 let [(carbon,k)]=other.as_slice()else{return None;};
-                if *k!=BondKind::Single||!cc.contains(*carbon)||acid_sites.iter().any(|id|id.as_str()==*carbon)
-                    ||neighbors(g,carbon).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)){return None;}
+                if *k!=BondKind::Single||!cc.contains(*carbon)||acid_sites.iter().any(|id|id.as_str()==*carbon){return None;}
             }else if !cc.contains(root)||acid_sites.iter().any(|id|id.as_str()==root){return None;}
         }}
         if !caps[i].is_empty(){amino_refs.push(AcidArmReference {atoms:arm,caps:caps[i].clone()});}

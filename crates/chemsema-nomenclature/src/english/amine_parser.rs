@@ -12,6 +12,8 @@ pub enum AmineNSubstituentAst {
     /// P-65.1.3.4/P-68.3.1.1.1: actual N-OH and N-O-R attachments.
     Hydroxy,
     Oxy {unit:Box<MononuclearSubstituentAst>},
+    /// P-68.3.1.1.1.2/.5: actual N-O-C(=O), distinct from N-C acyl.
+    Acyloxy {source:Box<super::functional_acyl::ParsedFunctionalAcyl>},
     /// P-66.1.1.3: source attachment to one actual indexed amide N.
     Located {site:usize, primes:usize, child:Box<AmineNSubstituentAst>},
     Alkyl {
@@ -54,6 +56,18 @@ fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
     if word=="hydroxy" {return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Hydroxy,general_form:false,syntax_qualified:true}));}
     let (open,close)=super::plan::derived_residue_marks(word);
     let framed=format!("{open}{word}{close}");
+    // The enclosing N-group owns its outer marks. Supply that context to
+    // the shared ester token without turning a missing virtual frame into
+    // an intrinsic General property of the actual acyl component.
+    for source in [framed.as_str(),word] {
+        if let Some(p)=super::plan::ester_prefix::parse_token(source,true)? {
+            if p.tail.is_empty()&&p.count==1 {
+                if let super::plan::ester_prefix::SourceUnit::Acyloxy(acyl)=p.unit {
+                    return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Acyloxy {source:Box::new(acyl)},general_form:p.general,syntax_qualified:p.qualified}));
+                }
+            }
+        }
+    }
     for source in [word,framed.as_str()] {
         if let Some(p)=super::plan::chalcogen_residue::parse_token(source,false)? {
             if p.tail.is_empty()&&p.count==1&&p.atomic_number==8 {
@@ -125,6 +139,8 @@ fn simple_head(text: &str) -> Option<&str> {
         let acyl_simple=head.strip_suffix("ano").is_some_and(|r|super::alkane::parse_alkane_root(r).is_some())
             || head.strip_suffix("anecarbon").and_then(|r|r.strip_prefix("cyclo")).is_some_and(|r|super::alkane::parse_alkane_root(r).is_some());
         if simple||acyl_simple {consider(word.len());}
+        // The complete oxygen-carried acyl token must outlive its inner yl.
+        if (acyl_simple||matches!(word,"formyl"|"acetyl"|"benzoyl"))&&text[word.len()..].starts_with("oxy") {consider(word.len()+3);}
     }
     best.map(|len| &text[..len])
 }
@@ -165,6 +181,7 @@ fn qualified_group_word(
     let compound =
         !matches!(word,"tert-butyl"|"benzyl") && match node {
             AmineNSubstituentAst::Acyl {acid}=>(!super::plan::amido_prefix::is_oxalo_acid_ast(acid)||acid.general_form||acid.unqualified_syntax)&&(!acid.prefixes.is_empty()||!acid.parent_multiple_bonds.is_empty()),
+            AmineNSubstituentAst::Acyloxy {..}=>true,
             AmineNSubstituentAst::Oxy {unit}=>match unit.as_ref() {
                 MononuclearSubstituentAst::Hydrocarbyl {prefixes,attachment_locant,parent_multiple_bonds,..}=>!prefixes.is_empty()||*attachment_locant!=1||!parent_multiple_bonds.is_empty(),
                 MononuclearSubstituentAst::CarbonRing {prefixes,..}=>!prefixes.is_empty(),_=>false,
@@ -216,7 +233,7 @@ pub(crate) fn indexed_n_word(site:usize,primes:usize)->String {
 // P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
 pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_parser::MononuclearSubstituentAst> {
     Some(match node {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
         AmineNSubstituentAst::Located {child,..}=>return carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
         AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
@@ -298,6 +315,7 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             carbon_prefixes.push(match &node {
                 AmineNSubstituentAst::Acyl {acid}=>OrganicPrefixAst::Acyl {locant:*site,source:Box::new(super::functional_acyl::oxo_source_from_acid_ast(acid)?),citation_word:word.into()},
                 AmineNSubstituentAst::Hydroxy=>OrganicPrefixAst::Hydroxy {locant:*site},
+                AmineNSubstituentAst::Acyloxy {source}=>OrganicPrefixAst::Acyloxy {locant:*site,source:source.clone(),citation_word:word.into()},
                 AmineNSubstituentAst::Oxy {unit}=>OrganicPrefixAst::ChalcogenEther {locant:*site,atomic_number:8,unit:unit.clone(),citation_word:word.into()},
                 _=>OrganicPrefixAst::CarbonChild {locant:*site,unit:Box::new(carbon_node(&node).ok_or_else(||unsupported("N unit cannot project to carbon"))?),citation_word:word.into()},
             });
@@ -459,7 +477,7 @@ pub(crate) fn general_amine_ast(
         .unwrap_or(0);
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.

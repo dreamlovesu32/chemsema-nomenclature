@@ -30,6 +30,7 @@ impl MappedAminePlan {
         &self.selection_steps
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if let Some(issue)=self.n_substituents.iter().find_map(super::plan::substituent_preferred_issue) {return Err(issue);}
         // P-62.2.2/P-73.1.2.1: the actual represented site selects suffix operation.
         let mut result = if self
             .graph
@@ -621,11 +622,17 @@ pub(crate) fn append_n_children(
         // P-29.2/P-62.2.2/.3/P-66.1.1.3.1.1: one real carbon AST
         // constructor preserves ring closures and every subordinate branch.
         use super::organic_parser::MononuclearSubstituentAst as Carbon;
-        let (mut residue,mut root)=if let Child::Acyl {acid}=child {
+        let (mut residue,mut root)=if let Child::Acyloxy {source}=child {
+            if source.sites().len()!=1||!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {
+                return Err(NamingFailure::InvalidInput {message:"one N-O-acyl child needs one actual oxo acyl site".into()});
+            }
+            (source.graph().clone(),source.sites()[0].0.clone())
+        }else if let Child::Acyl {acid}=child {
             super::plan::amido_prefix::acyl_graph(acid)?
         }else {
         let unit = match child {
             Child::Acyl {..}=>unreachable!("acyl handled by its typed constructor"),
+            Child::Acyloxy {..}=>unreachable!("O-acyl handled by its typed constructor"),
             Child::Oxy {unit}=>unit.as_ref().clone(),
             Child::Hydroxy=>unreachable!("hydroxy constructed above"),
             Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
@@ -639,7 +646,7 @@ pub(crate) fn append_n_children(
         };
         super::organic_parser::carbon_child_ast_graph(&unit)?
         };
-        if matches!(child,Child::Oxy {..}) {
+        if matches!(child,Child::Oxy {..}|Child::Acyloxy {..}) {
             let mut carrier=format!("oxygen-carrier-{}",residue.atoms.len());
             while residue.atoms.iter().any(|a|a.id==carrier) {carrier.push('o');}
             residue.atoms.push(AtomV1 {id:carrier.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:0});
@@ -669,11 +676,15 @@ pub(crate) fn oxygen_n_child(g:&ChemicalGraphV1,nitrogen:&str,oxygen:&str,allowe
     }
     if links.len()!=2||o.implicit_hydrogens!=0 {return Ok(None);}
     let Some(root)=links.iter().flat_map(|b|b.atoms.iter()).find(|id|id.as_str()!=oxygen&&id.as_str()!=nitrogen) else{return Ok(None);};
-    // P-68.3.1.1.1.2: O-acyl ownership includes pseudoketones;
-    // do not claim that unimplemented operation as an ordinary O-organyl.
-    if g.bonds.iter().filter(|b|b.atoms.contains(root)).any(|b|b.kind==BondKind::Double&&b.atoms.iter().any(|id|g.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8))) {return Ok(None);}
     let atoms=allowed.iter().filter(|a|a.as_str()!=oxygen).cloned().collect::<std::collections::BTreeSet<_>>();
-    let Some(child)=super::rooted_residue::carbon_child(g,oxygen,root,&atoms,0)? else{return Ok(None);};
+    let carbonyl=g.bonds.iter().filter(|b|b.atoms.contains(root)).any(|b|b.kind==BondKind::Double&&b.atoms.iter().any(|id|g.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8)));
+    let child=if carbonyl {
+        // P-64.3/P-68.3.1.1.1.2/.5: this is a subordinate acyl
+        // operation only under a genuinely senior whole-graph suffix.
+        if !super::plan::has_senior_pseudoketone_suffix(g)? {return Ok(None);}
+        let Some(plan)=super::functional_acyl::plan_acyl_substituent_with_status(g,root,&atoms)?else{return Ok(None);};
+        SubstituentAttachment {parent_atom:oxygen.into(),attachment_atom:root.clone(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}}
+    }else{let Some(child)=super::rooted_residue::carbon_child(g,oxygen,root,&atoms,0)? else{return Ok(None);};child};
     Ok(Some(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:oxygen.into(),structure:SubstituentStructure::ChalcogenEther {chalcogen:oxygen.into(),root:root.clone(),atoms:atoms.into_iter().collect(),atomic_number:8,child:Box::new(child)}}))
 }
 

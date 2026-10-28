@@ -332,13 +332,14 @@ pub(crate) fn plan_functional_acyl(
 /// P-64.5.1/P-65.1.7: recursive acyl with its selected reference parent
 /// and the complete original open fragment (no fictitious completed molecule).
 #[derive(Debug,Clone,PartialEq,Eq)]
-pub struct AcylSubstituentPlan { acyl: MappedFunctionalAcyl }
+pub struct AcylSubstituentPlan { acyl: MappedFunctionalAcyl, preferred_issue:Option<NamingFailure> }
 impl AcylSubstituentPlan {
     pub fn fragment(&self)->&ChemicalGraphV1 {&self.acyl.fragment}
     pub fn carbon(&self)->&str {&self.acyl.sites[0].0}
     pub fn oxygen(&self)->&str {&self.acyl.sites[0].1}
     pub fn acid_reference_parent(&self)->&super::plan::MappedNamePlan {&self.acyl.base.parent}
     pub fn word(&self)->Result<String,NamingFailure> {self.acyl.word()}
+    pub(crate) fn preferred_issue(&self)->Option<&NamingFailure> {self.preferred_issue.as_ref()}
     pub(crate) fn is_oxalo(&self)->bool {super::p65_acyl_classes::is_oxalo_fragment(self.fragment(),self.carbon())}
     pub(crate) fn complex(&self)->bool {
         if self.is_oxalo(){return false;}
@@ -351,6 +352,15 @@ impl AcylSubstituentPlan {
 // typed free valence. The established private OH reference selects its parent.
 pub(crate) fn plan_acyl_substituent(g:&ChemicalGraphV1,root:&str,allowed:&std::collections::BTreeSet<String>)
     ->Result<Option<AcylSubstituentPlan>,NamingFailure> {
+    let plan=plan_acyl_substituent_with_status(g,root,allowed)?;
+    if let Some(issue)=plan.as_ref().and_then(AcylSubstituentPlan::preferred_issue) {return Err(issue.clone());}
+    Ok(plan)
+}
+// A subordinate operation may retain its verified General realization while
+// its typed issue travels to the complete plan. Strict legacy consumers above
+// keep their previous failure behavior until they consume that status too.
+pub(crate) fn plan_acyl_substituent_with_status(g:&ChemicalGraphV1,root:&str,allowed:&std::collections::BTreeSet<String>)
+    ->Result<Option<AcylSubstituentPlan>,NamingFailure> {
     let mut fragment=ChemicalGraphV1 {
         schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms:g.atoms.iter().filter(|a|allowed.contains(&a.id)).cloned().collect(),
@@ -360,8 +370,8 @@ pub(crate) fn plan_acyl_substituent(g:&ChemicalGraphV1,root:&str,allowed:&std::c
     fragment.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:root.into(),order:FreeValenceOrderV1::Single}]}).map_err(invalid)?;
     let Some(acyl)=plan_functional_acyl(&fragment)? else {return Ok(None);};
     if !acyl.all_oxo() || acyl.sites.len()!=1 {return Ok(None);}
-    if !acyl.pin_is_resolved() {return Err(NamingFailure::Unresolved {message:"attached acyl has an unresolved preferred parent".into(),rule_area:"P-65.1.7/P-44/P-45".into(),causes:vec![]});}
-    Ok(Some(AcylSubstituentPlan {acyl}))
+    let preferred_issue=(!acyl.pin_is_resolved()).then(||NamingFailure::Unresolved {message:"attached acyl has an unresolved preferred parent".into(),rule_area:"P-65.1.7/P-44/P-45/P-103".into(),causes:vec![]});
+    Ok(Some(AcylSubstituentPlan {acyl,preferred_issue}))
 }
 
 /// Direct acid-reference AST plus actual functional replacements. The private
