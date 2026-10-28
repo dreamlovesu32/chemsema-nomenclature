@@ -19,6 +19,11 @@ fn variable_primary_diamide_cores_keep_both_original_n_ports() {
         ("O=C(O)c1ccc(NC(=O)C=CC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(but-2-enediamido)dibenzoic acid","4,4′-[(but-2-enedioyl)bis(azanediyl)]dibenzoic acid"),
         ("O=C(O)c1ccc(NC(=O)C#CC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(but-2-ynediamido)dibenzoic acid","4,4′-[(but-2-ynedioyl)bis(azanediyl)]dibenzoic acid"),
         ("O=C(O)c1ccc(NC(=O)C(Cl)C(Cl)C(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(2,3-dichlorobutanediamido)dibenzoic acid","4,4′-[(2,3-dichlorobutanedioyl)bis(azanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(NC(=O)C(Cl)CC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(2-chlorobutanediamido)dibenzoic acid","4,4′-[(2-chlorobutanedioyl)bis(azanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(NC(=O)C=CCC(=O)Nc2ccc(C(=O)O)cc2)cc1","4,4′-(pent-2-enediamido)dibenzoic acid","4,4′-[(pent-2-enedioyl)bis(azanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(N(C)C(=O)CCC(=O)N(C)c2ccc(C(=O)O)cc2)cc1","4,4′-(N¹,N⁴-dimethylbutanediamido)dibenzoic acid","4,4′-[butanedioylbis(methylazanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(N(C)C(=O)C(=O)N(C)c2ccc(C(=O)O)cc2)cc1","4,4′-[oxalylbis(methylazanediyl)]dibenzoic acid","4,4′-[ethanedioylbis(methylazanediyl)]dibenzoic acid"),
+        ("O=C(O)c1ccc(N(C(C)C)C(=O)C(=O)N(C(C)C)c2ccc(C(=O)O)cc2)cc1","4,4′-{oxalylbis[(propan-2-yl)azanediyl]}dibenzoic acid","4,4′-{ethanedioylbis[(propan-2-yl)azanediyl]}dibenzoic acid"),
     ] {
         let target=smiles::parse_smiles(structure).unwrap();
         let plan=english::n_parent_link::plan_n_parent_links(&target).unwrap_or_else(|e|panic!("{preferred}: {e:?}")).expect("actual two-N link");
@@ -83,12 +88,63 @@ fn source_graph_survives_bad_marks_and_nonidentical_general_junctions() {
 }
 
 #[test]
-fn unsaturated_general_component_keeps_unambiguous_omission_and_core_symmetry_boundary() {
+fn unsaturated_general_component_keeps_unambiguous_omission_and_asymmetric_central_group() {
     let target=smiles::parse_smiles("O=C(O)c1ccc(NC(=O)C=CC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
     for source in ["4,4′-[but-2-enedioylbis(azanediyl)]dibenzoic acid","4,4′-[(but-2-enedioyl)bis(azanediyl)]dibenzoic acid"] {
         let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());assert!(a.input_requirement.is_ok());assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
     }
     let asymmetric=smiles::parse_smiles("O=C(O)c1ccc(NC(=O)C(Cl)CC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
-    assert!(english::n_parent_link::plan_n_parent_links(&asymmetric).unwrap().is_none(),"single halo breaks the equivalent central attachment sites; cannot borrow a multiplicative PIN");
+    let named=structure_to_name(&asymmetric,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+    assert_eq!(named.name,"4,4′-(2-chlorobutanediamido)dibenzoic acid");
+    let source=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&source.graph,&asymmetric).unwrap());
+}
+
+#[test]
+fn actual_n_children_do_not_become_identical_successive_components() {
+    let ordinary=smiles::parse_smiles("O=C(O)c1ccc(N(C)C(=O)CCC(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+    let name="4,4′-(N¹-methylbutanediamido)dibenzoic acid";
+    assert_eq!(structure_to_name(&ordinary,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,name);
+    let p=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&p.graph,&ordinary).unwrap());
+    let oxamide=smiles::parse_smiles("O=C(O)c1ccc(N(C)C(=O)C(=O)Nc2ccc(C(=O)O)cc2)cc1").unwrap();
+    assert!(matches!(structure_to_name(&oxamide,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})),"different N branches cannot borrow an oxalylbis identity witness");
+    let named=structure_to_name(&oxamide,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
+    assert_eq!(named.name,"4,4′-(N¹-methyloxamido)dibenzoic acid");
+    let a=analyze_name(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&oxamide).unwrap());assert!(a.input_requirement.is_ok());assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
+}
+
+#[test]
+fn counted_external_amide_ports_keep_three_acid_mothers_and_prime_indices() {
+    for (smiles,centre) in [
+        ("O=C(O)c1ccc(NC(=O)c2cc(C(=O)Nc3ccc(C(=O)O)cc3)cc(C(=O)Nc3ccc(C(=O)O)cc3)c2)cc1","1,3,5"),
+        ("O=C(O)c1ccc(NC(=O)c2c(C(=O)Nc3ccc(C(=O)O)cc3)cc(C(=O)Nc3ccc(C(=O)O)cc3)cc2)cc1","1,2,4"),
+    ] {
+        let target=smiles::parse_smiles(smiles).unwrap();
+        let preferred=format!("4,4′,4′′-(benzene-{centre}-tricarboxamido)tribenzoic acid");
+        let general=format!("4,4′,4′′-[benzene-{centre}-tricarbonyltris(azanediyl)]tribenzoic acid");
+        let plan=english::n_parent_link::plan_n_parent_links(&target).unwrap().expect("three actual amide ports");
+        if let english::n_parent_link::NParentLinkPlan::Diamide(p)=&plan {assert_eq!(p.ports.len(),3);assert_eq!(p.parents.len(),3);}else{panic!("not one shared N");}
+        assert!(plan.graph().is_isomorphic_to(&target).unwrap());
+        for g in [&target,&permuted(&target)] {assert_eq!(structure_to_name(g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,preferred);}
+        for (name,pin) in [(preferred,true),(general,false)] {
+            let a=analyze_name(&NameInput {name,language:NamingLanguage::English,kind:Some(if pin {NameKind::Preferred}else{NameKind::Systematic})},&Default::default()).unwrap();
+            assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());assert!(a.input_requirement.is_ok(),"{:?}",a.supplied);assert_eq!(a.supplied.check(Some(NameKind::Preferred)).is_ok(),pin);
+        }
+    }
+}
+
+#[test]
+fn multiplied_n_component_spelling_and_brackets_cannot_borrow_pin() {
+    for (source,smiles) in [
+        ("4,4′-[oxalyldi(azanediyl)]dibenzoic acid","O=C(O)c1ccc(NC(=O)C(=O)Nc2ccc(C(=O)O)cc2)cc1"),
+        ("4,4′-{oxalylbis[methylazanediyl]}dibenzoic acid","O=C(O)c1ccc(N(C)C(=O)C(=O)N(C)c2ccc(C(=O)O)cc2)cc1"),
+    ] {
+        let target=smiles::parse_smiles(smiles).unwrap();
+        let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+        assert!(a.input_requirement.is_err(),"{source}: {:?}",a.supplied);
+    }
 }

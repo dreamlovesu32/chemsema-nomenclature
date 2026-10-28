@@ -66,8 +66,13 @@ pub(crate) fn plan_amido_prefix_reference(g:&ChemicalGraphV1,nitrogen:&str)->Res
     let Some(n)=g.atoms.iter().find(|a|a.id==nitrogen&&a.atomic_number==7&&a.implicit_hydrogens>=1) else{return Ok(None);};
     plan_in_context(g,AmideParentContext::AmidoPrefix {nitrogen:&n.id})
 }
+// P-66.1.1.4.3: an actual multiplicative amido centre exposes
+// these exact N ports; retain its N children in the complete mapped amide.
+pub(crate) fn plan_amido_link_reference(g:&ChemicalGraphV1,nitrogens:&std::collections::BTreeSet<String>)->Result<Option<MappedAmidePlan>,NamingFailure> {
+    plan_in_context(g,AmideParentContext::AmidoLink {nitrogens})
+}
 #[derive(Clone,Copy)]
-enum AmideParentContext<'a> {CompleteMolecule,AmidoPrefix {nitrogen:&'a str}}
+enum AmideParentContext<'a> {CompleteMolecule,AmidoPrefix {nitrogen:&'a str},AmidoLink {nitrogens:&'a std::collections::BTreeSet<String>}}
 fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Option<MappedAmidePlan>,NamingFailure> {
     g.validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
@@ -124,7 +129,14 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
     use std::collections::BTreeSet;
     // P-66.1.1.4.3: only this source-bound N is the prefix site;
     // other genuine amide functions remain within its complete N children.
-    if let AmideParentContext::AmidoPrefix {nitrogen}=context {sites.retain(|(_,n)|n.id==nitrogen);}
+    match context {
+        AmideParentContext::AmidoPrefix {nitrogen}=>sites.retain(|(_,n)|n.id==nitrogen),
+        AmideParentContext::AmidoLink {nitrogens}=>{
+            sites.retain(|(_,n)|nitrogens.contains(&n.id));
+            if sites.iter().map(|(_,n)|n.id.clone()).collect::<BTreeSet<_>>()!=*nitrogens{return Ok(None);}
+        },
+        AmideParentContext::CompleteMolecule=>{},
+    }
     if sites.is_empty() || sites.iter().map(|(c,_)|*c).collect::<BTreeSet<_>>().len()!=sites.len() {return Ok(None);}
     // P-41: a private NH2 precursor cannot erase a senior occurrence from
     // an N child. Compare the original graph, including actual class-10 acyl
@@ -198,7 +210,7 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
     // amide site supplies the prefix suffix. Whole molecules retain P41.
     let reference_plan=match context {
         AmideParentContext::CompleteMolecule=>super::plan::plan_organic_graph(&reference)?,
-        AmideParentContext::AmidoPrefix {..}=>super::plan::plan_amido_reference(&reference,&sites.iter().map(|(c,_)|(*c).clone()).collect())?,
+        AmideParentContext::AmidoPrefix {..}|AmideParentContext::AmidoLink {..}=>super::plan::plan_amido_reference(&reference,&sites.iter().map(|(c,_)|(*c).clone()).collect())?,
     };
     let Some(parent) = reference_plan.and_then(|p| p.structure)
     else {

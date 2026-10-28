@@ -260,3 +260,51 @@ fn retained_parent_context_cannot_erase_incorrect_child_writing() {
         assert!(a.input_requirement.is_err(),"retained functional parent erased child syntax: {source}: {:?}",a.supplied);
     }
 }
+
+#[test]
+fn two_actual_n_ports_keep_remote_acids_in_parent_selection() {
+    for (smiles,name) in [
+        ("O=C(O)c1ccccc1NC(=O)CCC(=O)Nc2ccc(C(=O)O)cc2","2-[4-(4-carboxyanilino)-4-oxobutanamido]benzoic acid"),
+        ("O=C(O)c1ccccc1NC(=O)CC(=O)Nc2cccc(C(=O)O)c2","2-[3-(3-carboxyanilino)-3-oxopropanamido]benzoic acid"),
+    ] {
+        let target=smiles::parse_smiles(smiles).unwrap();
+        let p=english::plan::plan_organic_graph(&target).unwrap().expect("actual composite acid role domain").structure.unwrap();
+        assert!(p.graph().is_isomorphic_to(&target).unwrap());
+        for g in [&target,&interleaved(&target)] {
+            let named=structure_to_name(g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+            assert_eq!(named.name,name,"P45 lower acid-parent junction must win");
+        }
+        let parsed=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&parsed.graph,&target).unwrap());
+    }
+}
+#[test]
+fn remote_amino_parent_obligations_survive_both_n_ports() {
+    for smiles in ["O=C(O)c1ccc(NC(=O)CCC(=O)NCC(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(=O)NCCCC(N)C(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(N)C(=O)O)cc1"] {
+    let target=smiles::parse_smiles(smiles).unwrap();
+    let p=english::plan::plan_organic_graph(&target).unwrap().expect("remote glycine acid candidate").structure.unwrap();
+    assert!(p.graph().is_isomorphic_to(&target).unwrap());
+    let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
+    assert!(matches!(&preferred,Err(NamingFailure::Unresolved {..})),"{smiles}: {preferred:?}");
+    let named=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
+    eprintln!("remote General: {}",named.name);
+    let parsed=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&parsed.graph,&target).unwrap());
+}
+}
+
+#[test]
+fn multi_n_general_parent_sources_do_not_require_the_preferred_mother() {
+    let target=smiles::parse_smiles("O=C(O)c1ccccc1NC(=O)CCC(=O)Nc2ccc(C(=O)O)cc2").unwrap();
+    for name in ["4-[4-(2-carboxyanilino)-4-oxobutanamido]benzoic acid","2-{4-[(4-carboxyphenyl)amino]-4-oxobutanamido}benzoic acid"] {
+        let a=analyze_name(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+        assert!(a.input_requirement.is_ok(),"{name}: {:?}",a.supplied);
+        assert!(a.supplied.check(Some(NameKind::Preferred)).is_err(),"{name} cannot borrow the selected PIN");
+    }
+    for name in ["6-[4-(4-carboxyanilino)-4-oxobutanamido]benzoic acid","4-[4-(02-carboxyanilino)-4-oxobutanamido]benzoic acid"] {
+        let a=analyze_name(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+        assert!(a.input_requirement.is_err(),"{name} is not a locally correct General source: {:?}",a.supplied);
+    }
+}

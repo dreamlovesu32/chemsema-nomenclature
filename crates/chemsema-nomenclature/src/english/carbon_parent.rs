@@ -239,14 +239,24 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
     let outcome = run_decision_program(&plans, &criteria)
         .map_err(|message| NamingFailure::Internal { message })?;
     let mut finalists=outcome.winners.iter().map(|p|(*p).clone()).collect::<Vec<_>>();
-    let mut general_maps=Vec::new();
+    // P-12.1/P-44/P-45: a different occurrence of the same P44-senior
+    // parent can express a General name even when P45 prefix locants prefer
+    // another mother. Keep only locally optimal numbered maps for each
+    // actual parent; never admit a reversed/nonminimal numbering as General.
+    let mut general_maps=if matches!(context,ParentSelectionContext::CrossNAcids(_))&&p45_5_simple_domain(g) {
+        fn atoms(p:&MappedNamePlan)->BTreeSet<&str> {p.numbering.iter().map(|n|n.atom.as_str()).collect()}
+        fn sites(p:&MappedNamePlan)->BTreeSet<&str> {p.groups.iter().filter(|g|g.role.is_principal()).map(|g|g.parent_atom.as_str()).collect()}
+        plans.iter().filter(|p|!plans.iter().any(|other|
+            p.family==other.family&&atoms(p)==atoms(other)&&sites(p)==sites(other)&&other.numbering_key()<p.numbering_key()))
+            .map(|p|GeneralParentMap {family:p.family,path:p.numbering.iter().map(|n|n.atom.clone()).collect(),principals:p.groups.iter().filter(|g|g.role.is_principal()).cloned().collect()}).collect()
+    }else{Vec::new()};
     steps.extend(outcome.steps);
     // P-45.3/P-45.4/P-45.5: only after earlier criteria are tied,
     // and no nonstandard bonding/isotope comparison remains applicable,
     // compare complete realized names using the existing normative key.
     // Rendering is fallible and never runs inside an infallible comparator.
     if finalists.iter().skip(1).any(|p|!equivalent(&finalists[0],p))&&p45_5_simple_domain(g) {
-        general_maps=finalists.iter().map(|p|GeneralParentMap {family:p.family,path:p.numbering.iter().map(|n|n.atom.clone()).collect(),principals:p.groups.iter().filter(|g|g.role.is_principal()).cloned().collect()}).collect();
+        general_maps.extend(finalists.iter().map(|p|GeneralParentMap {family:p.family,path:p.numbering.iter().map(|n|n.atom.clone()).collect(),principals:p.groups.iter().filter(|g|g.role.is_principal()).cloned().collect()}));
         let realized=finalists.into_iter().map(|p| {
             // This is word realization, not a new graph-to-name request or
             // a grant of PIN. All pending qualifications stay on the plan.

@@ -12249,6 +12249,22 @@ fn p45_1_build_decomposition(
 pub fn p45_1_discover_repeated_parent_decompositions(
     graph: &ChemicalGraphV1,
 ) -> Result<Vec<P451RepeatedParentDecomposition>, String> {
+    discover_repeated_parent_sides(graph,CentralDiscovery::EquivalentSites)
+}
+// P-15.3.1.2.1.2/.2.2.3/P-15.3.3.1/P-45.1.1: an asymmetric
+// central group is allowed. These are structural candidates only; the
+// consumer must prove its central group and identical successive branches.
+// Arbitrary residual atoms are not automatically a valid simple centre.
+pub(crate) fn p45_1_repeated_parent_structure_candidates(
+    graph:&ChemicalGraphV1,
+)->Result<Vec<P451RepeatedParentDecomposition>,String> {
+    discover_repeated_parent_sides(graph,CentralDiscovery::StructuralCandidates)
+}
+#[derive(Clone,Copy)]
+enum CentralDiscovery {EquivalentSites,StructuralCandidates}
+fn discover_repeated_parent_sides(
+    graph:&ChemicalGraphV1,scope:CentralDiscovery,
+)->Result<Vec<P451RepeatedParentDecomposition>,String> {
     graph.validate()?;
     let sides = p45_1_bridge_sides(graph)?;
     let mut decompositions = Vec::new();
@@ -12275,15 +12291,16 @@ pub fn p45_1_discover_repeated_parent_decompositions(
         if occurrences.len() < 2 {
             continue;
         }
-        // P-15.3.1.2.2.3/P-15.3.4.1.1 joined to P-45.1.2: repeated
-        // peripheral parents must leave through equivalent sites of the
-        // central multiplicative group. Merely finding identical terminal
-        // rings is insufficient; otherwise the first and fifth printed
-        // P-45.1.2 examples would incorrectly multiply three and seven
-        // benzene rings, respectively.
+        // Legacy untyped consumers conservatively retain equivalent-site
+        // discovery. This is sufficient, not necessary: typed consumers may
+        // prove an asymmetric centre and identical successive branches from
+        // an actual mapped group. Never grant eligibility from raw discovery.
         let mut pending = vec![occurrences];
         while let Some(candidate_occurrences) = pending.pop() {
-            let classes = p45_1_center_site_classes(graph, &sides, &candidate_occurrences)?;
+            let classes = match scope {
+                CentralDiscovery::EquivalentSites=>p45_1_center_site_classes(graph,&sides,&candidate_occurrences)?,
+                CentralDiscovery::StructuralCandidates=>vec![candidate_occurrences.clone()],
+            };
             if classes.len() == 1 && classes[0].len() == candidate_occurrences.len() {
                 if let Some(decomposition) =
                     p45_1_build_decomposition(graph, &sides, &candidate_occurrences)

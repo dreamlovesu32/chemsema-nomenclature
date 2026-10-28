@@ -113,7 +113,8 @@ pub(crate) fn incorporate(g:&ChemicalGraphV1,groups:&[GroupAssignment],path:Opti
     let Some(anchor)=groups.first().map(|g|g.parent_atom.clone()) else{return Ok(true);};
     let mut mother=BTreeSet::new();let mut pending=vec![anchor];
     while let Some(id)=pending.pop(){if !mother.insert(id.clone()){continue;}pending.extend(neighbors(g,&id).into_iter().filter(|(n,_)|g.atoms.iter().any(|a|a.id==*n&&a.atomic_number==6)).map(|(n,_)|n.to_owned()));}
-    let eligible=mother.iter().filter(|id|path.is_none_or(|p|p.contains(id))).cloned().collect();
+    let eligible=mother.iter().filter(|id|path.is_none_or(|p|p.contains(id))
+        &&!groups.iter().any(|a|a.role==GroupRole::PrincipalAmide&&a.parent_atom==**id)).cloned().collect();
     let all=g.atoms.iter().map(|a|a.id.clone()).collect();
     for s in sites(g,&eligible,&all)? {
         if !mother.contains(&s.carbon)||path.is_some_and(|p|!p.contains(&s.carbon)) {continue;}

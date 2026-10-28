@@ -156,7 +156,8 @@ fn multiplied_acid_name(parents:&[AcidParentPort],link:&str,complex:bool)->Resul
     let locants=parents.iter().enumerate().map(|(i,p)|Ok(format!("{}{}",NAcylParentLinkPlan::position(p),super::orthography::render_primes(i).map_err(invalid)?))).collect::<Result<Vec<_>,NamingFailure>>()?;
     let substituted=!p.parent.substituents().is_empty();
     let parent=if parent_needs_enclosure(&parent,substituted) {let(a,b)=super::plan::derived_residue_marks(&parent);format!("{a}{parent}{b}")}else{parent};
-    Ok(format!("{}-{link}{}{parent}",locants.join(","),if substituted {"bis"}else{"di"}))
+    let multiplier=if substituted {super::fundamentals::complex_numerical_term(parents.len())}else {super::fundamentals::basic_numerical_term(parents.len())}.map_err(invalid)?;
+    Ok(format!("{}-{link}{multiplier}{parent}",locants.join(",")))
 }
 
 impl NAcylParentLinkPlan {
@@ -205,33 +206,43 @@ fn append_fragment(g:&mut ChemicalGraphV1,f:&ChemicalGraphV1,prefix:&str)->Resul
 fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     use super::general::NameDesignation as D;
     let Some((positions,body))=name.split_once('-') else{return Ok(None);};
-    // P-14.3/P-15.3.2.1: prime identifies the second complete parent.
-    let positions=positions.replace('′',"'");let Some((left,right))=positions.split_once(',') else{return Ok(None);};
-    let Some(right)=right.strip_suffix('\'') else{return Ok(None);};
-    let lexical_positions=left.to_owned()+","+right;
-    let (Ok(left),Ok(right))=(left.parse::<usize>(),right.parse::<usize>()) else{return Ok(None);};
+    // P-14.3/P-15.3: every parent has its own counted prime index.
+    // Source count is constrained by the real core ports, not fixed at two.
+    let positions=positions.replace('′',"'").replace('″',"''").replace('‴',&"'".repeat(3));
+    let mut locants=Vec::new();let mut lexical_positions=true;
+    for (i,field) in positions.split(',').enumerate() {
+        let primes=super::orthography::render_primes(i).map_err(invalid)?.replace('′',"'");
+        let Some(number)=field.strip_suffix(&primes) else{return Ok(None);};
+        let Ok(locant)=number.parse::<usize>() else{return Ok(None);};
+        lexical_positions &=number==locant.to_string();locants.push(locant);
+    }
+    if locants.len()<2{return Ok(None);}
     let core=if let Some(core)=shared_source_core(body)? {core}else if let Some(core)=diamide::parse_core(body)? {core}else{return Ok(None);};
+    if core.ports.len()!=locants.len(){return Err(invalid("multiplicative locant count differs from actual N ports"));}
     let tail=core.tail;
-    let (parent_tail,complex_multiplier)=if let Some(t)=tail.strip_prefix("bis"){(t,true)}else if let Some(t)=tail.strip_prefix("di"){(t,false)}else{return Ok(None);};
+    let Some((_,term))=super::orthography::source_multipliers(tail).into_iter().find(|(n,t)|*n==locants.len()&&!t.is_empty()&&tail.starts_with(*t)) else{return Ok(None);};
+    let parent_tail=tail.strip_prefix(term).unwrap();
     let (parent_word,parent_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(parent_tail).map_err(invalid)? {if !rest.is_empty(){return Ok(None);} (word,Some(mark))}else{(parent_tail,None)};
     let Some(ast)=super::organic_parser::parse_multiplicative_parent_ast(parent_word)? else{return Ok(None);};
     if !matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Acid|super::organic_parser::OrganicPrincipalAst::Polyacid {..}){return Ok(None);}
-    if left==0||right==0||left>ast.carbons||right>ast.carbons{return Err(invalid("multiplicative junction outside its acid parent"));}
+    if locants.iter().any(|n|*n==0||*n>ast.carbons){return Err(invalid("multiplicative junction outside its acid parent"));}
     let interpreted=super::organic_parser::interpret_mapped_organic_ast(ast)?;
     let ast=&interpreted.ast;
     let parent_substituted=!ast.prefixes.is_empty();
     let needs_parent_frame=parent_needs_enclosure(parent_word,parent_substituted);
-    let qualified=lexical_positions==format!("{left},{right}")&&!ast.unqualified_syntax&&core.qualified
-        &&complex_multiplier==parent_substituted&&parent_frame.is_some()==needs_parent_frame
+    let expected_term=if parent_substituted {super::fundamentals::complex_numerical_term(locants.len())}else{super::fundamentals::basic_numerical_term(locants.len())}.map_err(invalid)?;
+    let qualified=lexical_positions&&!ast.unqualified_syntax&&core.qualified
+        &&term==expected_term&&parent_frame.is_some()==needs_parent_frame
         &&parent_frame.is_none_or(|m|m==super::plan::derived_residue_marks(parent_word).0);
-    let general=ast.general_form||core.general||left!=right;
+    let equal_junctions=locants.iter().all(|n|*n==locants[0]);
+    let general=ast.general_form||core.general||!equal_junctions;
     let amino_pending=ast.family==ParentFamily::SaturatedCarbonChain&&ast.prefixes.is_empty()
-        &&[left,right].iter().any(|l|matches!((ast.carbons,*l),(2,2)|(3,2)|(3,3)));
+        &&locants.iter().any(|l|matches!((ast.carbons,*l),(2,2)|(3,2)|(3,3)));
     let mut g=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:vec![],bonds:vec![],components:vec![],stereo:vec![],assumptions:vec![]};
-    super::plan::check_mapped_atom_budget(core.graph.atoms.len().saturating_add(interpreted.graph.atoms.len().saturating_mul(2)))?;
+    super::plan::check_mapped_atom_budget(core.graph.atoms.len().saturating_add(interpreted.graph.atoms.len().saturating_mul(locants.len())))?;
     let central_ids=append_fragment(&mut g,&core.graph,"central-link")?;
     let mut source_roots=Vec::new();
-    for (i,locant) in [left,right].into_iter().enumerate() {
+    for (i,locant) in locants.iter().copied().enumerate() {
         // P-12.4/P-15.3: the direct AST assembler creates its numbered
         // carbon skeleton first; this explicit source map is not input order.
         let root=&interpreted.graph.atoms[locant-1].id;
@@ -254,10 +265,10 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     // P-15.3.1.3/.2.1.1: even General unequal-junction sources
     // retain each parent's numbering and assign the greater prime to the
     // higher attachment locant. No optional naming result can prove this.
-    qualified &=left<=right;
+    qualified &=locants.windows(2).all(|pair|pair[0]<=pair[1]);
     match super::plan::plan_organic_graph(&interpreted.graph) {
         Ok(Some(p))=>if let Some(p)=p.structure {
-            for locant in [left,right] {
+            for locant in locants.iter().copied() {
                 let root=&interpreted.graph.atoms[locant-1].id;
                 let is_acid_carbon=crate::chemistry::functional_occurrences(&interpreted.graph).map_err(invalid)?.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..} if carbon==root));
                 qualified &=!is_acid_carbon&&p.with_multiplicative_attachment(root).is_ok_and(|p|p.numbering().iter().position(|a|&a.atom==root)==Some(locant-1));
@@ -266,9 +277,9 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
         _=>qualified=false,
     }
     let mut issue=if amino_pending {Some(pending())}else{None};
-    if left==right {
+    if equal_junctions {
         match plan_n_parent_links(&g) {
-            Ok(Some(p))=>{qualified &=p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==left);issue=p.pin_issue();},
+            Ok(Some(p))=>{qualified &=p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
             Ok(None)=>qualified=false,
             Err(e)=>{qualified=false;issue=Some(e);},
         }

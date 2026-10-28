@@ -315,7 +315,7 @@ impl MappedNamePlan {
     }
     // P-16/P-66.1.1.4.1.1: the generic child stream is shared, but
     // carbamoyl does not acquire amino's retained anilino parent choice.
-    fn ordinary_n_prefix_stem(children:&[SubstituentAttachment])->Result<String,NamingFailure> {
+    pub(super) fn ordinary_n_prefix_stem(children:&[SubstituentAttachment])->Result<String,NamingFailure> {
         let mut units = Self::n_prefix_units(children)?;
         units.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
         let mut word = String::new();
@@ -2447,7 +2447,11 @@ fn plan_organic_graph_on_path(
     groups.extend(principal);
     // P-41/P-66.1.1.4.1.1: a senior acid/ester retains its parent;
     // actual incorporated amide carbons have amino/oxo prefix roles.
-    if matches!(principal_class,Some("acids"|"esters")) {
+    if matches!(principal_class,Some("acids"|"esters"))
+        ||matches!(context,ParentRoleContext::FunctionalPrefix(scope) if scope.role==GroupRole::PrincipalAmide) {
+        // P-66.1.1.4.1/.4.3: in a source-bound monovalent amido
+        // precursor, other actual amide carbons retain amino/oxo roles;
+        // never reclassify the exact principal amide port itself.
         if !carbamoyl_prefix::incorporate(graph,&groups,forced_path,&mut excluded,&mut substituents)? {return Ok(None);}
     }
     if partial_ester_roles {
