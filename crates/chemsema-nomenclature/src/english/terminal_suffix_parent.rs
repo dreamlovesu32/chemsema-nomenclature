@@ -45,6 +45,11 @@ pub(super) fn projection(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignm
 // families. Candidate generation does not supply chemical priority; the
 // original principal roles and family-specific projection supply that part.
 pub(super) fn candidate_paths(g:&ChemicalGraphV1,carbons:&BTreeSet<String>,groups:&[GroupAssignment])->Result<Option<Vec<Vec<String>>>,NamingFailure> {
+    candidate_paths_in_component(g,carbons,groups,false)
+}
+// P-44/P-65.1.2: a caller with a proved separate acid role domain
+// also needs ordinary incorporated mono/diacid paths from this same generator.
+pub(super) fn candidate_paths_in_component(g:&ChemicalGraphV1,carbons:&BTreeSet<String>,groups:&[GroupAssignment],include_ordinary:bool)->Result<Option<Vec<Vec<String>>>,NamingFailure> {
     let Some(role)=role(groups) else{return Ok(None);};
     let sites=groups.iter().filter(|a|a.role==role).collect::<Vec<_>>();
     let terminals=sites.iter().filter_map(|a|parts(a).map(|(c,_)|c.to_owned())).collect::<BTreeSet<_>>();
@@ -60,7 +65,7 @@ pub(super) fn candidate_paths(g:&ChemicalGraphV1,carbons:&BTreeSet<String>,group
     // to its heteroskeletal family, not a cut carbon-parent construction.
     if g.atoms.iter().filter(|a|!carbons.contains(&a.id)).any(|a|neighbors(g,&a.id).iter().filter(|(n,_)|carbons.contains(*n)).count()>1){return Ok(None);}
     // Preserve the established acyclic mono/di incorporated owner.
-    if edges+1==nodes.len()&&sites.len()<=2{return Ok(None);}
+    if edges+1==nodes.len()&&sites.len()<=2&&!include_ordinary{return Ok(None);}
     let mut paths=Vec::new();let mut core=BTreeSet::new();
     if edges==nodes.len() {
         let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};

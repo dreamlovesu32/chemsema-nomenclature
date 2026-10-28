@@ -110,21 +110,29 @@ fn p67_1_1_nonpreferred_table_synonyms_do_not_replace_the_preselected_parent() {
 
 #[test]
 fn p67_1_1_defers_h2noh_to_the_cross_chapter_hydroxylamine_parent() {
+    // P-12.3 explicitly lists hydroxylamine as retained/preselected,
+    // rather than a complete organic PIN. Keep the P-67 route check
+    // without changing the public request/qualification contract.
     let parsed = name_to_structure(&NameInput {
         name: "hydroxylamine".into(),
         language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
+        kind: Some(NameKind::Systematic),
     })
     .expect("P-34/P-68 hydroxylamine inverse route");
     let named = structure_to_name(
         &parsed.graph,
         &NamingOptions {
             language: NamingLanguage::English,
-            kind: NameKind::Preferred,
+            kind: NameKind::Systematic,
         },
     )
     .expect("P-34/P-68 hydroxylamine forward route");
     assert_eq!(named.name, "hydroxylamine");
+    let target=chemsema_nomenclature::smiles::parse_smiles("NO").unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert_eq!(named.iupac_designation(),Some(chemsema_nomenclature::english::general::NameDesignation::Preselected));
+    assert!(name_to_structure(&NameInput {name:"hydroxylamine".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
+    assert!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).is_err());
     assert!(
         named
             .decisions

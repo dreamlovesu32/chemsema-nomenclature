@@ -92,7 +92,14 @@ pub(crate) fn parse_token(text:&str,unlocanted:bool)->Result<Option<ParsedAminoP
         // whole written amide precursor and its N-acyl competition, not only
         // the carbon path obtained after removing N children.
         let source_qualified=if ast.nitrogen_children.len()<=1 {
-            !super::super::organic_parser::interpret_mapped_organic_ast(ast.clone())?.ast.unqualified_syntax
+            // P-29/P-66.1.1.4.3: certify the actual N-free-valence
+            // amido operation and its complete N-child map. A higher acid
+            // in that child does not make the local prefix a whole-molecule
+            // amide PIN; the enclosing original graph decides its suffix.
+            let (reference,binding)=super::super::organic_parser::interpret_suffix_parent_ast(&ast)?;
+            if let Some(Binding::Amide {sites})=binding.filter(|g|matches!(g,Binding::Amide {sites} if sites.len()==1)) {
+                super::super::amide_plan::plan_amido_prefix_reference(&reference,&sites[0].2)?.is_some_and(|p|p.source_numbering_qualified(ast.carbons,&sites))
+            }else{false}
         }else{false};
         let mut children=std::mem::take(&mut ast.nitrogen_children);
         if children.len()>1 {return Err(NamingFailure::InvalidInput {message:"amido prefix N has only one additional monovalent child".into()});}
@@ -128,6 +135,26 @@ fn amino_parent_parts(p:&MappedNamePlan,carbons:usize,position:usize)->Option<(&
     let children=match &amino.structure {SubstituentStructure::Amino {..}=>&[][..],SubstituentStructure::SubstitutedAmino {children,..}=>children.as_slice(),_=>return None};
     if p.substituents.len()!=1+usize::from(ester.is_some()){return None;}
     Some((children,ester))
+}
+
+// These are complete, H-capped amino-parent references with the original
+// N attachment. Do not infer a retained parent from an arbitrary fragment.
+pub(super) fn amino_reference_rule(p:&MappedNamePlan,nitrogen:&str)->Option<&'static str> {
+    // P-103.1/.2.3 includes C-substituted alpha-amino parents (for
+    // example serine), not just the unsubstituted glycine/alanine cores.
+    // Bind the actual original N to the complete acyclic acid parent.
+    let amino_at=|position|matches!(p.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
+        &&p.numbering.len()>=position
+        &&p.groups.iter().any(|g|g.role==GroupRole::PrincipalAcid&&g.parent_atom==p.numbering[0].atom)
+        &&p.substituents.iter().any(|s|s.parent_atom==p.numbering[position-1].atom
+            &&matches!(&s.structure,SubstituentStructure::Amino {nitrogen:n}|SubstituentStructure::SubstitutedAmino {nitrogen:n,..} if n==nitrogen));
+    if amino_at(2) {
+        Some("P-100/P-103.1.1/P-103.2.3")
+    }else if amino_at(3) {
+        Some("P-100/P-103.1.1.2/P-66.1.1.4.3")
+    }else if p.retained_amino_parent_preference_pending() {
+        Some("P-103.1.1 retained amino-parent candidate comparison")
+    }else{None}
 }
 
 // P-100/P-103.1.1.1/P-103.2.3/.6: glycine and alanine are real
@@ -166,8 +193,8 @@ pub(crate) fn beta_acyl_source_pending(ast:&OrganicNameAst)->bool {
 // attachment directly. This vocabulary stores parents, never compound answers.
 pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,NamingFailure> {
     use super::super::organic_parser::*;
-    for (acid,ester,carbons) in [("glycine","glycinate",2),("alanine","alaninate",3)] {
-        let (n_word,principal,mut qualified,mut general)=if let Some(head)=name.strip_suffix(acid) {(head,Principal::Acid,true,false)}
+    for (acid,ester,carbons,position) in [("β-alanine","β-alaninate",3,3),("glycine","glycinate",2,2),("alanine","alaninate",3,2)] {
+        let (n_word,principal,mut qualified,_general)=if let Some(head)=name.strip_suffix(acid) {(head,Principal::Acid,true,false)}
             else if let Some(head)=name.strip_suffix(ester) {
                 let Some((organyl,nword))=head.split_once(' ')else{return Ok(None);};
                 let Some((tail,count,unit,_,q,g))=carbon_branch_token(organyl,false,false)?else{return Ok(None);};
@@ -177,9 +204,8 @@ pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,Na
         let units=super::super::amine_parser::n_units(n_word)?;
         if !units.tail.is_empty()||!units.carbon_prefixes.is_empty()||units.nodes.len()>2{return Ok(None);}
         qualified &=units.syntax_qualified&&units.citation_words.windows(2).all(|p|super::super::preferred::compare_iupac_alphanumerical_names(&p[0],&p[1]).is_lt());
-        general |=units.general_form;
-        let amino=if units.nodes.is_empty(){OrganicPrefixAst::Amino {locant:2}}else{OrganicPrefixAst::SubstitutedAmino {locant:2,children:units.nodes,citation_word:"amino".into()}};
-        return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::Substitutive,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes:vec![amino],nitrogen_children:vec![],general_form:general,unqualified_syntax:!qualified}));
+        let amino=if units.nodes.is_empty(){OrganicPrefixAst::Amino {locant:position}}else{OrganicPrefixAst::SubstitutedAmino {locant:position,children:units.nodes,citation_word:"amino".into()}};
+        return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::RetainedAminoAcid,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes:vec![amino],nitrogen_children:vec![],general_form:true,unqualified_syntax:!qualified}));
     }
     Ok(None)
 }
@@ -192,7 +218,8 @@ pub(crate) fn small_amino_designation(name:&str)->Option<Option<super::super::ge
     let p=parse_organic_name(name).ok()??;let ast=&p.ast;
     if ast.family!=ParentFamily::SaturatedCarbonChain||!matches!(ast.carbons,2|3)||!ast.parent_multiple_bonds.is_empty()
         ||!matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
-        ||ast.prefixes.len()!=1||!matches!(ast.prefixes[0],OrganicPrefixAst::Amino {locant:2}|OrganicPrefixAst::SubstitutedAmino {locant:2,..}) {return None;}
+        ||ast.prefixes.len()!=1||!matches!(ast.prefixes[0],OrganicPrefixAst::Amino {locant}|OrganicPrefixAst::SubstitutedAmino {locant,..}
+            if locant==2||ast.source_method==OrganicSourceMethod::RetainedAminoAcid&&ast.carbons==3&&locant==3) {return None;}
     if ast.unqualified_syntax{return Some(None);}
     let retained=["glycine","glycinate","alanine","alaninate"].iter().any(|end|name.ends_with(end));
     Some(Some(if retained{super::super::general::NameDesignation::RetainedGeneral}else{super::super::general::NameDesignation::GeneralSystematic}))

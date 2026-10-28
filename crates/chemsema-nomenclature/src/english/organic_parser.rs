@@ -105,6 +105,9 @@ struct ParsedCarbonPrefixUnit {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicSourceMethod {
     Substitutive,
+    /// P-103.2: source-bound retained functional parent, General use;
+    /// its N derivatives need not select the systematic planner's parent.
+    RetainedAminoAcid,
     /// P-63.1.2 method2: organyl + alcohol, General nomenclature.
     AlcoholFunctionalClass,
     /// P-62.2.2.1 methods (2)/(3): all R units are source prefixes.
@@ -178,6 +181,8 @@ pub struct OrganicNameAnalysis {
     pub parsed: ParsedOrganicName,
     pub preferred: Result<NamingResult, NamingFailure>,
     pub input_is_preferred: Option<bool>,
+    /// Complete-graph obligation, independent of the written parent family.
+    pub source_preference_issue: Option<NamingFailure>,
 }
 
 fn invalid(message: &str) -> NamingFailure {
@@ -385,6 +390,13 @@ fn interpret_mapped_organic_ast_in_context(
             // P-52.2.8: eligible alternative chain is General, not PIN.
             ast.general_form=true;
         }else {ast.unqualified_syntax |= !parent_qualified;}
+    }
+    // P-103.2.2/.3: retained functional-parent permission changes the
+    // parent-choice method, never the complete input's P-41 senior class.
+    if ast.source_method==OrganicSourceMethod::RetainedAminoAcid {
+        let expected=match ast.principal {OrganicPrincipalAst::Acid=>Some("acids"),OrganicPrincipalAst::Ester {..}=>Some("esters"),_=>None};
+        let facts=crate::chemistry::functional_occurrences(&graph).map_err(|message|NamingFailure::InvalidInput {message})?;
+        ast.unqualified_syntax |= expected.is_none()||super::plan::principal_functional_class(&graph,&facts)!=expected;
     }
     // P-22.1.3/P-53: a systematic expansion of an unmodified
     // retained PIN parent is still a real General source, not that PIN.
@@ -2888,16 +2900,52 @@ pub(crate) fn branched_parent_name_designation(name:&str)->Option<Option<super::
     Some(Some(if parsed.ast.general_form {super::general::NameDesignation::GeneralSystematic}else{super::general::NameDesignation::Preferred}))
 }
 
+// This structural method comparison is also consumed by public name
+// properties, before individual suffix owners can grant a designation.
+fn amido_multiplicative_parent(parsed:&mut ParsedOrganicName)->Result<Option<super::n_parent_link::NAcylParentLinkPlan>,NamingFailure> {
+    if !contains_amide_prefix(&parsed.ast.prefixes) {return Ok(None);}
+    let plan=super::n_parent_link::plan_n_acyl_parent_links(&parsed.graph)?;
+    if plan.is_some()&&!parsed.ast.unqualified_syntax {parsed.ast.general_form=true;}
+    Ok(plan)
+}
+
+pub(crate) fn amido_method_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
+    // Lexical rejection only saves unrelated parses; chemical eligibility
+    // is proved from the interpreted AST and original graph below.
+    if !name.contains("amido") {return None;}
+    let mut parsed=parse_organic_name(name).ok()??;
+    match amido_multiplicative_parent(&mut parsed) {
+        Ok(None)=>match plan_organic_graph(&parsed.graph) {
+            Ok(Some(p)) if p.structure.as_ref().is_some_and(|p|p.preferred_parent_issue().is_some())=>
+                Some((!parsed.ast.unqualified_syntax).then_some(super::general::NameDesignation::GeneralSystematic)),
+            Err(_)=>Some(None),
+            _=>None,
+        },
+        Err(_)=>Some(None),
+        Ok(Some(_))=>Some((!parsed.ast.unqualified_syntax).then_some(super::general::NameDesignation::GeneralSystematic)),
+    }
+}
+
 /// P-12.4/P-14.3.3: optional preferred-form analysis consumes the graph from
 /// the already completed direct parse; it is not parser admission.
 pub(super) fn analyze_parsed_organic_name(
     name: &str,
-    parsed: ParsedOrganicName,
+    mut parsed: ParsedOrganicName,
 ) -> OrganicNameAnalysis {
     // P-41/P-66.5.1.3.1: a legal oxo-nitrile AST may select a functional-
     // class acyl cyanide rather than this substitutive suffix family. Resolve
     // the owning class after construction, without changing parser admission.
-    let preferred = if alpha_oxo_nitrile(&parsed.ast.principal,parsed.ast.carbons,&parsed.ast.prefixes) {
+    // P-45.1.1: local substitutive parent/numbering validity does not
+    // outrank an eligible multiplicative construction. The graph has already
+    // been interpreted; this comparison changes name properties only.
+    let multiplied=amido_multiplicative_parent(&mut parsed);
+    let mut source_preference_issue=None;
+    let preferred = match multiplied {
+        Ok(Some(plan))=>{
+            plan.render(crate::NameKind::Preferred)
+        },
+        Err(error)=>Err(error),
+        Ok(None)=>if alpha_oxo_nitrile(&parsed.ast.principal,parsed.ast.carbons,&parsed.ast.prefixes) {
         super::p66_nitriles::name_p66_5_preferred(&parsed.graph)
     } else if matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..}) && !parsed.ast.nitrogen_children.is_empty() {
         super::amide_plan::plan_substituted_amide(&parsed.graph).and_then(|p|p.ok_or_else(||unsupported("amide parent selection remains outside migrated domain"))).and_then(|p|p.render())
@@ -2908,8 +2956,13 @@ pub(super) fn analyze_parsed_organic_name(
             .and_then(|p| {
                 p.ok_or_else(|| unsupported("parsed structure is outside the preferred planner"))
             })
-            .and_then(|p| p.structure.as_ref().unwrap().render()),
-    }};
+            .and_then(|p| {
+                let p=p.structure.as_ref().unwrap();
+                source_preference_issue=p.preferred_parent_issue().cloned();
+                if source_preference_issue.is_some()&&!parsed.ast.unqualified_syntax {parsed.ast.general_form=true;}
+                p.render()
+            }),
+    }}};
     // P-63.1.2/P-44/P-14: the OH source is proved by its typed
     // suffix identities, selected parent map and independent writing rules.
     let hydroxy=matches!(parsed.ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..});
@@ -2920,6 +2973,7 @@ pub(super) fn analyze_parsed_organic_name(
         parsed,
         preferred,
         input_is_preferred,
+        source_preference_issue,
     }
 }
 

@@ -63,6 +63,8 @@ pub(crate) mod ester_prefix;
 pub(crate) mod carbamoyl_prefix;
 #[path="amido_prefix.rs"]
 pub(crate) mod amido_prefix;
+#[path="cross_n_acid.rs"]
+mod cross_n_acid;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
 #[path="carbon_cycle_parent.rs"]
@@ -238,9 +240,12 @@ pub struct MappedNamePlan {
     substituents: Vec<SubstituentAttachment>,
     selection: SelectionState,
     parent_steps: Vec<crate::rules::DecisionStep>,
+    // Obligations belong to the complete graph, including unselected arms.
+    preferred_issues: Vec<NamingFailure>,
 }
 
 impl MappedNamePlan {
+    pub(crate) fn preferred_parent_issue(&self)->Option<&NamingFailure> {self.preferred_issues.first()}
     // P-66.6.1: the original Carbonyl and its mapped carrier encode this
     // operation without duplicating or changing any chemical graph fact.
     pub fn aldehyde_suffix_operation(&self)->Option<AldehydeSuffixOperation> {
@@ -1022,9 +1027,10 @@ impl MappedNamePlan {
             && self.substituents.len()==2 && self.substituents.iter().any(|s|
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
-        diacid || mono || amido_prefix::beta_acyl_pin_pending(self)
+        diacid || mono || amido_prefix::beta_acyl_pin_pending(self) || !self.preferred_issues.is_empty()
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if let Some(issue)=self.preferred_issues.first() {return Err(issue.clone());}
         if self.retained_amino_parent_preference_pending() {
             let beta=amido_prefix::beta_acyl_pin_pending(self);
             return Err(NamingFailure::Unresolved {
@@ -1058,6 +1064,16 @@ impl MappedNamePlan {
     pub(crate) fn render_general_amino_parent(&self)->Result<NamingResult,NamingFailure> {
         let mut result=self.render_with_n_substituents(&[])?;
         if self.retained_amino_parent_preference_pending() {result.kind=NameKind::Systematic;}
+        for issue in &self.preferred_issues {
+            result.warnings.push(format!("complete-graph preferred-parent choice remains unresolved: {issue:?}"));
+        }
+        if !self.preferred_issues.is_empty() {
+            result.decisions.push(RuleDecision {
+                rule_id:"en.iupac2013.p100-p103.complete-acid-arms".into(),
+                source_section:"P-100/P-103/P-44".into(),
+                summary:"preserved retained amino-parent obligations from every actual N-linked acid arm, independently of the selected carbon parent".into(),
+            });
+        }
         if amido_prefix::beta_acyl_pin_pending(self) {
             result.warnings.push("P-100/P-66.1.1.4.3: general N-carbon-acyl beta-alanine construction is verified; strict PIN applicability remains unresolved".into());
             result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-100-p66.beta-acyl-applicability".into(),source_section:"P-100/P-66.1.1.4.3/P-103.1.1.2".into(),summary:"kept the full general amido construction without extending a source-labelled beta-sulfonamido PIN to every beta-carbon-acyl derivative".into()});
@@ -1946,6 +1962,7 @@ pub(crate) fn benzene_cycle(
 pub fn plan_organic_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    if let Some(plan)=cross_n_acid::plan(graph)? {return Ok(Some(plan));}
     plan_organic_graph_for_ionic_site(graph, None)
 }
 
@@ -1984,7 +2001,7 @@ fn plan_organic_graph_for_ionic_sites(
     ionic_oxygen: Option<&str>,
     ionic_nitrogens: Option<&[String]>,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
-    plan_organic_graph_on_path(graph,ionic_oxygen,ionic_nitrogens,None)
+    plan_organic_graph_on_path(graph,ionic_oxygen,ionic_nitrogens,None,None)
 }
 
 // P-64.1.1/P-66.6.1: actual attachment chemistry, shared by parent
@@ -2012,8 +2029,11 @@ pub(crate) fn classical_carbonyl_class(graph:&ChemicalGraphV1,fact:&FunctionalOc
 pub(crate) fn has_noncarbon_oxoacid(g:&ChemicalGraphV1)->bool {
     g.atoms.iter().filter(|a|a.atomic_number!=6&&a.atomic_number!=8).any(|a| {
         let links=neighbors(g,&a.id);
-        links.iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|o|o.id==*id&&o.atomic_number==8))
-            &&links.iter().any(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|o|o.id==*id&&o.atomic_number==8&&o.implicit_hydrogens==1))
+        let hydroxyls=links.iter().filter(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|o|o.id==**id&&o.atomic_number==8&&o.implicit_hydrogens==1)).count();
+        (links.iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|o|o.id==*id&&o.atomic_number==8))&&hydroxyls>0)
+            // P-67.1.1/P-103.2.3: azonous acid is N(OH)2 with
+            // a remaining H or substitutive junction, not necessarily N=O.
+            ||a.atomic_number==7&&a.formal_charge==0&&hydroxyls>=2&&links.iter().all(|(_,k)|*k==BondKind::Single)
     })
 }
 
@@ -2036,6 +2056,7 @@ fn nitrogen_in_ring(graph:&ChemicalGraphV1,nitrogen:&str)->bool {
 }
 
 pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[FunctionalOccurrence])->Option<&'static str> {
+    if has_noncarbon_oxoacid(graph) {return Some("acids");}
     facts
         .iter()
         .filter_map(|f| match f {
@@ -2070,6 +2091,7 @@ fn plan_organic_graph_on_path(
     ionic_oxygen:Option<&str>,
     ionic_nitrogens:Option<&[String]>,
     forced_path:Option<&[String]>,
+    acid_component:Option<&BTreeSet<String>>,
 )->Result<Option<NameConstructionPlan>,NamingFailure> {
     graph
         .validate()
@@ -2129,7 +2151,9 @@ fn plan_organic_graph_on_path(
         functional_occurrences(graph).map_err(|message| NamingFailure::InvalidInput { message })?;
     let acids = facts
         .iter()
-        .filter(|f| matches!(f, FunctionalOccurrence::Carboxyl { .. }))
+        // P-41/P-44: only suffix roles are scoped by a proved actual
+        // N-cut domain. The original graph and full fact set remain intact.
+        .filter(|f| matches!(f, FunctionalOccurrence::Carboxyl {carbon,..} if acid_component.is_none_or(|set|set.contains(carbon))))
         .collect::<Vec<_>>();
     let esters = facts
         .iter()
@@ -2890,6 +2914,7 @@ fn plan_organic_graph_on_path(
         substituents: substituents.clone(),
         selection: SelectionState::Unique,
         parent_steps:vec![],
+            preferred_issues:vec![],
     };
     // P-62.2.3/P-16: validate each typed child realization before the
     // otherwise infallible numbering-key construction uses its citation word.
@@ -3104,6 +3129,7 @@ fn plan_acyclic_ether(
                 substituents: substituents.clone(),
                 selection: SelectionState::Unique,
         parent_steps:vec![],
+            preferred_issues:vec![],
             });
         }
     }
@@ -3391,6 +3417,7 @@ pub(crate) fn plan_mononuclear_halogen_graph(
             substituents: children,
             selection: SelectionState::Unique,
         parent_steps:vec![],
+            preferred_issues:vec![],
         }),
         stereodescriptors: vec![],
         prefixes: vec![],
@@ -3634,6 +3661,7 @@ pub(crate) fn plan_homogeneous_halogen_graph(
             substituents: children,
             selection,
             parent_steps:vec![],
+            preferred_issues:vec![],
         }),
         stereodescriptors: vec![],
         prefixes: vec![],

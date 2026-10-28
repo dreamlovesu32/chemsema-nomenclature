@@ -112,6 +112,12 @@ pub(super) fn pendant_paths(root:usize,allowed:&HashSet<usize>,adjacency:&[Vec<u
 // P-44.1/P-52.2.8/P-45: shared actual candidate comparison, before words.
 pub(super) fn select_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>)
     ->Result<Option<NameConstructionPlan>,NamingFailure> {
+    select_paths_in_domain(g,paths,groups,ionic_oxygen,None)
+}
+// P-41/P-44/P-45: role assignment may separate true N-linked acid
+// components; their paths still share the complete existing comparison program.
+pub(super) fn select_paths_in_domain(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>,domain:Option<&cross_n_acid::AcidRoleDomain>)
+    ->Result<Option<NameConstructionPlan>,NamingFailure> {
     let principals=groups.iter().filter(|a|a.role.is_principal()).collect::<Vec<_>>();
     if paths.is_empty() {
         return Ok(None);
@@ -186,7 +192,7 @@ pub(super) fn select_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
         let Some(candidate) =
             // P-72/P-44: the designated suffix site is part of every
             // candidate, not a fresh neutral-parent choice inside each path.
-            plan_organic_graph_on_path(g, ionic_oxygen, None, Some(&path))?.and_then(|p| p.structure)
+            plan_organic_graph_on_path(g, ionic_oxygen, None, Some(&path),domain.and_then(|d|d.component_for(&path)))?.and_then(|p| p.structure)
         else {
             // P-12/P-44/P-45: an unrepresented possible winner blocks PIN.
             return Err(NamingFailure::Unresolved {message:"a senior functional carbon-parent candidate has an unsupported mapped side component".into(),rule_area:"P-44/P-45 parent composition".into(),causes:vec![]});

@@ -232,7 +232,16 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
 pub(crate) fn source_designation(name:&str)->Option<Option<super::general::NameDesignation>> {parse_source(name).ok().flatten().map(|p|p.designation)}
 pub(crate) fn parse_public(input:&crate::NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<crate::NameParseResult>,NamingFailure> {
     let Some(p)=parse_source(&input.name)? else{return Ok(None);};
-    let selected=match plan_n_acyl_parent_links(&p.graph) {Ok(Some(plan))=>plan.render(NameKind::Preferred),Ok(None)=>Err(unsupported("nonidentical parent junctions require the substitutive comparison")),Err(e)=>Err(e)};
+    // P-45.1.1: unequal junctions retain their legal General source,
+    // while the original complete graph enters substitutive comparison.
+    // Its optional result never becomes a parser-admission condition.
+    let selected=match plan_n_acyl_parent_links(&p.graph) {
+        Ok(Some(plan))=>plan.render(NameKind::Preferred),
+        Ok(None)=>super::plan::plan_organic_graph(&p.graph)
+            .and_then(|p|p.and_then(|p|p.structure).ok_or_else(||unsupported("nonidentical parent junctions lack a substitutive parent plan")))
+            .and_then(|p|p.render()),
+        Err(e)=>Err(e),
+    };
     let mut e=crate::name_analysis::NameEvidence::from_selection(&input.name,p.designation,Some(false),&selected,"P-66.1.1.4.4/P-15.3/P-45.1/P-100");
     if p.qualified&&p.pin_issue.is_some() {e.supplied.general_use=Some(true);e.supplied.qualification_issue=p.pin_issue.clone();}
     *evidence=Some(e);

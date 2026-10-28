@@ -58,6 +58,17 @@ impl MappedAmidePlan {
 pub fn plan_substituted_amide(
     g: &ChemicalGraphV1,
 ) -> Result<Option<MappedAmidePlan>, NamingFailure> {
+    plan_in_context(g,AmideParentContext::CompleteMolecule)
+}
+// P-29/P-66.1.1.4.3: an actual source amido unit exposes one N
+// free valence; its closed H-capped reference is not a complete molecule PIN.
+pub(crate) fn plan_amido_prefix_reference(g:&ChemicalGraphV1,nitrogen:&str)->Result<Option<MappedAmidePlan>,NamingFailure> {
+    let Some(n)=g.atoms.iter().find(|a|a.id==nitrogen&&a.atomic_number==7&&a.implicit_hydrogens>=1) else{return Ok(None);};
+    plan_in_context(g,AmideParentContext::AmidoPrefix {nitrogen:&n.id})
+}
+#[derive(Clone,Copy)]
+enum AmideParentContext<'a> {CompleteMolecule,AmidoPrefix {nitrogen:&'a str}}
+fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Option<MappedAmidePlan>,NamingFailure> {
     g.validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     // Implementation bound shared with the migrated parent/residue families;
@@ -111,12 +122,15 @@ pub fn plan_substituted_amide(
         }
     }
     use std::collections::BTreeSet;
+    // P-66.1.1.4.3: only this source-bound N is the prefix site;
+    // other genuine amide functions remain within its complete N children.
+    if let AmideParentContext::AmidoPrefix {nitrogen}=context {sites.retain(|(_,n)|n.id==nitrogen);}
     if sites.is_empty() || sites.iter().map(|(c,_)|*c).collect::<BTreeSet<_>>().len()!=sites.len() {return Ok(None);}
     // P-41: a private NH2 precursor cannot erase a senior occurrence from
     // an N child. Compare the original graph, including actual class-10 acyl
     // halide/pseudohalide sites which the ordinary suffix facts do not cover.
     let amide_rank=super::preferred::p41_seniority_class_rank("amides").expect("registered amide class");
-    if super::plan::principal_functional_class(g,&facts).is_some_and(|class|
+    if matches!(context,AmideParentContext::CompleteMolecule)&&super::plan::principal_functional_class(g,&facts).is_some_and(|class|
         super::preferred::p41_seniority_class_rank(class).is_some_and(|rank|rank<amide_rank))
         || !super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty() {return Ok(None);}
     // P-66.1.2: two/three acyl groups on one nitrogen use the senior
@@ -162,7 +176,10 @@ pub fn plan_substituted_amide(
     // Each attachment retains its original parent N identity.
     all_children.extend(children);
     }
-    if all_children.is_empty(){return Ok(None);}
+    // A primary amide is still a valid H-capped amido precursor. Only
+    // complete-molecule dispatch requires actual N substitution here;
+    // otherwise every simple acetamido prefix loses its source proof.
+    if all_children.is_empty()&&matches!(context,AmideParentContext::CompleteMolecule){return Ok(None);}
     let mut reference = g.clone();
     reference
         .atoms

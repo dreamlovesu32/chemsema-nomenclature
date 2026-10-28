@@ -3693,11 +3693,12 @@ impl EnglishIupac2013Engine {
                 &input.name, designation, retained, &analysis.preferred, "P-12.1/P-14.3.3/P-65.1.1"));
             // P-12.4/P-65.1.2/P-103: known General use and unknown PIN
             // are different properties of this independently interpreted graph.
-            if retained_amino_pending && !analysis.parsed.ast.unqualified_syntax {
+            if (retained_amino_pending||analysis.source_preference_issue.is_some()) && !analysis.parsed.ast.unqualified_syntax {
                 if let Some(proof)=evidence.as_mut() {
-                    proof.supplied.general_use=Some(true);proof.supplied.is_retained=Some(false);
+                    proof.supplied.general_use=Some(true);
+                    if proof.supplied.is_retained.is_none() {proof.supplied.is_retained=Some(false);}
                     proof.supplied.qualification_issue=analysis.preferred.as_ref().err().cloned();
-                    proof.canonical.general_use=Some(true);proof.canonical.is_retained=Some(false);
+                    proof.canonical.general_use=Some(true);
                 }
                 if input.kind==Some(NameKind::Preferred) {
                     if let Err(e)=&analysis.preferred {return Err(e.clone());}
