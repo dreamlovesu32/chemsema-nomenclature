@@ -169,10 +169,18 @@ fn original_amide_seniority_and_closed_n_links_are_not_erased() {
     let g=smiles::parse_smiles("CC(=O)NCCC(C)=O").unwrap();
     let o=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
     assert_eq!(structure_to_name(&g,&o).unwrap().name,"N-(3-oxobutyl)acetamide");
-    for s in ["O=C(O)CCNC(=O)CCC(=O)O","O=C(O)C1CCN(C(C)=O)C1"] {
+    // P-41/P-44/P-66: the cross-N role certificate now retains both
+    // original acid domains. Replace the former unsupported expectation
+    // with a full independent target and a source qualification check.
+    let acid=smiles::parse_smiles("O=C(O)CCNC(=O)CCC(=O)O").unwrap();
+    let source="4-[(2-carboxyethyl)amino]-4-oxobutanoic acid";
+    assert_eq!(structure_to_name(&acid,&NamingOptions {kind:NameKind::Systematic,..o.clone()}).unwrap().name,source);
+    assert!(matches!(structure_to_name(&acid,&o),Err(NamingFailure::Unresolved {..})));
+    let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&acid).unwrap());assert!(a.input_requirement.is_ok());
+    for s in ["O=C(O)C1CCN(C(C)=O)C1"] {
         let g=smiles::parse_smiles(s).unwrap();
-        // No complete original acid set or N ring may be cut into a terminal
-        // amido prefix by this owner. Their complete operations remain W4-N/C.
+        // P-29/P-66: an N ring cannot be cut into independent N arms.
         assert!(english::plan::plan_organic_graph(&g).unwrap().is_none(),"{s}");
     }
 }

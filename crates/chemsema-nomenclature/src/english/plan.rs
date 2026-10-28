@@ -2001,7 +2001,7 @@ fn plan_organic_graph_for_ionic_sites(
     ionic_oxygen: Option<&str>,
     ionic_nitrogens: Option<&[String]>,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
-    plan_organic_graph_on_path(graph,ionic_oxygen,ionic_nitrogens,None,None)
+    plan_organic_graph_on_path(graph,ionic_oxygen,ionic_nitrogens,None,ParentRoleContext::CompleteMolecule)
 }
 
 // P-64.1.1/P-66.6.1: actual attachment chemistry, shared by parent
@@ -2086,12 +2086,44 @@ pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[Function
 
 // P-44/P-45: a candidate supplies its actual path; chemical roles and
 // complete accounting remain in the same public organic plan constructor.
+#[derive(Clone,Copy)]
+pub(super) enum ParentRoleContext<'a> {
+    CompleteMolecule,
+    CrossNAcidComponent(&'a BTreeSet<String>),
+    FunctionalPrefix(&'a FunctionalPrefixScope),
+}
+// P-65.1.2.2.3/P-65.1.7.1/P-66.1.1.4.3: a local prefix operation
+// binds exact source/restored suffix sites; all remaining COOH stay real
+// carboxy prefixes. This context is never a whole-molecule P41 override.
+pub(super) struct FunctionalPrefixScope {role:GroupRole,sites:BTreeSet<String>}
+pub(crate) fn plan_acyl_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    plan_functional_prefix_reference(g,GroupRole::PrincipalAcid,sites)
+}
+pub(crate) fn plan_amido_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    plan_functional_prefix_reference(g,GroupRole::PrincipalAmide,sites)
+}
+fn plan_functional_prefix_reference(g:&ChemicalGraphV1,role:GroupRole,sites:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
+    let groups=facts.iter().filter_map(|f|match (role,f) {
+        (GroupRole::PrincipalAcid,FunctionalOccurrence::Carboxyl {carbon,..})|
+        (GroupRole::PrincipalAmide,FunctionalOccurrence::PrimaryCarboxamide {carbon,..}) if sites.contains(carbon)=>Some(GroupAssignment {occurrence:f.clone(),role,parent_atom:carbon.clone()}),_=>None,
+    }).collect::<Vec<_>>();
+    if groups.len()!=sites.len()||sites.is_empty(){return Ok(None);}
+    let subordinate_acids=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Carboxyl {carbon,..} if role!=GroupRole::PrincipalAcid||!sites.contains(carbon)=>Some(carbon.clone()),_=>None}).collect::<BTreeSet<_>>();
+    let mut component=BTreeSet::new();let mut pending=vec![sites.first().unwrap().clone()];
+    while let Some(id)=pending.pop(){if subordinate_acids.contains(&id)||!component.insert(id.clone()){continue;}
+        pending.extend(neighbors(g,&id).into_iter().filter(|(id,_)|g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).map(|(id,_)|id.to_owned()));}
+    if !sites.is_subset(&component){return Ok(None);}
+    let Some(paths)=terminal_suffix_parent::candidate_paths_in_component(g,&component,&groups,true)?else{return Ok(None);};
+    let scope=FunctionalPrefixScope {role,sites:sites.clone()};
+    carbon_parent::select_paths_for_prefix_reference(g,paths,&groups,&scope)
+}
 fn plan_organic_graph_on_path(
     graph:&ChemicalGraphV1,
     ionic_oxygen:Option<&str>,
     ionic_nitrogens:Option<&[String]>,
     forced_path:Option<&[String]>,
-    acid_component:Option<&BTreeSet<String>>,
+    context:ParentRoleContext<'_>,
 )->Result<Option<NameConstructionPlan>,NamingFailure> {
     graph
         .validate()
@@ -2153,7 +2185,11 @@ fn plan_organic_graph_on_path(
         .iter()
         // P-41/P-44: only suffix roles are scoped by a proved actual
         // N-cut domain. The original graph and full fact set remain intact.
-        .filter(|f| matches!(f, FunctionalOccurrence::Carboxyl {carbon,..} if acid_component.is_none_or(|set|set.contains(carbon))))
+        .filter(|f| matches!(f, FunctionalOccurrence::Carboxyl {carbon,..} if match context {
+            ParentRoleContext::CompleteMolecule=>true,
+            ParentRoleContext::CrossNAcidComponent(set)=>set.contains(carbon),
+            ParentRoleContext::FunctionalPrefix(scope)=>scope.role==GroupRole::PrincipalAcid&&scope.sites.contains(carbon),
+        }))
         .collect::<Vec<_>>();
     let esters = facts
         .iter()
@@ -2198,7 +2234,10 @@ fn plan_organic_graph_on_path(
             return Ok(None);
         }
     }
-    let principal_class = principal_functional_class(graph,&facts);
+    let principal_class = match context {
+        ParentRoleContext::FunctionalPrefix(scope)=>Some(if scope.role==GroupRole::PrincipalAcid {"acids"}else{"amides"}),
+        _=>principal_functional_class(graph,&facts),
+    };
     let mut excluded = BTreeSet::new();
     let mut groups = Vec::new();
     let mut substituents = Vec::new();
@@ -2257,7 +2296,9 @@ fn plan_organic_graph_on_path(
         // P-41/P-66.1.1.1/P-66.1.7: keep every actual incorporated
         // primary amide endpoint. Urea/carbonic and acyl-cyanide classes
         // must not acquire a guessed suffix from overlapping local facts.
-        let amides=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::PrimaryCarboxamide {..})).collect::<Vec<_>>();
+        let amides=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::PrimaryCarboxamide {carbon,..} if match context {
+            ParentRoleContext::FunctionalPrefix(scope)=>scope.role==GroupRole::PrincipalAmide&&scope.sites.contains(carbon),_=>true,
+        })).collect::<Vec<_>>();
         let centers=amides.iter().filter_map(|f|if let FunctionalOccurrence::PrimaryCarboxamide {carbon,..}=f {Some(carbon)}else{None}).collect::<BTreeSet<_>>();
         if amides.is_empty() || centers.len()!=amides.len() {return Ok(None);}
         for fact in &amides {

@@ -4,6 +4,14 @@ use super::super::organic_parser::{OrganicNameAst, OrganicPrincipalAst as Princi
 use super::super::amine_parser::{AmineNSubstituentAst as Child, ParsedAminoPrefix};
 use crate::graph::*;
 
+// P-65.1.7.2.1/.2.4: the source-bound HOOC-CO- operation has a
+// one-carbon suffix reference with one actual carboxy substituent.
+pub(crate) fn is_oxalo_acid_ast(ast:&OrganicNameAst)->bool {
+    ast.family==ParentFamily::SaturatedCarbonChain&&ast.carbons==1&&ast.principal==Principal::Acid
+        &&ast.parent_multiple_bonds.is_empty()&&ast.nitrogen_children.is_empty()
+        &&matches!(ast.prefixes.as_slice(),[super::super::organic_parser::OrganicPrefixAst::Carboxy {locant:1}])
+}
+
 // P-66.1.1.4.3 method1: select the actual primary amide precursor,
 // retain every other N child, then perform the prescribed final e -> o.
 // The precursor is private; it never replaces the original molecular graph.
@@ -31,6 +39,9 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
         return Err(unsupported("multiple N-acyl prefix seniority requires P-66.1.2 comparison"));
     };
     let nitrogen=&attachment.parent_atom;
+    // P-65.1.7.2.4 explicitly retains oxaloamino for HOOC-CO-NH-;
+    // it does not become a prohibited carboxyformyl-derived prefix.
+    if acyl.is_oxalo() {return Ok(Some(format!("{}amino",MappedNamePlan::ordinary_n_prefix_stem(children)?)));}
     let mut precursor=acyl.fragment().clone();
     if precursor.atoms.iter().any(|a|&a.id==nitrogen) {return Err(unsupported("N-acyl prefix reconnects to its own nitrogen"));}
     precursor.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![]}).map_err(|message|NamingFailure::InvalidInput {message})?;
@@ -39,9 +50,9 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
     let mut bond_id="amido-reference-bond".to_owned();
     while precursor.bonds.iter().any(|b|b.id==bond_id){bond_id.push('x');}
     precursor.bonds.push(BondV1 {id:bond_id,atoms:[acyl.carbon().into(),nitrogen.clone()],kind:BondKind::Single,dative_direction:None});
-    let Some(parent)=plan_organic_graph(&precursor)?.and_then(|p|p.structure) else {return Err(unsupported("N-acyl prefix has no mapped primary amide parent"));};
+    let Some(parent)=super::super::amide_plan::plan_amido_prefix_reference(&precursor,nitrogen)? else {return Err(unsupported("N-acyl prefix has no mapped primary amide operation"));};
     let others=children.iter().filter(|c|!std::ptr::eq(*c,*attachment)).cloned().collect::<Vec<_>>();
-    let named=parent.render_amide_with_substituents(nitrogen,&others)?;
+    let named=parent.parent().render_amide_with_substituents(nitrogen,&others)?;
     let Some(stem)=named.name.strip_suffix('e') else{return Err(NamingFailure::Internal {message:"mapped primary amide lacks terminal e".into()});};
     Ok(Some(format!("{stem}o")))
 }
@@ -49,7 +60,7 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
 // P-16.3/.5: the simple amido stem is not a compound amino prefix.
 // N modifiers and real acyl-side substitution still require enclosure.
 pub(super) fn complex(children:&[SubstituentAttachment])->bool {
-    children.len()!=1||children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if plan.complex()))
+    children.len()!=1||children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Acyl {plan} if plan.complex()||plan.is_oxalo()))
 }
 
 // P-65.1.7/P-66.1.1.4.3: an acid AST specifies the complete
@@ -57,8 +68,15 @@ pub(super) fn complex(children:&[SubstituentAttachment])->bool {
 // P-44/P-45/P-14.4: a written N-acyl parent has its own complete
 // structural choice, independent of the enclosing senior functional parent.
 pub(crate) fn acyl_source_qualified(ast:&OrganicNameAst)->Result<bool,NamingFailure> {
-    let (graph,_)=super::super::organic_parser::interpret_suffix_parent_ast(ast)?;
-    Ok(super::super::plan::source_parent_path_qualified(&graph,ast.carbons))
+    let (graph,binding)=super::super::organic_parser::interpret_suffix_parent_ast(ast)?;
+    let sites=match binding {
+        Some(Binding::Acid {carbon,..})=>BTreeSet::from([carbon]),
+        Some(Binding::Polyacid {sites})=>sites.into_iter().map(|(c,_,_)|c).collect(),
+        _=>return Ok(false),
+    };
+    // P-65.1.7.1/P-65.1.2.2.3: source acyl qualification compares
+    // the exact free-valence parent; remaining carboxy is not a new suffix.
+    Ok(super::plan_acyl_reference(&graph,&sites)?.and_then(|p|p.structure).is_some_and(|p|super::source_parent_plan_qualified(&p,&graph,ast.carbons)))
 }
 
 pub(crate) fn acyl_graph(ast:&OrganicNameAst)->Result<(ChemicalGraphV1,String),NamingFailure> {

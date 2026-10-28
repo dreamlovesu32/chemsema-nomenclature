@@ -339,7 +339,9 @@ impl AcylSubstituentPlan {
     pub fn oxygen(&self)->&str {&self.acyl.sites[0].1}
     pub fn acid_reference_parent(&self)->&super::plan::MappedNamePlan {&self.acyl.base.parent}
     pub fn word(&self)->Result<String,NamingFailure> {self.acyl.word()}
+    pub(crate) fn is_oxalo(&self)->bool {super::p65_acyl_classes::is_oxalo_fragment(self.fragment(),self.carbon())}
     pub(crate) fn complex(&self)->bool {
+        if self.is_oxalo(){return false;}
         !self.acyl.base.parent.substituents().is_empty() || self.acyl.fragment.bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple) && b.atoms.iter().all(|id|
                 self.acyl.fragment.atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)))
@@ -440,7 +442,7 @@ pub fn parse_functional_acyl_structure(
             // P-65.1.7.2.4: a remaining complete carboxy group belongs
             // to partial-acyl grammar, outside this all-site operation. Keep
             // its existing real-graph route; do not claim it then lose its PIN.
-            if reference
+            if kind!=FunctionalAcylKind::Oxo && reference
                 .acid_ast
                 .prefixes
                 .iter()

@@ -3,11 +3,22 @@ use super::*;
 
 // This certificate is built only from real connected components after
 // deleting one actual N. It is never a caller-supplied preferred-name hint.
-pub(super) struct AcidRoleDomain {components:Vec<BTreeSet<String>>,acid_arms:Vec<BTreeSet<String>>,nitrogen:String}
+pub(super) struct AcidRoleDomain {components:Vec<BTreeSet<String>>,amino_arms:Vec<BTreeSet<String>>,nitrogen:String}
 impl AcidRoleDomain {
     pub(super) fn component_for(&self,path:&[String])->Option<&BTreeSet<String>> {
         self.components.iter().find(|set|path.iter().all(|id|set.contains(id)))
     }
+}
+// P-66.1.1.4: recognize the actual amide attachment, independently of
+// whether an isolated acyl fragment already has a name. A free acid on
+// that arm is still a principal-acid candidate, not a failed acyl lookup.
+fn is_acyl_attachment(g:&ChemicalGraphV1,root:&str,nitrogen:&str)->bool {
+    let links=neighbors(g,root);
+    let oxygens=links.iter().filter(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)).count();
+    oxygens==1&&links.iter().all(|(id,k)| {
+        if *id==nitrogen {*k==BondKind::Single}
+        else {g.atoms.iter().any(|a|a.id==*id&&match a.atomic_number {8=>*k==BondKind::Double,6=>*k==BondKind::Single,_=>false})}
+    })
 }
 fn component(g:&ChemicalGraphV1,root:&str,cut:Option<&str>,carbon_only:bool)->BTreeSet<String> {
     let mut result=BTreeSet::new();let mut pending=vec![root.to_owned()];
@@ -38,9 +49,9 @@ fn amino_parent_issue(g:&ChemicalGraphV1,arm:&BTreeSet<String>,nitrogen:&str)->R
 pub(super) fn plan(g:&ChemicalGraphV1)->Result<Option<NameConstructionPlan>,NamingFailure> {
     // P-66.1.1.4: establish this real N-acyl operation before any
     // computation budget or parent role can affect an unrelated graph.
-    let ns=g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens==0&&n.formal_charge==0&&n.radical==RadicalState::None).filter(|n| {
-        let links=neighbors(g,&n.id);links.len()==3&&links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))
-            &&links.iter().any(|(id,_)|neighbors(g,id).iter().any(|(o,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*o&&a.atomic_number==8)))
+    let ns=g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens<=1&&n.formal_charge==0&&n.radical==RadicalState::None).filter(|n| {
+        let links=neighbors(g,&n.id);links.len()+usize::from(n.implicit_hydrogens)==3&&links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))
+            &&links.iter().any(|(id,_)|is_acyl_attachment(g,id,&n.id))
     }).collect::<Vec<_>>();
     if ns.is_empty(){return Ok(None);}
     g.validate().map_err(|message|NamingFailure::InvalidInput {message})?;crate::engine::validate_public_graph_semantics(g)?;
@@ -54,32 +65,36 @@ pub(super) fn plan(g:&ChemicalGraphV1)->Result<Option<NameConstructionPlan>,Nami
     let mut domains=Vec::new();
     for n in ns {
         let arms=neighbors(g,&n.id).iter().map(|(root,_)|component(g,root,Some(&n.id),false)).collect::<Vec<_>>();
-        // P-29/P-66: a reconnection is a ring operation, not three
+        // P-29/P-66: a reconnection is a ring operation, not independent
         // independent N children. Every original atom must belong once.
         if arms.iter().enumerate().any(|(i,a)|arms[i+1..].iter().any(|b|!a.is_disjoint(b)))||arms.iter().map(BTreeSet::len).sum::<usize>()+1!=g.atoms.len(){continue;}
-        let mut parts=Vec::new();let mut acyl_arms=0;let mut acid_arms=Vec::new();
+        let mut parts=Vec::new();let mut acyl_arms=0;let mut amino_arms=Vec::new();let mut valid=true;
         for arm in arms {
+            let root=neighbors(g,&n.id).into_iter().find(|(root,_)|arm.contains(*root)).unwrap().0;
+            let acyl=is_acyl_attachment(g,root,&n.id);
+            if acyl {acyl_arms+=1;}
             let acids=acid_facts.iter().filter_map(|f|if let FunctionalOccurrence::Carboxyl {carbon,..}=f {arm.contains(carbon).then_some(carbon)}else{None}).collect::<Vec<_>>();
-            if acids.is_empty(){
-                let root=neighbors(g,&n.id).into_iter().find(|(root,_)|arm.contains(*root)).unwrap().0;
-                if super::super::functional_acyl::plan_acyl_substituent(g,root,&arm)?.is_some(){acyl_arms+=1;}
-                continue;
-            }
+            if acids.is_empty(){continue;}
             let cc=component(g,acids[0],None,true);
             // P-65.1.8: carbonic/carbamic sites do not become N-substituted
             // formic acids. More composite acidic arms retain their owner.
-            if acids.iter().any(|id|!cc.contains(*id))||neighbors(g,&n.id).iter().any(|(root,_)|acids.iter().any(|id|id.as_str()==*root)){continue;}
-            acid_arms.push(arm);
+            // P-44/P-66: this certificate owns a directly N-attached
+            // carbon acid domain. Reaching its acid through a second N/O
+            // is a composite port operation, not the same carbon parent.
+            if !cc.contains(root)||acids.iter().any(|id|!cc.contains(*id))||acids.iter().any(|id|id.as_str()==root){valid=false;break;}
+            // P-100/P-103: only an organyl-linked N can define an amino
+            // acid reference. Capping an acyl-linked N gives an amide.
+            if !acyl {amino_arms.push(arm);}
             parts.push(cc);
         }
-        if parts.len()==2&&acyl_arms==1{domains.push(AcidRoleDomain {components:parts,acid_arms,nitrogen:n.id.clone()});}
+        if valid&&parts.len()>=2&&acyl_arms==1{domains.push(AcidRoleDomain {components:parts,amino_arms,nitrogen:n.id.clone()});}
     }
     if domains.is_empty(){return Ok(None);}
     if domains.len()!=1{return Err(NamingFailure::Unresolved {message:"several actual N-acyl acid domains require a composite parent comparison".into(),rule_area:"P-44/P-45 cross-N acid roles".into(),causes:vec![]});}
     check_mapped_atom_budget(g.atoms.len())?;
     let domain=domains.pop().unwrap();let mut paths=Vec::new();let mut groups=Vec::new();
     let mut preferred_issues=Vec::new();
-    for arm in &domain.acid_arms {
+    for arm in &domain.amino_arms {
         if let Some(issue)=amino_parent_issue(g,arm,&domain.nitrogen)? {preferred_issues.push(issue);}
     }
     for cc in &domain.components {

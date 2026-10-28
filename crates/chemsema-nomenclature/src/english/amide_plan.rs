@@ -193,7 +193,14 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
         .atoms
         .retain(|id| reference.atoms.iter().any(|a| &a.id == id));
     for (_,n) in &sites {reference.atoms.iter_mut().find(|a|a.id==n.id).unwrap().implicit_hydrogens=2;}
-    let Some(parent) = super::plan::plan_organic_graph(&reference)?.and_then(|p| p.structure)
+    // P-66.1.1.4.3/P-65.1.2.2.3: only a source-bound amido
+    // operation may keep free COOH as carboxy while its exact primary
+    // amide site supplies the prefix suffix. Whole molecules retain P41.
+    let reference_plan=match context {
+        AmideParentContext::CompleteMolecule=>super::plan::plan_organic_graph(&reference)?,
+        AmideParentContext::AmidoPrefix {..}=>super::plan::plan_amido_reference(&reference,&sites.iter().map(|(c,_)|(*c).clone()).collect())?,
+    };
+    let Some(parent) = reference_plan.and_then(|p| p.structure)
     else {
         return Ok(None);
     };

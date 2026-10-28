@@ -83,6 +83,9 @@ impl MappedMonoacyl {
     // remove a suffix from an already generated complete acid name.
     pub fn word(&self) -> Result<String, NamingFailure> {
         use super::plan::ParentFamily;
+        // P-65.1.2.2.3/P-65.1.7.2.1: the real HOOC-CO- unit
+        // retains oxalo; carboxyformyl is expressly not recommended.
+        if is_oxalo_fragment(&self.fragment,&self.carbon) {return Ok("oxalo".into());}
         // P-66.1.1.4.1.2: retained oxamoyl outranks concatenating
         // amino/oxo onto the generic C2 acyl root.
         if let Some(word)=super::plan::carbamoyl_prefix::oxamoyl_word(&self.parent)? {return Ok(word);}
@@ -117,6 +120,11 @@ impl MappedMonoacyl {
     pub fn is_compound(&self) -> bool {
         !self.parent.substituents().is_empty()
     }
+}
+pub(crate) fn is_oxalo_fragment(g:&ChemicalGraphV1,carbon:&str)->bool {
+    g.atoms.len()==5&&g.atoms.iter().filter(|a|a.atomic_number==6).count()==2
+        &&crate::chemistry::functional_occurrences(g).is_ok_and(|facts|facts.iter().any(|f|
+            matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon:c,..} if c!=carbon&&g.bonds.iter().any(|b|b.kind==BondKind::Single&&b.atoms.contains(c)&&b.atoms.iter().any(|id|id==carbon)))))
 }
 
 // P-14.3.4.5: prove identical ordinary halogen substitution at every
@@ -304,7 +312,14 @@ pub(crate) fn plan_mapped_carboacyl(
         reference.components[0].atoms.push(h.clone());
         restored.push((c.clone(), o.clone(), h));
     }
-    let Some(plan) = plan_organic_graph(&reference)? else {
+    // P-65.1.2.2.3/P-65.1.7.1: free valences select these exact
+    // restored OH sites. Original free COOH remains a complete carboxy
+    // prefix, rather than becoming another removed OH in an all-site acyl.
+    let remaining_acids=crate::chemistry::functional_occurrences(fragment).map_err(invalid)?.iter().any(|f|matches!(f,FunctionalOccurrence::Carboxyl {..}));
+    let reference_plan=if remaining_acids {
+        super::plan::plan_acyl_reference(&reference,&sites.iter().map(|(c,_)|c.clone()).collect())?
+    }else {plan_organic_graph(&reference)?};
+    let Some(plan) = reference_plan else {
         return Ok(None);
     };
     let Some(parent) = plan.structure else {
@@ -381,7 +396,11 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
         parse_organic_ast,
     };
     let mut general = false;
-    let acid = if let Some((prefix, base)) = [
+    // P-65.1.2.2.3/P-65.1.7.2.1: retained oxalo and its General
+    // compound synonym share one real acid AST. The prohibited formyl
+    // spelling may still be interpreted, but receives no qualification.
+    let oxalo_alias=matches!(word,"oxalo"|"carboxycarbonyl"|"carboxyformyl");
+    let acid = if oxalo_alias {"formic acid".into()} else if let Some((prefix, base)) = [
         ("formyl", "formic acid"),
         ("acetyl", "acetic acid"),
         ("benzoyl", "benzoic acid"),
@@ -426,9 +445,14 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     } else {
         return Ok(None);
     };
-    let Some(ast) = parse_organic_ast(&acid)? else {
+    let Some(mut ast) = parse_organic_ast(&acid)? else {
         return Ok(None);
     };
+    if oxalo_alias {
+        ast.prefixes.push(super::organic_parser::OrganicPrefixAst::Carboxy {locant:1});
+        ast.general_form=word=="carboxycarbonyl";
+        ast.unqualified_syntax=word=="carboxyformyl";
+    }
     if ast.principal != OrganicPrincipalAst::Acid
         && !matches!(ast.principal, OrganicPrincipalAst::Polyacid { .. })
     {
@@ -439,10 +463,14 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     // do not turn the original bare vocabulary word into a compound prefix.
     let bare_retained=super::functional::p65_1_7_acyl_group_rule(word).is_ok_and(|r|
         matches!(r.kind,super::functional::P6517AcylGroupKind::RetainedPreferred|super::functional::P6517AcylGroupKind::RetainedGeneralOnly));
-    let compound = !bare_retained && !ast.prefixes.is_empty();
+    let compound = word!="oxalo" && !bare_retained && !ast.prefixes.is_empty();
     let general = general || ast.general_form;
-    let qualified = !ast.unqualified_syntax;
-    let parsed = if complete_numbering {interpret_mapped_organic_ast(ast)?}
+    let partial_acyl=ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
+    // P-65.1.2.2.3/P-65.1.7.1: a partial-acyl source must not
+    // inherit whole neutral diacid parent qualification. Compare its exact
+    // suffix operation separately; preserve all original syntax/child flags.
+    let qualified = !ast.unqualified_syntax&&(!partial_acyl||!complete_numbering||super::plan::amido_prefix::acyl_source_qualified(&ast)?);
+    let parsed = if complete_numbering&&!partial_acyl {interpret_mapped_organic_ast(ast)?}
         else {super::organic_parser::interpret_acyl_projection_ast(ast)?};
     let bindings = match parsed.principal_group {
         Some(OrganicPrincipalGroupAtoms::Acid {
@@ -471,6 +499,7 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
         })
         .map_err(invalid)?;
     fragment.validate().map_err(invalid)?;
+    let qualified=qualified&&!(bindings.len()==1&&is_oxalo_fragment(&fragment,&bindings[0].0)&&word.contains("formyl"));
     Ok(Some(ParsedCarboacyl {
         acid_ast: parsed.ast,
         sites: bindings.into_iter().map(|(c, o, _)| (c, o)).collect(),
