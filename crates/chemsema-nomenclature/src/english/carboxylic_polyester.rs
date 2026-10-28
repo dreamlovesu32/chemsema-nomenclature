@@ -2,6 +2,7 @@
 use super::*;
 use super::super::{organic_parser as parser, plan::{GroupRole, MappedNamePlan, ParentFamily}};
 use std::collections::BTreeMap;
+use super::ester_assembly::{fragment,allocate};
 
 const SECTION: &str = "P-65.6.3.3.2.1/P-14.5/P-16.3/P-12.4";
 
@@ -86,9 +87,12 @@ fn site_locant(g:&ChemicalGraphV1,numbering:&[String],carbon:&str)->Result<usize
 pub fn plan_carboxylic_polyester(g:&ChemicalGraphV1)->Result<Option<CarboxylicPolyesterPlan>,NamingFailure> {
     if !closed(g) { return Ok(None); }
     let facts=crate::chemistry::functional_occurrences(g).map_err(|m|invalid(&m))?;
-    let sites=facts.iter().filter_map(|f|match f {
-        crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl}=>Some((carbon,oxo,oxygen,organyl)),_=>None,
-    }).collect::<Vec<_>>();
+    let Some(partition)=super::ester_assembly::EsterComponents::from_facts(g,&facts)? else{return Ok(None);};
+    // P-65.6.3.3.2.1: the acid is one actual component and each
+    // monovalent alcoholic arm is independent after the same ester cuts.
+    if partition.sites.iter().map(|s|s.acid_component).collect::<BTreeSet<_>>().len()!=1
+        ||partition.sites.iter().map(|s|s.alcohol_component).collect::<BTreeSet<_>>().len()!=partition.sites.len() {return Ok(None);}
+    let sites=partition.sites.iter().map(|s|(&s.carbon,&s.oxo,&s.oxygen,&s.organyl)).collect::<Vec<_>>();
     if sites.len()<2 || super::super::plan::principal_functional_class(g,&facts)!=Some("esters") {return Ok(None);}
     super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
     // P-41/P-65.6.3.3.4: a senior acid/class or another acid component
@@ -145,61 +149,6 @@ pub fn plan_carboxylic_polyester(g:&ChemicalGraphV1)->Result<Option<CarboxylicPo
     let suffix=mapped.iter().map(|s|(s.carbon.clone(),s.oxo.clone(),s.oxygen.clone())).collect::<Vec<_>>();
     let (_,ambiguous)=allocate(&acid_graph,&suffix,&positions,&fragments,&bindings)?;
     Ok(Some(CarboxylicPolyesterPlan {graph:g.clone(),acid,sites:mapped,numbering,locants_required:ambiguous}))
-}
-
-fn fragment(g:&ChemicalGraphV1,ids:&BTreeSet<String>,root:&str)->(ChemicalGraphV1,String) {
-    let mut f=g.clone();f.atoms.retain(|a|ids.contains(&a.id));f.bonds.retain(|b|b.atoms.iter().all(|a|ids.contains(a)));
-    f.components=vec![ComponentV1 {id:"rooted-organyl".into(),atoms:f.atoms.iter().map(|a|a.id.clone()).collect(),count:1}];
-    (f,root.into())
-}
-fn attach(base:&ChemicalGraphV1,sites:&[(String,String,String)],fragments:&[(ChemicalGraphV1,String)],assignment:&[usize])->Result<ChemicalGraphV1,NamingFailure> {
-    let mut g=base.clone();let mut used=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
-    let mut bonds=g.bonds.iter().map(|b|b.id.clone()).collect::<BTreeSet<_>>();
-    let mut serial=0usize;
-    // P-12/P-14: temporary identifiers have no chemical meaning. Avoid
-    // all supplied IDs rather than restricting the caller's ID vocabulary.
-    let mut next_bond=|| {let mut i=bonds.len();while bonds.contains(&format!("ester-bond-{i}")) {i+=1;}let id=format!("ester-bond-{i}");bonds.insert(id.clone());id};
-    for (i,&unit) in assignment.iter().enumerate() {
-        let oxygen=&sites[i].2;g.atoms.iter_mut().find(|a|&a.id==oxygen).unwrap().implicit_hydrogens=0;
-        let (f,root)=&fragments[unit];let mut map=BTreeMap::new();
-        for a in &f.atoms {while used.contains(&format!("ester-child-{serial}")) {serial+=1;}let id=format!("ester-child-{serial}");serial+=1;used.insert(id.clone());map.insert(a.id.clone(),id.clone());g.atoms.push(AtomV1{id,..a.clone()});}
-        for b in &f.bonds {g.bonds.push(BondV1 {id:next_bond(),atoms:b.atoms.clone().map(|a|map[&a].clone()),..b.clone()});}
-        g.bonds.push(BondV1 {id:next_bond(),atoms:[oxygen.clone(),map[root].clone()],kind:BondKind::Single,dative_direction:None});
-    }
-    super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
-    g.components[0].atoms=g.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&g)?;Ok(g)
-}
-
-// P-14.3.3/P-65.6.3.3.2.1: omitted positions denote one structure
-// only if all permitted allocations are chemically equivalent. This direct
-// constraint interpreter does not enumerate names or call a name generator.
-fn allocate(base:&ChemicalGraphV1,sites:&[(String,String,String)],positions:&[usize],fragments:&[(ChemicalGraphV1,String)],bindings:&[(usize,Option<usize>)])
-    ->Result<(ChemicalGraphV1,bool),NamingFailure> {
-    let mut classes=Vec::<(usize,Option<usize>,usize)>::new();
-    for &(unit,locant) in bindings {
-        let mut found=None;
-        for (i,(other,l,_)) in classes.iter().enumerate() {if *l==locant {
-            let (a,ar)=&fragments[unit];let (b,br)=&fragments[*other];
-            if a.is_isomorphic_to_with_atom_colors(b,&[(ar.clone(),1)].into_iter().collect(),&[(br.clone(),1)].into_iter().collect()).map_err(|m|invalid(&m))? {found=Some(i);break;}
-        }}
-        if let Some(i)=found {classes[i].2+=1;}else{classes.push((unit,locant,1));}
-    }
-    struct Search<'a> {base:&'a ChemicalGraphV1,sites:&'a [(String,String,String)],positions:&'a [usize],fragments:&'a [(ChemicalGraphV1,String)],first:Option<ChemicalGraphV1>,ambiguous:bool,visited:usize}
-    fn walk(s:&mut Search<'_>,classes:&mut [(usize,Option<usize>,usize)],assignment:&mut Vec<usize>)->Result<(),NamingFailure> {
-        if s.ambiguous {return Ok(());}
-        s.visited+=1;if s.visited>4096 {return Err(NamingFailure::ResourceLimit {resource:"ester source allocation search nodes".into(),limit:4096,actual:s.visited,rule_area:SECTION.into()});}
-        if assignment.len()==s.sites.len() {
-            let g=attach(s.base,s.sites,s.fragments,assignment)?;
-            if let Some(first)=&s.first {s.ambiguous=!first.is_isomorphic_to(&g).map_err(|m|invalid(&m))?;}else{s.first=Some(g);}return Ok(());
-        }
-        for i in 0..classes.len() {let (unit,locant,count)=classes[i];
-            if count==0||locant.is_some_and(|l|l!=s.positions[assignment.len()]) {continue;}
-            classes[i].2-=1;assignment.push(unit);walk(s,classes,assignment)?;assignment.pop();classes[i].2+=1;
-        }Ok(())
-    }
-    let mut search=Search {base,sites,positions,fragments,first:None,ambiguous:false,visited:0};
-    walk(&mut search,&mut classes,&mut Vec::new())?;
-    Ok((search.first.ok_or_else(||invalid("organyl counts/locants cannot be assigned to the written acid suffix sites"))?,search.ambiguous))
 }
 
 pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {

@@ -1,0 +1,1571 @@
+{
+  "source": "Manual frozen P65.6.3.3.2.2/PDF617 method pairs; molecular connectivity independently read with RDKit 2026.03.4",
+  "cases": [
+    {
+      "name": "3,3′-oxybis(methyl benzoate)",
+      "smiles": "COC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "gold-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "gold-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-9",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-16",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-17",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "gold-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          }
+        ],
+        "bonds": [
+          {
+            "id": "bond-0",
+            "atoms": [
+              "gold-0",
+              "gold-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-1",
+            "atoms": [
+              "gold-1",
+              "gold-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-2",
+            "atoms": [
+              "gold-2",
+              "gold-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-3",
+            "atoms": [
+              "gold-2",
+              "gold-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-4",
+            "atoms": [
+              "gold-4",
+              "gold-5"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-5",
+            "atoms": [
+              "gold-5",
+              "gold-6"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-6",
+            "atoms": [
+              "gold-6",
+              "gold-7"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-7",
+            "atoms": [
+              "gold-7",
+              "gold-8"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-8",
+            "atoms": [
+              "gold-8",
+              "gold-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-9",
+            "atoms": [
+              "gold-9",
+              "gold-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-10",
+            "atoms": [
+              "gold-10",
+              "gold-11"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-11",
+            "atoms": [
+              "gold-11",
+              "gold-12"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-12",
+            "atoms": [
+              "gold-12",
+              "gold-13"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-13",
+            "atoms": [
+              "gold-13",
+              "gold-14"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-14",
+            "atoms": [
+              "gold-14",
+              "gold-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-15",
+            "atoms": [
+              "gold-15",
+              "gold-16"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-16",
+            "atoms": [
+              "gold-15",
+              "gold-17"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-17",
+            "atoms": [
+              "gold-17",
+              "gold-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-18",
+            "atoms": [
+              "gold-14",
+              "gold-19"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-19",
+            "atoms": [
+              "gold-8",
+              "gold-20"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-20",
+            "atoms": [
+              "gold-20",
+              "gold-4"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-21",
+            "atoms": [
+              "gold-19",
+              "gold-10"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "stereo": [],
+        "components": [
+          {
+            "id": "molecule",
+            "atoms": [
+              "gold-0",
+              "gold-1",
+              "gold-2",
+              "gold-3",
+              "gold-4",
+              "gold-5",
+              "gold-6",
+              "gold-7",
+              "gold-8",
+              "gold-9",
+              "gold-10",
+              "gold-11",
+              "gold-12",
+              "gold-13",
+              "gold-14",
+              "gold-15",
+              "gold-16",
+              "gold-17",
+              "gold-18",
+              "gold-19",
+              "gold-20"
+            ],
+            "count": 1
+          }
+        ],
+        "assumptions": []
+      }
+    },
+    {
+      "name": "butanedioylbis(oxy-2,1-phenylene) bis(methyl butanedioate)",
+      "smiles": "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "gold-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "gold-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-6",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-7",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-8",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-10",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-15",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-17",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-18",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-21",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-22",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-23",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-24",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-25",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-26",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-27",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-28",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-29",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-30",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-31",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-32",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-33",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-34",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-35",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-36",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-37",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          }
+        ],
+        "bonds": [
+          {
+            "id": "bond-0",
+            "atoms": [
+              "gold-0",
+              "gold-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-1",
+            "atoms": [
+              "gold-1",
+              "gold-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-2",
+            "atoms": [
+              "gold-2",
+              "gold-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-3",
+            "atoms": [
+              "gold-2",
+              "gold-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-4",
+            "atoms": [
+              "gold-4",
+              "gold-5"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-5",
+            "atoms": [
+              "gold-5",
+              "gold-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-6",
+            "atoms": [
+              "gold-6",
+              "gold-7"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-7",
+            "atoms": [
+              "gold-6",
+              "gold-8"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-8",
+            "atoms": [
+              "gold-8",
+              "gold-9"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-9",
+            "atoms": [
+              "gold-9",
+              "gold-10"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-10",
+            "atoms": [
+              "gold-10",
+              "gold-11"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-11",
+            "atoms": [
+              "gold-11",
+              "gold-12"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-12",
+            "atoms": [
+              "gold-12",
+              "gold-13"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-13",
+            "atoms": [
+              "gold-13",
+              "gold-14"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-14",
+            "atoms": [
+              "gold-14",
+              "gold-15"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-15",
+            "atoms": [
+              "gold-15",
+              "gold-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-16",
+            "atoms": [
+              "gold-16",
+              "gold-17"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-17",
+            "atoms": [
+              "gold-16",
+              "gold-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-18",
+            "atoms": [
+              "gold-18",
+              "gold-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-19",
+            "atoms": [
+              "gold-19",
+              "gold-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-20",
+            "atoms": [
+              "gold-20",
+              "gold-21"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-21",
+            "atoms": [
+              "gold-20",
+              "gold-22"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-22",
+            "atoms": [
+              "gold-22",
+              "gold-23"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-23",
+            "atoms": [
+              "gold-23",
+              "gold-24"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-24",
+            "atoms": [
+              "gold-24",
+              "gold-25"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-25",
+            "atoms": [
+              "gold-25",
+              "gold-26"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-26",
+            "atoms": [
+              "gold-26",
+              "gold-27"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-27",
+            "atoms": [
+              "gold-27",
+              "gold-28"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-28",
+            "atoms": [
+              "gold-28",
+              "gold-29"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-29",
+            "atoms": [
+              "gold-29",
+              "gold-30"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-30",
+            "atoms": [
+              "gold-30",
+              "gold-31"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-31",
+            "atoms": [
+              "gold-30",
+              "gold-32"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-32",
+            "atoms": [
+              "gold-32",
+              "gold-33"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-33",
+            "atoms": [
+              "gold-33",
+              "gold-34"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-34",
+            "atoms": [
+              "gold-34",
+              "gold-35"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-35",
+            "atoms": [
+              "gold-34",
+              "gold-36"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-36",
+            "atoms": [
+              "gold-36",
+              "gold-37"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-37",
+            "atoms": [
+              "gold-14",
+              "gold-9"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-38",
+            "atoms": [
+              "gold-28",
+              "gold-23"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "stereo": [],
+        "components": [
+          {
+            "id": "molecule",
+            "atoms": [
+              "gold-0",
+              "gold-1",
+              "gold-2",
+              "gold-3",
+              "gold-4",
+              "gold-5",
+              "gold-6",
+              "gold-7",
+              "gold-8",
+              "gold-9",
+              "gold-10",
+              "gold-11",
+              "gold-12",
+              "gold-13",
+              "gold-14",
+              "gold-15",
+              "gold-16",
+              "gold-17",
+              "gold-18",
+              "gold-19",
+              "gold-20",
+              "gold-21",
+              "gold-22",
+              "gold-23",
+              "gold-24",
+              "gold-25",
+              "gold-26",
+              "gold-27",
+              "gold-28",
+              "gold-29",
+              "gold-30",
+              "gold-31",
+              "gold-32",
+              "gold-33",
+              "gold-34",
+              "gold-35",
+              "gold-36",
+              "gold-37"
+            ],
+            "count": 1
+          }
+        ],
+        "assumptions": []
+      }
+    },
+    {
+      "name": "1′-ethyl 1-methyl 6-chloro-3,3′-oxydibenzoate",
+      "smiles": "COC(=O)c1c(Cl)ccc(Oc2cccc(C(=O)OCC)c2)c1",
+      "graph": {
+        "schema": "chemsema-nomenclature/chemical-graph/1",
+        "atoms": [
+          {
+            "id": "gold-0",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "gold-1",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-2",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-3",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-4",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-5",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-6",
+            "atomicNumber": 17,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-7",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-8",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-9",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-10",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-11",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-12",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-13",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-14",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-15",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-16",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-17",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-18",
+            "atomicNumber": 8,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 0
+          },
+          {
+            "id": "gold-19",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 2
+          },
+          {
+            "id": "gold-20",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 3
+          },
+          {
+            "id": "gold-21",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          },
+          {
+            "id": "gold-22",
+            "atomicNumber": 6,
+            "isotope": null,
+            "formalCharge": 0,
+            "radical": "none",
+            "implicitHydrogens": 1
+          }
+        ],
+        "bonds": [
+          {
+            "id": "bond-0",
+            "atoms": [
+              "gold-0",
+              "gold-1"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-1",
+            "atoms": [
+              "gold-1",
+              "gold-2"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-2",
+            "atoms": [
+              "gold-2",
+              "gold-3"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-3",
+            "atoms": [
+              "gold-2",
+              "gold-4"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-4",
+            "atoms": [
+              "gold-4",
+              "gold-5"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-5",
+            "atoms": [
+              "gold-5",
+              "gold-6"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-6",
+            "atoms": [
+              "gold-5",
+              "gold-7"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-7",
+            "atoms": [
+              "gold-7",
+              "gold-8"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-8",
+            "atoms": [
+              "gold-8",
+              "gold-9"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-9",
+            "atoms": [
+              "gold-9",
+              "gold-10"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-10",
+            "atoms": [
+              "gold-10",
+              "gold-11"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-11",
+            "atoms": [
+              "gold-11",
+              "gold-12"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-12",
+            "atoms": [
+              "gold-12",
+              "gold-13"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-13",
+            "atoms": [
+              "gold-13",
+              "gold-14"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-14",
+            "atoms": [
+              "gold-14",
+              "gold-15"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-15",
+            "atoms": [
+              "gold-15",
+              "gold-16"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-16",
+            "atoms": [
+              "gold-16",
+              "gold-17"
+            ],
+            "kind": "double",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-17",
+            "atoms": [
+              "gold-16",
+              "gold-18"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-18",
+            "atoms": [
+              "gold-18",
+              "gold-19"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-19",
+            "atoms": [
+              "gold-19",
+              "gold-20"
+            ],
+            "kind": "single",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-20",
+            "atoms": [
+              "gold-15",
+              "gold-21"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-21",
+            "atoms": [
+              "gold-9",
+              "gold-22"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-22",
+            "atoms": [
+              "gold-22",
+              "gold-4"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          },
+          {
+            "id": "bond-23",
+            "atoms": [
+              "gold-21",
+              "gold-11"
+            ],
+            "kind": "aromatic",
+            "dativeDirection": null
+          }
+        ],
+        "stereo": [],
+        "components": [
+          {
+            "id": "molecule",
+            "atoms": [
+              "gold-0",
+              "gold-1",
+              "gold-2",
+              "gold-3",
+              "gold-4",
+              "gold-5",
+              "gold-6",
+              "gold-7",
+              "gold-8",
+              "gold-9",
+              "gold-10",
+              "gold-11",
+              "gold-12",
+              "gold-13",
+              "gold-14",
+              "gold-15",
+              "gold-16",
+              "gold-17",
+              "gold-18",
+              "gold-19",
+              "gold-20",
+              "gold-21",
+              "gold-22"
+            ],
+            "count": 1
+          }
+        ],
+        "assumptions": []
+      }
+    }
+  ]
+}

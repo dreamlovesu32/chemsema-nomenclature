@@ -215,12 +215,22 @@ pub(crate) fn retained_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResu
     render_retained_amino_parent(p,parent.stem(),children,ester)
 }
 
+// P-103.2.3/.6: acid and ester component operations share the same
+// actual parent vocabulary, N children and Greek-locant boundary.
+fn retained_amino_base_word(stem:&str,children:&[SubstituentAttachment],ester:bool)->Result<String,NamingFailure> {
+    let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
+    let separator=if stem.starts_with('β')&&!units.is_empty(){"-"}else{""};
+    Ok(format!("{units}{separator}{stem}{}",if ester {"ate"}else{"e"}))
+}
+pub(crate) fn retained_amino_carboxylate(p:&MappedNamePlan)->Result<Option<(String,bool)>,NamingFailure> {
+    let Some((parent,children,ester))=retained_parent_parts(p)else{return Ok(None);};
+    if ester.is_some(){return Ok(None);}
+    Ok(Some((retained_amino_base_word(parent.stem(),children,true)?,!children.is_empty())))
+}
 // P-103.2.3/.6/P-16.2.4.1: retain every actual N/ester child and
 // separate the following Greek locant from the preceding N prefix.
 fn render_retained_amino_parent(p:&MappedNamePlan,stem:&str,children:&[SubstituentAttachment],ester:Option<&str>)->Result<Option<NamingResult>,NamingFailure> {
-    let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
-    let separator=if stem.starts_with('β')&&!units.is_empty(){"-"}else{""};
-    let base=format!("{units}{separator}{stem}{}",if ester.is_some(){"ate"}else{"e"});
+    let base=retained_amino_base_word(stem,children,ester.is_some())?;
     let name=if let Some(oxygen)=ester {
         let Some(child)=p.substituents.iter().find(|s|s.parent_atom==oxygen)else{return Ok(None);};
         let word=residue_branch_word(child)?;

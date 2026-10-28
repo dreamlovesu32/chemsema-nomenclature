@@ -1,0 +1,89 @@
+//! P-65.6.3.3/P-14.3: original ester components and direct attachment constraints.
+use super::*;
+use std::collections::BTreeMap;
+const SECTION:&str="P-65.6.3.3/P-14.3/P-16";
+#[derive(Debug,Clone)]
+pub(super) struct EsterCut {pub carbon:String,pub oxo:String,pub oxygen:String,pub organyl:String,pub acid_component:usize,pub alcohol_component:usize}
+#[derive(Debug,Clone)]
+pub(super) struct EsterComponents {pub sites:Vec<EsterCut>,pub components:Vec<BTreeSet<String>>}
+impl EsterComponents {
+    // P-65.6.3.3: cut every actual C(acyl)-O(alcohol) connection once.
+    // The component graph preserves all original atoms and can distinguish
+    // one-acid, one-alcohol and genuinely cyclic/multi-component operations.
+    pub(super) fn from_facts(g:&ChemicalGraphV1,facts:&[crate::chemistry::FunctionalOccurrence])->Result<Option<Self>,NamingFailure> {
+        let sites=facts.iter().filter_map(|f|if let crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl}=f {Some((carbon.clone(),oxo.clone(),oxygen.clone(),organyl.clone()))}else{None}).collect::<Vec<_>>();
+        if sites.len()<2{return Ok(None);}
+        let cuts=sites.iter().map(|(c,_,o,_)|BTreeSet::from([c.clone(),o.clone()])).collect::<BTreeSet<_>>();
+        let mut neighbours=g.atoms.iter().map(|a|(a.id.clone(),Vec::new())).collect::<BTreeMap<_,_>>();
+        for b in &g.bonds {if !cuts.contains(&b.atoms.iter().cloned().collect::<BTreeSet<_>>()) {neighbours.get_mut(&b.atoms[0]).unwrap().push(b.atoms[1].clone());neighbours.get_mut(&b.atoms[1]).unwrap().push(b.atoms[0].clone());}}
+        let mut remaining=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();let mut components=Vec::new();let mut owner=BTreeMap::new();
+        while let Some(root)=remaining.first().cloned() {let mut todo=vec![root];let mut component=BTreeSet::new();while let Some(id)=todo.pop(){if remaining.remove(&id){todo.extend(neighbours[&id].iter().cloned());owner.insert(id.clone(),components.len());component.insert(id);}}components.push(component);}
+        let sites=sites.into_iter().map(|(carbon,oxo,oxygen,organyl)|EsterCut {acid_component:owner[&carbon],alcohol_component:owner[&oxygen],carbon,oxo,oxygen,organyl}).collect();
+        Ok(Some(Self {sites,components}))
+    }
+    // This private hydrolysis reference caps only the severed oxygen bond.
+    // It is not substituted for the original whole graph in qualification.
+    pub(super) fn alcohol_reference(&self,g:&ChemicalGraphV1,index:usize)->Result<ChemicalGraphV1,NamingFailure> {
+        let ids=&self.components[index];let mut f=g.clone();f.atoms.retain(|a|ids.contains(&a.id));f.bonds.retain(|b|b.atoms.iter().all(|a|ids.contains(a)));f.components=vec![ComponentV1 {id:"alcohol-reference".into(),atoms:ids.iter().cloned().collect(),count:1}];f.assumptions.clear();
+        for site in self.sites.iter().filter(|s|s.alcohol_component==index) {let a=f.atoms.iter_mut().find(|a|a.id==site.oxygen).unwrap();a.implicit_hydrogens=a.implicit_hydrogens.checked_add(1).ok_or_else(||invalid("ester oxygen H overflow"))?;}
+        f.validate().map_err(|m|invalid(&m))?;Ok(f)
+    }
+}
+// The marked root is a chemical attachment role, not an external label.
+pub(super) fn same_rooted_component(a:&ChemicalGraphV1,ar:&str,b:&ChemicalGraphV1,br:&str)->Result<bool,NamingFailure> {
+    a.is_isomorphic_to_with_atom_colors(b,&[(ar.to_owned(),1)].into_iter().collect(),&[(br.to_owned(),1)].into_iter().collect()).map_err(|m|invalid(&m))
+}
+pub(super) fn fragment(g:&ChemicalGraphV1,ids:&BTreeSet<String>,root:&str)->(ChemicalGraphV1,String) {
+    let mut f=g.clone();f.atoms.retain(|a|ids.contains(&a.id));f.bonds.retain(|b|b.atoms.iter().all(|a|ids.contains(a)));
+    f.components=vec![ComponentV1 {id:"rooted-organyl".into(),atoms:f.atoms.iter().map(|a|a.id.clone()).collect(),count:1}];
+    (f,root.into())
+}
+pub(super) fn attach(base:&ChemicalGraphV1,sites:&[(String,String,String)],fragments:&[(ChemicalGraphV1,String)],assignment:&[usize])->Result<ChemicalGraphV1,NamingFailure> {
+    let mut g=base.clone();let mut used=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+    let mut bonds=g.bonds.iter().map(|b|b.id.clone()).collect::<BTreeSet<_>>();
+    let mut serial=0usize;
+    // P-12/P-14: temporary identifiers have no chemical meaning. Avoid
+    // all supplied IDs rather than restricting the caller's ID vocabulary.
+    let mut next_bond=|| {let mut i=bonds.len();while bonds.contains(&format!("ester-bond-{i}")) {i+=1;}let id=format!("ester-bond-{i}");bonds.insert(id.clone());id};
+    for (i,&unit) in assignment.iter().enumerate() {
+        let oxygen=&sites[i].2;g.atoms.iter_mut().find(|a|&a.id==oxygen).unwrap().implicit_hydrogens=0;
+        let (f,root)=&fragments[unit];let mut map=BTreeMap::new();
+        for a in &f.atoms {while used.contains(&format!("ester-child-{serial}")) {serial+=1;}let id=format!("ester-child-{serial}");serial+=1;used.insert(id.clone());map.insert(a.id.clone(),id.clone());g.atoms.push(AtomV1{id,..a.clone()});}
+        for b in &f.bonds {g.bonds.push(BondV1 {id:next_bond(),atoms:b.atoms.clone().map(|a|map[&a].clone()),..b.clone()});}
+        g.bonds.push(BondV1 {id:next_bond(),atoms:[oxygen.clone(),map[root].clone()],kind:BondKind::Single,dative_direction:None});
+    }
+    super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+    g.components[0].atoms=g.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&g)?;Ok(g)
+}
+
+// P-14.3.3/P-65.6.3.3.2.1: omitted positions denote one structure
+// only if all permitted allocations are chemically equivalent. This direct
+// constraint interpreter does not enumerate names or call a name generator.
+pub(super) fn allocate(base:&ChemicalGraphV1,sites:&[(String,String,String)],positions:&[usize],fragments:&[(ChemicalGraphV1,String)],bindings:&[(usize,Option<usize>)])
+    ->Result<(ChemicalGraphV1,bool),NamingFailure> {
+    let mut classes=Vec::<(usize,Option<usize>,usize)>::new();
+    for &(unit,locant) in bindings {
+        let mut found=None;
+        for (i,(other,l,_)) in classes.iter().enumerate() {if *l==locant {
+            let (a,ar)=&fragments[unit];let (b,br)=&fragments[*other];
+            if same_rooted_component(a,ar,b,br)? {found=Some(i);break;}
+        }}
+        if let Some(i)=found {classes[i].2+=1;}else{classes.push((unit,locant,1));}
+    }
+    struct Search<'a> {base:&'a ChemicalGraphV1,sites:&'a [(String,String,String)],positions:&'a [usize],fragments:&'a [(ChemicalGraphV1,String)],first:Option<ChemicalGraphV1>,ambiguous:bool,visited:usize}
+    fn walk(s:&mut Search<'_>,classes:&mut [(usize,Option<usize>,usize)],assignment:&mut Vec<usize>)->Result<(),NamingFailure> {
+        if s.ambiguous {return Ok(());}
+        s.visited+=1;if s.visited>4096 {return Err(NamingFailure::ResourceLimit {resource:"ester source allocation search nodes".into(),limit:4096,actual:s.visited,rule_area:SECTION.into()});}
+        if assignment.len()==s.sites.len() {
+            let g=attach(s.base,s.sites,s.fragments,assignment)?;
+            if let Some(first)=&s.first {s.ambiguous=!first.is_isomorphic_to(&g).map_err(|m|invalid(&m))?;}else{s.first=Some(g);}return Ok(());
+        }
+        for i in 0..classes.len() {let (unit,locant,count)=classes[i];
+            if count==0||locant.is_some_and(|l|l!=s.positions[assignment.len()]) {continue;}
+            classes[i].2-=1;assignment.push(unit);walk(s,classes,assignment)?;assignment.pop();classes[i].2+=1;
+        }Ok(())
+    }
+    let mut search=Search {base,sites,positions,fragments,first:None,ambiguous:false,visited:0};
+    walk(&mut search,&mut classes,&mut Vec::new())?;
+    Ok((search.first.ok_or_else(||invalid("organyl counts/locants cannot be assigned to the written acid suffix sites"))?,search.ambiguous))
+}

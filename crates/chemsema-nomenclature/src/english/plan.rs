@@ -573,6 +573,24 @@ impl MappedNamePlan {
     pub fn parent_family(&self) -> ParentFamily {
         self.family
     }
+    // P-21/P-22/P-31: realize the already selected physical carbon
+    // parent, independently of the suffix operation consuming that map.
+    pub(crate) fn carbon_parent_hydride_word(&self)->Result<String,NamingFailure> {
+        let root=carbon_root(self.numbering.len())?;
+        Ok(match self.family {
+            ParentFamily::BenzeneParent=>"benzene".into(),
+            ParentFamily::SaturatedCarbonRing=>format!("cyclo{root}ane"),
+            ParentFamily::SaturatedCarbonChain=>format!("{root}ane"),
+            ParentFamily::UnsaturatedCarbonChain=>{
+                let bonds=self.parent_multiple_bonds();
+                let doubles=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+                let triples=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+                super::advanced::unsaturation_ending(&root,&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?
+            },
+            _=>return Err(unsupported("selected parent needs its family-specific polyvalent organyl operation")),
+        })
+    }
+
     pub fn numbering(&self) -> &[AtomLocant] {
         &self.numbering
     }
@@ -1211,11 +1229,11 @@ impl MappedNamePlan {
             ParentFamily::SaturatedChalcogenRing {..} => return super::ester_owner::plan_cyclic(&self.graph)?
                 .ok_or_else(||unsupported("cyclic parent requires its mapped pseudoketone owner"))?.render(NameKind::Preferred),
             ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing if principal.is_none()=>NamingResult {
-                name:if self.family==ParentFamily::BenzeneParent {"benzene".into()}else{format!("cyclo{}ane",carbon_root(self.numbering.len())?)},
+                name:self.carbon_parent_hydride_word()?,
                 language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
                 decisions:vec![decision("P-52.2.8","selected the actual same-class carbon ring before any pendant chain, independent of chain length"),decision("P-22.1","retained physical ring connectivity and numbered its complete mapped children")],warnings:vec![]},
             ParentFamily::SaturatedCarbonChain if principal.is_none() => NamingResult {
-                name: format!("{}ane", carbon_root(self.numbering.len())?),
+                name: self.carbon_parent_hydride_word()?,
                 language: NamingLanguage::English,
                 kind: NameKind::Preferred,
                 rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
@@ -2172,6 +2190,24 @@ pub(crate) fn plan_acyl_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->R
 pub(crate) fn plan_amido_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
     plan_functional_prefix_reference(g,GroupRole::PrincipalAmide,sites)
 }
+// P-29.3.2/P-65.6.3.3.3: only the actual esterified OH sites
+// supply the organyl free valences. Remaining OH/oxo groups are prefixes.
+// Oxygen identities keep distinct geminal occurrences on the same carbon.
+pub(crate) fn plan_alcohol_attachment_reference(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
+    let groups=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Hydroxy {carbon,oxygen}if oxygens.contains(oxygen)=>Some(GroupAssignment {occurrence:f.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
+    if groups.len()!=oxygens.len()||groups.is_empty(){return Ok(None);}
+    let mut carbons=BTreeSet::new();let mut todo=vec![groups[0].parent_atom.clone()];
+    while let Some(id)=todo.pop(){if !carbons.insert(id.clone()){continue;}todo.extend(neighbors(g,&id).into_iter().filter(|(id,_)|g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).map(|(id,_)|id.to_owned()));}
+    if groups.iter().any(|a|!carbons.contains(&a.parent_atom)){return Ok(None);}
+    let scope=FunctionalPrefixScope {role:GroupRole::PrincipalAlcohol,sites:oxygens.clone()};
+    if let Some(p)=carbon_parent::plan_prefix_reference(g,&carbons,&groups,&scope)?{return Ok(Some(p));}
+    let paths=if carbons.len()<=2 {let ids=carbons.iter().cloned().collect::<Vec<_>>();vec![ids.clone(),ids.into_iter().rev().collect()]}
+        else if let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|message|NamingFailure::InvalidInput {message})? {
+            let mut paths=Vec::new();for reverse in [false,true]{let mut ids=cycle.clone();if reverse{ids.reverse();}for _ in 0..ids.len(){paths.push(ids.clone());ids.rotate_left(1);}}paths
+        }else{return Ok(None);};
+    carbon_parent::select_paths_for_prefix_reference(g,paths,&groups,&scope)
+}
 fn plan_functional_prefix_reference(g:&ChemicalGraphV1,role:GroupRole,sites:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
     let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let groups=facts.iter().filter_map(|f|match (role,f) {
@@ -2305,7 +2341,7 @@ fn plan_organic_graph_on_path(
         }
     }
     let principal_class = match context {
-        ParentRoleContext::FunctionalPrefix(scope)=>Some(if scope.role==GroupRole::PrincipalAcid {"acids"}else{"amides"}),
+        ParentRoleContext::FunctionalPrefix(scope)=>Some(match scope.role {GroupRole::PrincipalAcid=>"acids",GroupRole::PrincipalAmide=>"amides",GroupRole::PrincipalAlcohol=>"hydroxy compounds",_=>unreachable!("typed functional prefix scope has an unsupported role")}),
         _=>principal_functional_class(graph,&facts),
     };
     let mut excluded = BTreeSet::new();
@@ -2440,7 +2476,8 @@ fn plan_organic_graph_on_path(
         // the others remain complete off-path children (P-63.1.4).
         let selected=if let Some(id)=ionic_oxygen {
             hydroxy.iter().copied().filter(|f|matches!(f,FunctionalOccurrence::Hydroxy {oxygen,..} if oxygen==id)).collect::<Vec<_>>()
-        }else{hydroxy.iter().copied().filter(|f|matches!(f,FunctionalOccurrence::Hydroxy {carbon,..} if forced_path.is_none_or(|p|p.contains(carbon)))).collect::<Vec<_>>()};
+        }else{hydroxy.iter().copied().filter(|f|matches!(f,FunctionalOccurrence::Hydroxy {carbon,oxygen} if forced_path.is_none_or(|p|p.contains(carbon))
+            &&match context {ParentRoleContext::FunctionalPrefix(scope)if scope.role==GroupRole::PrincipalAlcohol=>scope.sites.contains(oxygen),_=>true})).collect::<Vec<_>>()};
         if selected.is_empty() {return Ok(None);}
         if ionic_oxygen.is_none() && selected.len()>1 {
             // P-51.3/P-44: OH in different carbon components may need a
@@ -2864,7 +2901,11 @@ fn plan_organic_graph_on_path(
         match fact {
             FunctionalOccurrence::Carbonyl {carbon,oxygen}
                 if parent.contains(carbon) && !excluded.contains(oxygen)
-                    && matches!(principal_class,Some("nitriles"|"acids"|"esters"|"amides"|"aldehydes")) => {
+                    && (matches!(principal_class,Some("nitriles"|"acids"|"esters"|"amides"|"aldehydes"))
+                        // P-29.3.2/P-65.6: actual organyl free valences
+                        // are fixed in the local alcohol reference; a C=O
+                        // remains an oxo prefix under the complete ester class.
+                        ||matches!(context,ParentRoleContext::FunctionalPrefix(scope)if scope.role==GroupRole::PrincipalAlcohol)) => {
                 // P-41/P-65.1.2.4/P-66.5.2: lower aldehyde/ketone C=O
                 // retains its real oxygen; principal acid/ester O is excluded.
                 // Heteroatom-bound carbonyls need their own class roles.
@@ -2945,7 +2986,8 @@ fn plan_organic_graph_on_path(
                 // OH already consumed above must not become a second group.
                 if groups
                     .first()
-                    .is_none_or(|g| g.role == GroupRole::PrincipalAlcohol && ionic_oxygen.is_none())
+                    .is_none_or(|g| g.role == GroupRole::PrincipalAlcohol && ionic_oxygen.is_none()
+                        && !matches!(context,ParentRoleContext::FunctionalPrefix(scope) if scope.role==GroupRole::PrincipalAlcohol))
                 {
                     return Ok(None);
                 }

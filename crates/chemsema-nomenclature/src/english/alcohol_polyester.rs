@@ -1,0 +1,214 @@
+//! P-65.6.3.3.3: actual single-polyol/multiple-acid construction and grammar.
+use super::*;
+use super::super::{plan::{MappedNamePlan,ParentFamily,GroupRole},functional_acyl::{AcylSubstituentPlan,plan_acyl_substituent_with_status},organic_parser as parser};
+use super::ester_assembly::{EsterComponents,allocate,fragment,same_rooted_component};
+use std::collections::BTreeMap;
+const SECTION:&str="P-65.6.3.3.3/P-14.3/P-14.5/P-16";
+fn pending(message:&str)->NamingFailure {NamingFailure::Unresolved {message:message.into(),rule_area:SECTION.into(),causes:vec![]}}
+#[derive(Debug,Clone)]
+pub struct PolyolAcidArm {pub oxygen:String,pub carrier:String,pub acyl:AcylSubstituentPlan}
+#[derive(Debug,Clone)]
+pub struct AlcoholPolyesterPlan {graph:ChemicalGraphV1,alcohol:MappedNamePlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
+struct Anion {word:String,substituted:bool}
+fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
+    let acid=acyl.acid_reference_parent();
+    if let Some((word,substituted))=super::super::plan::amido_prefix::retained_amino_carboxylate(acid)? {return Ok(Anion {word,substituted});}
+    let named=if acid.preferred_issue().is_some(){acid.render_general_amino_parent()?}else{acid.render()?};
+    // P-72.2.2.2.1/P-65.6: morphology is applied only to the
+    // structurally selected acid suffix, at the final realization boundary.
+    let stem=named.name.strip_suffix("ic acid").ok_or_else(||pending("mapped acid has no carboxylate suffix operation"))?;
+    Ok(Anion {word:format!("{stem}ate"),substituted:!acid.suffix_operation_prefix_records().is_empty()})
+}
+fn locant(numbering:&[String],atom:&str)->Result<usize,NamingFailure> {numbering.iter().position(|a|a==atom).map(|i|i+1).ok_or_else(||pending("polyvalent alcohol attachment is outside the selected parent; its compound organyl operation is pending"))}
+fn multiplier(n:usize)->Result<String,NamingFailure> {super::super::fundamentals::basic_numerical_term(n).map_err(|m|invalid(&m))}
+fn positions(numbering:&[String],arms:&[PolyolAcidArm])->Result<Vec<usize>,NamingFailure> {arms.iter().map(|a|locant(numbering,&a.carrier)).collect()}
+impl AlcoholPolyesterPlan {
+    pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
+    fn issue(&self)->Option<NamingFailure> {super::super::general::select_preferred_issue(self.alcohol.preferred_issue().into_iter().chain(self.arms.iter().filter_map(|a|a.acyl.preferred_issue().cloned())))}
+    pub(super) fn mapping_decision(&self)->RuleDecision {trace(SECTION,&format!("retained {} actual ester C/O/O ports, one hydrolytic alcohol parent and its original atom numbering",self.arms.len()))}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {
+        if kind==NameKind::Retained{return Err(failure("a complete polyvalent functional-class ester name is not a retained parent"));}
+        let issue=self.issue();
+        let anions=self.arms.iter().map(|a|anion(&a.acyl)).collect::<Result<Vec<_>,_>>()?;
+        let mut sites=positions(&self.numbering,&self.arms)?;sites.sort_unstable();let labels=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+        // P-29/P-65.6.3.3.3: retain the selected carbon parent and
+        // actual free-valence locants, never strip a generated alcohol name.
+        let root=if self.alcohol.numbering().len()==1 {if self.arms.len()==2 {"methylene".into()}else{format!("methane{}yl",multiplier(self.arms.len())?)}}
+            else if self.alcohol.parent_family()==ParentFamily::BenzeneParent&&self.arms.len()==2 {format!("{labels}-phenylene")}
+            else {format!("{}-{labels}-{}yl",self.alcohol.carbon_parent_hydride_word()?,multiplier(self.arms.len())?)};
+        let prefix=self.alcohol.suffix_operation_prefixes(false)?;
+        let boundary=if !prefix.is_empty()&&root.starts_with(|c:char|c.is_ascii_digit())&&!prefix.ends_with('-'){"-"}else{""};
+        let organyl=format!("{prefix}{boundary}{root}");
+        let mut groups=BTreeMap::<String,Vec<usize>>::new();for (i,a) in anions.iter().enumerate(){groups.entry(a.word.clone()).or_default().push(i);}
+        let mut groups=groups.into_iter().collect::<Vec<_>>();groups.sort_by(|a,b|super::super::preferred::compare_iupac_alphanumerical_names(&a.0,&b.0));
+        let mut words=Vec::new();
+        for (word,indices) in groups {
+            let mut ls=indices.iter().map(|i|locant(&self.numbering,&self.arms[*i].carrier)).collect::<Result<Vec<_>,_>>()?;ls.sort_unstable();
+            let label=if self.locants_required {format!("{}-",ls.iter().map(usize::to_string).collect::<Vec<_>>().join(","))}else{String::new()};
+            let multiplied=if indices.len()==1 {word}
+                else if anions[indices[0]].substituted {format!("{}{}",super::super::fundamentals::complex_numerical_term(indices.len()).map_err(|m|invalid(&m))?,enclose(&word))}
+                else {let word=if word.chars().any(|c|c.is_ascii_digit())||multiplied_simple_enclosure(&word){enclose(&word)}else{word};format!("{}{word}",super::super::fundamentals::basic_numerical_term(indices.len()).map_err(|m|invalid(&m))?)};
+            words.push(format!("{label}{multiplied}"));
+        }
+        // A real construction failure must surface before a deferred PIN
+        // marker can mask it. Components have now all been realized.
+        if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
+        let mut named=result(format!("{organyl} {}",words.join(" ")),if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},SECTION);
+        named.decisions.push(self.mapping_decision());named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));named.decisions.extend(self.alcohol.parent_selection_steps().iter().map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
+        if let Some(e)=issue {named.warnings.push(format!("General construction; complete Preferred qualification unavailable: {e:?}"));}
+        Ok(named)
+    }
+}
+pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyesterPlan>,NamingFailure> {
+    if !closed(g){return Ok(None);}
+    let facts=crate::chemistry::functional_occurrences(g).map_err(|m|invalid(&m))?;
+    if super::super::plan::principal_functional_class(g,&facts)!=Some("esters")||!super::super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty(){return Ok(None);}
+    let Some(parts)=EsterComponents::from_facts(g,&facts)? else{return Ok(None);};
+    let alcohols=parts.sites.iter().map(|s|s.alcohol_component).collect::<BTreeSet<_>>();
+    let acids=parts.sites.iter().map(|s|s.acid_component).collect::<BTreeSet<_>>();
+    // P-65.6.3.3.3 vs .4/.5: topology, not first successful name,
+    // proves this single-alcohol and independent monoacid method applicable.
+    if alcohols.len()!=1||acids.len()!=parts.sites.len()||!acids.is_disjoint(&alcohols)||parts.components.len()!=parts.sites.len()+1{return Ok(None);}
+    super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+    let index=*alcohols.first().unwrap();let reference=parts.alcohol_reference(g,index)?;
+    let recovered=parts.sites.iter().map(|s|s.oxygen.clone()).collect::<BTreeSet<_>>();
+    let Some(alcohol)=super::super::plan::plan_alcohol_attachment_reference(&reference,&recovered)?.and_then(|p|p.structure) else{return Err(pending("actual alcoholic component needs its complete compound/polyvalent parent operation"));};
+    let reference_facts=crate::chemistry::functional_occurrences(&reference).map_err(|m|invalid(&m))?;
+    let hydroxyls=reference_facts.iter().filter_map(|a|match a {crate::chemistry::FunctionalOccurrence::Hydroxy {oxygen,..}=>Some(oxygen.clone()),_=>None}).collect::<BTreeSet<_>>();
+    if !recovered.is_subset(&hydroxyls){return Err(pending("actual ester oxygen is absent from its hydrolytic alcohol reference"));}
+    if alcohol.groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAlcohol){return Err(pending("alcoholic component has another principal suffix operation"));}
+    let mut arms=Vec::new();
+    for site in &parts.sites {let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Err(pending("actual acid component lacks its complete carboxylate parent"));};arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});}
+    let selected=alcohol.numbering().iter().map(|a|a.atom.clone()).collect::<Vec<_>>();let mut numberings=Vec::new();
+    if matches!(alcohol.parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
+    // P-29.3.2/P-14.4 precedes acid citation order. Hydrolysis can
+    // make a free OH and an ester-derived OH chemically equal; only maps
+    // preserving the already selected actual free-valence locant set remain.
+    let mut suffix_positions=positions(&selected,&arms)?;suffix_positions.sort_unstable();
+    let mut equivalent=Vec::new();
+    for n in numberings {if super::super::rooted_residue::numbered_graph_equivalent(&reference,&selected,&n) {
+        let mut p=positions(&n,&arms)?;p.sort_unstable();if p==suffix_positions {equivalent.push(n);}
+    }}
+    let numberings=equivalent;
+    let anions=arms.iter().map(|a|anion(&a.acyl)).collect::<Result<Vec<_>,_>>()?;let mut words=anions.iter().map(|a|a.word.clone()).collect::<Vec<_>>();words.sort_by(|a,b|super::super::preferred::compare_iupac_alphanumerical_names(a,b));words.dedup();
+    let key=|n:&[String]|->Result<Vec<Vec<usize>>,NamingFailure>{words.iter().map(|word|{let mut labels=arms.iter().enumerate().filter(|(i,_)|anions[*i].word==*word).map(|(_,a)|locant(n,&a.carrier)).collect::<Result<Vec<_>,_>>()?;labels.sort_unstable();Ok(labels)}).collect()};
+    let mut keyed=numberings.into_iter().map(|n|Ok((key(&n)?,n))).collect::<Result<Vec<_>,NamingFailure>>()?;keyed.sort_by(|a,b|a.0.cmp(&b.0));let (best,numbering)=keyed.first().ok_or_else(||pending("no equivalent alcohol numbering remains"))?.clone();
+    for (_,other) in keyed.iter().filter(|(k,_)|*k==best){if !super::super::rooted_residue::numbered_graph_equivalent(g,&numbering,other){return Err(pending("acid citation criteria leave nonequivalent whole-ester numberings"));}}
+    let sites=arms.iter().map(|a|(a.carrier.clone(),a.carrier.clone(),a.oxygen.clone())).collect::<Vec<_>>();
+    let fragments=parts.sites.iter().map(|s|fragment(g,&parts.components[s.acid_component],&s.carbon)).collect::<Vec<_>>();let bindings=(0..arms.len()).map(|i|(i,None)).collect::<Vec<_>>();
+    let (_,ambiguous)=allocate(&reference,&sites,&positions(&numbering,&arms)?,&fragments,&bindings)?;
+    Ok(Some(AlcoholPolyesterPlan {graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
+}
+fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
+struct WrittenAlcohol {graph:ChemicalGraphV1,sites:Vec<(String,String)>,numbering:Vec<String>,qualified:bool}
+fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
+    let mononuclear=matches!(word,"methylene"|"methanetriyl"|"methanetetrayl");
+    let (text,mut qualified)=if word=="methylene"{("methane-1,1-diol".into(),true)}else if let Some(term)=word.strip_prefix("methane").and_then(|w|w.strip_suffix("yl")) {
+        let Some(count)=(3..=4).find(|n|multiplier(*n).is_ok_and(|t|t==term))else{return Ok(None);};
+        let basic=multiplier(count)?;let ol=basic.strip_suffix('a').unwrap_or(&basic);(format!("methane-{}-{ol}ol",vec!["1";count].join(",")),true)
+    }else if let Some(head)=word.strip_suffix("-phenylene") {
+        let (prefix,labels)=head.rsplit_once('-').map_or(("",head),|(p,l)|(p,l));
+        (format!("{prefix}benzene-{labels}-diol"),true)
+    }else{
+        let Some(head)=word.strip_suffix("yl")else{return Ok(None);};let Some((head,term))=head.rsplit_once('-')else{return Ok(None);};let Some((base,labels))=head.rsplit_once('-')else{return Ok(None);};let count=labels.split(',').count();if count<2{return Ok(None);}
+        let expected=multiplier(count)?;let ol=expected.strip_suffix('a').unwrap_or(&expected);(format!("{base}-{labels}-{ol}ol"),term==expected)
+    };
+    let Some(ast)=parser::parse_organic_ast(&text)?else{return Ok(None);};
+    if !mononuclear{qualified &= !ast.unqualified_syntax&&!ast.general_form;}
+    let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;let Some(parser::OrganicPrincipalGroupAtoms::Polyol {sites})=binding else{return Ok(None);};
+    let numbering=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect();Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified}))
+}
+struct WrittenAnion {graph:ChemicalGraphV1,root:String,word:String,substituted:bool,qualified:bool,general:bool}
+fn written_anion(word:&str)->Result<Option<WrittenAnion>,NamingFailure> {
+    let Some(stem)=word.strip_suffix("ate")else{return Ok(None);};
+    let ordinary=match parser::parse_organic_ast(&format!("{stem}ic acid")) {Ok(a)=>a,Err(NamingFailure::InvalidInput {..})=>None,Err(e)=>return Err(e)};
+    // P-103.2.6: the retained e->ate operation is supplied by the
+    // existing shared amino-parent grammar, never a second parent dictionary.
+    let ast=if let Some(ast)=ordinary {ast}else {
+        let Some(ast)=super::super::plan::amido_prefix::parse_small_amino_ast(&format!("{stem}e"))?else{return Ok(None);};ast
+    };
+    let (mut graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;
+    let (carbon,oxygen)=match binding {Some(parser::OrganicPrincipalGroupAtoms::Acid {carbon,hydroxy,..})=>(carbon,hydroxy),Some(parser::OrganicPrincipalGroupAtoms::Polyacid {sites})if sites.len()==1=>(sites[0].0.clone(),sites[0].2.clone()),_=>return Ok(None)};
+    let parent=super::super::plan::plan_organic_graph(&graph)?.and_then(|p|p.structure);
+    let qualified=!ast.unqualified_syntax&&parent.as_ref().is_some_and(|p|super::super::plan::source_parent_plan_qualified(p,&graph,ast.carbons));
+    let substituted=if ast.source_method==parser::OrganicSourceMethod::RetainedAminoAcid {
+        parent.as_ref().map(super::super::plan::amido_prefix::retained_amino_carboxylate).transpose()?.flatten().map_or(true,|(_,s)|s)
+    }else{!ast.prefixes.is_empty()||!ast.nitrogen_children.is_empty()};
+    graph.atoms.retain(|a|a.id!=oxygen);graph.bonds.retain(|b|!b.atoms.contains(&oxygen));graph.components[0].atoms.retain(|a|a!=&oxygen);
+    graph.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:carbon.clone(),order:FreeValenceOrderV1::Single}]}).map_err(|m|invalid(&m))?;
+    Ok(Some(WrittenAnion {graph,root:carbon,word:word.into(),substituted,qualified,general:ast.general_form}))
+}
+fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFailure> {
+    // An acid's own di-/tri- substitution is not an ester multiplicity.
+    if let Some(a)=written_anion(word)?{return Ok(Some((a,1,true)));}
+    for (count,term) in super::super::orthography::source_multipliers(word).into_iter().filter(|(n,_)|*n>=2) {
+        let Some(rest)=word.strip_prefix(term)else{continue;};
+        let (inner,mark)=if let Some((inner,tail,mark))=super::super::orthography::split_source_enclosure(rest).map_err(|m|invalid(&m))? {if !tail.is_empty(){continue;}(inner,Some(mark))}else{(rest,None)};
+        if let Some(a)=written_anion(inner)? {
+            let expected=if a.substituted{super::super::fundamentals::complex_numerical_term(count)}else{super::super::fundamentals::basic_numerical_term(count)}.map_err(|m|invalid(&m))?;
+            let enclosed=a.substituted||inner.chars().any(|c|c.is_ascii_digit())||multiplied_simple_enclosure(inner);
+            let qualified=term==expected&&mark.is_some()==enclosed&&mark.is_none_or(|m|m==super::super::plan::derived_residue_marks(inner).0);
+            return Ok(Some((a,count,qualified)));
+        }
+    }Ok(None)
+}
+pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    let words=top_words(name)?;if words.len()<2{return Ok(None);}
+    let Some(alcohol)=written_alcohol(words[0])?else{return Ok(None);};let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
+    for &part in &words[1..] {
+        let (labels,parsed)=if let Some(a)=counted_anion(part)?{all_explicit=false;(None,a)}else{
+            let Some((labels,body))=part.split_once('-')else{return Ok(None);};let written=labels.split(',').collect::<Vec<_>>();let labels=written.iter().map(|s|s.parse::<usize>()).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("invalid alcohol ester anion locants"))?;
+            syntax &= written.iter().zip(&labels).all(|(s,n)|ordinary_locant_spelling(s,*n));
+            let Some(a)=counted_anion(body)?else{return Ok(None);};explicit=true;(Some(labels),a)
+        };
+        let (acid,count,q)=parsed;if count>alcohol.sites.len(){return Err(invalid("anion multiplicity exceeds actual organyl free valences"));}if labels.as_ref().is_some_and(|l|l.len()!=count){return Err(invalid("anion multiplicity and alcohol positions disagree"));}
+        if let Some(labels)=&labels {syntax &= labels.windows(2).all(|w|w[0]<=w[1]);}
+        syntax &= acid.qualified&&q;general |= acid.general;
+        let i=fragments.len();fragments.push((acid.graph,acid.root));for j in 0..count{bindings.push((i,labels.as_ref().map(|l|l[j])));}acid_words.push(acid.word);
+    }
+    if bindings.len()!=alcohol.sites.len(){return Err(invalid("anion count differs from actual multivalent organyl free valences"));}
+    // P-65.6.3.3.3.1: actual identical acids form one multiplied
+    // component even if the source splits them under lexical aliases.
+    for i in 0..fragments.len() {for j in i+1..fragments.len() {
+        let (a,ar)=&fragments[i];let (b,br)=&fragments[j];
+        if same_rooted_component(a,ar,b,br)? {syntax=false;}
+    }}
+    syntax &= acid_words.windows(2).all(|w|super::super::preferred::compare_iupac_alphanumerical_names(&w[0],&w[1]).is_lt());
+    let sites=alcohol.sites.iter().map(|(c,o)|(c.clone(),c.clone(),o.clone())).collect::<Vec<_>>();let pos=alcohol.sites.iter().map(|(c,_)|locant(&alcohol.numbering,c)).collect::<Result<Vec<_>,_>>()?;
+    let (graph,ambiguous)=allocate(&alcohol.graph,&sites,&pos,&fragments,&bindings)?;if ambiguous{return Err(NamingFailure::Ambiguous {message:"polyol ester source omits acid positions distinguishing different structures".into()});}
+    let plan=plan_alcohol_polyester(&graph)?;
+    if let Some(p)=&plan {
+        syntax &= explicit==p.locants_required&&(!explicit||all_explicit);
+        syntax &= if explicit {super::super::rooted_residue::numbered_graph_equivalent(&graph,&alcohol.numbering,&p.numbering)}else{super::super::rooted_residue::numbered_graph_equivalent(&alcohol.graph,&alcohol.numbering,&p.alcohol.numbering().iter().map(|a|a.atom.clone()).collect::<Vec<_>>())};
+    }
+    let selected=plan.as_ref().ok_or_else(||pending("polyol source has an unimplemented complete component operation")).and_then(|p|p.render(NameKind::Preferred));
+    let available=plan.as_ref().is_some_and(|p|p.render(NameKind::Systematic).is_ok());
+    let designation=(syntax&&available).then_some(if general||selected.is_err(){D::GeneralSystematic}else{D::Preferred});
+    Ok(Some(OwnerSource {family:EsterOwnerFamily::AlcoholPolyester,graph,construction:plan.map(EsterOwnerConstruction::AlcoholPolyester),designation,selected,section:SECTION}))
+}
+
+// P-65.6.3.3.3.2 method2: the existing monoester/acyloxy AST
+// builds the full structure, while this complete component plan proves
+// that the supplied substitutive method is General rather than PIN.
+pub(super) fn analyze_substitutive_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    let Some((organyl,anion_word))=name.rsplit_once(' ')else{return Ok(None);};
+    if !anion_word.ends_with("ate")||!organyl.contains("oxy"){return Ok(None);}
+    let ast=match parser::parse_organic_ast(name) {Ok(Some(a))=>a,Ok(None)|Err(NamingFailure::InvalidInput {..})=>return Ok(None),Err(e)=>return Err(e)};
+    if !matches!(ast.principal,parser::OrganicPrincipalAst::Ester {double_chalcogen:8,carrier:8,..}){return Ok(None);}
+    let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;
+    let Some(parser::OrganicPrincipalGroupAtoms::Ester {carbon,..})=binding else{return Ok(None);};
+    let Some(plan)=plan_alcohol_polyester(&graph)?else{return Ok(None);};
+    // P-65.6.3.3.3.2 explicitly qualifies this General method for
+    // different anions. Other substitutive General forms keep their own
+    // unresolved source qualification; do not infer permission from parsing.
+    let first=&plan.arms[0].acyl;let mut different=false;
+    for a in &plan.arms[1..] {if !same_rooted_component(first.fragment(),first.carbon(),a.acyl.fragment(),a.acyl.carbon())?{different=true;break;}}
+    if !different{return Ok(None);}
+    let arm=plan.arms.iter().find(|a|a.acyl.carbon()==carbon).ok_or_else(||pending("written principal anion is absent from the actual polyol ester ports"))?;
+    // P-14/P-29/P-65: source grammar proves the rooted organyl;
+    // the written acid path must match its own complete capped acid map.
+    let syntax=!ast.unqualified_syntax&&super::super::plan::source_parent_plan_qualified(arm.acyl.acid_reference_parent(),&graph,ast.carbons);
+    let available=plan.render(NameKind::Systematic).is_ok();
+    let selected=plan.render(NameKind::Preferred);
+    Ok(Some(OwnerSource {family:EsterOwnerFamily::AlcoholPolyester,graph,construction:Some(EsterOwnerConstruction::AlcoholPolyester(plan)),designation:(syntax&&available).then_some(D::GeneralSystematic),selected,section:"P-65.6.3.3.3.2 method2/P-14/P-29"}))
+}

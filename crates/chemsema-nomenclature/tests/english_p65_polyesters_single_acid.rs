@@ -62,7 +62,17 @@ fn p656332_all_names_and_rejections_are_public() {
                 },
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
-        assert_eq!(named.name, name);
+        if kind==NameKind::Systematic {
+            // P-65.6.3.3.2.2/P-12: a General source may be renamed
+            // by the selected Preferred method. Check independent complete
+            // structures rather than requiring one General spelling back.
+            let targets:serde_json::Value=serde_json::from_str(include_str!("data/polyester_general_source_targets.json")).unwrap();
+            let row=targets["cases"].as_array().unwrap().iter().find(|r|r["name"].as_str()==Some(name)).unwrap();
+            let gold:chemsema_nomenclature::graph::ChemicalGraphV1=serde_json::from_value(row["graph"].clone()).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&gold).unwrap(),"{name}");
+            let renamed=EnglishIupac2013Engine.parse_name(&NameInput {name:named.name.clone(),language:NamingLanguage::English,kind:Some(named.kind)}).unwrap();
+            assert!(renamed.graph.is_isomorphic_to(&gold).unwrap(),"{}",named.name);
+        }else{assert_eq!(named.name,name);}
     }
     for rejected in [
         "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",

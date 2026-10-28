@@ -10,11 +10,20 @@ use std::collections::HashSet;
 // OH/NH2/ketone occurrences outside a maximum-count carbon path remain
 // complete functional carbon children. Incorporated acid/amide/nitrile
 // endpoints retain their separate all-site eligibility obligations.
-pub(super) fn plan(
+pub(super) fn plan(g:&ChemicalGraphV1,carbons:&BTreeSet<String>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    plan_in_prefix_context(g,carbons,groups,ionic_oxygen,None)
+}
+// P-29/P-44/P-65.6: the same carbon-tree candidate generator can
+// select an attachment reference without changing whole-molecule seniority.
+pub(super) fn plan_prefix_reference(g:&ChemicalGraphV1,carbons:&BTreeSet<String>,groups:&[GroupAssignment],scope:&FunctionalPrefixScope)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    plan_in_prefix_context(g,carbons,groups,None,Some(scope))
+}
+fn plan_in_prefix_context(
     g: &ChemicalGraphV1,
     carbons: &BTreeSet<String>,
     groups: &[GroupAssignment],
     ionic_oxygen:Option<&str>,
+    scope:Option<&FunctionalPrefixScope>,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
     if carbons.len()<3 || g.bonds.len() + 1 != g.atoms.len() {
         return Ok(None);
@@ -98,7 +107,7 @@ pub(super) fn plan(
                 && (!matches!(a.role,GroupRole::PrincipalAldehyde|GroupRole::PrincipalAcid|GroupRole::PrincipalEster|GroupRole::PrincipalAmide|GroupRole::PrincipalNitrile)
                     || p.first()==Some(&a.parent_atom)||p.last()==Some(&a.parent_atom)))
         }).collect::<Vec<_>>();
-    select_paths(g,paths,groups,ionic_oxygen)
+    if let Some(scope)=scope {select_paths_for_prefix_reference(g,paths,groups,scope)}else{select_paths(g,paths,groups,ionic_oxygen)}
 }
 
 // P-44.3: enumerate within the actual connected pendant component.
