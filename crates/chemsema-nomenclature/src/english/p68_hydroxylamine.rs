@@ -245,7 +245,7 @@ fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult,
     // complete shared N-child operation, not source example recognition.
     if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {
         if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
-            let mut named=plan.render()?;named.kind=kind;return Ok(named);
+            let mut named=plan.render_for(kind)?;named.kind=kind;return Ok(named);
         }
     }
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? {
@@ -282,7 +282,7 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
         if let Some(plan)=super::amide_plan::plan_substituted_amide(&parsed.graph)? {
             if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
                 if parsed.ast.unqualified_syntax {return Err(unsupported("direct N-O source has unresolved exact spelling qualification"));}
-                let named=plan.render()?;
+                let named=plan.render_for(if parsed.ast.general_form {NameKind::Systematic}else{NameKind::Preferred})?;
                 return Ok(P68311ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:if parsed.ast.general_form {NameKind::Systematic}else{NameKind::Preferred}});
             }
         }

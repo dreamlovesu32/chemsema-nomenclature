@@ -93,6 +93,42 @@ fn a_local_amino_acyl_issue_cannot_be_lost_at_the_amide_owner() {
 }
 
 #[test]
+fn verified_general_acyl_children_survive_complete_amide_requests() {
+    for (sm,word) in [
+        ("CC(=O)NOC(=O)CN","N-[(aminoacetyl)oxy]acetamide"),
+        ("O=C(NOC(=O)CN)c1ccccc1","N-[(aminoacetyl)oxy]benzamide"),
+    ] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        for graph in [target.clone(),permuted(&target,43)] {
+            let general=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
+            assert_eq!(general.name,word);assert_eq!(general.kind,NameKind::Systematic);
+            assert!(!general.warnings.is_empty());
+            assert!(matches!(structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+        }
+        let general=name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&general.graph,&target).unwrap());
+        assert!(name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
+        // The existing chapter API consumes the same complete plan/status;
+        // it must neither drop the issue nor require PIN to return General.
+        let chapter=english::name_p68_3_1_1_systematic(&target).unwrap();
+        assert_eq!(chapter.name,word);assert_eq!(chapter.kind,NameKind::Systematic);
+        assert!(english::name_p68_3_1_1_preferred(&target).is_err());
+        let chapter_source=english::parse_p68_3_1_1(word).unwrap();
+        assert_eq!(chapter_source.kind,NameKind::Systematic);
+        assert!(chemistry::same_benzene_core_representation(&chapter_source.graph,&target).unwrap());
+    }
+}
+
+#[test]
+fn unresolved_acyl_preference_does_not_authorize_a_bad_source_frame() {
+    let word="N-(aminoacetyloxy)acetamide";
+    let target=smiles::parse_smiles("CC(=O)NOC(=O)CN").unwrap();
+    let parsed=english::organic_parser::parse_organic_name(word).unwrap().unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).is_err());
+}
+
+#[test]
 fn unframed_compound_acyl_source_does_not_borrow_preferred_status() {
     let target=smiles::parse_smiles("O=C(O)CCC(=O)N(OC(=O)CCl)C(=O)CCC(=O)O").unwrap();
     let a=analyze_name(&NameInput {name:"4,4′-[(chloroacetyloxy)azanediyl]bis(4-oxobutanoic acid)".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();

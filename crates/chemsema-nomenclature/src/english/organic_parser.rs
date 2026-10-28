@@ -2784,7 +2784,11 @@ fn terminal_parent_map_qualification(graph:&ChemicalGraphV1,group:&Option<Organi
     let p=if !ast.nitrogen_children.is_empty()&&role==R::PrincipalAmide {
         let Ok(Some(plan))=super::amide_plan::plan_substituted_amide(graph) else{return ParentMapQualification::Unqualified;};
         let Some(OrganicPrincipalGroupAtoms::Amide {sites})=group else{return ParentMapQualification::Unqualified;};
-        return if plan.source_numbering_qualified(ast.carbons,sites) {ParentMapQualification::Preferred}else{ParentMapQualification::Unqualified};
+        // P-12/P-66: source numbering and General construction are
+        // independent of a subordinate acyl's deferred PIN selection.
+        return if !plan.source_numbering_qualified(ast.carbons,sites) {ParentMapQualification::Unqualified}
+            else if plan.preferred_issue().is_some() {ParentMapQualification::GeneralAlternative}
+            else {ParentMapQualification::Preferred};
     }else {let Ok(Some(plan))=plan_organic_graph(graph) else{return ParentMapQualification::Unqualified;};let Some(p)=plan.structure else{return ParentMapQualification::Unqualified;};p};
     if p.groups().iter().any(|a|a.role.is_principal()&&a.role!=role){return ParentMapQualification::Unqualified;}
     let selected=p.groups().iter().filter(|a|a.role==role).filter_map(|a|match &a.occurrence {
@@ -2999,7 +3003,10 @@ pub(super) fn analyze_parsed_organic_name(
         Ok(None)=>if alpha_oxo_nitrile(&parsed.ast.principal,parsed.ast.carbons,&parsed.ast.prefixes) {
         super::p66_nitriles::name_p66_5_preferred(&parsed.graph)
     } else if matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..}) && !parsed.ast.nitrogen_children.is_empty() {
-        super::amide_plan::plan_substituted_amide(&parsed.graph).and_then(|p|p.ok_or_else(||unsupported("amide parent selection remains outside migrated domain"))).and_then(|p|p.render())
+        super::amide_plan::plan_substituted_amide(&parsed.graph).and_then(|p|p.ok_or_else(||unsupported("amide parent selection remains outside migrated domain"))).and_then(|p|{
+            source_preference_issue=p.preferred_issue();
+            p.render()
+        })
     } else {match super::amine_plan::plan_neutral_amine_graph(&parsed.graph) {
         Ok(Some(plan)) => plan.render(),
         Err(error) => Err(error),

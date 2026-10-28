@@ -21,7 +21,19 @@ impl MappedAmidePlan {
         &self.children
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        if let Some(issue)=self.children.iter().find_map(super::plan::substituent_preferred_issue) {return Err(issue);}
+        self.render_for(crate::NameKind::Preferred)
+    }
+    // P-12.1/.4/P-66.1.1.3/P-68.3.1.1.1.3: a verified General
+    // subordinate word remains usable while its PIN choice is unresolved.
+    // Other failures are not permission to manufacture a General name.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {
+        self.children.iter().find_map(super::plan::substituent_preferred_issue)
+    }
+    pub fn render_for(&self,kind:crate::NameKind)->Result<NamingResult,NamingFailure> {
+        let issue=self.preferred_issue();
+        if let Some(issue)=&issue {
+            if kind!=crate::NameKind::Systematic||!matches!(issue,NamingFailure::Unresolved {..}) {return Err(issue.clone());}
+        }
         let mut named=if self.nitrogen_locants.len()==1 {
             self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
         }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}?;
@@ -34,6 +46,11 @@ impl MappedAmidePlan {
         }
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped".into(),source_section:"P-66.1.2".into(),summary:"selected the senior actual primary-amide component by the shared P44 profile and retained every junior acyl as a mapped N child".into()});
+        }
+        if let Some(issue)=issue {
+            named.kind=crate::NameKind::Systematic;
+            named.warnings.push(format!("subordinate preferred-parent choice remains unresolved: {issue:?}"));
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p12.general-amide-child".into(),source_section:"P-12.1/P-12.4/P-66.1.1.3".into(),summary:"retained the verified complete General amide construction without granting the subordinate acyl a preferred-parent designation".into()});
         }
         Ok(named)
     }
@@ -235,6 +252,8 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
         children: all_children,
         nitrogen_locants,
     };
-    plan.render()?;
+    // P-12/P-66: construction validity does not require a resolved PIN.
+    // Strict callers still use render(), while General consumers retain status.
+    plan.render_for(crate::NameKind::Systematic)?;
     Ok(Some(plan))
 }

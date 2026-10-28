@@ -2706,7 +2706,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
         if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
-            return finish_public_name_result(plan.render()?,options.kind);
+            return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
             return finish_public_name_result(plan.render()?,options.kind);
