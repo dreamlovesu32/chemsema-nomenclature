@@ -53,19 +53,18 @@ fn actual_equivalent_acid_parents_share_the_n_acyl_link() {
 }
 #[test]
 fn chain_multiplication_preserves_general_use_without_inventing_pin() {
-    for (i,(s,n,pin)) in [
+    for (s,n,pin) in [
         ("CC(=O)N(CC(=O)O)CC(=O)O","2,2′-(acetylazanediyl)diacetic acid",false),
         ("CC(=O)N(CCC(=O)O)CCC(=O)O","3,3′-(acetylazanediyl)dipropanoic acid",false),
         ("CC(=O)N(C(C)C(=O)O)C(C)C(=O)O","2,2′-(acetylazanediyl)dipropanoic acid",false),
         ("CC(=O)N(CCCC(=O)O)CCCC(=O)O","4,4′-(acetylazanediyl)dibutanoic acid",true),
-    ].into_iter().enumerate() {
+    ] {
         let target=smiles::parse_smiles(s).unwrap();
         let named=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap_or_else(|e|panic!("{n}: {e:?}"));
         assert_eq!(named.name,n);assert_eq!(named.iupac_designation(),pin.then_some(D::Preferred));
         let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
         if pin {assert_eq!(preferred.unwrap().name,n);}
-        else if i==1 {assert!(matches!(preferred,Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));}
-        else {assert!(matches!(preferred,Err(NamingFailure::Unresolved {..})));}
+        else {assert!(matches!(preferred,Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));}
         let input=NameInput {name:n.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
         let a=analyze_name(&input,&Default::default()).unwrap_or_else(|e|panic!("{n}: {e:?}"));
         assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());assert!(a.input_requirement.is_ok(),"{n}: {:?}",a.supplied);

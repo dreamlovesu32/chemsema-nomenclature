@@ -58,9 +58,9 @@ fn amino_parent_issues(g:&ChemicalGraphV1,arm:&AcidArmReference)->Result<Vec<Nam
         // not an alpha/beta amino-acid nitrogen merely by that text role.
         .filter(|n|!neighbors(&reference,&n.id).iter().any(|(root,_)|is_acyl_attachment(&reference,root,&n.id)))
         .filter_map(|n|amido_prefix::amino_reference_rule(&p,&n.id).map(|rule| {
-            // P-100/P-103: preserve a certified complete beta-alanine
+            // P-100/P-103: preserve a certified complete retained amino
             // arm's edition scope even when another original parent wins.
-            if amido_prefix::beta_amino_parent_without_selected_pin(&p) {
+            if amido_prefix::amino_parent_without_selected_pin(&p) {
                 if let Some(issue)=super::super::general::preferred_name_domain_issue(super::super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin){return issue;}
             }
             NamingFailure::Unresolved {

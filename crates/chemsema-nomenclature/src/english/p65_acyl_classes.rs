@@ -158,17 +158,18 @@ pub(crate) struct MappedCarboacyl {
     pub parent: super::plan::MappedNamePlan,
 }
 impl MappedCarboacyl {
-    pub fn pin_is_resolved(&self) -> bool {
-        !self.parent.requires_general_amino_parent_result()
-            && !(self.sites.len() == 1
-                && self.parent.parent_family() == super::plan::ParentFamily::SaturatedCarbonChain
-                && self.parent.numbering().len() <= 3
-                && self
-                    .parent
-                    .groups()
-                    .iter()
-                    .any(|g| g.role == super::plan::GroupRole::AminoPrefix))
+    // P-65.1.7/P-103.2.5: keep the complete acid reference's typed
+    // issue, including edition scope and subordinate candidate failures.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {
+        self.parent.preferred_issue().or_else(|| {
+            (self.sites.len()==1
+                &&self.parent.parent_family()==super::plan::ParentFamily::SaturatedCarbonChain
+                &&self.parent.numbering().len()<=3
+                &&self.parent.groups().iter().any(|g|g.role==super::plan::GroupRole::AminoPrefix))
+                .then(||NamingFailure::Unresolved {message:"attached amino acyl has an unimplemented retained-parent construction or comparison".into(),rule_area:"P-65.1.7/P-44/P-45/P-103.2.5".into(),causes:vec![]})
+        })
     }
+    pub fn pin_is_resolved(&self) -> bool {self.preferred_issue().is_none()}
     // P-65.1.7.1/.2.1/.4.1/.4.2: suffix mode follows actual acid roles.
     pub fn word(&self) -> Result<String, NamingFailure> {
         if self.sites.len() == 1 {

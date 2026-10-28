@@ -2738,7 +2738,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 // P-100/P-103/P-12: a valid retained General name stays
                 // available even though this edition has not selected its PIN.
                 if options.kind==NameKind::Retained {
-                    if let Some(result)=crate::english::plan::amido_prefix::retained_beta_amino_parent(structure)? {
+                    if let Some(result)=crate::english::plan::amido_prefix::retained_amino_parent(structure)? {
                         return finish_public_name_result(result,options.kind);
                     }
                 }
@@ -3678,17 +3678,17 @@ impl EnglishIupac2013Engine {
         // because the generator prefers the retained or fully locanted name.
         if let Some(analysis) = crate::english::organic_parser::analyze_organic_name(&input.name)? {
             let retained_amino_pending=crate::english::organic_parser::retained_amino_ast_preference_pending(&analysis.parsed.ast);
-            let beta_pin_unassigned=crate::english::plan::amido_prefix::beta_amino_source_without_selected_pin(&analysis.parsed.ast);
+            let amino_pin_unassigned=crate::english::plan::amido_prefix::amino_source_without_selected_pin(&analysis.parsed.ast);
             // P-12/P-14.3.3/P-65.1.1: only exact selected spelling inherits
             // the selected designation; a distinct admitted general AST does not.
             // P-100/P-103/P-12: the supplied retained amino-acid spelling has its
             // own retained/general status; structural parent equivalence cannot
             // copy the selected semisystematic name's designation onto it.
-            let designation = if let Some(source)=crate::english::plan::amido_prefix::small_amino_designation(&input.name) {
+            let designation = if let Some(source)=crate::english::plan::amido_prefix::amino_source_designation(&input.name) {
                 source
             } else if analysis.parsed.ast.unqualified_syntax {
                 None
-            } else if beta_pin_unassigned {
+            } else if amino_pin_unassigned {
                 Some(crate::english::general::NameDesignation::GeneralSystematic)
             } else if analysis.parsed.ast.general_form {
                 if matches!(analysis.parsed.ast.principal,crate::english::organic_parser::OrganicPrincipalAst::Polyacid {..}) {

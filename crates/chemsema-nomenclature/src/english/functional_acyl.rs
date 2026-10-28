@@ -125,6 +125,9 @@ impl MappedFunctionalAcyl {
     pub fn pin_is_resolved(&self) -> bool {
         self.base.pin_is_resolved()
     }
+    // P-65.1.7/P-103.2.5: preserve the actual parent cause through
+    // oxide-reference conversion and every recursive carrier operation.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {self.base.preferred_issue()}
     pub fn mixed(&self) -> bool {
         self.kinds.iter().any(|k| *k != self.kinds[0])
     }
@@ -373,7 +376,7 @@ pub(crate) fn plan_acyl_substituent_with_status(g:&ChemicalGraphV1,root:&str,all
     fragment.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:root.into(),order:FreeValenceOrderV1::Single}]}).map_err(invalid)?;
     let Some(acyl)=plan_functional_acyl(&fragment)? else {return Ok(None);};
     if !acyl.all_oxo() || acyl.sites.len()!=1 {return Ok(None);}
-    let preferred_issue=(!acyl.pin_is_resolved()).then(||NamingFailure::Unresolved {message:"attached acyl has an unresolved preferred parent".into(),rule_area:"P-65.1.7/P-44/P-45/P-103".into(),causes:vec![]});
+    let preferred_issue=acyl.preferred_issue();
     Ok(Some(AcylSubstituentPlan {acyl,preferred_issue}))
 }
 

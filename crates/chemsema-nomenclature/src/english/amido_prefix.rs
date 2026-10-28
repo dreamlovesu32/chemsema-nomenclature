@@ -187,20 +187,32 @@ pub(super) fn amino_reference_rule(p:&MappedNamePlan,nitrogen:&str)->Option<&'st
     }else{None}
 }
 
-// P-100/P-103.1.1.1/P-103.2.3/.6: glycine and alanine are real
-// retained functional parents with permitted N substitution/esterification.
-// Selection of their semisystematic vs systematic PIN is explicitly deferred.
-pub(super) fn small_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
-    let Some((stem,(children,ester)))=amino_parent_parts(p,2,2).map(|x|("glycin",x)).or_else(||amino_parent_parts(p,3,2).map(|x|("alanin",x)))else{return Ok(None);};
-    render_retained_amino_parent(p,stem,children,ester)
+// P-103.1.1 Tables10.4/10.5: identity of an actually recognized
+// functional parent, shared by mapping, direct grammar and qualification.
+#[derive(Clone,Copy,PartialEq,Eq)]
+pub(in crate::english) enum RetainedAminoParent {Glycine,Alanine,BetaAlanine}
+impl RetainedAminoParent {
+    fn skeleton(self)->(usize,usize) {match self {Self::Glycine=>(2,2),Self::Alanine=>(3,2),Self::BetaAlanine=>(3,3)}}
+    fn stem(self)->&'static str {match self {Self::Glycine=>"glycin",Self::Alanine=>"alanin",Self::BetaAlanine=>"β-alanin"}}
+    pub(in crate::english) fn from_skeleton(carbons:usize,position:usize)->Option<Self> {match (carbons,position) {(2,2)=>Some(Self::Glycine),(3,2)=>Some(Self::Alanine),(3,3)=>Some(Self::BetaAlanine),_=>None}}
 }
-
-// P-103.1.1.2 Table10.5/P-103.2.3/.6: the actual beta parent uses
-// the same mapped N-child and ester operations as glycine/alanine.
-// This is an explicit retained request, not automatic PIN selection.
-pub(crate) fn retained_beta_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
-    let Some((children,ester))=amino_parent_parts(p,3,3)else{return Ok(None);};
-    render_retained_amino_parent(p,"β-alanin",children,ester)
+fn retained_parent_parts(p:&MappedNamePlan)->Option<(RetainedAminoParent,&[SubstituentAttachment],Option<&str>)> {
+    [RetainedAminoParent::Glycine,RetainedAminoParent::Alanine,RetainedAminoParent::BetaAlanine].into_iter().find_map(|parent| {
+        let (carbons,position)=parent.skeleton();amino_parent_parts(p,carbons,position).map(|(children,ester)|(parent,children,ester))
+    })
+}
+// P-100/P-103.1.1.1/.2.3/.2.6: preserve existing general spelling
+// choices while keeping overall PIN assignment separate from realization.
+pub(super) fn small_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
+    let Some((parent,children,ester))=retained_parent_parts(p)else{return Ok(None);};
+    if parent==RetainedAminoParent::BetaAlanine{return Ok(None);}
+    render_retained_amino_parent(p,parent.stem(),children,ester)
+}
+// P-103.1.1/.2: an explicit retained request uses the same real
+// functional parent and N/ester operations across the certified identities.
+pub(crate) fn retained_amino_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
+    let Some((parent,children,ester))=retained_parent_parts(p)else{return Ok(None);};
+    render_retained_amino_parent(p,parent.stem(),children,ester)
 }
 
 // P-103.2.3/.6/P-16.2.4.1: retain every actual N/ester child and
@@ -220,22 +232,25 @@ fn render_retained_amino_parent(p:&MappedNamePlan,stem:&str,children:&[Substitue
         warnings:vec!["P-100: the frozen 2013 rules defer PIN selection between semisystematic natural-product names and systematic names".into()]}))
 }
 
-// P-100/P-103.1.1.2/.2.3/.2.6: this actual complete beta-alanine
-// parent and its supported N/ester operations have General names; the
-// frozen edition defers overall PIN assignment, not their construction.
-pub(super) fn beta_amino_parent_without_selected_pin(p:&MappedNamePlan)->bool {
-    amino_parent_parts(p,3,3).is_some()
+// P-100/P-103.1.1/.2.3/.2.6: these complete certified parents
+// have verified General constructions and no selected overall edition PIN.
+pub(super) fn amino_parent_without_selected_pin(p:&MappedNamePlan)->bool {
+    retained_parent_parts(p).is_some()
 }
-pub(crate) fn beta_amino_source_without_selected_pin(ast:&OrganicNameAst)->bool {
+fn source_parent(ast:&OrganicNameAst)->Option<RetainedAminoParent> {
     use super::super::organic_parser::OrganicPrefixAst as Prefix;
-    ast.family==ParentFamily::SaturatedCarbonChain&&ast.carbons==3&&ast.parent_multiple_bonds.is_empty()
-        &&matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
-        &&ast.prefixes.len()==1&&matches!(&ast.prefixes[0],Prefix::Amino {locant:3}|Prefix::SubstitutedAmino {locant:3,..})
+    if ast.family!=ParentFamily::SaturatedCarbonChain||!ast.parent_multiple_bonds.is_empty()
+        ||!matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..}) {return None;}
+    let position=match ast.prefixes.as_slice() {[Prefix::Amino {locant}|Prefix::SubstitutedAmino {locant,..}]=>*locant,_=>return None};
+    RetainedAminoParent::from_skeleton(ast.carbons,position)
 }
-pub(crate) fn beta_amino_source_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
+pub(crate) fn amino_source_without_selected_pin(ast:&OrganicNameAst)->bool {source_parent(ast).is_some()}
+// P-100/P-12: source identity belongs to its actual grammar rather
+// than a generated-name comparison or a suffix-only retained-name guess.
+pub(crate) fn amino_source_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
     use super::super::{organic_parser::OrganicSourceMethod as M,general::NameDesignation as D};
     let p=super::super::organic_parser::parse_organic_name(name).ok()??;
-    if !beta_amino_source_without_selected_pin(&p.ast){return None;}
+    source_parent(&p.ast)?;
     Some((!p.ast.unqualified_syntax).then_some(if p.ast.source_method==M::RetainedAminoAcid {D::RetainedGeneral}else{D::GeneralSystematic}))
 }
 
@@ -263,19 +278,4 @@ pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,Na
         return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::RetainedAminoAcid,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes:vec![amino],nitrogen_children:vec![],general_form:true,unqualified_syntax:!qualified}));
     }
     Ok(None)
-}
-
-// P-100/P-12: source properties belong to the written retained or
-// systematic parent, not to the name selected for its interpreted graph.
-pub(crate) fn small_amino_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
-    use super::super::organic_parser::*;
-    if !["glycine","glycinate","alanine","alaninate","acetic acid","acetate","ethanoic acid","ethanoate","propanoic acid","propanoate"].iter().any(|end|name.ends_with(end)){return None;}
-    let p=parse_organic_name(name).ok()??;let ast=&p.ast;
-    if ast.family!=ParentFamily::SaturatedCarbonChain||!matches!(ast.carbons,2|3)||!ast.parent_multiple_bonds.is_empty()
-        ||!matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..})
-        ||ast.prefixes.len()!=1||!matches!(ast.prefixes[0],OrganicPrefixAst::Amino {locant}|OrganicPrefixAst::SubstitutedAmino {locant,..}
-            if locant==2||ast.source_method==OrganicSourceMethod::RetainedAminoAcid&&ast.carbons==3&&locant==3) {return None;}
-    if ast.unqualified_syntax{return Some(None);}
-    let retained=["glycine","glycinate","alanine","alaninate"].iter().any(|end|name.ends_with(end));
-    Some(Some(if retained{super::super::general::NameDesignation::RetainedGeneral}else{super::super::general::NameDesignation::GeneralSystematic}))
 }

@@ -87,7 +87,7 @@ fn glycine_o_acyl_n_child_preserves_retained_parent_and_deferred_pin_choice() {
 #[test]
 fn a_local_amino_acyl_issue_cannot_be_lost_at_the_amide_owner() {
     let target=smiles::parse_smiles("CC(=O)NOC(=O)CN").unwrap();
-    assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+    assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
     let p=english::organic_parser::parse_organic_name("N-[(aminoacetyl)oxy]acetamide").unwrap().unwrap();
     assert!(p.graph.is_isomorphic_to(&target).unwrap());
 }
@@ -103,7 +103,7 @@ fn verified_general_acyl_children_survive_complete_amide_requests() {
             let general=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
             assert_eq!(general.name,word);assert_eq!(general.kind,NameKind::Systematic);
             assert!(!general.warnings.is_empty());
-            assert!(matches!(structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+            assert!(matches!(structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
         }
         let general=name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
         assert!(chemistry::same_benzene_core_representation(&general.graph,&target).unwrap());

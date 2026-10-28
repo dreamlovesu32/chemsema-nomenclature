@@ -32,7 +32,11 @@ impl MappedAmidePlan {
     pub fn render_for(&self,kind:crate::NameKind)->Result<NamingResult,NamingFailure> {
         let issue=self.preferred_issue();
         if let Some(issue)=&issue {
-            if kind!=crate::NameKind::Systematic||!matches!(issue,NamingFailure::Unresolved {..}) {return Err(issue.clone());}
+            // P-100/P-103.2.5/P-66: this child already has a complete
+            // General construction. An edition-unassigned PIN is admissible
+            // in General mode, separately from an unsupported operation.
+            let edition_scope=super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin);
+            if kind!=crate::NameKind::Systematic||!(matches!(issue,NamingFailure::Unresolved {..})||edition_scope.as_ref()==Some(issue)) {return Err(issue.clone());}
         }
         let mut named=if self.nitrogen_locants.len()==1 {
             self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
@@ -49,7 +53,7 @@ impl MappedAmidePlan {
         }
         if let Some(issue)=issue {
             named.kind=crate::NameKind::Systematic;
-            named.warnings.push(format!("subordinate preferred-parent choice remains unresolved: {issue:?}"));
+            named.warnings.push(format!("subordinate preferred-parent status: {issue:?}"));
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p12.general-amide-child".into(),source_section:"P-12.1/P-12.4/P-66.1.1.3".into(),summary:"retained the verified complete General amide construction without granting the subordinate acyl a preferred-parent designation".into()});
         }
         Ok(named)

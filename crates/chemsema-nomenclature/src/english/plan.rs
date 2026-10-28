@@ -1075,22 +1075,31 @@ impl MappedNamePlan {
             && self.substituents.len()==2 && self.substituents.iter().any(|s|
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
-        diacid || mono || amido_prefix::beta_amino_parent_without_selected_pin(self) || !self.preferred_issues.is_empty()
+        diacid || mono || amido_prefix::amino_parent_without_selected_pin(self) || !self.preferred_issues.is_empty()
             || self.substituents.iter().any(|s|substituent_preferred_issue(s).is_some())
     }
-    pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        // P-100: an edition without a selected PIN must not report
-        // an implementation/candidate Unresolved for this certified domain.
-        if amido_prefix::beta_amino_parent_without_selected_pin(self) {
-            if let Some(issue)=super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin){return Err(issue);}
-        }
-        if let Some(issue)=self.preferred_issues.first() {return Err(issue.clone());}
-        if let Some(issue)=self.substituents.iter().find_map(substituent_preferred_issue) {return Err(issue);}
+    // P-12/P-44/P-100/P-103: own the actual preferred-parent status
+    // once; recursive acyl consumers must not recreate it from a bool.
+    pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {
+        let edition_scope=amido_prefix::amino_parent_without_selected_pin(self).then(||
+            super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin)).flatten();
+        let mut issues=self.preferred_issues.clone();
+        issues.extend(self.substituents.iter().filter_map(substituent_preferred_issue));
+        // P-12/P-44/P-103: a known edition scope is not evidence that
+        // an independent child construction/comparison is implemented.
+        // Preserve that actual cause before the identical known-scope markers.
+        if let Some(issue)=issues.iter().find(|issue|edition_scope.as_ref()!=Some(*issue)){return Some(issue.clone());}
+        if edition_scope.is_some(){return edition_scope;}
+        if let Some(issue)=issues.into_iter().next(){return Some(issue);}
         if self.requires_general_amino_parent_result() {
-            return Err(NamingFailure::Unresolved {
+            return Some(NamingFailure::Unresolved {
                 message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
                 rule_area:"P-65.1.2/P-103.1.1 common amino parents".into(),causes:vec![]});
         }
+        None
+    }
+    pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if let Some(issue)=self.preferred_issue(){return Err(issue);}
         let mut named=self.render_with_n_substituents(&[])?;
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
@@ -1140,9 +1149,9 @@ impl MappedNamePlan {
                 summary:"preserved retained amino-parent obligations from every actual N-linked acid arm, independently of the selected carbon parent".into(),
             });
         }
-        if amido_prefix::beta_amino_parent_without_selected_pin(self) {
-            result.warnings.push("P-100/P-103: the frozen edition has not selected an overall PIN for this beta-alanine parent domain; the complete General construction is verified".into());
-            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p100.beta-amino-pin-scope".into(),source_section:"P-100/P-103.1.1.2/P-103.2.3/P-103.2.6".into(),summary:"retained the complete permitted General construction while distinguishing unassigned edition PIN scope from an unimplemented selection rule".into()});
+        if amido_prefix::amino_parent_without_selected_pin(self) {
+            result.warnings.push("P-100/P-103: the frozen edition has not selected an overall PIN for this retained amino-acid parent domain; the complete General construction is verified".into());
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p100.amino-parent-pin-scope".into(),source_section:"P-100/P-103.1.1/P-103.2.3/P-103.2.6".into(),summary:"retained the complete permitted General construction while distinguishing unassigned edition PIN scope from an unimplemented selection rule".into()});
         }
         Ok(result)
     }

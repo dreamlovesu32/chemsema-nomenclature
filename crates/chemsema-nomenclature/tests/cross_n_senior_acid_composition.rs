@@ -91,7 +91,7 @@ fn acid_on_the_acyl_arm_competes_without_erasing_the_other_acid() {
         assert!(p.graph().is_isomorphic_to(&target).unwrap());
         let general=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap_or_else(|e|panic!("{structure}: {e:?}"));
         assert_eq!(general.name,source);
-        assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})),"glycine-arm PIN obligation must remain");
+        assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")),"glycine-arm PIN obligation must remain");
         let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap_or_else(|e|panic!("{source}: {e:?}"));
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap(),"{source}");
         assert!(a.input_requirement.is_ok(),"{source}: {:?}",a.supplied);
@@ -196,9 +196,9 @@ fn unselected_amino_acid_arms_keep_their_retained_parent_obligation() {
     ].into_iter().enumerate() {
         let target=smiles::parse_smiles(structure).unwrap();
         let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
-        // P-100: only the complete plain beta parent has a known
-        // edition-scope issue here; alpha/C-substituted rules stay unresolved.
-        let expected_issue=|e:&NamingFailure|if i==2 {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}else{matches!(e,NamingFailure::Unresolved {..})};
+        // P-100: the complete glycine/alanine/beta parents have a known
+        // edition-scope issue here; other C-substituted rules stay unresolved.
+        let expected_issue=|e:&NamingFailure|if i<3 {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}else{matches!(e,NamingFailure::Unresolved {..})};
         assert!(preferred.as_ref().is_err_and(expected_issue),"selected aromatic mother erased an amino-acid arm: {source}: {preferred:?}");
         let general=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
         assert_eq!(general.name,source);
@@ -283,12 +283,13 @@ fn two_actual_n_ports_keep_remote_acids_in_parent_selection() {
 }
 #[test]
 fn remote_amino_parent_obligations_survive_both_n_ports() {
-    for smiles in ["O=C(O)c1ccc(NC(=O)CCC(=O)NCC(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(=O)NCCCC(N)C(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(N)C(=O)O)cc1"] {
+    for (i,smiles) in ["O=C(O)c1ccc(NC(=O)CCC(=O)NCC(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(=O)NCCCC(N)C(=O)O)cc1","O=C(O)c1ccc(NC(=O)CCC(N)C(=O)O)cc1"].into_iter().enumerate() {
     let target=smiles::parse_smiles(smiles).unwrap();
     let p=english::plan::plan_organic_graph(&target).unwrap().expect("remote glycine acid candidate").structure.unwrap();
     assert!(p.graph().is_isomorphic_to(&target).unwrap());
     let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
-    assert!(matches!(&preferred,Err(NamingFailure::Unresolved {..})),"{smiles}: {preferred:?}");
+    if i==0 {assert!(matches!(&preferred,Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")),"{preferred:?}");}
+    else {assert!(matches!(&preferred,Err(NamingFailure::Unresolved {..})),"{smiles}: {preferred:?}");}
     let named=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
     eprintln!("remote General: {}",named.name);
     let parsed=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();

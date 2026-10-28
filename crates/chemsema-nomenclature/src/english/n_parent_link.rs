@@ -196,13 +196,12 @@ fn ordinary_nonretained_amino_port(p:&AcidParentPort)->bool {
         &&p.parent.graph().atoms.iter().all(|a|matches!(a.atomic_number,6|8))
 }
 fn parent_pin_issue(parents:&[AcidParentPort])->Option<NamingFailure> {
-        // P-100/P-103.1.1.2: a complete plain beta-alanine parent
+        // P-100/P-103.1.1: a complete glycine/alanine/beta parent
         // attached through its real N has an edition-deferred overall PIN,
         // independently of the multiplicative/systematic spelling.
-        if parents.iter().any(|p|p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()&&p.parent.numbering().len()==3&&NAcylParentLinkPlan::position(p)==3) {
+        if parents.iter().any(|p|p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()&&super::plan::amido_prefix::RetainedAminoParent::from_skeleton(p.parent.numbering().len(),NAcylParentLinkPlan::position(p)).is_some()) {
             return super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin);
         }
-        if parents.iter().any(|p|p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()&&matches!((p.parent.numbering().len(),NAcylParentLinkPlan::position(p)),(2,2)|(3,2)|(3,3))){return Some(pending());}
         // P-100/P-103: beta-alanine C-substitution and other chain
         // qualifications are not decided by successful string generation.
         // Do not invent a retained competitor for every carbon chain.

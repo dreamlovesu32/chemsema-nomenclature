@@ -158,7 +158,11 @@ fn amino_roles_compose_through_one_atom_mapped_plan() {
                 .unwrap_or_else(|| panic!("no shared plan for {name}"));
             let mapped = plan.structure.unwrap();
             assert!(mapped.graph().is_isomorphic_to(&target).unwrap());
-            assert_eq!(mapped.render().unwrap().name, name);
+            // P-100: strict mapped rendering retains the edition issue;
+            // the public General request below realizes the complete parent.
+            if name.ends_with("alanine")||name.ends_with("alaninate") {
+                assert!(matches!(mapped.render(),Err(chemsema_nomenclature::NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
+            }else{assert_eq!(mapped.render().unwrap().name,name);}
             assert_eq!(
                 structure_to_name(
                     input,
@@ -471,7 +475,11 @@ fn substituted_amino_children_join_the_same_real_mother_plan() {
                     .any(|s| matches!(s.structure, SubstituentStructure::SubstitutedAmino { .. }))
             );
             assert_eq!(mapped.graph(), graph);
-            assert_eq!(mapped.render().unwrap().name, name);
+            // P-100: strict mapped rendering retains the edition issue;
+            // the public General request below realizes the complete parent.
+            if name.ends_with("alanine")||name.ends_with("alaninate") {
+                assert!(matches!(mapped.render(),Err(chemsema_nomenclature::NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")));
+            }else{assert_eq!(mapped.render().unwrap().name,name);}
             assert_eq!(
                 structure_to_name(
                     graph,

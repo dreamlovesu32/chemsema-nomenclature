@@ -77,3 +77,43 @@ fn greek_parent_boundary_does_not_erase_bad_source_writing() {
     assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
     assert!(a.input_requirement.is_err());assert_ne!(a.supplied.general_use,Some(true));
 }
+
+#[test]
+fn ordinary_retained_amino_parents_share_the_same_frozen_edition_scope() {
+    for (sm,retained,systematic) in [
+        ("NCC(=O)O","glycine","aminoacetic acid"),
+        ("CC(=O)NCC(=O)O","N-acetylglycine","acetamidoacetic acid"),
+        ("NC(C)C(=O)O","alanine","2-aminopropanoic acid"),
+        ("COC(=O)C(C)NC(C)=O","methyl N-acetylalaninate","methyl 2-acetamidopropanoate"),
+    ] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        for (source,d) in [(retained,D::RetainedGeneral),(systematic,D::GeneralSystematic)] {
+            let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+            assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());assert_eq!(a.supplied.designation,Some(d));
+            assert_eq!(a.supplied.general_use,Some(true));
+            assert!(a.supplied.qualification_issue.as_ref().is_some_and(is_scope_issue),"{source}: {:?}",a.supplied);
+            assert!(a.input_requirement.as_ref().is_err_and(is_scope_issue));
+        }
+        assert!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).as_ref().is_err_and(is_scope_issue));
+        let n=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Retained}).unwrap();
+        assert_eq!(n.name,retained);assert_eq!(n.iupac_designation(),Some(D::RetainedGeneral));
+    }
+}
+
+#[test]
+fn recursive_oxygen_acyl_keeps_the_original_typed_parent_issue() {
+    for (sm,word) in [("CC(=O)NOC(=O)CN","N-[(aminoacetyl)oxy]acetamide"),("O=C(NOC(=O)CN)c1ccccc1","N-[(aminoacetyl)oxy]benzamide")] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        assert!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).as_ref().is_err_and(is_scope_issue));
+        let n=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();assert_eq!(n.name,word);
+        let a=analyze_name(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());assert!(a.input_requirement.is_ok());
+        assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
+    }
+}
+
+#[test]
+fn unassigned_parent_scope_cannot_hide_a_real_subordinate_gap() {
+    let target=smiles::parse_smiles("O=C(O)CNOC(=O)C(N)CO").unwrap();
+    assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+}
