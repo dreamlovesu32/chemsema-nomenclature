@@ -105,16 +105,8 @@ const SOURCE_NAMES: &[SourceName] = &[
         "CCC(=O)N(C)C1=C(S(=O)(=O)O)C=CC=C1",
         Method::AcylaminoGeneral,
     ),
-    pin(
-        "4,4′-butanediamidodibenzoic acid",
-        "O=C(O)C1=CC=C(NC(=O)CCC(=O)NC2=CC=C(C(=O)O)C=C2)C=C1",
-        Method::AmidoPreferred,
-    ),
-    general(
-        "4,4′-[butanedioylbis(azanediyl)]dibenzoic acid",
-        "O=C(O)C1=CC=C(NC(=O)CCC(=O)NC2=CC=C(C(=O)O)C=C2)C=C1",
-        Method::AcylaminoGeneral,
-    ),
+    // P-66.1.1.4.3: actual primary diamide acid links and their
+    // General sources are constructed by n_parent_link, not answer rows.
     pin(
         "N-methyl-N-(quinolin-4-yl)acetamide",
         "CC(=O)N(C)C1=CC=NC2=CC=CC=C12",
@@ -198,7 +190,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     graph.validate().map_err(invalid)?;
     // P-66.1.1.4.4/P-45.1: covered acid-parent multiplication now
     // delegates to actual mapped N/acyl ports rather than a source answer row.
-    if let Some(plan)=super::n_parent_link::plan_n_acyl_parent_links(graph)? {return plan.render(kind);}
+    if let Some(plan)=super::n_parent_link::plan_n_parent_links(graph)? {return plan.render(kind);}
     // P-66.1.1.4.5.1-.2 gives connectivity-specific oxamide fragments,
     // including distinctions that cannot be recovered from a plain radical
     // count. Resolve their typed free-valence topology before the simpler

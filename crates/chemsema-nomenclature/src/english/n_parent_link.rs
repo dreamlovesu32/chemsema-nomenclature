@@ -6,7 +6,7 @@ use crate::{NamingFailure,NamingResult,NameKind,NamingLanguage,RuleSetId,RuleDec
 use std::collections::BTreeSet;
 
 fn invalid(message:impl Into<String>)->NamingFailure {NamingFailure::InvalidInput {message:message.into()}}
-fn unsupported(message:&str)->NamingFailure {NamingFailure::Unsupported {feature:message.into(),rule_area:"P-66.1.1.4.4/P-15.3/P-45.1".into()}}
+fn unsupported(message:&str)->NamingFailure {NamingFailure::Unsupported {feature:message.into(),rule_area:"P-66.1.1.4/P-15.3/P-45.1".into()}}
 fn pending()->NamingFailure {NamingFailure::Unresolved {message:"amino-acid retained/systematic PIN choice overlaps P-100 with the multiplicative N-acyl construction".into(),rule_area:"P-100/P-103/P-66.1.1.4.4/P-45.1".into(),causes:vec![]}}
 fn adjacent<'a>(g:&'a ChemicalGraphV1,id:&str)->Vec<(&'a String,BondKind)> {
     g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id)).map(|b|(if b.atoms[0]==id {&b.atoms[1]}else{&b.atoms[0]},b.kind)).collect()
@@ -28,14 +28,54 @@ fn parent_needs_enclosure(word:&str,substituted:bool)->bool {
 pub struct AcidParentPort {pub root:String,pub parent:MappedNamePlan}
 #[derive(Debug,Clone)]
 pub struct NAcylParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,pub acyl:AcylSubstituentPlan}
+#[path="diamide_parent_link.rs"]
+mod diamide;
+pub use diamide::{DiamideParentLinkPlan,AmideLinkPort};
+// P-66.1.1.4.3/.4: one shared N and two separate amide N ports
+// are distinct actual link operations under one parent-selection owner.
+#[derive(Debug,Clone)]
+pub enum NParentLinkPlan {SharedN(NAcylParentLinkPlan),Diamide(DiamideParentLinkPlan)}
+impl NParentLinkPlan {
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::SharedN(p)=>p.graph(),Self::Diamide(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::SharedN(p)=>p.render(kind),Self::Diamide(p)=>p.render(kind)}}
+    fn parents(&self)->&[AcidParentPort] {match self {Self::SharedN(p)=>&p.parents,Self::Diamide(p)=>&p.parents}}
+    fn pin_issue(&self)->Option<NamingFailure> {match self {Self::SharedN(p)=>p.pin_issue(),Self::Diamide(p)=>p.pin_issue()}}
+}
+pub fn plan_n_parent_links(g:&ChemicalGraphV1)->Result<Option<NParentLinkPlan>,NamingFailure> {
+    let shared=plan_n_acyl_parent_links(g)?;let multiple=diamide::plan(g)?;
+    match (shared,multiple) {
+        (Some(_),Some(_))=>Err(NamingFailure::Unresolved {message:"distinct shared-N and multi-N acid-parent decompositions require a composite comparison".into(),rule_area:"P-45.1/P-66.1.1.4".into(),causes:vec![]}),
+        (Some(p),None)=>Ok(Some(NParentLinkPlan::SharedN(p))),
+        (None,Some(p))=>Ok(Some(NParentLinkPlan::Diamide(p))),
+        (None,None)=>Ok(None),
+    }
+}
+
+// P-15.3/P-45.1/P-51.3: common actual acid-parent maps and full
+// multiplicative eligibility, independent of the number of central N atoms.
+fn acid_parent_ports(g:&ChemicalGraphV1,d:&super::preferred::P451RepeatedParentDecomposition)->Result<Option<Vec<AcidParentPort>>,NamingFailure> {
+    let mut parents=Vec::new();
+    for ids in &d.occurrence_atom_ids {
+        let reference=capped_parent(g,ids,&ids[0])?;
+        let Some(parent)=super::plan::plan_organic_graph(&reference)?.and_then(|p|p.structure) else{return Ok(None);};
+        if parent.groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAcid)||!parent.groups().iter().any(|g|g.role==GroupRole::PrincipalAcid){return Ok(None);}
+        let parent=parent.with_multiplicative_attachment(&ids[0])?;
+        parents.push(AcidParentPort {root:ids[0].clone(),parent});
+    }
+    let locants=parents.iter().map(|p|NAcylParentLinkPlan::position(p).to_string()).collect::<Vec<_>>();
+    let eligibility=super::preferred::p45_1_center_subgraph_eligibility(g,&d.center_atom_ids.iter().map(String::as_str).collect::<Vec<_>>(),&locants.iter().map(String::as_str).collect::<Vec<_>>()).map_err(invalid)?;
+    Ok(super::preferred::p51_3_1_multiplicative_criteria_met(eligibility.into()).then_some(parents))
+}
 
 // P-15.3.1.1/.3: cap only the severed single junction in a private
 // parent reference. The plan retains the original graph and every actual port.
-fn capped_parent(g:&ChemicalGraphV1,ids:&[String],root:&str)->Result<ChemicalGraphV1,NamingFailure> {
+fn capped_parent(g:&ChemicalGraphV1,ids:&[String],root:&str)->Result<ChemicalGraphV1,NamingFailure> {capped_fragment(g,ids,&[root])}
+fn capped_fragment(g:&ChemicalGraphV1,ids:&[String],roots:&[&str])->Result<ChemicalGraphV1,NamingFailure> {
     let allowed=ids.iter().collect::<BTreeSet<_>>();
     let mut p=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:g.atoms.iter().filter(|a|allowed.contains(&a.id)).cloned().collect(),bonds:g.bonds.iter().filter(|b|b.atoms.iter().all(|a|allowed.contains(a))).cloned().collect(),components:vec![ComponentV1 {id:"multiplied-parent".into(),atoms:ids.to_vec(),count:1}],stereo:vec![],assumptions:vec![]};
-    let a=p.atoms.iter_mut().find(|a|a.id==root).ok_or_else(||invalid("missing parent junction"))?;
+    for root in roots {let a=p.atoms.iter_mut().find(|a|a.id==*root).ok_or_else(||invalid("missing parent junction"))?;
     a.implicit_hydrogens=a.implicit_hydrogens.checked_add(1).ok_or_else(||invalid("junction hydrogen overflow"))?;
+    }
     p.validate().map_err(invalid)?;Ok(p)
 }
 
@@ -82,22 +122,7 @@ pub fn plan_n_acyl_parent_links(g:&ChemicalGraphV1)->Result<Option<NAcylParentLi
         // the central acyl reference instead of the multiplied parents.
         if acids.iter().any(|id|center.contains(*id)){continue;}
         let Some(acyl)=super::functional_acyl::plan_acyl_substituent(g,root,&acyl_ids)? else{continue;};
-        let mut parents=Vec::new();
-        for ids in &d.occurrence_atom_ids {
-            let reference=capped_parent(g,ids,&ids[0])?;
-            let Some(parent)=super::plan::plan_organic_graph(&reference)?.and_then(|p|p.structure) else{break;};
-            if parent.groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAcid){break;}
-            if !parent.groups().iter().any(|g|g.role==GroupRole::PrincipalAcid){break;}
-            let parent=parent.with_multiplicative_attachment(&ids[0])?;
-            parents.push(AcidParentPort {root:ids[0].clone(),parent});
-        }
-        if parents.len()!=2 {continue;}
-        let positions=parents.iter().map(|p|p.parent.numbering().iter().position(|a|a.atom==p.root).unwrap()+1).collect::<Vec<_>>();
-        let locants=positions.iter().map(usize::to_string).collect::<Vec<_>>();
-        let eligibility=super::preferred::p45_1_center_subgraph_eligibility(g,&d.center_atom_ids.iter().map(String::as_str).collect::<Vec<_>>(),&locants.iter().map(String::as_str).collect::<Vec<_>>()).map_err(invalid)?;
-        // P-45.1.1/P-51.3.1: an actual matching name is insufficient;
-        // prove complete rooted parent identity and all eligibility predicates.
-        if !super::preferred::p51_3_1_multiplicative_criteria_met(eligibility.into()){continue;}
+        let Some(parents)=acid_parent_ports(g,&d)? else{continue;};
         candidates.push(NAcylParentLinkPlan {graph:original.clone(),nitrogen:n.id.clone(),parents,acyl});
     }
     // P-45.1.2: this exact trivalent N/acyl domain has at most two
@@ -105,31 +130,43 @@ pub fn plan_n_acyl_parent_links(g:&ChemicalGraphV1)->Result<Option<NAcylParentLi
     if candidates.len()>1 {return Err(NamingFailure::Unresolved {message:"distinct eligible N-acyl parent decompositions require further parent comparison".into(),rule_area:"P-45.1/P-51.3".into(),causes:vec![]});}
     Ok(candidates.pop())
 }
+// P-103.0/.1.1.3/.2.3: a plain monocarboxylic chain attached to N
+// at C4 or beyond has no listed retained parent obtained by the allowed
+// operations. In particular it is not ornithine/lysine with alpha-NH2
+// silently deleted. Other chain domains retain their actual obligations.
+fn ordinary_nonretained_amino_port(p:&AcidParentPort)->bool {
+    p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()
+        &&NAcylParentLinkPlan::position(p)>=4&&p.parent.groups().iter().filter(|g|g.role.is_principal()).count()==1
+        &&p.parent.groups().iter().any(|g|g.role==GroupRole::PrincipalAcid)
+        &&p.parent.graph().atoms.iter().all(|a|matches!(a.atomic_number,6|8))
+}
+fn parent_pin_issue(parents:&[AcidParentPort])->Option<NamingFailure> {
+        if parents.iter().any(|p|p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()&&matches!((p.parent.numbering().len(),NAcylParentLinkPlan::position(p)),(2,2)|(3,2)|(3,3))){return Some(pending());}
+        // P-100/P-103: beta-alanine C-substitution and other chain
+        // qualifications are not decided by successful string generation.
+        // Do not invent a retained competitor for every carbon chain.
+        if parents.iter().any(|p|matches!(p.parent.parent_family(),ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!ordinary_nonretained_amino_port(p)){return Some(NamingFailure::Unresolved {message:"PIN qualification of this N-linked chain remains unresolved outside the certified nonretained amino-chain domain; General construction remains available".into(),rule_area:"P-45/P-51/P-100/P-103 chain qualification".into(),causes:vec![]});}
+        None
+    }
+
+// P-15.3.2/P-16: shared rendering of original numbered acid ports.
+fn multiplied_acid_name(parents:&[AcidParentPort],link:&str,complex:bool)->Result<String,NamingFailure> {
+    let p=&parents[0];let parent=p.parent.render_multiplicative_acid_parent()?.name;
+    let (a,b)=super::plan::derived_residue_marks(link);let link=if complex {format!("{a}{link}{b}")}else{link.to_owned()};
+    let locants=parents.iter().enumerate().map(|(i,p)|Ok(format!("{}{}",NAcylParentLinkPlan::position(p),super::orthography::render_primes(i).map_err(invalid)?))).collect::<Result<Vec<_>,NamingFailure>>()?;
+    let substituted=!p.parent.substituents().is_empty();
+    let parent=if parent_needs_enclosure(&parent,substituted) {let(a,b)=super::plan::derived_residue_marks(&parent);format!("{a}{parent}{b}")}else{parent};
+    Ok(format!("{}-{link}{}{parent}",locants.join(","),if substituted {"bis"}else{"di"}))
+}
+
 impl NAcylParentLinkPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
     fn position(p:&AcidParentPort)->usize {p.parent.numbering().iter().position(|a|a.atom==p.root).unwrap()+1}
     // P-100/P-103: the already identified glycine/alanine/beta-alanine
     // parent domains keep their deferred/overlapping PIN choice under N substitution.
-    fn pin_issue(&self)->Option<NamingFailure> {
-        if self.parents.iter().any(|p|p.parent.parent_family()==ParentFamily::SaturatedCarbonChain&&p.parent.substituents().is_empty()&&matches!((p.parent.numbering().len(),Self::position(p)),(2,2)|(3,2)|(3,3))){return Some(pending());}
-        // P-45/P-51/P-103: a successfully constructed multiplicative
-        // chain name cannot certify PIN while its retained-amino-parent
-        // competitors have not been generated and compared. This is an
-        // implementation gap, distinct from the normative P-100 deferral.
-        if self.parents.iter().any(|p|matches!(p.parent.parent_family(),ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)){return Some(NamingFailure::Unresolved {message:"complete retained amino-parent candidate comparison for this N-linked chain remains unimplemented".into(),rule_area:"P-45/P-51/P-103 candidate comparison".into(),causes:vec![]});}
-        None
-    }
+    fn pin_issue(&self)->Option<NamingFailure> {parent_pin_issue(&self.parents)}
     fn acyl_word(&self)->Result<String,NamingFailure> {let word=self.acyl.word()?;Ok(if self.acyl.complex(){let(a,b)=super::plan::derived_residue_marks(&word);format!("{a}{word}{b}")}else{word})}
-    fn name(&self)->Result<String,NamingFailure> {
-        let p=&self.parents[0];let parent=p.parent.render_multiplicative_acid_parent()?.name;
-        let link=format!("{}azanediyl",self.acyl_word()?);let (a,b)=super::plan::derived_residue_marks(&link);let link=format!("{a}{link}{b}");
-        let locants=self.parents.iter().enumerate().map(|(i,p)|Ok(format!("{}{}",Self::position(p),super::orthography::render_primes(i).map_err(invalid)?))).collect::<Result<Vec<_>,NamingFailure>>()?;
-        // P-15.3.2.1/.4: locanted functional hydrides use di(...);
-        // substituted identical units use bis(...) with all prefixes inside.
-        let substituted=!p.parent.substituents().is_empty();
-        let parent=if parent_needs_enclosure(&parent,substituted) {let (a,b)=super::plan::derived_residue_marks(&parent);format!("{a}{parent}{b}")}else{parent};
-        super::general::form_multiplicative_name(&super::general::MultiplicativeName {attachment_locants:&locants.iter().map(String::as_str).collect::<Vec<_>>(),linking_group:&link,identical_parent_count:2,identical_parent_name:&parent,parent_is_mononuclear_hydride:false,parent_needs_enclosure:false,multiplier_style:if substituted {super::general::MultiplicativeMultiplierStyle::Complex}else{super::general::MultiplicativeMultiplierStyle::Basic}}).map_err(invalid)
-    }
+    fn name(&self)->Result<String,NamingFailure> {multiplied_acid_name(&self.parents,&format!("{}azanediyl",self.acyl_word()?),true)}
     pub fn render(&self,requested:NameKind)->Result<NamingResult,NamingFailure> {
         if requested==NameKind::Retained {return Err(unsupported("the complete multiplicative name is not a retained parent name"));}
         let issue=self.pin_issue();if requested==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
@@ -138,6 +175,24 @@ impl NAcylParentLinkPlan {
 }
 
 struct SourceLink {graph:ChemicalGraphV1,designation:Option<super::general::NameDesignation>,qualified:bool,pin_issue:Option<NamingFailure>}
+// P-15.3/P-66: a closed private precursor plus exact N ports. Repeated
+// entries represent two bonds to one N; distinct entries retain two N atoms.
+struct SourceCore<'a> {graph:ChemicalGraphV1,ports:Vec<String>,tail:&'a str,qualified:bool,general:bool}
+fn shared_source_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure> {
+    let Some((link,tail,frame))=super::orthography::split_source_enclosure(body).map_err(invalid)? else{return Ok(None);};
+    let Some(acyl)=link.strip_suffix("azanediyl") else{return Ok(None);};
+    let (word,acyl_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(acyl).map_err(invalid)? {if !rest.is_empty(){return Ok(None);}(word,Some(mark))}else{(acyl,None)};
+    let Some(acyl)=super::p65_acyl_classes::parse_mapped_monoacyl(word)? else{return Ok(None);};
+    let complex=acyl.compound||!acyl.acid_ast.parent_multiple_bonds.is_empty();
+    let qualified=acyl.qualified&&super::plan::amido_prefix::acyl_source_qualified(&acyl.acid_ast)?
+        &&frame==super::plan::derived_residue_marks(link).0&&acyl_frame.is_some()==complex
+        &&acyl_frame.is_none_or(|m|m==super::plan::derived_residue_marks(word).0);
+    let mut graph=acyl.fragment;graph.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![]}).map_err(invalid)?;
+    let nitrogen=(0..).map(|i|format!("source-link-N-{i}")).find(|id|graph.atoms.iter().all(|a|&a.id!=id)).unwrap();
+    graph.atoms.push(AtomV1 {id:nitrogen.clone(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});
+    graph.components[0].atoms.push(nitrogen.clone());graph.bonds.push(BondV1 {id:"source-core-N-link".into(),atoms:[nitrogen.clone(),acyl.carbon],kind:BondKind::Single,dative_direction:None});graph.validate().map_err(invalid)?;
+    Ok(Some(SourceCore {graph,ports:vec![nitrogen.clone(),nitrogen],tail,qualified,general:acyl.general}))
+}
 // P-15.3/P-66.1.1.4.4: copy the actual source structures, relabel
 // their internal IDs, and join named carbon sites to the same real nitrogen.
 fn append_fragment(g:&mut ChemicalGraphV1,f:&ChemicalGraphV1,prefix:&str)->Result<std::collections::BTreeMap<String,String>,NamingFailure> {
@@ -155,12 +210,8 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let Some(right)=right.strip_suffix('\'') else{return Ok(None);};
     let lexical_positions=left.to_owned()+","+right;
     let (Ok(left),Ok(right))=(left.parse::<usize>(),right.parse::<usize>()) else{return Ok(None);};
-    let Some((link,tail,frame))=super::orthography::split_source_enclosure(body).map_err(invalid)? else{return Ok(None);};
-    let Some(acyl)=link.strip_suffix("azanediyl") else{return Ok(None);};
-    let (word,acyl_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(acyl).map_err(invalid)? {
-        if !rest.is_empty(){return Ok(None);} (word,Some(mark))
-    }else{(acyl,None)};
-    let Some(acyl)=super::p65_acyl_classes::parse_mapped_monoacyl(word)? else{return Ok(None);};
+    let core=if let Some(core)=shared_source_core(body)? {core}else if let Some(core)=diamide::parse_core(body)? {core}else{return Ok(None);};
+    let tail=core.tail;
     let (parent_tail,complex_multiplier)=if let Some(t)=tail.strip_prefix("bis"){(t,true)}else if let Some(t)=tail.strip_prefix("di"){(t,false)}else{return Ok(None);};
     let (parent_word,parent_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(parent_tail).map_err(invalid)? {if !rest.is_empty(){return Ok(None);} (word,Some(mark))}else{(parent_tail,None)};
     let Some(ast)=super::organic_parser::parse_multiplicative_parent_ast(parent_word)? else{return Ok(None);};
@@ -170,21 +221,15 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let ast=&interpreted.ast;
     let parent_substituted=!ast.prefixes.is_empty();
     let needs_parent_frame=parent_needs_enclosure(parent_word,parent_substituted);
-    let acyl_complex=acyl.compound||!acyl.acid_ast.parent_multiple_bonds.is_empty();
-    let qualified=lexical_positions==format!("{left},{right}")&&!ast.unqualified_syntax&&acyl.qualified&&super::plan::amido_prefix::acyl_source_qualified(&acyl.acid_ast)?
-        &&frame==super::plan::derived_residue_marks(link).0
-        &&acyl_frame.is_some()==acyl_complex&&acyl_frame.is_none_or(|m|m==super::plan::derived_residue_marks(word).0)
+    let qualified=lexical_positions==format!("{left},{right}")&&!ast.unqualified_syntax&&core.qualified
         &&complex_multiplier==parent_substituted&&parent_frame.is_some()==needs_parent_frame
         &&parent_frame.is_none_or(|m|m==super::plan::derived_residue_marks(parent_word).0);
-    let general=ast.general_form||acyl.general||left!=right;
+    let general=ast.general_form||core.general||left!=right;
     let amino_pending=ast.family==ParentFamily::SaturatedCarbonChain&&ast.prefixes.is_empty()
         &&[left,right].iter().any(|l|matches!((ast.carbons,*l),(2,2)|(3,2)|(3,3)));
-    let mut g=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:vec![AtomV1 {id:"link-N".into(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:0}],bonds:vec![],components:vec![],stereo:vec![],assumptions:vec![]};
-    // P-12.4: budget the complete copied graph before assembly, not
-    // each private parent separately. Do not downgrade a resource failure.
-    super::plan::check_mapped_atom_budget(1usize.saturating_add(acyl.fragment.atoms.len()).saturating_add(interpreted.graph.atoms.len().saturating_mul(2)))?;
-    let acyl_ids=append_fragment(&mut g,&acyl.fragment,"central-acyl")?;
-    g.bonds.push(BondV1 {id:"acyl-N".into(),atoms:["link-N".into(),acyl_ids[&acyl.carbon].clone()],kind:BondKind::Single,dative_direction:None});
+    let mut g=ChemicalGraphV1 {schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),atoms:vec![],bonds:vec![],components:vec![],stereo:vec![],assumptions:vec![]};
+    super::plan::check_mapped_atom_budget(core.graph.atoms.len().saturating_add(interpreted.graph.atoms.len().saturating_mul(2)))?;
+    let central_ids=append_fragment(&mut g,&core.graph,"central-link")?;
     let mut source_roots=Vec::new();
     for (i,locant) in [left,right].into_iter().enumerate() {
         // P-12.4/P-15.3: the direct AST assembler creates its numbered
@@ -194,7 +239,9 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
         let root=ids[root].clone();
         let a=g.atoms.iter_mut().find(|a|a.id==root).unwrap();
         a.implicit_hydrogens=a.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("acid-parent junction has no replaceable hydrogen"))?;
-        g.bonds.push(BondV1 {id:format!("parent-link-{i}"),atoms:["link-N".into(),root.clone()],kind:BondKind::Single,dative_direction:None});source_roots.push(root);
+        let nitrogen=central_ids[&core.ports[i]].clone();
+        let n=g.atoms.iter_mut().find(|a|a.id==nitrogen).unwrap();n.implicit_hydrogens=n.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("source N port has no replaceable hydrogen"))?;
+        g.bonds.push(BondV1 {id:format!("parent-link-{i}"),atoms:[nitrogen,root.clone()],kind:BondKind::Single,dative_direction:None});source_roots.push(root);
     }
     g.components.push(ComponentV1 {id:"linked-acids".into(),atoms:g.atoms.iter().map(|a|a.id.clone()).collect(),count:1});g.validate().map_err(invalid)?;
     // P-45/P-14.4: preserve the source graph even if the written point
@@ -203,7 +250,7 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let facts=crate::chemistry::functional_occurrences(&g).map_err(invalid)?;
     let mut qualified=qualified&&!super::plan::has_noncarbon_oxoacid(&g)
         &&super::plan::principal_functional_class(&g,&facts)==Some("acids")
-        &&!facts.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..} if acyl_ids.values().any(|id|id==carbon)));
+        &&!facts.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..} if central_ids.values().any(|id|id==carbon)));
     // P-15.3.1.3/.2.1.1: even General unequal-junction sources
     // retain each parent's numbering and assign the greater prime to the
     // higher attachment locant. No optional naming result can prove this.
@@ -220,8 +267,8 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     }
     let mut issue=if amino_pending {Some(pending())}else{None};
     if left==right {
-        match plan_n_acyl_parent_links(&g) {
-            Ok(Some(p))=>{qualified &=p.parents.iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==left);issue=p.pin_issue();},
+        match plan_n_parent_links(&g) {
+            Ok(Some(p))=>{qualified &=p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==left);issue=p.pin_issue();},
             Ok(None)=>qualified=false,
             Err(e)=>{qualified=false;issue=Some(e);},
         }
@@ -235,7 +282,7 @@ pub(crate) fn parse_public(input:&crate::NameInput,evidence:&mut Option<crate::n
     // P-45.1.1: unequal junctions retain their legal General source,
     // while the original complete graph enters substitutive comparison.
     // Its optional result never becomes a parser-admission condition.
-    let selected=match plan_n_acyl_parent_links(&p.graph) {
+    let selected=match plan_n_parent_links(&p.graph) {
         Ok(Some(plan))=>plan.render(NameKind::Preferred),
         Ok(None)=>super::plan::plan_organic_graph(&p.graph)
             .and_then(|p|p.and_then(|p|p.structure).ok_or_else(||unsupported("nonidentical parent junctions lack a substitutive parent plan")))

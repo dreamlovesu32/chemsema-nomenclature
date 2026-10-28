@@ -2916,9 +2916,9 @@ pub(crate) fn branched_parent_name_designation(name:&str)->Option<Option<super::
 
 // This structural method comparison is also consumed by public name
 // properties, before individual suffix owners can grant a designation.
-fn amido_multiplicative_parent(parsed:&mut ParsedOrganicName)->Result<Option<super::n_parent_link::NAcylParentLinkPlan>,NamingFailure> {
+fn amido_multiplicative_parent(parsed:&mut ParsedOrganicName)->Result<Option<super::n_parent_link::NParentLinkPlan>,NamingFailure> {
     if !contains_amide_prefix(&parsed.ast.prefixes) {return Ok(None);}
-    let plan=super::n_parent_link::plan_n_acyl_parent_links(&parsed.graph)?;
+    let plan=super::n_parent_link::plan_n_parent_links(&parsed.graph)?;
     if plan.is_some()&&!parsed.ast.unqualified_syntax {parsed.ast.general_form=true;}
     Ok(plan)
 }
