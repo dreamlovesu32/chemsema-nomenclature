@@ -7,6 +7,90 @@ fn permuted(g:&ChemicalGraphV1)->ChemicalGraphV1 {
     for c in &mut p.components {for a in &mut c.atoms {*a=ids[a].clone();}c.atoms.reverse();}
     let atoms=p.atoms.clone();p.atoms=(0..atoms.len()).step_by(2).chain((1..atoms.len()).step_by(2)).map(|i|atoms[i].clone()).collect();p.bonds.reverse();p
 }
+
+#[test]
+fn actual_two_parent_arms_per_n_use_counted_nitrilo_units() {
+    for (sm,word,count) in [
+        ("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)N(CCCCC(=O)O)CCCCC(=O)O","5,5′,5′′,5′′′-(butanedioyldinitrilo)tetra(pentanoic acid)",4),
+        ("O=C(O)CCCCN(CCCCC(=O)O)C(=O)C(=O)N(CCCCC(=O)O)CCCCC(=O)O","5,5′,5′′,5′′′-(oxalyldinitrilo)tetra(pentanoic acid)",4),
+        ("O=C(O)c1ccc(N(c2ccc(C(=O)O)cc2)C(=O)CCC(=O)N(c2ccc(C(=O)O)cc2)c2ccc(C(=O)O)cc2)cc1","4,4′,4′′,4′′′-(butanedioyldinitrilo)tetrabenzoic acid",4),
+        ("O=C(O)CCCCN(CCCCC(=O)O)C(=O)C=CC(=O)N(CCCCC(=O)O)CCCCC(=O)O","5,5′,5′′,5′′′-[(but-2-enedioyl)dinitrilo]tetra(pentanoic acid)",4),
+        ("O=C(O)CCCCN(CCCCC(=O)O)C(=O)c1cc(C(=O)N(CCCCC(=O)O)CCCCC(=O)O)cc(C(=O)N(CCCCC(=O)O)CCCCC(=O)O)c1","5,5′,5′′,5′′′,5′′′ ′,5′′′ ′′-[(benzene-1,3,5-tricarbonyl)trinitrilo]hexa(pentanoic acid)",6),
+    ] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        for graph in [target.clone(),permuted(&target)] {
+            let named=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+            assert_eq!(named.name,word);
+            let plan=english::n_parent_link::plan_n_parent_links(&graph).unwrap().unwrap();
+            let english::n_parent_link::NParentLinkPlan::Diamide(plan)=plan else{panic!("actual multi-N centre")};
+            assert_eq!(plan.ports.len(),count);assert_eq!(plan.parents.len(),count);
+            assert_eq!(plan.ports.iter().map(|p|&p.nitrogen).collect::<std::collections::BTreeSet<_>>().len(),count/2);
+        }
+        let source=name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&source.graph,&target).unwrap());
+    }
+}
+
+#[test]
+fn unlike_n_arities_keep_the_other_acid_inside_the_complete_acyl() {
+    let target=smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)NCCCCC(=O)O").unwrap();
+    // P-16.5.4: the fourth enclosing level returns to parentheses.
+    let word="5,5′-({4-[(4-carboxybutyl)amino]-4-oxobutanoyl}azanediyl)di(pentanoic acid)";
+    for graph in [target.clone(),permuted(&target)] {
+        let result=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
+        let named=result.unwrap();assert_eq!(named.name,word);
+    }
+    let parsed=name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+}
+
+#[test]
+fn nitrilo_source_count_and_preference_do_not_change_the_graph() {
+    let target=smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)C(=O)N(CCCCC(=O)O)CCCCC(=O)O").unwrap();
+    let general="5,5′,5′′,5′′′-(ethanedioyldinitrilo)tetra(pentanoic acid)";
+    let parsed=name_to_structure(&NameInput {name:general.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(name_to_structure(&NameInput {name:general.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
+    let unqualified="5,5′,5′′,5′′′-[oxalylbis(nitrilo)]tetra(pentanoic acid)";
+    let parsed=name_to_structure(&NameInput {name:unqualified.into(),language:NamingLanguage::English,kind:None}).unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(name_to_structure(&NameInput {name:unqualified.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).is_err());
+    // P-65.1.7/P-15.3: the existing compound acyl source has the
+    // same two carbonyl sites and four actual outgoing N valences.
+    let target=smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)N(CCCCC(=O)O)CCCCC(=O)O").unwrap();
+    let general="5,5′,5′′,5′′′-(1,4-dioxobutane-1,4-diyldinitrilo)tetra(pentanoic acid)";
+    let parsed=name_to_structure(&NameInput {name:general.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(name_to_structure(&NameInput {name:general.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
+}
+
+#[test]
+fn a_longer_central_acid_is_not_hidden_by_the_two_n_parent_pair() {
+    let target=smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)C(=O)CCC(=O)NCCCCCC(=O)O").unwrap();
+    assert!(english::n_parent_link::plan_n_acyl_parent_links(&target).unwrap().is_none());
+}
+
+#[test]
+fn unlike_arity_site_stays_inside_the_larger_four_parent_centre() {
+    let sm="O=C(O)CCCCN(CCCCC(=O)O)C(=O)c1cc(C(=O)N(CCCCC(=O)O)CCCCC(=O)O)cc(C(=O)NCCCCC(=O)O)c1";
+    let word="5,5′,5′′,5′′′-({5-[(4-carboxybutyl)carbamoyl]benzene-1,3-dicarbonyl}dinitrilo)tetra(pentanoic acid)";
+    let target=smiles::parse_smiles(sm).unwrap();
+    for graph in [target.clone(),permuted(&target)] {
+        let named=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+        assert_eq!(named.name,word);
+        let plan=english::n_parent_link::plan_n_parent_links(&graph).unwrap().unwrap();
+        let english::n_parent_link::NParentLinkPlan::Diamide(p)=plan else{panic!("four-parent actual N candidate")};
+        assert_eq!(p.parents.len(),4);
+    }
+    let source=name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&source.graph,&target).unwrap());
+}
+
+#[test]
+fn remote_amide_does_not_turn_an_ordinary_n_into_an_acyl_bridge() {
+    let target=smiles::parse_smiles("O=C(O)CCCCN(CCCCC(=O)O)CCN(C)C(=O)C").unwrap();
+    assert!(english::n_parent_link::plan_n_acyl_parent_links(&target).unwrap().is_none());
+}
 #[test]
 fn variable_primary_diamide_cores_keep_both_original_n_ports() {
     for (structure,preferred,general) in [

@@ -27,7 +27,7 @@ fn parent_needs_enclosure(word:&str,substituted:bool)->bool {
 #[derive(Debug,Clone)]
 pub struct AcidParentPort {pub root:String,pub parent:MappedNamePlan}
 #[derive(Debug,Clone)]
-pub struct NAcylParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,pub acyl:AcylSubstituentPlan}
+pub struct NAcylParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,pub acyl:AcylSubstituentPlan,issues:Vec<NamingFailure>}
 #[path="diamide_parent_link.rs"]
 mod diamide;
 #[path="azane_parent_link.rs"]
@@ -46,9 +46,18 @@ impl NParentLinkPlan {
 }
 pub fn plan_n_parent_links(g:&ChemicalGraphV1)->Result<Option<NParentLinkPlan>,NamingFailure> {
     let mut plans=Vec::new();
-    if let Some(p)=plan_n_acyl_parent_links(g)?{plans.push(NParentLinkPlan::SharedN(p));}
     if let Some(p)=diamide::plan(g)?{plans.push(NParentLinkPlan::Diamide(p));}
-    if let Some(p)=azane::plan(g)?{plans.push(NParentLinkPlan::Azane(p));}
+    // P-45.1.2: compare actual parent counts. A trivalent single N
+    // can supply at most three aza ports or two acylazanediyl ports;
+    // a proven larger construction excludes those junior candidates
+    // before attempting to realize their optional central fragments.
+    if !plans.iter().any(|p|p.parents().len()>3) {
+        if let Some(p)=azane::plan(g)?{plans.push(NParentLinkPlan::Azane(p));}
+    }
+    if !plans.iter().any(|p|p.parents().len()>2) {
+        if let Some(p)=plan_n_acyl_parent_links(g)?{plans.push(NParentLinkPlan::SharedN(p));}
+    }
+    if let Some(count)=plans.iter().map(|p|p.parents().len()).max(){plans.retain(|p|p.parents().len()==count);}
     if plans.len()>1{return Err(NamingFailure::Unresolved {message:"distinct N/acid-parent constructions require a composite comparison".into(),rule_area:"P-45.1/P-66.1.1.4/P-66.1.2".into(),causes:vec![]});}
     Ok(plans.pop())
 }
@@ -108,12 +117,29 @@ pub fn plan_n_acyl_parent_links(g:&ChemicalGraphV1)->Result<Option<NAcylParentLi
     let acids=facts.iter().filter_map(|f|match f {crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..}=>Some(carbon),_=>None}).collect::<BTreeSet<_>>();
     if acids.len()<2{return Ok(None);}
     super::plan::check_mapped_atom_budget(g.atoms.len())?;
-    let decompositions=super::preferred::p45_1_discover_repeated_parent_decompositions(g).map_err(invalid)?;
+    let Some(senior_paths)=super::plan::cross_n_acid::senior_acid_paths(g)?else{return Ok(None);};
+    // P-66.1.1.4.4/P-15.3: bind the actual divalent N centre
+    // before comparing its parent sides. Another identical acid behind
+    // a different N must not greedily swallow this legitimate pair.
+    let mut groups=Vec::new();
+    for n in g.atoms.iter().filter(|a|a.atomic_number==7&&a.implicit_hydrogens==0) {
+        let links=adjacent(g,&n.id);
+        if links.len()!=3||links.iter().any(|(_,k)|*k!=BondKind::Single){continue;}
+        // P-66.1.1.4.4: this N itself has one actual acyl ligand;
+        // a remote amide does not turn an ordinary amine into this owner.
+        if links.iter().filter(|(root,_)|super::plan::cross_n_acid::is_acyl_attachment(g,root,&n.id)).count()!=1{continue;}
+        let roots=links.iter().filter(|(root,_)|g.atoms.iter().any(|a|&a.id==*root&&a.atomic_number==6)
+            &&!super::plan::cross_n_acid::is_acyl_attachment(g,root,&n.id)
+            &&senior_paths.iter().any(|p|p.contains(*root))).map(|(root,_)|super::preferred::P451ParentBoundary {root:(*root).clone(),central_atom:n.id.clone()}).collect::<Vec<_>>();
+        if roots.len()==2{groups.push(roots);}
+    }
+    let decompositions=super::preferred::p45_1_repeated_parents_at_port_groups(g,&groups).map_err(invalid)?;
     let mut candidates=Vec::new();
     for d in decompositions {
         if d.occurrence_atom_ids.len()!=2||d.linking_bond_kind!=BondKind::Single {continue;}
         let center=d.center_atom_ids.iter().cloned().collect::<BTreeSet<_>>();
-        let ns=g.atoms.iter().filter(|a|center.contains(&a.id)&&a.atomic_number==7&&a.implicit_hydrogens==0).collect::<Vec<_>>();
+        let ns=g.atoms.iter().filter(|a|center.contains(&a.id)&&a.atomic_number==7&&a.implicit_hydrogens==0
+            &&d.occurrence_atom_ids.iter().all(|ids|adjacent(g,&a.id).iter().any(|(id,_)|**id==ids[0]))).collect::<Vec<_>>();
         let [n]=ns.as_slice() else{continue;};
         let links=adjacent(g,&n.id);if links.len()!=3||links.iter().any(|(_,k)|*k!=BondKind::Single){continue;}
         if d.occurrence_atom_ids.iter().any(|ids|!links.iter().any(|(id,_)|**id==ids[0])||!g.atoms.iter().any(|a|a.id==ids[0]&&a.atomic_number==6)){continue;}
@@ -126,12 +152,17 @@ pub fn plan_n_acyl_parent_links(g:&ChemicalGraphV1)->Result<Option<NAcylParentLi
         if d.occurrence_atom_ids.iter().all(|ids|super::plan::cross_n_acid::is_acyl_attachment(g,&ids[0],&n.id)){continue;}
         let acyl_ids=center.iter().filter(|id|**id!=n.id).cloned().collect::<BTreeSet<_>>();
         let Some(root)=links.iter().find(|(id,_)|acyl_ids.contains(*id)).map(|(id,_)|*id) else{continue;};
-        // P-41/P-51.3.2.3: no real senior acid can be hidden inside
-        // the central acyl reference instead of the multiplied parents.
-        if acids.iter().any(|id|center.contains(*id)){continue;}
-        let Some(acyl)=super::functional_acyl::plan_acyl_substituent(g,root,&acyl_ids)? else{continue;};
         let Some(parents)=acid_parent_ports(g,&d)? else{continue;};
-        candidates.push(NAcylParentLinkPlan {graph:original.clone(),nitrogen:n.id.clone(),parents,acyl});
+        // P-44 precedes P-45.1.2. A centre may retain another acid
+        // (P-15.3.3.2.1), but every multiplied parent must remain senior
+        // against all actual original arms, including the central one.
+        if !parents.iter().all(|p| {
+            let ids=p.parent.numbering().iter().map(|a|a.atom.as_str()).collect::<BTreeSet<_>>();
+            senior_paths.iter().any(|path|path.iter().map(String::as_str).collect::<BTreeSet<_>>()==ids)
+        }) {continue;}
+        let Some(acyl)=super::functional_acyl::plan_acyl_substituent_with_status(g,root,&acyl_ids)? else{return Err(NamingFailure::Unresolved {message:"eligible divalent N parents retain an unrepresented complete acyl centre".into(),rule_area:"P-44/P-45.1/P-66.1.1.4.4".into(),causes:vec![]});};
+        let Some(issues)=super::plan::cross_n_acid::preferred_issues(g)?else{return Err(NamingFailure::Unresolved {message:"actual divalent N acid arms lack complete original parent qualification".into(),rule_area:"P-41/P-44/P-103".into(),causes:vec![]});};
+        candidates.push(NAcylParentLinkPlan {graph:original.clone(),nitrogen:n.id.clone(),parents,acyl,issues});
     }
     // P-45.1.2: this exact trivalent N/acyl domain has at most two
     // peripheral acid parents. Distinct eligible decompositions remain undecided.
@@ -173,7 +204,7 @@ impl NAcylParentLinkPlan {
     fn position(p:&AcidParentPort)->usize {p.parent.numbering().iter().position(|a|a.atom==p.root).unwrap()+1}
     // P-100/P-103: the already identified glycine/alanine/beta-alanine
     // parent domains keep their deferred/overlapping PIN choice under N substitution.
-    fn pin_issue(&self)->Option<NamingFailure> {parent_pin_issue(&self.parents)}
+    fn pin_issue(&self)->Option<NamingFailure> {parent_pin_issue(&self.parents).or_else(||self.issues.first().cloned()).or_else(||self.acyl.preferred_issue().cloned())}
     fn acyl_word(&self)->Result<String,NamingFailure> {let word=self.acyl.word()?;Ok(if self.acyl.complex(){let(a,b)=super::plan::derived_residue_marks(&word);format!("{a}{word}{b}")}else{word})}
     fn name(&self)->Result<String,NamingFailure> {multiplied_acid_name(&self.parents,&format!("{}azanediyl",self.acyl_word()?),true)}
     pub fn render(&self,requested:NameKind)->Result<NamingResult,NamingFailure> {
@@ -304,7 +335,7 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let mut issue=if amino_pending {Some(pending())}else{None};
     if equal_junctions {
         match plan_n_parent_links(&g) {
-            Ok(Some(p))=>{qualified &=(!central_acid||matches!(&p,NParentLinkPlan::Azane(_)|NParentLinkPlan::Diamide(_)))&&p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
+            Ok(Some(p))=>{qualified &=p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
             Ok(None)=>qualified=false,
             Err(e)=>{qualified=false;issue=Some(e);},
         }
