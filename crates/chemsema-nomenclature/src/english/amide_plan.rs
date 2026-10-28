@@ -72,7 +72,7 @@ pub(crate) fn plan_amido_link_reference(g:&ChemicalGraphV1,nitrogens:&std::colle
     plan_in_context(g,AmideParentContext::AmidoLink {nitrogens})
 }
 #[derive(Clone,Copy)]
-enum AmideParentContext<'a> {CompleteMolecule,AmidoPrefix {nitrogen:&'a str},AmidoLink {nitrogens:&'a std::collections::BTreeSet<String>}}
+pub(crate) enum AmideParentContext<'a> {CompleteMolecule,AmidoPrefix {nitrogen:&'a str},AmidoLink {nitrogens:&'a std::collections::BTreeSet<String>}}
 fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Option<MappedAmidePlan>,NamingFailure> {
     g.validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
@@ -151,7 +151,7 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
     let unique_n=sites.iter().map(|(_,n)|n.id.clone()).collect::<BTreeSet<_>>();
     if unique_n.len()!=sites.len() {
         if unique_n.len()!=1{return Ok(None);}
-        let Some(carbon)=super::p66_secondary_hidden_amides::mapped_carbon_multiacyl_center(g,unique_n.first().unwrap())?else{return Ok(None);};
+        let Some(carbon)=super::p66_secondary_hidden_amides::mapped_carbon_multiacyl_center(g,unique_n.first().unwrap(),context)?else{return Ok(None);};
         sites.retain(|(c,_)|**c==carbon);
     }
     let site_atoms=sites.iter().flat_map(|(c,n)|[(*c).clone(),n.id.clone()]).collect::<BTreeSet<_>>();

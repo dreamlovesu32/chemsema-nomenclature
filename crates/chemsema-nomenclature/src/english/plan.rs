@@ -64,7 +64,7 @@ pub(crate) mod carbamoyl_prefix;
 #[path="amido_prefix.rs"]
 pub(crate) mod amido_prefix;
 #[path="cross_n_acid.rs"]
-mod cross_n_acid;
+pub(super) mod cross_n_acid;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
 #[path="carbon_cycle_parent.rs"]

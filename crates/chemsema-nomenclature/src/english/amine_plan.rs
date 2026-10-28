@@ -584,15 +584,14 @@ pub(crate) fn append_n_children(
 ) -> Result<(), NamingFailure> {
     use super::ionic_plan::AmineNSubstituentAst as Child;
     use crate::graph::{AtomV1,BondV1};
-    let available = if charge == 0 {
-        2
-    } else if charge == 1 {
-        3
-    } else {
-        return Err(NamingFailure::Internal {
-            message: "unsupported amine-site AST charge".into(),
-        });
-    };
+    // P-12.4/P-62/P-73: capacity follows actual existing N bonds.
+    // A source-bound parent has one single bond; an isolated closed
+    // azane precursor has none. Do not silently turn NH3 into NH2.
+    let valence:usize=match charge {0=>3,1=>4,_=>return Err(NamingFailure::Internal {message:"unsupported amine-site AST charge".into()})};
+    let bound=graph.bonds.iter().filter(|b|b.atoms.iter().any(|id|id==nitrogen)).try_fold(0usize,|sum,b| {
+        Ok(sum+match b.kind {BondKind::Single=>1,BondKind::Double=>2,BondKind::Triple=>3,_=>return Err(NamingFailure::Unsupported {feature:"N-child source requires represented ordinary bonding".into(),rule_area:"P-12/P-62/P-73".into()})})
+    })?;
+    let available=valence.checked_sub(bound).ok_or_else(||NamingFailure::InvalidInput {message:"existing N bonds exceed its source valence".into()})?;
     if children.len() > available {
         return Err(NamingFailure::InvalidInput {
             message: "N-child count exceeds its actual valence".into(),

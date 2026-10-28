@@ -107,7 +107,7 @@ pub(super) fn parse_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure
     // P-16: oxalylbis(azanediyl) is compound; ordinary unsubstituted
     // alkanediamido is simple. Locants/substitution retain enclosure.
     let qualified=qualified&&frame.is_some()==complex&&frame.is_none_or(|m|m==super::super::plan::derived_residue_marks(word).0);
-    Ok(Some(SourceCore {graph,ports,tail,qualified,general}))
+    Ok(Some(SourceCore {graph,ports,tail,qualified,general,role:SourceCoreRole::AmidoPorts}))
 }
 
 // P-15.3/P-66: actual identical N-component modifiers use the

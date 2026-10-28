@@ -364,7 +364,7 @@ enum ParentSeniorityProfile {
 // P-66.1.2/P-44: expose the existing structural primary-parent
 // comparison to the mapped N-child owner. No whole-name comparison selects
 // the source parent; equivalent primary graphs may share one representative.
-pub(crate) fn mapped_carbon_multiacyl_center(g:&ChemicalGraphV1,nitrogen:&str)->Result<Option<String>,NamingFailure> {
+pub(crate) fn mapped_carbon_multiacyl_center(g:&ChemicalGraphV1,nitrogen:&str,context:super::amide_plan::AmideParentContext<'_>)->Result<Option<String>,NamingFailure> {
     let indexed=IndexedGraph::from_chemical_graph(g).map_err(invalid)?;
     let Some(n)=indexed.atoms.iter().position(|a|a.id==nitrogen)else{return Ok(None);};
     let centers=indexed.adjacency[n].iter().copied().filter_map(|c|perceive_acyl_center(&indexed,n,c).map(|kind|(c,kind))).collect::<Vec<_>>();
@@ -381,7 +381,15 @@ pub(crate) fn mapped_carbon_multiacyl_center(g:&ChemicalGraphV1,nitrogen:&str)->
         // P-44/P-66.1.2: retain the actual common parent map; halogen
         // and other detachable atoms are not skeletal parent atoms. A parent
         // outside this migrated carbon family remains with its existing owner.
-        let Some(parent)=super::plan::plan_organic_graph(&primary)?.and_then(|p|p.structure)else{return Ok(None);};
+        // P-66.1.1.4.3/P-66.1.2: a source-bound amido prefix keeps
+        // its actual amide carbon as suffix reference; a COOH in that
+        // fragment remains real carboxy. Only complete molecules invoke P41.
+        let parent=match context {
+            super::amide_plan::AmideParentContext::CompleteMolecule=>super::plan::plan_organic_graph(&primary)?,
+            super::amide_plan::AmideParentContext::AmidoPrefix {..}|super::amide_plan::AmideParentContext::AmidoLink {..}=>
+                super::plan::plan_amido_reference(&primary,&std::collections::BTreeSet::from([indexed.atoms[*c].id.clone()]))?,
+        };
+        let Some(parent)=parent.and_then(|p|p.structure)else{return Ok(None);};
         use super::plan::ParentFamily as F;
         let profile=match parent.parent_family() {
             F::SaturatedCarbonChain|F::UnsaturatedCarbonChain=>ParentSeniorityProfile::Chain {acyclic_heteroatoms:0,skeletal_atoms:parent.numbering().len(),heteroatom_counts_by_seniority:vec![]},

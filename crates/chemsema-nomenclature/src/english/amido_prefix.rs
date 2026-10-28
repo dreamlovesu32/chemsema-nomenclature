@@ -30,7 +30,7 @@ pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,Nam
             graph.bonds.push(BondV1 {id,atoms:[nitrogen.clone(),acyl.carbon().into()],kind:BondKind::Single,dative_direction:None});
         }
         graph.components.push(ComponentV1 {id:"amido-reference".into(),atoms:graph.atoms.iter().map(|a|a.id.clone()).collect(),count:1});
-        let Some(plan)=super::super::amide_plan::plan_substituted_amide(&graph)?else{return Err(unsupported("secondary amido parent remains outside the mapped operation"));};
+        let Some(plan)=super::super::amide_plan::plan_amido_prefix_reference(&graph,nitrogen)?else{return Err(unsupported("secondary amido parent remains outside the mapped operation"));};
         let name=plan.render()?.name;
         return Ok(Some(format!("{}o",name.strip_suffix('e').ok_or_else(||NamingFailure::Internal {message:"secondary amide lacks terminal e".into()})?)));
     }

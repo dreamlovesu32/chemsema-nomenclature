@@ -1054,6 +1054,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     // Actual mapped ordinary C/O/N operation; remaining parent families and
     // N-hetero substitution are not full subsection acceptance.
     partial_rule("en.iupac2013.p-66.1.1.4.1.1.mapped", "P-66.1.1.4.1.1", RuleDirection::Both),
+    partial_rule("en.iupac2013.p-66.1.2.mapped-acid-n-ports", "P-66.1.2", RuleDirection::Both),
     partial_rule("en.iupac2013.p-66.1.1.4.3.mapped-diamide-link", "P-66.1.1.4.3", RuleDirection::Both),
     partial_rule("en.iupac2013.p-66.1.1.4.5.2.mapped-diamide-link", "P-66.1.1.4.5.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.2", "P-66.1.2", RuleDirection::Both),

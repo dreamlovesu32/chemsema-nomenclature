@@ -30,25 +30,27 @@ pub struct AcidParentPort {pub root:String,pub parent:MappedNamePlan}
 pub struct NAcylParentLinkPlan {graph:ChemicalGraphV1,pub nitrogen:String,pub parents:Vec<AcidParentPort>,pub acyl:AcylSubstituentPlan}
 #[path="diamide_parent_link.rs"]
 mod diamide;
+#[path="azane_parent_link.rs"]
+mod azane;
+pub use azane::AzaneParentLinkPlan;
 pub use diamide::{DiamideParentLinkPlan,AmideLinkPort};
 // P-66.1.1.4.3/.4: one shared N and two separate amide N ports
 // are distinct actual link operations under one parent-selection owner.
 #[derive(Debug,Clone)]
-pub enum NParentLinkPlan {SharedN(NAcylParentLinkPlan),Diamide(DiamideParentLinkPlan)}
+pub enum NParentLinkPlan {SharedN(NAcylParentLinkPlan),Diamide(DiamideParentLinkPlan),Azane(AzaneParentLinkPlan)}
 impl NParentLinkPlan {
-    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::SharedN(p)=>p.graph(),Self::Diamide(p)=>p.graph()}}
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::SharedN(p)=>p.render(kind),Self::Diamide(p)=>p.render(kind)}}
-    fn parents(&self)->&[AcidParentPort] {match self {Self::SharedN(p)=>&p.parents,Self::Diamide(p)=>&p.parents}}
-    fn pin_issue(&self)->Option<NamingFailure> {match self {Self::SharedN(p)=>p.pin_issue(),Self::Diamide(p)=>p.pin_issue()}}
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::SharedN(p)=>p.graph(),Self::Diamide(p)=>p.graph(),Self::Azane(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::SharedN(p)=>p.render(kind),Self::Diamide(p)=>p.render(kind),Self::Azane(p)=>p.render(kind)}}
+    fn parents(&self)->&[AcidParentPort] {match self {Self::SharedN(p)=>&p.parents,Self::Diamide(p)=>&p.parents,Self::Azane(p)=>&p.parents}}
+    fn pin_issue(&self)->Option<NamingFailure> {match self {Self::SharedN(p)=>p.pin_issue(),Self::Diamide(p)=>p.pin_issue(),Self::Azane(p)=>p.pin_issue()}}
 }
 pub fn plan_n_parent_links(g:&ChemicalGraphV1)->Result<Option<NParentLinkPlan>,NamingFailure> {
-    let shared=plan_n_acyl_parent_links(g)?;let multiple=diamide::plan(g)?;
-    match (shared,multiple) {
-        (Some(_),Some(_))=>Err(NamingFailure::Unresolved {message:"distinct shared-N and multi-N acid-parent decompositions require a composite comparison".into(),rule_area:"P-45.1/P-66.1.1.4".into(),causes:vec![]}),
-        (Some(p),None)=>Ok(Some(NParentLinkPlan::SharedN(p))),
-        (None,Some(p))=>Ok(Some(NParentLinkPlan::Diamide(p))),
-        (None,None)=>Ok(None),
-    }
+    let mut plans=Vec::new();
+    if let Some(p)=plan_n_acyl_parent_links(g)?{plans.push(NParentLinkPlan::SharedN(p));}
+    if let Some(p)=diamide::plan(g)?{plans.push(NParentLinkPlan::Diamide(p));}
+    if let Some(p)=azane::plan(g)?{plans.push(NParentLinkPlan::Azane(p));}
+    if plans.len()>1{return Err(NamingFailure::Unresolved {message:"distinct N/acid-parent constructions require a composite comparison".into(),rule_area:"P-45.1/P-66.1.1.4/P-66.1.2".into(),causes:vec![]});}
+    Ok(plans.pop())
 }
 
 // P-15.3/P-45.1/P-51.3: common actual acid-parent maps and full
@@ -116,6 +118,9 @@ pub fn plan_n_acyl_parent_links(g:&ChemicalGraphV1)->Result<Option<NAcylParentLi
         // attachment belongs to carbonic/carbamic functional replacement,
         // not multiplication of H-substituted formic-acid parents.
         if d.occurrence_atom_ids.iter().any(|ids|acids.contains(&ids[0])){continue;}
+        // Carbonyl-bearing acid parents use the shared actual aza-core
+        // operation; do not mistake their N for an amino-acid attachment.
+        if d.occurrence_atom_ids.iter().all(|ids|super::plan::cross_n_acid::is_acyl_attachment(g,&ids[0],&n.id)){continue;}
         let acyl_ids=center.iter().filter(|id|**id!=n.id).cloned().collect::<BTreeSet<_>>();
         let Some(root)=links.iter().find(|(id,_)|acyl_ids.contains(*id)).map(|(id,_)|*id) else{continue;};
         // P-41/P-51.3.2.3: no real senior acid can be hidden inside
@@ -178,7 +183,8 @@ impl NAcylParentLinkPlan {
 struct SourceLink {graph:ChemicalGraphV1,designation:Option<super::general::NameDesignation>,qualified:bool,pin_issue:Option<NamingFailure>}
 // P-15.3/P-66: a closed private precursor plus exact N ports. Repeated
 // entries represent two bonds to one N; distinct entries retain two N atoms.
-struct SourceCore<'a> {graph:ChemicalGraphV1,ports:Vec<String>,tail:&'a str,qualified:bool,general:bool}
+enum SourceCoreRole {AcylBridge,AmidoPorts,CarbonylParentPorts}
+struct SourceCore<'a> {graph:ChemicalGraphV1,ports:Vec<String>,tail:&'a str,qualified:bool,general:bool,role:SourceCoreRole}
 fn shared_source_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure> {
     let Some((link,tail,frame))=super::orthography::split_source_enclosure(body).map_err(invalid)? else{return Ok(None);};
     let Some(acyl)=link.strip_suffix("azanediyl") else{return Ok(None);};
@@ -192,7 +198,7 @@ fn shared_source_core(body:&str)->Result<Option<SourceCore<'_>>,NamingFailure> {
     let nitrogen=(0..).map(|i|format!("source-link-N-{i}")).find(|id|graph.atoms.iter().all(|a|&a.id!=id)).unwrap();
     graph.atoms.push(AtomV1 {id:nitrogen.clone(),atomic_number:7,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});
     graph.components[0].atoms.push(nitrogen.clone());graph.bonds.push(BondV1 {id:"source-core-N-link".into(),atoms:[nitrogen.clone(),acyl.carbon],kind:BondKind::Single,dative_direction:None});graph.validate().map_err(invalid)?;
-    Ok(Some(SourceCore {graph,ports:vec![nitrogen.clone(),nitrogen],tail,qualified,general:acyl.general}))
+    Ok(Some(SourceCore {graph,ports:vec![nitrogen.clone(),nitrogen],tail,qualified,general:acyl.general,role:SourceCoreRole::AcylBridge}))
 }
 // P-15.3/P-66.1.1.4.4: copy the actual source structures, relabel
 // their internal IDs, and join named carbon sites to the same real nitrogen.
@@ -217,14 +223,21 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
         lexical_positions &=number==locant.to_string();locants.push(locant);
     }
     if locants.len()<2{return Ok(None);}
-    let core=if let Some(core)=shared_source_core(body)? {core}else if let Some(core)=diamide::parse_core(body)? {core}else{return Ok(None);};
+    let core=if let Some(core)=shared_source_core(body)? {core}else if let Some(core)=diamide::parse_core(body)? {core}else if let Some(core)=azane::parse_core(body)? {core}else{return Ok(None);};
     if core.ports.len()!=locants.len(){return Err(invalid("multiplicative locant count differs from actual N ports"));}
     let tail=core.tail;
-    let Some((_,term))=super::orthography::source_multipliers(tail).into_iter().find(|(n,t)|*n==locants.len()&&!t.is_empty()&&tail.starts_with(*t)) else{return Ok(None);};
-    let parent_tail=tail.strip_prefix(term).unwrap();
-    let (parent_word,parent_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(parent_tail).map_err(invalid)? {if !rest.is_empty(){return Ok(None);} (word,Some(mark))}else{(parent_tail,None)};
-    let Some(ast)=super::organic_parser::parse_multiplicative_parent_ast(parent_word)? else{return Ok(None);};
-    if !matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Acid|super::organic_parser::OrganicPrincipalAst::Polyacid {..}){return Ok(None);}
+    // P-16: basic tri and complex tris share a lexical prefix.
+    // Interpret the actual parent after each counted term; first textual
+    // prefix success cannot decide the source structure.
+    let mut parent_sources=Vec::new();
+    for (_,term) in super::orthography::source_multipliers(tail).into_iter().filter(|(n,t)|*n==locants.len()&&!t.is_empty()&&tail.starts_with(*t)) {
+        let parent_tail=tail.strip_prefix(term).unwrap();
+        let (parent_word,parent_frame)=if let Some((word,rest,mark))=super::orthography::split_source_enclosure(parent_tail).map_err(invalid)? {if !rest.is_empty(){continue;}(word,Some(mark))}else{(parent_tail,None)};
+        let Some(ast)=super::organic_parser::parse_multiplicative_parent_ast(parent_word)?else{continue;};
+        if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Acid|super::organic_parser::OrganicPrincipalAst::Polyacid {..}) {parent_sources.push((term,parent_word,parent_frame,ast));}
+    }
+    if parent_sources.len()>1{return Err(NamingFailure::Ambiguous {message:"multiplicative source has several counted acid-parent interpretations".into()});}
+    let Some((term,parent_word,parent_frame,ast))=parent_sources.pop() else{return Ok(None);};
     if locants.iter().any(|n|*n==0||*n>ast.carbons){return Err(invalid("multiplicative junction outside its acid parent"));}
     let interpreted=super::organic_parser::interpret_mapped_organic_ast(ast)?;
     let ast=&interpreted.ast;
@@ -255,13 +268,18 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
         g.bonds.push(BondV1 {id:format!("parent-link-{i}"),atoms:[nitrogen,root.clone()],kind:BondKind::Single,dative_direction:None});source_roots.push(root);
     }
     g.components.push(ComponentV1 {id:"linked-acids".into(),atoms:g.atoms.iter().map(|a|a.id.clone()).collect(),count:1});g.validate().map_err(invalid)?;
+    // P-66.1.2: this aza source owner joins actual carbonyl-bearing
+    // acid parents. Plain amino/hydroxylamino parent junctions retain
+    // their separate owner, even when they share the azanediyl lexeme.
+    if matches!(core.role,SourceCoreRole::CarbonylParentPorts)&&source_roots.iter().enumerate().any(|(i,root)|
+        !super::plan::cross_n_acid::is_acyl_attachment(&g,root,&central_ids[&core.ports[i]])) {return Ok(None);}
     // P-45/P-14.4: preserve the source graph even if the written point
     // of attachment has a lower equivalent numbering. Qualification uses
     // actual maps and eligibility, never a generated whole-name equality.
     let facts=crate::chemistry::functional_occurrences(&g).map_err(invalid)?;
+    let central_acid=facts.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..} if central_ids.values().any(|id|id==carbon)));
     let mut qualified=qualified&&!super::plan::has_noncarbon_oxoacid(&g)
-        &&super::plan::principal_functional_class(&g,&facts)==Some("acids")
-        &&!facts.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..} if central_ids.values().any(|id|id==carbon)));
+        &&super::plan::principal_functional_class(&g,&facts)==Some("acids");
     // P-15.3.1.3/.2.1.1: even General unequal-junction sources
     // retain each parent's numbering and assign the greater prime to the
     // higher attachment locant. No optional naming result can prove this.
@@ -279,11 +297,11 @@ fn parse_source(name:&str)->Result<Option<SourceLink>,NamingFailure> {
     let mut issue=if amino_pending {Some(pending())}else{None};
     if equal_junctions {
         match plan_n_parent_links(&g) {
-            Ok(Some(p))=>{qualified &=p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
+            Ok(Some(p))=>{qualified &=(!central_acid||matches!(&p,NParentLinkPlan::Azane(_)))&&p.parents().len()==locants.len()&&p.parents().iter().all(|p|source_roots.contains(&p.root)&&NAcylParentLinkPlan::position(p)==locants[0]);issue=p.pin_issue();},
             Ok(None)=>qualified=false,
             Err(e)=>{qualified=false;issue=Some(e);},
         }
-    }
+    }else if central_acid {qualified=false;}
     let designation=if !qualified||issue.is_some() {None}else if general {Some(D::GeneralSystematic)}else{Some(D::Preferred)};
     Ok(Some(SourceLink {graph:g,designation,qualified,pin_issue:issue}))
 }

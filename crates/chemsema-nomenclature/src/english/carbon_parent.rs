@@ -123,11 +123,39 @@ pub(super) fn select_paths_in_domain(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,g
 pub(super) fn select_paths_for_prefix_reference(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],scope:&FunctionalPrefixScope)->Result<Option<NameConstructionPlan>,NamingFailure> {
     select_paths_in_context(g,paths,groups,None,ParentSelectionContext::FunctionalPrefix(scope))
 }
+#[derive(Clone,Copy)]
 enum ParentSelectionContext<'a> {CompleteMolecule,CrossNAcids(&'a cross_n_acid::AcidRoleDomain),FunctionalPrefix(&'a FunctionalPrefixScope)}
-fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>,context:ParentSelectionContext<'_>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+// P-44.4.1.8/.10/P-14.4: parent-only numbering facts must be
+// compared before constructing subordinate words. In this carbon domain,
+// physical ring traversals and the two chain directions supply all allowed
+// numbering maps; no child name or whole-molecule naming is consulted.
+fn parent_locant_key(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignment])->(Vec<usize>,Vec<usize>,Vec<usize>) {
+    let cyclic=path.len()>=3&&neighbors(g,&path[0]).iter().any(|(id,_)|*id==path[path.len()-1]);
+    let mut maps=Vec::new();
+    for reversed in [false,true] {
+        let mut order=path.to_vec();if reversed {order.reverse();}
+        for offset in 0..if cyclic {order.len()}else{1} {
+            let p=order.iter().cycle().skip(offset).take(order.len()).cloned().collect::<Vec<_>>();
+            let assignments=if super::terminal_suffix_parent::role(groups).is_some() {
+                super::terminal_suffix_parent::projection(g,&p,groups).unwrap_or_default()
+            }else{groups.iter().filter(|a|a.role.is_principal()&&p.contains(&a.parent_atom)).cloned().collect()};
+            let mut suffix=assignments.iter().map(|a|p.iter().position(|id|id==&a.parent_atom).unwrap()+1).collect::<Vec<_>>();suffix.sort_unstable();
+            // P-31.1/P-22: the admitted cycles are saturated or retained
+            // benzene, whose alternating representation is not an ene suffix.
+            let bonds=if cyclic {Vec::new()}else{p.windows(2).enumerate().filter_map(|(i,pair)|neighbors(g,&pair[0]).into_iter().find(|(id,_)|*id==pair[1]).filter(|(_,k)|matches!(k,BondKind::Double|BondKind::Triple)).map(|(_,k)|(i+1,k))).collect::<Vec<_>>()};
+            maps.push((suffix,bonds.iter().map(|(i,_)|*i).collect(),bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(i,_)|*i).collect()));
+        }
+    }
+    maps.into_iter().min().unwrap()
+}
+// P-44/P-52.2.8: one chemical parent-profile decision shared by
+// full substitutive construction and multiplicative-parent eligibility.
+// Keep every tied actual mapping; no name or storage-order discriminator.
+fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment])
+    ->Result<(Vec<Vec<String>>,Vec<crate::rules::DecisionStep>),NamingFailure> {
     let principals=groups.iter().filter(|a|a.role.is_principal()).collect::<Vec<_>>();
     if paths.is_empty() {
-        return Ok(None);
+        return Ok((Vec::new(),Vec::new()));
     }
     // P-44.3.2/P-44.4.1.1/.2: lower criteria cannot rescue a shorter
     // or less unsaturated eligible parent in this carbon-only domain.
@@ -160,16 +188,18 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
         path: Vec<String>,
         rank: (usize, usize, usize, usize),
         cyclic: bool,
+        locants:(Vec<usize>,Vec<usize>,Vec<usize>),
     }
     let profiled = paths
         .into_iter()
         .map(|path| PathCandidate {
             rank: rank(&path),
+            locants:parent_locant_key(g,&path,groups),
             cyclic: path.len()>=3 && neighbors(g,&path[0]).iter().any(|(id,_)|*id==path[path.len()-1]),
             path,
         })
         .collect::<Vec<_>>();
-    let parent_criteria: [DecisionCriterion<PathCandidate>; 5] = [
+    let parent_criteria: [DecisionCriterion<PathCandidate>; 8] = [
         DecisionCriterion {rule_id:"en.iupac2013.p-44.1.1",compare:|a,b|Reverse(a.rank.0).cmp(&Reverse(b.rank.0))},
         // P-52.2.8: equal-class/equal-suffix-count ring precedes a chain.
         DecisionCriterion {rule_id:"en.iupac2013.p-52.2.8",compare:|a,b|Reverse(a.cyclic).cmp(&Reverse(b.cyclic))},
@@ -185,6 +215,9 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
             rule_id: "en.iupac2013.p44.4.1.2",
             compare: |a, b| Reverse(a.rank.3).cmp(&Reverse(b.rank.3)),
         },
+        DecisionCriterion {rule_id:"en.iupac2013.p-44.4.1.8",compare:|a,b|a.locants.0.cmp(&b.locants.0)},
+        DecisionCriterion {rule_id:"en.iupac2013.p-44.4.1.10",compare:|a,b|a.locants.1.cmp(&b.locants.1)},
+        DecisionCriterion {rule_id:"en.iupac2013.p14.4",compare:|a,b|a.locants.2.cmp(&b.locants.2)},
     ];
     let parent_outcome = run_decision_program(&profiled, &parent_criteria)
         .map_err(|message| NamingFailure::Internal { message })?;
@@ -193,7 +226,15 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
         .iter()
         .map(|p| p.path.clone())
         .collect::<Vec<_>>();
-    let mut steps = parent_outcome.steps;
+    Ok((paths,parent_outcome.steps))
+}
+// P-44.4.1.8/.10/P-14.4: mapped suffix and unsaturation locants
+// belong to parent seniority, before P-45.1 multiplication or P-45.2
+// substituent criteria. The same candidate construction serves both owners.
+fn mapped_senior_plans(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>,context:ParentSelectionContext<'_>)
+    ->Result<(Vec<MappedNamePlan>,Vec<crate::rules::DecisionStep>),NamingFailure> {
+    let (paths,mut steps)=profiled_paths(g,paths,groups)?;
+    if paths.is_empty(){return Ok((Vec::new(),steps));}
     let mut plans = Vec::new();
     for path in paths {
         let Some(candidate) =
@@ -210,7 +251,7 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
         };
         plans.push(candidate);
     }
-    let criteria: [DecisionCriterion<MappedNamePlan>; 6] = [
+    let criteria: [DecisionCriterion<MappedNamePlan>; 3] = [
         DecisionCriterion {
             rule_id: "en.iupac2013.p-44.4.1.8",
             compare: |a, b| a.numbering_key().0.cmp(&b.numbering_key().0),
@@ -223,6 +264,19 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
             rule_id: "en.iupac2013.p14.4",
             compare: |a, b| a.numbering_key().2.cmp(&b.numbering_key().2),
         },
+    ];
+    let outcome=run_decision_program(&plans,&criteria).map_err(|message|NamingFailure::Internal {message})?;
+    let winners=outcome.winners.iter().map(|p|(*p).clone()).collect();steps.extend(outcome.steps);
+    Ok((winners,steps))
+}
+pub(super) fn senior_acid_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment])
+    ->Result<Vec<Vec<String>>,NamingFailure> {
+    Ok(profiled_paths(g,paths,groups)?.0)
+}
+fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>,context:ParentSelectionContext<'_>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let (plans,mut steps)=mapped_senior_plans(g,paths,groups,ionic_oxygen,context)?;
+    if plans.is_empty(){return Ok(None);}
+    let criteria: [DecisionCriterion<MappedNamePlan>; 3] = [
         DecisionCriterion {
             rule_id: "en.iupac2013.p45.2.1",
             compare: |a, b| Reverse(a.prefixes().len()).cmp(&Reverse(b.prefixes().len())),

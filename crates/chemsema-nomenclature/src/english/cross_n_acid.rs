@@ -13,7 +13,7 @@ impl AcidRoleDomain {
 // P-66.1.1.4: recognize the actual amide attachment, independently of
 // whether an isolated acyl fragment already has a name. A free acid on
 // that arm is still a principal-acid candidate, not a failed acyl lookup.
-fn is_acyl_attachment(g:&ChemicalGraphV1,root:&str,nitrogen:&str)->bool {
+pub(in crate::english) fn is_acyl_attachment(g:&ChemicalGraphV1,root:&str,nitrogen:&str)->bool {
     let links=neighbors(g,root);
     let oxygens=links.iter().filter(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)).count();
     oxygens==1&&links.iter().all(|(id,k)| {
@@ -70,7 +70,7 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
     let mut edges=0;let mut amino_ports=vec![Vec::new();components.len()];
     for n in ns {
         let links=neighbors(g,&n.id);
-        if links.iter().filter(|(id,_)|is_acyl_attachment(g,id,&n.id)).count()!=1{return None;}
+        if links.iter().filter(|(id,_)|is_acyl_attachment(g,id,&n.id)).count()==0{return None;}
         let mut attached=BTreeSet::new();
         for (root,_) in links {
             let i=components.iter().position(|c|c.contains(root))?;
@@ -99,12 +99,14 @@ fn acid_role_domain(g:&ChemicalGraphV1,ns:&[&crate::graph::AtomV1],acids:&[&Func
     }
     (parts.len()>=2).then_some((AcidRoleDomain {components:parts},amino_refs))
 }
-pub(super) fn plan(g:&ChemicalGraphV1)->Result<Option<NameConstructionPlan>,NamingFailure> {
+struct AcidRoleContext {domain:AcidRoleDomain,amino_refs:Vec<AminoParentReference>,acids:Vec<FunctionalOccurrence>}
+fn recognize(g:&ChemicalGraphV1)->Result<Option<AcidRoleContext>,NamingFailure> {
     // P-66.1.1.4: establish this real N-acyl operation before any
     // computation budget or parent role can affect an unrelated graph.
     let ns=g.atoms.iter().filter(|n|n.atomic_number==7&&n.implicit_hydrogens<=1&&n.formal_charge==0&&n.radical==RadicalState::None).filter(|n| {
         let links=neighbors(g,&n.id);links.len()+usize::from(n.implicit_hydrogens)==3&&links.iter().all(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))
-            &&links.iter().filter(|(id,_)|is_acyl_attachment(g,id,&n.id)).count()==1
+            &&links.iter().any(|(id,_)|is_acyl_attachment(g,id,&n.id))
+            &&links.iter().enumerate().all(|(i,(root,_))|links[i+1..].iter().all(|(other,_)|!component(g,root,Some(&n.id),false).contains(*other)))
     }).collect::<Vec<_>>();
     if ns.is_empty(){return Ok(None);}
     g.validate().map_err(|message|NamingFailure::InvalidInput {message})?;crate::engine::validate_public_graph_semantics(g)?;
@@ -117,16 +119,44 @@ pub(super) fn plan(g:&ChemicalGraphV1)->Result<Option<NameConstructionPlan>,Nami
     let acid_facts=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::Carboxyl {..})).collect::<Vec<_>>();if acid_facts.len()<2{return Ok(None);}
     let Some((domain,amino_refs))=acid_role_domain(g,&ns,&acid_facts) else{return Ok(None);};
     check_mapped_atom_budget(g.atoms.len())?;
-    let mut paths=Vec::new();let mut groups=Vec::new();let mut preferred_issues=Vec::new();
-    for arm in &amino_refs {preferred_issues.extend(amino_parent_issues(g,arm)?);}
-    for cc in &domain.components {
+    Ok(Some(AcidRoleContext {domain,amino_refs,acids:acid_facts.into_iter().cloned().collect()}))
+}
+fn reference_issues(g:&ChemicalGraphV1,refs:&[AminoParentReference])->Result<Vec<NamingFailure>,NamingFailure> {
+    let mut issues=Vec::new();for arm in refs {issues.extend(amino_parent_issues(g,arm)?);}Ok(issues)
+}
+// Shared qualification of the complete original acid arms; consumers cannot
+// infer it from a locally selected acyl name or an amino+oxo spelling.
+pub(in crate::english) fn preferred_issues(g:&ChemicalGraphV1)->Result<Option<Vec<NamingFailure>>,NamingFailure> {
+    recognize(g)?.map(|context|reference_issues(g,&context.amino_refs)).transpose()
+}
+// P-41/P-44: enumerate every real acid component once for both
+// substitutive planning and the prior eligibility of repeated parents.
+fn acid_candidates(g:&ChemicalGraphV1,context:&AcidRoleContext)->Result<(Vec<Vec<String>>,Vec<GroupAssignment>),NamingFailure> {
+    let acid_facts=context.acids.iter().collect::<Vec<_>>();
+    let mut paths=Vec::new();let mut groups=Vec::new();
+    for cc in &context.domain.components {
         let local=acid_facts.iter().filter_map(|f|match f {FunctionalOccurrence::Carboxyl {carbon,..} if cc.contains(carbon)=>Some(GroupAssignment {occurrence:(**f).clone(),role:GroupRole::PrincipalAcid,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
         let Some(candidates)=terminal_suffix_parent::candidate_paths_in_component(g,cc,&local,true)? else {
             return Err(NamingFailure::Unresolved {message:"an actual senior acid component lacks its full parent candidate generator".into(),rule_area:"P-44/P-45 cross-N acid roles".into(),causes:vec![]});
         };
         paths.extend(candidates);groups.extend(local);
     }
-    let mut result=carbon_parent::select_paths_in_domain(g,paths,&groups,None,Some(&domain))?;
+    Ok((paths,groups))
+}
+// P-44 precedes P-45.1: a repeated parent cannot displace a senior
+// acid elsewhere in the actual molecule. Compare the same mapped paths,
+// not H-capped names or the number of repeated fragments alone.
+pub(in crate::english) fn senior_acid_paths(g:&ChemicalGraphV1)->Result<Option<Vec<Vec<String>>>,NamingFailure> {
+    let Some(context)=recognize(g)?else{return Ok(None);};
+    let (paths,groups)=acid_candidates(g,&context)?;
+    Ok(Some(carbon_parent::senior_acid_paths(g,paths,&groups)?))
+}
+pub(super) fn plan(g:&ChemicalGraphV1)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let Some(AcidRoleContext {domain,amino_refs,acids})=recognize(g)? else{return Ok(None);};
+    let context=AcidRoleContext {domain,amino_refs,acids};
+    let preferred_issues=reference_issues(g,&context.amino_refs)?;
+    let (paths,groups)=acid_candidates(g,&context)?;
+    let mut result=carbon_parent::select_paths_in_domain(g,paths,&groups,None,Some(&context.domain))?;
     if let Some(plan)=result.as_mut().and_then(|p|p.structure.as_mut()) {plan.preferred_issues.extend(preferred_issues);}
     Ok(result)
 }
