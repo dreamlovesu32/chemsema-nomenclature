@@ -3,7 +3,7 @@
 use std::sync::OnceLock;
 
 use crate::graph::ChemicalGraphV1;
-use crate::smiles::parse_smiles;
+use crate::smiles::parse_smiles_for_naming;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 #[derive(Debug)]
@@ -218,11 +218,15 @@ const SOURCE_SPECS: &[SourceSpec] = &[
     },
 ];
 
-static SOURCE_GRAPHS: OnceLock<Vec<ChemicalGraphV1>> = OnceLock::new();
+static SOURCE_GRAPHS: OnceLock<Vec<Result<ChemicalGraphV1, NamingFailure>>> = OnceLock::new();
 
 pub(crate) fn name_p59_example(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
     for (spec, candidate) in SOURCE_SPECS.iter().zip(source_graphs()) {
+        // An unavailable historical source structure is not a molecular
+        // candidate and cannot crash unrelated graph naming. Its direct
+        // name entry retains the exact adapter failure below (P-59.2.3).
+        let Ok(candidate)=candidate else {continue;};
         if graph.atoms.len() == candidate.atoms.len()
             && graph.bonds.len() == candidate.bonds.len()
             && graph.is_isomorphic_to(candidate).map_err(invalid)?
@@ -247,26 +251,17 @@ pub(crate) fn parse_p59_example(name: &str) -> Result<P59ExampleParse, NamingFai
         .find(|(_, spec)| spec.name == name)
         .ok_or_else(|| unsupported(name))?;
     Ok(P59ExampleParse {
-        graph: source_graphs()[index].clone(),
+        graph: source_graphs()[index].clone()?,
         canonical_name: spec.name.into(),
         decisions: decisions(*spec),
     })
 }
 
-fn source_graphs() -> &'static [ChemicalGraphV1] {
-    SOURCE_GRAPHS.get_or_init(|| {
-        SOURCE_SPECS
-            .iter()
-            .map(|spec| {
-                parse_smiles(spec.smiles).unwrap_or_else(|message| {
-                    panic!(
-                        "P-59 source graph for `{}` is invalid: {message}",
-                        spec.name
-                    )
-                })
-            })
-            .collect()
-    })
+fn source_graphs() -> &'static [Result<ChemicalGraphV1, NamingFailure>] {
+    // P-59 examples are historical source assets, not permission to supply
+    // an invented spin state. Preserve each failure for direct interpretation.
+    SOURCE_GRAPHS.get_or_init(|| SOURCE_SPECS.iter()
+        .map(|spec| parse_smiles_for_naming(spec.smiles)).collect())
 }
 
 fn decisions(spec: SourceSpec) -> Vec<RuleDecision> {

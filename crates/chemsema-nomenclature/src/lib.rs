@@ -254,8 +254,7 @@ pub trait NomenclatureEngine {
     fn parse_name(&self, input: &NameInput) -> Result<NameParseResult, NamingFailure>;
 
     fn name_smiles(&self, request: &SmilesNamingRequest) -> Result<NamingResult, NamingFailure> {
-        let graph = smiles::parse_smiles(&request.smiles)
-            .map_err(|message| NamingFailure::InvalidInput { message })?;
+        let graph = smiles::parse_smiles_for_naming(&request.smiles)?;
         self.name_graph(
             &graph,
             &NamingOptions {

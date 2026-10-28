@@ -5683,9 +5683,11 @@ fn chalcogen_aldehyde_prefix_graph(
     }
 
     let symbol = match chalcogen {
-        AldehydeChalcogen::Sulfur => "S",
-        AldehydeChalcogen::Selenium => "[Se]",
-        AldehydeChalcogen::Tellurium => "[Te]",
+        // P-66.6.3/Table6.4 and P-29.3.1: start from the real
+        // hydride, then remove two H to create the typed divalent group.
+        AldehydeChalcogen::Sulfur => "[SH2]",
+        AldehydeChalcogen::Selenium => "[SeH2]",
+        AldehydeChalcogen::Tellurium => "[TeH2]",
     };
     let mut graph = crate::smiles::parse_smiles(symbol).map_err(invalid)?;
     let atom = graph

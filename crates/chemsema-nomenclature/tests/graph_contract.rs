@@ -184,16 +184,17 @@ fn independent_smiles_parser_accepts_rdkit_hypervalent_main_group_forms() {
 }
 
 #[test]
-fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
+fn name_smiles_preserves_supported_retained_aromatic_name_properties() {
     let result = EnglishIupac2013Engine.name_smiles(&SmilesNamingRequest {
         smiles: "c1ccccc1".into(),
         language: NamingLanguage::English,
         kind: NameKind::Systematic,
     });
-    assert!(
-        matches!(result, Err(NamingFailure::Unsupported { .. })),
-        "aromatic SMILES should parse through the ChemSema core bridge, then fail only at naming coverage: {result:?}"
-    );
+    // P-12.1/.3: benzene is an already supported retained PIN. A
+    // general-use request must not manufacture an Unsupported boundary.
+    let result=result.expect("supported aromatic molecular naming");
+    assert_eq!(result.name,"benzene");
+    assert!(result.iupac_designation().unwrap().satisfies(NameKind::Preferred));
 
     let retained = EnglishIupac2013Engine
         .name_smiles(&SmilesNamingRequest {
@@ -203,7 +204,7 @@ fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
         })
         .expect("aromatic benzene retained naming");
     assert_eq!(retained.name, "benzene");
-    assert_eq!(retained.kind, NameKind::Retained);
+    assert!(retained.iupac_designation().unwrap().satisfies(NameKind::Retained));
 }
 
 #[test]

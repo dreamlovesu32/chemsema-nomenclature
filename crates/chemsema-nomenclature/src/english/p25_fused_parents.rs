@@ -809,7 +809,7 @@ const FUSED_PARENT_SPECS: &[FusedParentSpec] = &[
     },
     FusedParentSpec {
         name: "silanthrene",
-        smiles: "C1=CC=C2C(=C1)[Si]C3=CC=CC=C3[Si]2",
+        smiles: "C1=CC=C2C(=C1)[SiH]=C3C=CC=CC3=[SiH]2",
         source_section: "P-25.8.1",
     },
     FusedParentSpec {
@@ -1570,7 +1570,7 @@ const FUSED_PARENT_SPECS: &[FusedParentSpec] = &[
     },
     FusedParentSpec {
         name: "silanthrene",
-        smiles: "C1=CC=C2C(=C1)[Si]C3=CC=CC=C3[Si]2",
+        smiles: "C1=CC=C2C(=C1)[SiH]=C3C=CC=CC3=[SiH]2",
         source_section: "P-25.2.2.2",
     },
     // P-25.2.2.3, PDF pp. 201-202: different heteroatoms use `pheno`

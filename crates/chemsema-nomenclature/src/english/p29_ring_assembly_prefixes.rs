@@ -632,14 +632,17 @@ fn radical_smiles(
     smiles: &str,
     centers: &[(&str, RadicalState)],
 ) -> Result<ChemicalGraphV1, NamingFailure> {
-    let mut graph = parse_smiles(smiles).map_err(|error| invalid(error.to_string()))?;
+    // P-29.3.5 (PDF305-306): derive explicit free valences from the
+    // hydrogenated parent. Do not ask a molecular SMILES adapter to guess
+    // spin from a multi-free-valence token before applying this operation.
+    let parent=smiles.replace("[CH0]","C").replace("[CH]","C");
+    let mut graph = parse_smiles(&parent).map_err(|error| invalid(error.to_string()))?;
     for (id, radical) in centers {
-        let atom = graph
-            .atoms
-            .iter_mut()
-            .find(|atom| atom.id == *id)
-            .ok_or_else(|| invalid(format!("P-29.3.5 radical atom {id} is absent")))?;
-        atom.radical = radical.clone();
+        let removed=match radical {
+            RadicalState::Doublet=>1,RadicalState::Triplet=>2,
+            _=>return Err(invalid("P-29.3.5 source builder requires a specified single/double free valence".into())),
+        };
+        mark_free_valence(&mut graph,id,radical.clone(),removed)?;
     }
     graph.validate().map_err(invalid)?;
     Ok(graph)

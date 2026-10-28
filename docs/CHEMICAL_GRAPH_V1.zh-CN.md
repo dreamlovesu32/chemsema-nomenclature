@@ -71,7 +71,7 @@ pub struct AtomV1 {
   两者不得重复计数。
 - 进入命名核心时隐式氢数必须已确定；未知氢数是无效输入，不得按常见价态静默猜测。
 
-`RadicalState` 的 V1 取值为 `none`、`singlet`、`doublet`、`triplet`。无法无损映射的
+`RadicalState` 的 V1 取值为 `none`、`singlet`、`doublet`、`triplet`、`quartet`。无法无损映射的
 自由基状态返回 `unsupported`。
 
 ### 3.2 键
@@ -283,6 +283,10 @@ SMILES 是 V1 的第一个必需适配器：
 pub fn graph_from_smiles(input: &str) -> Result<ChemicalGraphV1, StructureError>;
 pub fn graph_to_smiles(graph: &ChemicalGraphV1) -> Result<String, RepresentationError>;
 ```
+
+SMILES 导入的电子态约定：括号中的氢数是明确的，未写氢表示零，不能用自动补氢消除自由价。适配器在全部连接和闭环完成后，按主族价电子、电荷及实际键构造电子态；当前可确定的零/单自由电子分别映射为 `None`/`Doublet`，不从单个原子 token 提前判定。电荷、同位素、显式氢原子与立体引用必须保留。该计数是输入方言约定，不是 IUPAC 命名规则，也不代表多个自由基中心的分子总自旋。 中性氮按 OpenSMILES 3.1.5 保留三价及五价形式；这与部分工具的普通价态校验不同，不把五价氮的允许范围扩展给碳负离子。
+
+仅凭普通 SMILES 无法确定多电子中心的单重态/三重态等信息时，公共 `name_smiles` 返回 `Unsupported`；语法错误及已确认超出支持价态的输入返回 `InvalidInput`。兼容的字符串错误解析入口仍保留。需要明确电子态的输入可提供完整 V1 图，不得用闭壳层占位图继续命名。芳香和配位环境须满足其各自适配约定，不能把局部价电子计数当作任意芳香体系或金属总自旋的验证。
 
 名称生成不得调用 `graph_to_smiles` 再按字符串处理。名称解析也不得以“能生成一个
 SMILES”为完成标准；它必须先产生通过 V1 校验的图。

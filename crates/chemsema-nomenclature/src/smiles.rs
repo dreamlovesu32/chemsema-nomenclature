@@ -65,7 +65,23 @@ pub fn parse_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
 /// Backward-compatible name for the in-crate parser. The implementation is no longer a tiny
 /// aliphatic adapter; callers keep receiving a validated `ChemicalGraphV1`.
 pub fn parse_adapter_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
-    SmilesParser::new(input).parse()
+    SmilesParser::new(input).parse().map_err(AdapterFailure::message)
+}
+
+// SMILES adapter boundary: syntax/invalid valence and unavailable electronic
+// semantics stay distinct at the public naming API; legacy parser keeps String.
+pub(crate) fn parse_smiles_for_naming(input:&str)->Result<ChemicalGraphV1,crate::NamingFailure> {
+    SmilesParser::new(input).parse().map_err(|error|match error {
+        AdapterFailure::Invalid(message)=>crate::NamingFailure::InvalidInput {message},
+        AdapterFailure::Unsupported(feature)=>crate::NamingFailure::Unsupported {feature,rule_area:"SMILES explicit-valence electronic-state adapter / ChemicalGraphV1".into()},
+    })
+}
+#[derive(Debug)]
+enum AdapterFailure {Invalid(String),Unsupported(String)}
+impl From<String> for AdapterFailure {fn from(message:String)->Self {Self::Invalid(message)}}
+impl From<&str> for AdapterFailure {fn from(message:&str)->Self {Self::Invalid(message.into())}}
+impl AdapterFailure {
+    fn message(self)->String {match self {Self::Invalid(s)=>s,Self::Unsupported(s)=>format!("unsupported SMILES electronic state: {s}")}}
 }
 
 struct SmilesParser<'a> {
@@ -104,7 +120,7 @@ impl<'a> SmilesParser<'a> {
         }
     }
 
-    fn parse(mut self) -> Result<ChemicalGraphV1, String> {
+    fn parse(mut self) -> Result<ChemicalGraphV1, AdapterFailure> {
         if self.input.is_empty() {
             return Err("SMILES is empty".into());
         }
@@ -135,7 +151,7 @@ impl<'a> SmilesParser<'a> {
                 '<' | '>' => self.parse_dative_bond()?,
                 '*' => self.parse_organic_atom()?,
                 'A'..='Z' | 'a'..='z' => self.parse_organic_atom()?,
-                other => return Err(format!("unsupported SMILES token: {other}")),
+                other => return Err(format!("unsupported SMILES token: {other}").into()),
             }
         }
         if !self.branches.is_empty() {
@@ -517,11 +533,12 @@ impl<'a> SmilesParser<'a> {
         Ok(())
     }
 
-    fn finish_graph(mut self) -> Result<ChemicalGraphV1, String> {
+    fn finish_graph(mut self) -> Result<ChemicalGraphV1, AdapterFailure> {
         if self.atoms.is_empty() {
             return Err("SMILES has no atoms".into());
         }
         let hydrogens = self.hydrogen_counts()?;
+        let radicals=self.electronic_states(&hydrogens)?;
         if hydrogens.iter().enumerate().any(|(index, hydrogen_count)| {
             *hydrogen_count == 0
                 && self.atoms[index].explicit_hydrogens.is_none()
@@ -540,6 +557,9 @@ impl<'a> SmilesParser<'a> {
                 ),
             });
         }
+        if radicals.iter().any(|state|*state==RadicalState::Doublet) {
+            self.assumptions.push(GraphAssumptionV1 {code:"smiles-explicit-valence-single-electron-state".into(),detail:Some("Bracket H/charge and completed bond valence determine a single-electron radical under the declared practical main-group adapter; no molecular spin coupling is inferred".into())});
+        }
         let atoms = self
             .atoms
             .iter()
@@ -549,7 +569,7 @@ impl<'a> SmilesParser<'a> {
                 atomic_number: atom.atomic_number,
                 isotope: atom.isotope,
                 formal_charge: atom.formal_charge,
-                radical: RadicalState::None,
+                radical: radicals[index].clone(),
                 implicit_hydrogens: hydrogens[index],
             })
             .collect::<Vec<_>>();
@@ -603,6 +623,77 @@ impl<'a> SmilesParser<'a> {
         };
         graph.validate()?;
         Ok(graph)
+    }
+
+    // OpenSMILES3.1.2/3.1.5; practical adapter electron convention
+    // reviewed against RDKit Release_2026_03_4 MolOps::assignRadicals.
+    // Decide only after all connections/closures, never from an atom token alone.
+    fn electronic_states(&self,hydrogens:&[u8])->Result<Vec<RadicalState>,AdapterFailure> {
+        self.atoms.iter().enumerate().map(|(index,atom)| {
+            if !atom.bracketed{return Ok(RadicalState::None);}
+            // Frozen assignRadicals metal boundary: isolated s-block atoms
+            // have known ns occupancy; never use odd/even electron counting
+            // to assign the total spin of a transition-metal complex.
+            let s_electrons=match atom.atomic_number {3|11|19|37|55|87=>Some(1),4|12|20|38|56|88=>Some(2),_=>None};
+            if let Some(outer)=s_electrons {
+                if hydrogens[index]==0&&!self.bonds.iter().any(|b|b.left==index||b.right==index) {
+                    return match outer-i32::from(atom.formal_charge) {
+                        0|2=>Ok(RadicalState::None),1=>Ok(RadicalState::Doublet),
+                        _=>Err(AdapterFailure::Unsupported(format!("isolated s-block atom {} needs an explicit electronic state for this charge",index+1))),
+                    };
+                }
+            }
+            let Some(outer)=main_group_outer_electrons(atom.atomic_number)else{return Ok(RadicalState::None);};
+            // OpenSMILES3.1.5 explicitly permits neutral N valence3/5;
+            // P-62.5 also uses formal lambda5-N oxo representations. Do not
+            // import RDKit sanitization's N3-only restriction into this dialect,
+            // or extend N5 to an isoelectronic carbon anion.
+            let neutral_n=atom.atomic_number==7&&atom.formal_charge==0;
+            let normal=if neutral_n {&[3,5][..]}else{main_group_valences(i32::from(atom.atomic_number))};
+            if normal.is_empty(){return Ok(RadicalState::None);}
+            let charge=i32::from(atom.formal_charge);
+            let isoelectronic=i32::from(atom.atomic_number)-charge;
+            let allowed=main_group_valences(isoelectronic);
+            let capacity=if neutral_n {Some(5)}else if atom.atomic_number==1&&atom.formal_charge==1 {Some(0)}else{allowed.last().copied()};
+            let mut bonding=i32::from(hydrogens[index]);let mut aromatic=0;let mut degree=0;let mut coordinated=false;
+            for bond in &self.bonds {if bond.left==index||bond.right==index {
+                degree+=1;
+                bonding+=match bond.kind {
+                    BondKind::Single=>1,BondKind::Double=>2,BondKind::Triple=>3,BondKind::Quadruple=>4,
+                    BondKind::Aromatic=>{aromatic+=1;1},
+                    // RDKit SMILES dative convention: acceptor contributes1,
+                    // donor0; preserve original direction and original H count.
+                    BondKind::Dative=>{coordinated=true;i32::from(bond.dative_direction.is_some_and(|(_,to)|to==index))},
+                };
+            }}
+            // OpenSMILES aromatic donor roles: C/B and pyridinic N/P/As
+            // carry a pi contribution; neutral H/substituted donor N does not.
+            // Exocyclic valence can consume that contribution. This does not
+            // validate arbitrary aromatic systems or nonstandard lowercase radicals.
+            if atom.aromatic&&(matches!(atom.atomic_number,5|6)
+                ||matches!(atom.atomic_number,7|15|33)&&(charge>0||charge==0&&hydrogens[index]==0&&degree==2)
+                // Pyrylium-family O/S/Se(+1) use a ring pi bond, unlike
+                // the neutral two-electron donors. Preserve equivalence to
+                // explicit Kekule [O+]1=CC=CC=C1 (same for S/Se).
+                ||matches!(atom.atomic_number,8|16|34)&&charge==1&&degree==2&&hydrogens[index]==0) {
+                bonding+=(aromatic/2).min(capacity.unwrap_or(bonding+aromatic/2).saturating_sub(bonding).max(0));
+            }
+            if let Some(maximum)=capacity {if bonding>maximum {
+                if coordinated{return Err(AdapterFailure::Unsupported(format!("atom {} coordinate bonding needs explicit electronic state",index+1)));}
+                return Err(AdapterFailure::Invalid(format!("SMILES gives bracket atom {} valence {bonding} above the supported charge-specific maximum {maximum}",index+1)));
+            }}
+            let shell=if atom.atomic_number<=2 {2}else{8};
+            let mut vacancies=shell-outer-bonding+charge;
+            if vacancies<0 {
+                vacancies=0;
+                if normal.len()>1 {if let Some(value)=normal.iter().map(|v|v-bonding+charge).find(|v|*v>=0){vacancies=value;}}
+            }
+            let early=outer-bonding-charge;if early>=0 {vacancies=vacancies.min(early);}
+            match vacancies {
+                0=>Ok(RadicalState::None),1=>Ok(RadicalState::Doublet),
+                _=>Err(AdapterFailure::Unsupported(format!("atom {} has {vacancies} valence-model radical electrons; plain SMILES does not establish the singlet/triplet or higher spin state required by GraphV1; provide an explicit complete graph",index+1))),
+            }
+        }).collect()
     }
 
     fn hydrogen_counts(&self) -> Result<Vec<u8>, String> {
@@ -805,6 +896,18 @@ fn other_atom(bond: &ParsedBond, atom: usize) -> Option<usize> {
         None
     }
 }
+
+// RDKit Book allowed-valence table / frozen main-group adapter policy.
+// Unlisted transition/variable-valence metals carry no inferred radical
+// center here; this is not an assertion about their total quantum spin.
+fn main_group_valences(z:i32)->&'static [i32] {match z {
+    1=>&[1],2|10|18|36|86=>&[0],5|13|31|49=>&[3],6|14|32=>&[4],7=>&[3],8=>&[2],9|17|35=>&[1],
+    15|33|51|83=>&[3,5],16|34|52|84=>&[2,4,6],50|82=>&[2,4],53|85=>&[1,3,5],54=>&[0,2,4,6],_=>&[],
+}}
+fn main_group_outer_electrons(z:u8)->Option<i32> {Some(match z {
+    1=>1,2=>2,5|13|31|49=>3,6|14|32|50|82=>4,7|15|33|51|83=>5,8|16|34|52|84=>6,
+    9|17|35|53|85=>7,10|18|36|54|86=>8,_=>return None,
+})}
 
 fn default_valence(atomic_number: u8, aromatic: bool, charge: i16) -> Option<usize> {
     if charge != 0 {
