@@ -1,10 +1,36 @@
 # ChemSema Nomenclature
 
-自研 Rust 化学系统命名引擎，以真实化学图为语义基础，面向英文 IUPAC 与中文 CCS 两套独立规则，提供结构到名称、名称到结构及命名决策说明。
+**English** · [中文](README.zh-CN.md) · [ChemSema](https://github.com/dreamlovesu32/chemsema) · [Apache-2.0](LICENSE)
 
-SMILES 等格式是结构适配入口；核心命名不依赖外部命名服务，也不将英文名称翻译成中文结果。
+**Research library · partial English coverage.** This Rust library generates names from molecular graphs and parses supported names back into structures. It is designed to let a reader trace a naming decision from the input graph to a particular rule and test case.
 
-- [文档导航](docs/README.md)：产品范围、架构、图协议、规范来源与开发流程。
-- [开发状态](docs/PROGRESS.zh-CN.md)：当前任务、已知问题和工期入口。
-- [开发记录](docs/DEVELOPMENT_LOG.zh-CN.md)：逐次实现与验证记录。
-- [贡献与执行规范](AGENTS.md)：开发纪律、子代理及额度监控规则。
+English IUPAC nomenclature is the active implementation. Chinese CCS nomenclature is planned as an independent rule system. Chinese documentation is available now. Chinese naming is still pending.
+
+## What can I try?
+
+| Question | Starting point |
+| --- | --- |
+| Which graph represents methane? | The [alkane cases](cases/normative/en/blue-book-2013-alkanes.jsonl) pair explicit graph data with expected names and section references. |
+| Does a valid name have preferred status? | The [acyl tests](crates/chemsema-nomenclature/tests/acyl_public_roles.rs) exercise `2-aminopropanoyl` with general naming supported and preference unresolved. |
+| Which structures share the same naming rules? | The [development log](docs/DEVELOPMENT_LOG.zh-CN.md) records tested families, counterexamples and remaining gaps. |
+
+Support varies by family and direction. Selected hydrocarbons, ring systems, functional groups and ester networks have executable cases. Asymmetric ester networks and competing parent choices still have gaps. Never infer a preferred IUPAC name (PIN) solely from a successful parse or round trip.
+
+## Run two focused tests
+
+Use Rust 1.97 or later with Cargo. From the repository root, run
+
+```sh
+cargo test --locked -p chemsema-nomenclature --test english_alkanes
+cargo test --locked -p chemsema-nomenclature --test acyl_public_roles
+```
+
+The first suite reads graph fixtures. The second checks how attachment sites and chemical roles affect naming, including rejection cases. These tests cover a small subset of the library.
+
+## Use the Rust API
+
+Start with [the public functions](crates/chemsema-nomenclature/src/lib.rs). Pair `structure_to_name` with `name_to_structure` for [V1 graphs](docs/CHEMICAL_GRAPH_V1.zh-CN.md), or `structure_v2_to_name` with `name_to_structure_v2` for [V2 graphs](docs/CHEMICAL_GRAPH_V2.zh-CN.md). Preserve failure information and check the designation separately. When comparing results, inspect connectivity, charge and stereochemistry as well as spelling.
+
+## Report a counterexample
+
+Include a minimal graph or unambiguous structure, the requested direction and name kind, actual output, expected result and a section reference. Distinguish a wrong structure from a valid alternative name. See the [source register](docs/SOURCES.md), [coverage notes](docs/COVERAGE.zh-CN.md), [documentation index](docs/README.md) and [third-party notice](NOTICE).
