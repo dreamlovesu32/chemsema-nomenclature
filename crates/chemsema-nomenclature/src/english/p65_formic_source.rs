@@ -80,7 +80,17 @@ const fn source(
 }
 
 pub(crate) fn p65_1_8_rejected_source_name(name: &str) -> bool {
-    REJECTED_NAMES.contains(&name)
+    // P-65.1.8.1/.3: test the complete group replacing the one
+    // formic hydrogen. An internal halo atom in a longer group does
+    // not turn its attachment into a halogen.
+    REJECTED_NAMES.contains(&name) || ["formic acid", "formyl"].iter().any(|suffix| {
+        matches!(name.strip_suffix(suffix), Some(
+            "fluoro" | "chloro" | "bromo" | "iodo" | "hydroperoxy" |
+            "sulfanyl" | "selanyl" | "tellanyl" | "azido" | "isocyano" |
+            "cyano" | "isocyanato" | "isothiocyanato" | "isoselenocyanato" |
+            "isotellurocyanato" | "amino" | "hydrazinyl"
+        ))
+    })
 }
 
 pub(crate) fn name_p65_1_8_source(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
@@ -256,6 +266,24 @@ mod tests {
                 matches!(error, NamingFailure::InvalidInput { .. }),
                 "{name}"
             );
+        }
+    }
+
+    #[test]
+    fn formic_carbon_substitution_precedes_the_generic_acid_parser() {
+        for name in ["fluoroformic acid", "bromoformic acid", "iodoformyl",
+                     "aminoformic acid", "cyanoformic acid", "selanylformic acid"] {
+            let input = NameInput { name:name.into(), language:NamingLanguage::English, kind:None };
+            assert!(matches!(EnglishIupac2013Engine.parse_name(&input),
+                Err(NamingFailure::InvalidInput {message}) if message.contains("P-65.1.8")), "{name}");
+        }
+        for (word, sm) in [("nitroformic acid","O=[N+]([O-])C(=O)O"),
+                           ("carbonochloridic acid","ClC(=O)O"),
+                           ("chloroacetic acid","ClCC(=O)O")] {
+            let target = crate::smiles::parse_smiles(sm).unwrap();
+            let input = NameInput { name:word.into(), language:NamingLanguage::English, kind:None };
+            let p = EnglishIupac2013Engine.parse_name(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert!(p.graph.is_isomorphic_to(&target).unwrap(), "{word}");
         }
     }
 

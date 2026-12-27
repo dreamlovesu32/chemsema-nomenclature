@@ -373,6 +373,11 @@ pub(crate) struct ParsedMonoacyl {
     pub compound: bool,
 }
 
+// P-65.1.7.3.1: bare benzene diacyl vocabulary, indexed by the
+// second principal attachment on a ring numbered from the first.
+pub(super) const PHTHALOYL_ROOTS: [(usize, &str); 3] =
+    [(2, "phthaloyl"), (3, "isophthaloyl"), (4, "terephthaloyl")];
+
 // P-65.1.7.1/.2.1/.3.1/.4.1: interpret a child suffix into the
 // existing acid AST, then remove its exact mapped OH. No forward-name gate.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -417,6 +422,9 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
             return Ok(None);
         }
         format!("{prefix}{base}")
+    } else if let Some((site, _)) = PHTHALOYL_ROOTS.iter().find(|(_, root)| word == *root) {
+        general = true;
+        format!("benzene-1,{site}-dicarboxylic acid")
     } else if let Some(base) = [
         ("malonyl", "propanedioic acid"),
         ("succinyl", "butanedioic acid"),

@@ -1752,15 +1752,15 @@ impl MappedNamePlan {
             || self.substituents.iter().any(has_amino_prefix) {
             result.decisions.push(decision("P-62.2.3", "expressed the actual subordinate amino occurrence and its complete mapped N children, including amino groups nested in carbon residues"));
         }
-        if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix)
-            && principal_role!=Some(GroupRole::PrincipalNitrile) {
-            if principal_role==Some(GroupRole::PrincipalAldehyde) {
-                // P-64.5.1/P-41: the incorporated lower ketone is oxo
-                // below aldehyde, not an acid suffix operation.
-                result.decisions.push(decision("P-64.5.1","expressed actual lower ketone oxygen as oxo below the principal aldehyde suffix"));
-            } else {
-                result.decisions.push(decision("P-65.1.2.4","expressed separately mapped carbonyl O as an oxo prefix below the selected senior suffix"));
-            }
+        // P-64.5.1(b): only an actual ketone carbonyl supports this
+        // decision. A terminal CHO has a separate aldehyde operation.
+        if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix
+            && classical_carbonyl_class(&self.graph,&g.occurrence)==Some("ketones")) {
+            result.decisions.push(decision("P-64.5.1","expressed an incorporated ketone carbonyl as oxo below the senior suffix"));
+        }
+        if principal_role==Some(GroupRole::PrincipalAcid)
+            && self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix) {
+            result.decisions.push(decision("P-65.1.2.4","retained the acid suffix and separately mapped subordinate oxo sites"));
         }
         if principal_role==Some(GroupRole::PrincipalNitrile) && !self.substituents.is_empty() {
             result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed the complete subordinate occurrences as mapped prefixes"));
@@ -1769,6 +1769,7 @@ impl MappedNamePlan {
             result.decisions.push(decision("P-64.5.1","named actual non-incorporated root carbonyl by its mapped preferred acyl prefix"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) || self.substituents.iter().any(has_cyano_prefix) {
+            result.decisions.push(decision("P-65.2.2", "selected cyano as the preferred prefix for the external nitrile carbon"));
             let mut trace=decision("P-66.5.1","kept actual subordinate CN atoms outside the selected suffix parent and expressed them by cyano prefixes, including recursively mapped children");
             trace.source_section="P-66.5.1.1.4".into();result.decisions.push(trace);
         }

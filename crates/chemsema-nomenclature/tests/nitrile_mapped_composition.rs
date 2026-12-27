@@ -845,6 +845,33 @@ fn external_cyano_carbon_is_not_lost_or_counted_in_the_senior_acid_parent() {
     );
     check(&short, "cyanoacetic acid");
     check(&longer, "3-cyanopropanoic acid");
+    // P-65.2.2: both spellings express the same C-C#N, but only
+    // the preferred prefix qualifies for a PIN request.
+    for (target, name, pin) in [
+        (&short, "carbononitridoylacetic acid", "cyanoacetic acid"),
+        (&longer, "3-carbononitridoylpropanoic acid", "3-cyanopropanoic acid"),
+    ] {
+        let mut input = NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        };
+        let result = analyze_name(&input, &NameAnalysisOptions {
+            context: NameInterpretationContext::Molecular,
+            output_request: Some(NameKind::Preferred),
+        }).unwrap_or_else(|err| panic!("{name}: {err:?}"));
+        assert!(result.parsed.graph.is_isomorphic_to(target).unwrap());
+        assert_eq!(result.supplied.general_use, Some(true));
+        assert!(result.input_requirement.is_ok());
+        assert_eq!(result.requested_output.unwrap().unwrap().name, pin);
+        let general = structure_to_name(target, &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Systematic,
+        }).unwrap();
+        assert_eq!(general.name, pin);
+        input.kind = Some(NameKind::Preferred);
+        assert!(name_to_structure(&input).is_err());
+    }
     assert!(!short.is_isomorphic_to(&longer).unwrap());
 }
 

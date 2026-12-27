@@ -2369,11 +2369,16 @@ mod tests {
             "N-hexanoylhexanamide",
             "N,N-diacetylacetamide",
             "N,N-dipropanoylpropanamide",
-            "N,N-dihexanoylhexanamide",
+            "N,N-di(hexanoyl)hexanamide",
         ] {
-            let parsed = parse_p66_1_2_3(name, NameKind::Preferred).unwrap();
+            let parsed = parse_p66_1_2_3(name, NameKind::Preferred).unwrap_or_else(|e|panic!("{name}: {e:?}"));
             assert_eq!(name_p66_1_2_3_preferred(&parsed.graph).unwrap().name, name);
         }
+        // P-16.5: distinguish di(hexanoyl) from a single longer acid residue.
+        let target=crate::smiles::parse_smiles("CCCCCC(=O)N(C(=O)CCCCC)C(=O)CCCCC").unwrap();
+        let p=parse_p66_1_2_3("N,N-di(hexanoyl)hexanamide",NameKind::Preferred).unwrap();
+        assert!(p.graph.is_isomorphic_to(&target).unwrap());
+        assert!(parse_p66_1_2_3("N,N-dihexanoylhexanamide",NameKind::Preferred).is_err());
     }
 
     #[test]

@@ -4392,6 +4392,9 @@ fn graph_p51_5_aryl_polyacetic_acid(
 }
 
 pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, NamingFailure> {
+    if super::p65_1_8_rejected_source_name(name) {
+        return Err(invalid("displaced formic construction under P-65.1.8"));
+    }
     if name.trim() != name || name.is_empty() {
         return Err(invalid(
             "oxygen-functional name has surrounding whitespace or is empty",
@@ -4421,6 +4424,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         organic_ast.map(|parsed| super::organic_parser::analyze_parsed_organic_name(name, parsed))
         && (matches!(analysis.parsed.ast.principal,
             super::organic_parser::OrganicPrincipalAst::Alcohol { .. }
+            | super::organic_parser::OrganicPrincipalAst::Polyol { .. }
+            | super::organic_parser::OrganicPrincipalAst::Polyacid { .. }
             | super::organic_parser::OrganicPrincipalAst::Ketone { .. }
             | super::organic_parser::OrganicPrincipalAst::Aldehyde { .. }
             | super::organic_parser::OrganicPrincipalAst::Acid
@@ -4441,6 +4446,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         } else if matches!(
             ast.principal,
             super::organic_parser::OrganicPrincipalAst::Alcohol { .. }
+            | super::organic_parser::OrganicPrincipalAst::Polyol { .. }
         ) {
             OxygenFunctionClass::Alcohol
         } else {
@@ -4449,6 +4455,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         let locants = match ast.principal {
             super::organic_parser::OrganicPrincipalAst::Ketone {ref locants}|super::organic_parser::OrganicPrincipalAst::Aldehyde {ref locants} => locants.clone(),
             super::organic_parser::OrganicPrincipalAst::Alcohol { locant } => vec![locant],
+            super::organic_parser::OrganicPrincipalAst::Polyol { ref locants }
+            | super::organic_parser::OrganicPrincipalAst::Polyacid { ref locants, .. } => locants.clone(),
             _ => vec![1],
         };
         let (canonical_name, decisions) = match analysis.preferred {
@@ -7273,6 +7281,21 @@ mod tests {
     }
 
     #[test]
+    fn mapped_oxygen_helper_preserves_every_suffix_position() {
+        for (word, sm, class, sites) in [
+            ("ethene-1,2-diol", "OC=CO", OxygenFunctionClass::Alcohol, vec![1,2]),
+            ("2-methylpropane-1,2-diol", "OCC(O)(C)C", OxygenFunctionClass::Alcohol, vec![1,2]),
+            ("butanedioic acid", "OC(=O)CCC(=O)O", OxygenFunctionClass::CarboxylicAcid, vec![1,4]),
+            ("benzene-1,3-dicarboxylic acid", "OC(=O)c1cccc(C(=O)O)c1", OxygenFunctionClass::CarboxylicAcid, vec![1,3]),
+        ] {
+            let target = crate::smiles::parse_smiles(sm).unwrap();
+            let got = parse_oxygen_name(word).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!((got.class,got.locants),(class,sites));
+            assert!(crate::chemistry::same_benzene_core_representation(&target,&got.graph).unwrap());
+        }
+    }
+
+    #[test]
     fn branched_subordinate_prefixes_are_hyphen_separated() {
         // Blue Book 2013 V3 P-14.3.1 and P-15.1.7 define locant/prefix assembly with
         // hyphenated locants; P-44/P-45 select the parent and P-64.5.1 renders a subordinate
@@ -7290,7 +7313,7 @@ mod tests {
             named
                 .decisions
                 .iter()
-                .any(|decision| decision.source_section == "P-44, P-45")
+                .any(|decision| decision.source_section == "P-44.3.2")
         );
 
         let roundtrip = parse_oxygen_name(&named.name).unwrap();

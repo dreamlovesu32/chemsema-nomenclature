@@ -3319,6 +3319,13 @@ impl EnglishIupac2013Engine {
         }
         crate::english::orthography::validate_complete_name_orthography(&input.name)
             .map_err(|message|NamingFailure::InvalidInput{message})?;
+        // P-65.1.8.1/.3: the general acid and acyl grammars cannot
+        // restore a carbonic derivative under a displaced formic basis.
+        if p65_1_8_rejected_source_name(&input.name) {
+            return Err(NamingFailure::InvalidInput {
+                message: format!("{} is displaced by P-65.1.8", input.name),
+            });
+        }
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
@@ -3898,18 +3905,10 @@ impl EnglishIupac2013Engine {
                     warnings: Vec::new(),
                 });
             }
-            Err(error @ NamingFailure::InvalidInput { .. })
-                if p65_1_8_rejected_source_name(&input.name) =>
-            {
-                return Err(error);
-            }
             Err(_) => {}
         }
 
-        // P-65.2.2, PDF p. 598: the two complete cyano/thiocyanato source
-        // examples and their carbononitridoyl alternatives must precede the
-        // generic carboxylic-acid parser, which otherwise selects a longer
-        // suffix parent and changes the printed name.
+        // P-65.2.2: only the residual S-linked examples use this route.
         if let Ok(result) = parse_p65_2_2_source_molecule(&input.name) {
             if let Some(kind) = input.kind
                 && !public_name_kind_matches(&input.name, result.kind, kind)

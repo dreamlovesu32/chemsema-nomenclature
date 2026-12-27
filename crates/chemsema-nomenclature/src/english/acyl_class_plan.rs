@@ -59,6 +59,25 @@ impl AcylClassPlan {
     fn word(&self, kind: NameKind) -> Result<(String, bool), NamingFailure> {
         // P-65.1.7.3.1: bare retained General roots are vocabulary;
         // the underlying actual acid parent and site count remain structural.
+        if kind == NameKind::Systematic && self.parent.sites.len() == 2
+            && self.parent().substituents().is_empty()
+            && self.parent().parent_family() == ParentFamily::BenzeneParent
+        {
+            use super::fundamentals::Locant;
+            let mut sites = self.parent().numbering().iter().filter_map(|n| {
+                let Locant::Arabic(site) = n.locant else { return None };
+                self.parent().groups().iter().any(|g| {
+                    g.role == super::plan::GroupRole::PrincipalAcid && g.parent_atom == n.atom
+                }).then_some(site)
+            }).collect::<Vec<_>>();
+            sites.sort_unstable();
+            if let [1, second] = sites.as_slice()
+                && let Some((_, root)) = super::p65_acyl_classes::PHTHALOYL_ROOTS.iter()
+                    .find(|(site, _)| site == second)
+            {
+                return Ok(((*root).into(), true));
+            }
+        }
         if kind == NameKind::Systematic
             && self.parent.parent.substituents().is_empty()
             && self.parent.parent.parent_family() == ParentFamily::SaturatedCarbonChain
@@ -108,6 +127,10 @@ impl AcylClassPlan {
                 "used the source-required functional-class construction for actual acyl halides and pseudohalides",
             ),
         ];
+        if general && self.parent().parent_family() == ParentFamily::BenzeneParent {
+            decisions.push(super::plan::decision("P-65.1.7.3",
+                "P-65.1.7.3.1 selected the general diacyl root from both mapped benzene attachment locants"));
+        }
         if classes.contains(&AcylLeavingClass::Cyanide) {
             let mut trace=super::plan::decision("P-66.5.1","the actual alpha-oxo nitrile uses the senior acyl-cyanide functional class");
             trace.source_section="P-66.5.1.3.1".into();decisions.push(trace);

@@ -541,3 +541,24 @@ fn site_seniority_is_distinct_from_alphabetical_citation_and_principal_class() {
             .is_none()
     );
 }
+
+#[test]
+fn benzene_diacyl_general_roots_follow_both_attachment_sites() {
+    let context = NameInterpretationContext::Molecular;
+    for (smi, general, pin) in [
+        ("FC(=O)c1ccccc1C(=O)F", "phthaloyl difluoride", "benzene-1,2-dicarbonyl difluoride"),
+        ("BrC(=O)c1cccc(C(=O)Br)c1", "isophthaloyl dibromide", "benzene-1,3-dicarbonyl dibromide"),
+        ("ClC(=O)c1ccc(C(=O)Cl)cc1", "terephthaloyl dichloride", "benzene-1,4-dicarbonyl dichloride"),
+    ] {
+        let mut g = smiles::parse_smiles(smi).unwrap();
+        g.atoms.rotate_left(3);
+        g.bonds.reverse();
+        for (name, kind) in [(general, NameKind::Systematic), (pin, NameKind::Preferred)] {
+            let got = structure_to_name_with_context(&g, &opts(kind), context).unwrap();
+            assert_eq!(got.name, name);
+            let parsed = name_to_structure_with_context(&input(name, Some(kind)), context).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+        }
+        assert!(name_to_structure_with_context(&input(general, Some(NameKind::Preferred)), context).is_err());
+    }
+}

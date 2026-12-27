@@ -712,6 +712,9 @@ fn parse_organic_ast_with_suffix_sites(
     amine_charge: usize,
     context: OrganicParentContext,
 ) -> Result<Option<OrganicNameAst>, NamingFailure> {
+    if super::p65_1_8_rejected_source_name(name) {
+        return Err(invalid("displaced formic construction under P-65.1.8"));
+    }
     // P-62.2.1.2/.2.1: general N parent methods have their own source AST.
     // No graph generator decides admission or input designation.
     if let Some(ast) = super::amine_parser::general_amine_ast(name, 0)? {
@@ -1667,6 +1670,7 @@ fn finish_selected_organic_ast(
             ("tellanylidene",52,None),
             ("amino", 7, None),   // P-62.2.3: subordinate NH2 attachment.
             ("carboxy", 6, None), // P-65.6.2.3.1: complete free COOH prefix.
+            ("carbononitridoyl", 6, None), // P-65.2.2: General synonym of cyano.
             ("cyano", 6, None),   // P-66.5.1.1.4: complete external C#N.
             ("methoxy", 8, Some(1)),
             ("ethoxy", 8, Some(2)),
@@ -1697,9 +1701,10 @@ fn finish_selected_organic_ast(
         let Some((tail, count, z, alkoxy_carbons, oxo_ligands, citation_word)) = matched else {
             return Ok(None);
         }; // other prefix families retain their legacy parser
+        general_form |= citation_word == "carbononitridoyl";
         citation_words.push(citation_word.to_owned());
         carbon_units.push(ParsedCarbonPrefixUnit {
-            cyano:citation_word=="cyano",
+            cyano:matches!(citation_word, "cyano" | "carbononitridoyl"),
             oxo:matches!(citation_word,"oxo"|"sulfanylidene"|"selanylidene"|"tellanylidene"),
             locants,
             count,

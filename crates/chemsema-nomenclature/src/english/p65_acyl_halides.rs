@@ -51,12 +51,6 @@ const EXAMPLES: &[SourceExample] = &[
         "c1ccccc1[Se](=O)Cl",
     ),
     example(
-        "benzene-1,4-dicarbonyl",
-        Some("terephthaloyl"),
-        &[AcylLeavingClass::Chloride, AcylLeavingClass::Chloride],
-        "O=C(Cl)c1ccc(C(=O)Cl)cc1",
-    ),
-    example(
         "ethane-1,2-disulfonyl",
         None,
         &[AcylLeavingClass::Bromide, AcylLeavingClass::Bromide],
@@ -72,6 +66,12 @@ const EXAMPLES: &[SourceExample] = &[
 
 #[cfg(test)]
 const MIGRATED_EXAMPLES: &[SourceExample] = &[
+    example(
+        "benzene-1,4-dicarbonyl",
+        Some("terephthaloyl"),
+        &[AcylLeavingClass::Chloride, AcylLeavingClass::Chloride],
+        "O=C(Cl)c1ccc(C(=O)Cl)cc1",
+    ),
     example("acetyl", None, &[AcylLeavingClass::Chloride], "CC(=O)Cl"),
     example("formyl", None, &[AcylLeavingClass::Bromide], "O=CBr"),
     example(

@@ -161,21 +161,9 @@ struct SourceMolecule {
     method: &'static str,
 }
 
-// P-65.2.2, PDF p. 598: the source closes with two complete-molecule
-// examples and their systematic general alternatives.
+// P-65.2.2, PDF p. 598: only the sulfur-linked examples remain here.
+// Direct C-CN is a mapped organic prefix, including the General synonym.
 const SOURCE_MOLECULES: &[SourceMolecule] = &[
-    source_molecule(
-        "cyanoacetic acid",
-        "N#CCC(=O)O",
-        NameKind::Preferred,
-        "preferred-cyano-prefix",
-    ),
-    source_molecule(
-        "carbononitridoylacetic acid",
-        "N#CCC(=O)O",
-        NameKind::Systematic,
-        "general-carbononitridoyl-prefix",
-    ),
     source_molecule(
         "3-(thiocyanato)propanoic acid",
         "N#CSCCC(=O)O",
@@ -552,6 +540,7 @@ mod tests {
                     kind: Some(source.kind),
                 })
                 .unwrap_or_else(|error| panic!("{} parse: {error:?}", source.name));
+            assert!(parsed.graph.is_isomorphic_to(&crate::smiles::parse_smiles(source.smiles).unwrap()).unwrap());
             let named = engine
                 .name_graph(
                     &parsed.graph,
