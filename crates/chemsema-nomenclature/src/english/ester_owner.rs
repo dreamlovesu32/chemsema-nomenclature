@@ -255,6 +255,7 @@ pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     if let Some(source)=polyester_network::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=carbonic_source(name)? {return Ok(Some(source));}
     if let Some(source)=alcohol_polyester::analyze_source(name)? {return Ok(Some(source));}
+    if let Some(source)=carboxylic_polyester::competing_source(name)? {return Ok(Some(source));}
     if let Some(source)=alcohol_polyester::analyze_substitutive_source(name)? {return Ok(Some(source));}
     if let Some(source)=carboxylic_polyester::analyze_source(name)? {return Ok(Some(source));}
     cyclic::analyze_source(name)

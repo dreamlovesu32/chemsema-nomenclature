@@ -33,12 +33,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "general-multiplicative",
     ),
     source(
-        "phenyl 3-(benzoyloxy)benzoate",
-        NameKind::Preferred,
-        "O=C(Oc1ccccc1)c1cccc(OC(=O)c2ccccc2)c1",
-        "substituted-acid-seniority",
-    ),
-    source(
         "2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate",
         NameKind::Preferred,
         "C1(CCCOC(=O)C)(CCCOC(=O)C)C(CCCOC=O)CCCC1",
@@ -154,7 +148,6 @@ const SOURCE_NAMES: &[SourceName] = &[
 ];
 
 const REJECTED: &[&str] = &[
-    "3-(phenoxycarbonyl)phenyl benzoate",
     "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
     "2-methoxy-2-oxoethyl 3-(methoxycarbonyl)phenyl butanedioate",
     "dimethyl 3,3′-[butanedioylbis(oxy)]dibenzoate",
@@ -261,9 +254,6 @@ fn result(source: &SourceName) -> NamingResult {
     let summary = match source.method {
         "general-multiplicative" => {
             "retained the printed functional-class multiplicative construction as a general name only"
-        }
-        "substituted-acid-seniority" => {
-            "selected the substituted benzoic acid component as senior to the unsubstituted benzoic acid component"
         }
         "ring-parent" | "complex-ring-chain" => {
             "selected and numbered the senior ring-based alcoholic component before constructing its ester substituents"

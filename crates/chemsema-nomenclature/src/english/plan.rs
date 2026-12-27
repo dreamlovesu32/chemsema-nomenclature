@@ -879,6 +879,15 @@ impl MappedNamePlan {
             .map(|g| self.locant(&g.parent_atom))
             .collect::<Vec<_>>();
         suffix.sort_unstable();
+        let (all, cited) = self.prefix_locant_key();
+        let bonds=self.parent_multiple_bonds();
+        let multiple=bonds.iter().map(|(l,_)|*l).collect();
+        let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect();
+        (suffix, multiple, doubles, all, cited)
+    }
+
+    // Shared P-14.4(f,g) numbering and P-45.2.2-.3 parent comparisons.
+    pub(super) fn prefix_locant_key(&self) -> (Vec<usize>, Vec<usize>) {
         let prefixes = self.prefixes();
         let mut all = prefixes.iter().map(|p| p.locant).collect::<Vec<_>>();
         all.sort_unstable();
@@ -886,10 +895,7 @@ impl MappedNamePlan {
             .into_iter()
             .flat_map(|g| g.locants)
             .collect();
-        let bonds=self.parent_multiple_bonds();
-        let multiple=bonds.iter().map(|(l,_)|*l).collect();
-        let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect();
-        (suffix, multiple, doubles, all, cited)
+        (all, cited)
     }
 
     // P-31.1.1: retain the actual numbered parent-edge kind. A child multiple
@@ -2811,6 +2817,14 @@ fn plan_organic_graph_on_path(
     } else if let Some(suffix_c) = &suffix_carbon {
         let mut ring = carbons.clone();
         ring.remove(suffix_c);
+        // P-65.6.3.3.1/P-65.1.1: a carbon substituent on benzoate
+        // is not part of its six-membered parent. Keep the detached
+        // organyl out of this skeleton and map all pendant atoms below.
+        if ring.len()>6 && groups.iter().any(|a|a.role==GroupRole::PrincipalEster
+            && matches!(a.occurrence,FunctionalOccurrence::Ester {..})) {
+            let Some(core)=crate::chemistry::simple_carbon_cycle(graph,&ring).map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};
+            ring=core.into_iter().collect();
+        }
         let attached = neighbors(graph, suffix_c)
             .into_iter()
             .filter(|(a, k)| ring.contains(*a) && *k == BondKind::Single)
@@ -2879,7 +2893,7 @@ fn plan_organic_graph_on_path(
     accounted.extend(parent.iter().cloned());
     // P-44/P-46: all actual off-path components are mapped branches.
     // The ester O-side organyl remains outside the numbered carbon parent.
-    if forced_path.is_some() || family==ParentFamily::PhenolParent {
+    if forced_path.is_some() || matches!(family,ParentFamily::PhenolParent|ParentFamily::BenzoicParent) {
         let allowed=graph.atoms.iter().map(|a|a.id.clone()).filter(|id|!parent.contains(id)&&!excluded.contains(id)).collect::<BTreeSet<_>>();
         for carbon in &path {
             for (root,kind) in neighbors(graph,carbon) {

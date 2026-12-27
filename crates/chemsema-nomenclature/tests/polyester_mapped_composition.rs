@@ -151,3 +151,72 @@ fn acyl_local_positions_are_independent_of_ester_suffix_positions() {
     ] {pair(sm,name,2,locants);}
     assert!(matches!(name_to_structure(&input("2-(acetyloxy)ethyl methyl 2-chlorobutanedioate")),Err(NamingFailure::Ambiguous{..})));
 }
+
+#[test]
+fn substituted_benzoic_candidate_wins_on_real_prefix_count() {
+    for (sm,name) in [
+        ("O=C(Oc1ccccc1)c1cccc(OC(=O)c2ccccc2)c1","phenyl 3-(benzoyloxy)benzoate"),
+        ("COC(=O)c1ccc(OC(=O)c2ccccc2)cc1","methyl 4-(benzoyloxy)benzoate"),
+        ("O=C(c1ccccc1)Oc1ccccc1C(=O)OCC","ethyl 2-(benzoyloxy)benzoate"),
+    ] {pair(sm,name,1,false);}
+}
+
+#[test]
+fn alternate_benzoic_parent_keeps_constitution_without_pin() {
+    let gold=smiles::parse_smiles("O=C(Oc1ccccc1)c1cccc(OC(=O)c2ccccc2)c1").unwrap();
+    for word in ["3-(phenoxycarbonyl)phenyl benzoate","phenyl 5-(benzoyloxy)benzoate"] {
+        let source=input(word);
+        let a=analyze_name(&source,&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&gold).unwrap());
+        assert!(a.input_requirement.is_err(),"{word}");
+        assert!(name_to_structure(&source).is_err());
+    }
+}
+
+#[test]
+fn aromatic_parent_counts_ignore_component_and_atom_order() {
+    let mut graph=smiles::parse_smiles("O=C(c1ccccc1)Oc1cccc(C(=O)Oc2ccccc2)c1").unwrap();
+    for i in 1..5 {
+        graph.atoms.rotate_left(i);
+        graph.bonds.reverse();
+        for b in &mut graph.bonds { b.atoms.reverse(); }
+        assert_eq!(structure_to_name(&graph,&opts()).unwrap().name,"phenyl 3-(benzoyloxy)benzoate");
+    }
+}
+
+#[test]
+fn competing_ester_positions_break_count_ties_or_remain_unresolved() {
+    let graph=smiles::parse_smiles("COC(=O)c1ccccc1OC(=O)c1ccc(Cl)cc1").unwrap();
+    let name=structure_to_name(&graph,&opts()).unwrap();
+    assert_eq!(name.name,"methyl 2-[(4-chlorobenzoyl)oxy]benzoate");
+    let parsed=name_to_structure(&input(&name.name)).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&parsed.graph,&graph).unwrap());
+    pair("COC(=O)C1=CC=CC=C1OC(=O)C1=CC=C(Cl)C=C1",&name.name,1,false);
+    let tied=smiles::parse_smiles("COC(=O)c1ccc(OC(=O)c2ccc(Cl)cc2)cc1").unwrap();
+    let a=analyze_name(&input("methyl 4-[(4-chlorobenzoyl)oxy]benzoate"),&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&tied).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.supplied.designation,None);
+    assert!(matches!(structure_to_name(&tied,&opts()),Err(NamingFailure::Unresolved{..})));
+}
+
+#[test]
+fn benzoate_lower_locants_can_reverse_the_selected_ester_bond() {
+    let graph=smiles::parse_smiles("COC(=O)c1ccc(OC(=O)c2ccccc2Cl)cc1").unwrap();
+    let named=structure_to_name(&graph,&opts()).unwrap();
+    assert_eq!(named.name,"4-(methoxycarbonyl)phenyl 2-chlorobenzoate");
+    let parsed=name_to_structure(&input(&named.name)).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&parsed.graph,&graph).unwrap());
+}
+
+#[test]
+fn citation_order_breaks_equal_benzoate_prefix_sets() {
+    // P-45.2.3: bromo before chloromethylbenzoyloxy gives [4,2].
+    // Chloro before methyl gives [2,4] on the opposite parent.
+    pair("COC(=O)c1c(OC(=O)c2c(Cl)cc(C)cc2)cc(Br)cc1",
+         "5-bromo-2-(methoxycarbonyl)phenyl 2-chloro-4-methylbenzoate",1,false);
+    let gold=smiles::parse_smiles("COC(=O)c1c(Cl)cc(C)cc1").unwrap();
+    assert_eq!(structure_to_name(&gold,&opts()).unwrap().name,"methyl 2-chloro-4-methylbenzoate");
+    let parsed=name_to_structure(&input("methyl 2-chloro-4-methylbenzoate")).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&parsed.graph,&gold).unwrap());
+}

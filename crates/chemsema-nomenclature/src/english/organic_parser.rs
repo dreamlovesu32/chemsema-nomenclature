@@ -1447,7 +1447,9 @@ fn finish_selected_organic_ast(
             let mapped_ring=matches!(principal,OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..}|OrganicPrincipalAst::Ketone {..})&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent|ParentFamily::AnilineParent)
                 // P-65.1.1.1/P-66.1.1.3.5: retained benzoic acid
                 // and benzamide permit ordinary mapped carbon substitution.
-                ||principal==OrganicPrincipalAst::Acid&&family==ParentFamily::BenzoicParent
+                // P-65.6.3.3.1: esterification retains the benzoic
+                // parent's carbon prefixes and their ring positions.
+                ||matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {carrier:8,double_chalcogen:8,..})&&family==ParentFamily::BenzoicParent
                 ||matches!(principal,OrganicPrincipalAst::Amide {..})&&family==ParentFamily::BenzamideParent
                 ||removed_h_sites.is_some()&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
                 ||principal.external_locants().is_some()
