@@ -161,11 +161,11 @@ impl CarboxylicPolyesterPlan {
             SECTION,
         );
         if let Selection::Bridge(rule) = self.selection {
-            named.decisions.push(trace(rule,"selected the longer alcohol chain while preserving the linker and its substituents"));
+            named.decisions.push(trace(rule,"selected the alcohol chain by length and, if tied, mapped prefix counts and locants"));
         } else if self.selection == Selection::AlcoholParent {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.selection == Selection::AlcoholFinalist {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.2/P-45.5", "nonunique allocation on equal chains with one ring prefix at equal locants; compared both complete organyl and anion choices"));
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.2/P-45.5", "equal prefix counts, locants and citation-order locants on competing chains; compared both complete organyl and anion choices"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
@@ -415,7 +415,31 @@ fn simple_carboxylic(
                         }
                     })
                 };
-                preferred_finalist(g, complete(a)?, complete(b)?, |p| {
+                // P45.2.3 requires the complete nested ether or ring prefix
+                // in citation order. The two cut arms alone cannot supply it.
+                let (mut left, mut right) = (complete(a)?, complete(b)?);
+                let cited = |p: &CarboxylicPolyesterPlan| -> Result<Vec<usize>, NamingFailure> {
+                    let SubstituentStructure::Hydrocarbyl {
+                        atoms, branches, ..
+                    } = &p.sites[0].organyl.structure
+                    else {
+                        return Err(invalid("alcohol finalist lacks a mapped chain"));
+                    };
+                    let prefixes = crate::english::rooted_residue::path_prefixes(atoms, branches)?;
+                    Ok(crate::english::plan::carbon_attachments_numbering_key(&[], &prefixes).2)
+                };
+                match cited(&left)?.cmp(&cited(&right)?) {
+                    std::cmp::Ordering::Less => {
+                        left.selection = Selection::Bridge("P-65.6.3.3.4.2/P-45.2.3");
+                        return Ok(Some(left));
+                    }
+                    std::cmp::Ordering::Greater => {
+                        right.selection = Selection::Bridge("P-65.6.3.3.4.2/P-45.2.3");
+                        return Ok(Some(right));
+                    }
+                    std::cmp::Ordering::Equal => {}
+                }
+                preferred_finalist(g, left, right, |p| {
                     p.render(NameKind::Preferred)
                 })
                 .map(Some)

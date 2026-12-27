@@ -463,3 +463,151 @@ fn oxyalkylene_arms_in_a_network_yield_to_the_four_heterounit_parent() {
         "dimethyl 3,14-dioxo-4,7,10,13-tetraoxahexadecane-1,16-dioate"
     );
 }
+
+#[test]
+fn halo_ether_arms_keep_local_direction_and_multiply_only_if_equivalent() {
+    for (sm, word, rule) in [
+        (
+            "CC(=O)OC(Cl)C(Br)OC(Cl)C(Br)OC(C)=O",
+            "2-[2-(acetyloxy)-1-bromo-2-chloroethoxy]-1-bromo-2-chloroethyl acetate",
+            "P-45.2.3",
+        ),
+        (
+            "CC(=O)OC(Cl)COCC(Br)OC(C)=O",
+            "2-[2-(acetyloxy)-2-bromoethoxy]-1-chloroethyl acetate",
+            "P-45.5",
+        ),
+        (
+            "CC(=O)OC(Cl)COCC(Cl)OC(C)=O",
+            "oxybis(1-chloroethane-2,1-diyl) diacetate",
+            "P-15.3.1.2.2",
+        ),
+        (
+            "CC(=O)OCC(Cl)OC(Cl)COC(C)=O",
+            "oxybis(2-chloroethane-2,1-diyl) diacetate",
+            "P-15.3.1.2.2",
+        ),
+        (
+            "CC(=O)OCC(F)COCC(F)COC(=O)CC",
+            "oxybis(2-fluoropropane-3,1-diyl) acetate propanoate",
+            "P-15.3.1.2.2",
+        ),
+        (
+            "CC(=O)OC(Cl)C(Br)OC(Br)C(Cl)OC(C)=O",
+            "oxybis(2-bromo-1-chloroethane-2,1-diyl) diacetate",
+            "P-15.3.1.2.2",
+        ),
+        (
+            "CC(=O)OCC(Cl)OCCOC(C)=O",
+            "2-[2-(acetyloxy)ethoxy]-2-chloroethyl acetate",
+            "P-45.2.1",
+        ),
+        (
+            "CC(=O)OCCOCC(Cl)OC(C)=O",
+            "2-[2-(acetyloxy)ethoxy]-1-chloroethyl acetate",
+            "P-45.2.1",
+        ),
+        (
+            "CC(=O)OC(Cl)COC(Cl)COC(C)=O",
+            "2-[2-(acetyloxy)-1-chloroethoxy]-1-chloroethyl acetate",
+            "P-45.2.2",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &g,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word, "{sm}");
+            assert!(n.decisions.iter().any(|d| d.source_section.contains(rule)));
+            g.atoms.rotate_left(4);
+            g.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+#[test]
+fn halo_ether_arms_reverse_the_local_map_on_written_reversal() {
+    let g = smiles::parse_smiles("CC(=O)OCC(Cl)OC(Cl)COC(C)=O").unwrap();
+    for word in [
+        "oxybis(1-chloroethane-1,2-diyl) diacetate",
+        "oxydi(2-chloroethane-2,1-diyl) diacetate",
+    ] {
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+}
+
+#[test]
+fn halo_ether_arms_reject_the_other_parent_as_preferred() {
+    for (sm, other) in [
+        (
+            "CC(=O)OC(Cl)C(Br)OC(Cl)C(Br)OC(C)=O",
+            "2-[2-(acetyloxy)-2-bromo-1-chloroethoxy]-2-bromo-1-chloroethyl acetate",
+        ),
+        (
+            "CC(=O)OC(Cl)COCC(Br)OC(C)=O",
+            "2-[2-(acetyloxy)-2-chloroethoxy]-1-bromoethyl acetate",
+        ),
+        (
+            "CC(=O)OCCOCC(Cl)OC(C)=O",
+            "2-[2-(acetyloxy)-2-chloroethoxy]ethyl acetate",
+        ),
+    ] {
+        let g = smiles::parse_smiles(sm).unwrap();
+        let a = analyze_name(
+            &NameInput {
+                name: other.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{other} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{other}");
+        assert!(a.input_requirement.is_err(), "{other}");
+    }
+    for word in [
+        "oxybis(3-chloroethane-2,1-diyl) diacetate",
+        "oxybis(1,1,1-trichloroethane-2,1-diyl) diacetate",
+        "oxybis(2-chloropropane-2,1-diyl) diacetate",
+    ] {
+        assert!(
+            name_to_structure(&NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: None
+            })
+            .is_err(),
+            "{word}"
+        );
+    }
+}

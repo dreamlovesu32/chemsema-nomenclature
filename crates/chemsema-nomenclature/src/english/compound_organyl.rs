@@ -142,6 +142,27 @@ impl CompoundOrganyl {
         if self.dioxy_chain() {
             return Ok(format!("{head}bis(oxy{arm})"));
         }
+        if !self.arms[0].halogens.is_empty() {
+            use crate::english::alkane::{Substituent, group_substituents, render_prefix_groups};
+            let prefixes = self.arms[0]
+                .halogens
+                .iter()
+                .map(|h| {
+                    let (_, word) = crate::english::halogen::carbon_halogen_prefixes()
+                        .find(|(z, _)| *z == h.element)
+                        .ok_or_else(|| pending(&format!("unmapped halo atom {}", h.atom)))?;
+                    Ok(Substituent {
+                        locant: h.locant,
+                        base_name: word.into(),
+                        alphabet_key: word.into(),
+                        complex: false,
+                    })
+                })
+                .collect::<Result<Vec<_>, NamingFailure>>()?;
+            let label = render_prefix_groups(&group_substituents(&prefixes))
+                .ok_or_else(|| pending("unsupported arm halogen multiplicity"))?;
+            return Ok(format!("{head}bis({label}{arm})"));
+        }
         let term = if n == 1 {
             crate::english::fundamentals::complex_numerical_term(self.arms.len())
         } else {
@@ -157,7 +178,7 @@ pub(super) fn plan(
     oxygens: &BTreeSet<String>,
 ) -> Result<Option<CompoundOrganyl>, NamingFailure> {
     if let Some((group, [x, y])) = alcohol_bridge(g, oxygens)? {
-        if x.path.len() != y.path.len() {
+        if !x.equivalent_path(&y) {
             return Ok(None);
         }
         return Ok(Some(CompoundOrganyl {
@@ -177,7 +198,7 @@ fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)-
  for oxygen in oxygens {
   let os=adjacent(g,oxygen);let [(end,BondKind::Single)]=os.as_slice()else{return Ok(None);};if end.atomic_number!=6||core.contains(&end.id){return Ok(None);}
   let Some((central,path))=super::super::ester_assembly::alcohol_arm(g,oxygen,&end.id,&core,&mut outside) else{return Ok(None);};
-  arms.push(CompoundArm {central,path,oxygen:oxygen.clone()});
+  arms.push(CompoundArm {central,path,oxygen:oxygen.clone(),halogens:vec![]});
  }
  if arms.len()<2||arms.iter().any(|a|a.path.len()!=arms[0].path.len()){return Ok(None);}
  let distinct=arms.iter().map(|a|&a.central).collect::<BTreeSet<_>>().len();
@@ -464,9 +485,22 @@ fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, Na
             (7, 0, Some(node))
         }
     };
+    if z == 8 && inside.starts_with(|c: char| c.is_ascii_digit()) {
+        return written_halo_arms(inside, term);
+    }
     let Some((length, direction)) = linear_arm(inside)? else {
         return Ok(None);
     };
+    let qualified = direction && term == if length == 1 { "bis" } else { "di" };
+    build_bridge(z, h, modifier, length, qualified)
+}
+fn build_bridge(
+    z: u8,
+    h: u8,
+    modifier: Option<crate::english::amine_parser::AmineNSubstituentAst>,
+    length: usize,
+    qualified: bool,
+) -> Result<Option<WrittenAlcohol>, NamingFailure> {
     let id = String::from("bridge-centre");
     let mut graph = ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
@@ -492,7 +526,6 @@ fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, Na
         // Reserve the two N valences for the arms before final validation.
         graph.atoms[0].implicit_hydrogens = 0;
     }
-    let qualified = direction && term == if length == 1 { "bis" } else { "di" };
     append_arms(
         graph,
         vec![id.clone(), id.clone()],
@@ -500,4 +533,87 @@ fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, Na
         length,
         qualified,
     )
+}
+
+// P-15.3.1.2.2.4. Read the arm as a local numbered chain. The
+// carbon connected to the central oxygen is cited first in "-diyl".
+fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>, NamingFailure> {
+    let Some((base, labels)) = inside
+        .strip_suffix("-diyl")
+        .and_then(|s| s.rsplit_once('-'))
+    else {
+        return Ok(None);
+    };
+    let Some(stem) = base.strip_suffix('e') else {
+        return Ok(None);
+    };
+    let Some(ast) = parser::parse_organic_ast(&format!("{stem}-1-ol"))? else {
+        return Ok(None);
+    };
+    let n = ast.carbons;
+    if n < 2
+        || ast.family != ParentFamily::SaturatedCarbonChain
+        || ast.prefixes.is_empty()
+        || !ast.parent_multiple_bonds.is_empty()
+        || !ast.nitrogen_children.is_empty()
+        || !base.ends_with(&format!("{}ane", crate::english::plan::carbon_root(n)?))
+    {
+        return Ok(None);
+    }
+    let forward = labels == format!("{n},1");
+    if !forward && labels != format!("1,{n}") {
+        return Err(pending("nonterminal oxyalkylene arm"));
+    }
+    let mut groups = Vec::new();
+    for prefix in &ast.prefixes {
+        let parser::OrganicPrefixAst::Halogen {
+            locant,
+            atomic_number,
+        } = *prefix
+        else {
+            return Ok(None);
+        };
+        if locant == 0 || locant > n {
+            return Err(invalid("arm substituent outside chain"));
+        }
+        groups.push((if forward { locant } else { n + 1 - locant }, atomic_number));
+    }
+    let qualified = forward && term == "bis" && !ast.unqualified_syntax && !ast.general_form;
+    let Some(mut written) = build_bridge(8, 0, None, n, qualified)? else {
+        return Ok(None);
+    };
+    crate::english::plan::check_mapped_atom_budget(written.graph.atoms.len() + 2 * groups.len())?;
+    let graph = &mut written.graph;
+    for path in written.numbering[1..].chunks_exact(n) {
+        for &(locant, z) in &groups {
+            let parent = &path[locant - 1];
+            let c = graph
+                .atoms
+                .iter_mut()
+                .find(|a| &a.id == parent)
+                .ok_or_else(|| invalid("missing arm carbon"))?;
+            c.implicit_hydrogens = c
+                .implicit_hydrogens
+                .checked_sub(1)
+                .ok_or_else(|| invalid("too many arm substituents"))?;
+            let id = format!("arm-halo-{}", graph.atoms.len());
+            graph.atoms.push(AtomV1 {
+                id: id.clone(),
+                atomic_number: z,
+                formal_charge: 0,
+                implicit_hydrogens: 0,
+                isotope: None,
+                radical: RadicalState::None,
+            });
+            graph.components[0].atoms.push(id.clone());
+            graph.bonds.push(BondV1 {
+                id: next_bond_id(graph),
+                atoms: [parent.clone(), id],
+                kind: BondKind::Single,
+                dative_direction: None,
+            });
+        }
+    }
+    crate::engine::validate_public_graph_semantics(graph)?;
+    Ok(Some(written))
 }

@@ -29,20 +29,46 @@ pub(super) fn alcohol_arm(
     core: &BTreeSet<String>,
     outside: &mut BTreeSet<String>,
 ) -> Option<(String, Vec<String>)> {
+    walk_arm(g, oxygen, end, core, outside, false)
+}
+fn walk_arm(
+    g: &ChemicalGraphV1,
+    oxygen: &str,
+    end: &str,
+    core: &BTreeSet<String>,
+    outside: &mut BTreeSet<String>,
+    allow_halo: bool,
+) -> Option<(String, Vec<String>)> {
     let mut previous = oxygen;
     let mut current = end;
     let mut path = Vec::new();
     while !core.contains(current) {
         let atom = g.atoms.iter().find(|a| a.id == current)?;
-        if atom.atomic_number != 6
-            || atom.implicit_hydrogens != 2
-            || !outside.insert(current.to_owned())
-        {
+        if atom.atomic_number != 6 || !outside.insert(current.to_owned()) {
             return None;
         }
-        let mut next = adjacent(g, current)
-            .into_iter()
-            .filter(|(a, _)| a.id != previous);
+        let mut next = Vec::new();
+        let mut hydrogens = 2u8;
+        for (a, k) in adjacent(g, current) {
+            if a.id == previous {
+                continue;
+            }
+            if allow_halo && matches!(a.atomic_number, 9 | 17 | 35 | 53) {
+                if k != BondKind::Single
+                    || adjacent(g, &a.id).len() != 1
+                    || !outside.insert(a.id.clone())
+                {
+                    return None;
+                }
+                hydrogens = hydrogens.checked_sub(1)?;
+            } else {
+                next.push((a, k));
+            }
+        }
+        if atom.implicit_hydrogens != hydrogens {
+            return None;
+        }
+        let mut next = next.into_iter();
         let (n, BondKind::Single) = next.next()? else {
             return None;
         };
@@ -85,6 +111,24 @@ pub(crate) struct CompoundArm {
     pub central: String,
     pub path: Vec<String>,
     pub oxygen: String,
+    pub halogens: Vec<ArmHalogen>,
+}
+#[derive(Debug, Clone)]
+pub(crate) struct ArmHalogen {
+    pub locant: usize,
+    pub element: u8,
+    pub atom: String,
+}
+impl CompoundArm {
+    // In a multiplied arm, locant 1 is the end facing the ester.
+    pub(super) fn equivalent_path(&self, other: &Self) -> bool {
+        self.path.len() == other.path.len()
+            && self
+                .halogens
+                .iter()
+                .map(|h| (h.locant, h.element))
+                .eq(other.halogens.iter().map(|h| (h.locant, h.element)))
+    }
 }
 #[derive(Debug, Clone)]
 pub(crate) enum Bridge {
@@ -119,13 +163,37 @@ pub(super) fn alcohol_bridge(
         let [(end, BondKind::Single)] = links.as_slice() else {
             return Ok(None);
         };
-        let Some((central, path)) = alcohol_arm(g, o, &end.id, &core, &mut seen) else {
+        let Some((central, path)) = walk_arm(g, o, &end.id, &core, &mut seen, true) else {
             return Ok(None);
         };
         if path.is_empty() {
             return Ok(None);
         }
+        let mut halogens = Vec::new();
+        for (i, c) in path.iter().rev().enumerate() {
+            for (a, _) in adjacent(g, c) {
+                if matches!(a.atomic_number, 9 | 17 | 35 | 53) {
+                    halogens.push(ArmHalogen {
+                        locant: i + 1,
+                        element: a.atomic_number,
+                        atom: a.id.clone(),
+                    });
+                }
+            }
+        }
+        halogens.sort_by_key(|h| (h.locant, h.element));
+        if !halogens.is_empty()
+            && (path.len() < 2
+                || core.len() != 1
+                || !g
+                    .atoms
+                    .iter()
+                    .any(|a| a.id == central && a.atomic_number == 8))
+        {
+            return Ok(None);
+        }
         arms.push(CompoundArm {
+            halogens,
             central,
             path,
             oxygen: o.clone(),
@@ -265,6 +333,43 @@ impl EsterComponents {
             let Some((group, [x, y])) = alcohol_bridge(&reference, &oxygens)? else {
                 return Ok(None);
             };
+            // At equal length each path has one ether prefix at the
+            // far end. P45.2.1 compares the remaining prefix counts,
+            // P45.2.2 their sorted locants. A distinct tie is not symmetry.
+            if x.path.len() == y.path.len() && !x.equivalent_path(&y) {
+                use crate::rules::{DecisionCriterion, rule_record, run_decision_program};
+                let criteria: [DecisionCriterion<CompoundArm>; 2] = [
+                    DecisionCriterion {
+                        rule_id: "en.iupac2013.p45.2.1",
+                        compare: |a, b| b.halogens.len().cmp(&a.halogens.len()),
+                    },
+                    DecisionCriterion {
+                        rule_id: "en.iupac2013.p45.2.2",
+                        compare: |a, b| {
+                            a.halogens
+                                .iter()
+                                .map(|h| h.locant)
+                                .cmp(b.halogens.iter().map(|h| h.locant))
+                        },
+                    },
+                ];
+                let arms = [x, y];
+                let outcome = run_decision_program(&arms, &criteria)
+                    .map_err(|message| NamingFailure::Internal { message })?;
+                let [winner] = outcome.winners.as_slice() else {
+                    return Ok(Some(AlcoholChoice::Finalists(a, b)));
+                };
+                let rule = outcome
+                    .steps
+                    .last()
+                    .and_then(|s| rule_record(s.rule_id))
+                    .ok_or_else(|| invalid("missing arm criterion"))?
+                    .source_section;
+                return Ok(Some(AlcoholChoice::AcrossBridge(
+                    if winner.oxygen == a.oxygen { a } else { b },
+                    rule,
+                )));
+            }
             let longer = match x.path.len().cmp(&y.path.len()) {
                 std::cmp::Ordering::Equal => return Ok(None),
                 std::cmp::Ordering::Greater => x,

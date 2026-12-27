@@ -611,18 +611,7 @@ fn carbon_child_on_path(
     };
     let key = |path: &[String]| -> Result<_, NamingFailure> {
         let root = path.iter().position(|id| id == root).unwrap() + 1;
-        let prefixes = branches
-            .iter()
-            .map(|b| {
-                let word = super::plan::residue_branch_word(b)?;
-                Ok(super::alkane::Substituent {
-                    locant: path.iter().position(|id| id == &b.parent_atom).unwrap() + 1,
-                    base_name: word.clone(),
-                    alphabet_key: word,
-                    complex: false,
-                })
-            })
-            .collect::<Result<Vec<_>, NamingFailure>>()?;
+        let prefixes = path_prefixes(path, &branches)?;
         Ok(super::plan::carbon_residue_numbering_key(
             root,
             &bonds(path),
@@ -690,4 +679,30 @@ pub(super) fn numbered_graph_equivalent(g:&ChemicalGraphV1,left:&[String],right:
     for core in cores {for b in &mut reference.bonds {if b.atoms.iter().all(|id|core.contains(id)) {b.kind=BondKind::Aromatic;}}}
     let colors=|p:&[String]|p.iter().enumerate().map(|(i,n)|(n.clone(),i+1)).collect();
     reference.is_isomorphic_to_with_atom_colors(&reference,&colors(left),&colors(right)).unwrap_or(false)
+}
+
+// Share the actual branch citation order between residue numbering
+// and competing alcohol parents under P-45.2.3.
+pub(super) fn path_prefixes(
+    path: &[String],
+    branches: &[Attachment],
+) -> Result<Vec<super::alkane::Substituent>, NamingFailure> {
+    branches
+        .iter()
+        .map(|b| {
+            let word = super::plan::residue_branch_word(b)?;
+            Ok(super::alkane::Substituent {
+                locant: path
+                    .iter()
+                    .position(|id| id == &b.parent_atom)
+                    .ok_or_else(|| NamingFailure::Internal {
+                        message: "residue branch outside numbered path".into(),
+                    })?
+                    + 1,
+                base_name: word.clone(),
+                alphabet_key: word,
+                complex: false,
+            })
+        })
+        .collect::<Result<Vec<_>, NamingFailure>>()
 }
