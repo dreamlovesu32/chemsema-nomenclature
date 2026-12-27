@@ -51,6 +51,18 @@ impl MappedAmidePlan {
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Acyl {..})) {
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.2.mapped".into(),source_section:"P-66.1.2".into(),summary:"selected the senior actual primary-amide component by the shared P44 profile and retained every junior acyl as a mapped N child".into()});
         }
+        // P-66.2.1: on an acyclic N-acyl primary amide, the same NH
+        // carries the selected carbonyl and one distinct acyl child.
+        for child in &self.children {
+            if matches!(child.structure,super::plan::SubstituentStructure::Acyl {..})
+                && self.graph.atoms.iter().any(|a|a.id==child.parent_atom && a.atomic_number==7 && a.implicit_hydrogens==1) {
+                named.decisions.push(crate::RuleDecision {
+                    rule_id:"en.iupac2013.p66.2.1.mapped-n-acyl".into(),
+                    source_section:"P-66.2.1/P-66.1.2.1".into(),
+                    summary:format!("retained the distinct acyl carbon {} on amide NH {}",child.attachment_atom,child.parent_atom),
+                });
+            }
+        }
         if let Some(issue)=issue {
             named.kind=crate::NameKind::Systematic;
             named.warnings.push(format!("subordinate preferred-parent status: {issue:?}"));

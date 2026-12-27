@@ -2627,6 +2627,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::ester_owner::plan_carbonic(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
+        // P-66.2.2: a complete acid parent with the N-bound imide
+        // child, or the actual open N prefix, owns its own attachment map.
+        if let Some(named)=crate::english::mapped_imide_prefix(graph,options.kind)? {
+            return finish_verified_name_result(named);
+        }
         if let Some(plan)=crate::english::ester_owner::plan_pseudoketone(graph)? {
             // P-12.4/P-66.1.5.1: a Systematic request admits this PIN.
             // Acid-class lactam names remain independent General sources.

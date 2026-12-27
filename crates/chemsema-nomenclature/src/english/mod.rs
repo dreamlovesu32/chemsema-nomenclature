@@ -603,7 +603,7 @@ pub(crate) use p66_cyclic_amides::{
 pub(crate) use p66_hydrazides::{
     name_p66_3_preferred, name_p66_3_systematic, p66_3_rejected_name, parse_p66_3,
 };
-pub(crate) use p66_imides::{
+pub(crate) use p66_imides::{mapped_imide_prefix,
     name_p66_2_preferred, name_p66_2_systematic, p66_2_rejected_name, parse_p66_2,
 };
 pub(crate) use p66_nitriles::{

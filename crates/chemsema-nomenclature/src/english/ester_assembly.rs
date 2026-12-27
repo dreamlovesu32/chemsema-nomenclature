@@ -800,7 +800,7 @@ pub(super) fn distinct_written_groups(
     }
     Ok(true)
 }
-pub(super) fn fragment(
+pub(in crate::english) fn fragment(
     g: &ChemicalGraphV1,
     ids: &BTreeSet<String>,
     root: &str,
@@ -827,7 +827,7 @@ pub(super) fn attach(
 
 // P-29/P-65.6. Both an O-H port and an aromatic C-H port become a
 // single bond. A source fragment can also carry an already open root.
-pub(super) fn attach_fragments(
+pub(in crate::english) fn attach_fragments(
     base: &ChemicalGraphV1,
     ports: &[&str],
     fragments: &[(ChemicalGraphV1, String)],

@@ -2170,7 +2170,7 @@ fn interpret_organic_ast_with_group(
             // cyclic owner construction, not classical ketone validation,
             // retains and qualifies the corresponding principal atom map.
             if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52}|ParentFamily::SaturatedNitrogenRing)||ast.carbons<3
-                ||ast.family==ParentFamily::SaturatedNitrogenRing&&(locants.len()!=1||double_chalcogen!=8)
+                ||ast.family==ParentFamily::SaturatedNitrogenRing&&(locants.len()>2||double_chalcogen!=8)
                 ||locants.is_empty()||locants.iter().any(|&l|l<2||l>ast.carbons)
                 ||locants.iter().collect::<std::collections::BTreeSet<_>>().len()!=locants.len()
                 ||!matches!(double_chalcogen,8|16|34|52) {return Err(invalid("cyclic pseudoketone parent/suffix is inconsistent"));}

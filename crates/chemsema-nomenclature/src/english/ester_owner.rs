@@ -24,7 +24,7 @@ fn result(name:String,kind:NameKind,section:&str)->NamingResult {
 #[path="cyclic_ester.rs"]
 mod cyclic;
 pub use cyclic::{CyclicEsterPlan,plan_cyclic};
-pub(crate) use cyclic::{plan_lactam,plan_pseudoketone,lactam_source};
+pub(crate) use cyclic::{plan_lactam,plan_pseudoketone,lactam_source,imide_source};
 
 #[path="ester_assembly.rs"]
 pub(crate) mod ester_assembly;

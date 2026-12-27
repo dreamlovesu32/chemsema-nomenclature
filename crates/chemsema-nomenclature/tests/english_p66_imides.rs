@@ -168,3 +168,174 @@ fn p662_generated_acyclic_and_cyclic_families_use_the_public_engine() {
         assert_eq!(named.name, name);
     }
 }
+
+#[test]
+fn actual_cyclic_imides_choose_the_complete_direction() {
+    use chemsema_nomenclature::{analyze_name, english::general::NameDesignation as D, smiles};
+    for (smiles, expected) in [
+        ("O=C1NC(=O)CC1", "pyrrolidine-2,5-dione"),
+        ("O=C1N(c2ccccc2)C(=O)CC1", "1-phenylpyrrolidine-2,5-dione"),
+        (
+            "O=C1N(C(C)C)C(=O)CCC1",
+            "1-(propan-2-yl)piperidine-2,6-dione",
+        ),
+        ("O=C1N(Br)C(=O)CC1", "1-bromopyrrolidine-2,5-dione"),
+        ("O=C1NC(=O)C(C)C1", "3-methylpyrrolidine-2,5-dione"),
+        (
+            "O=C1N(C)C(=O)CC1Cl",
+            "3-chloro-1-methylpyrrolidine-2,5-dione",
+        ),
+        (
+            "O=C1NC(=O)C(Cl)C1Br",
+            "3-bromo-4-chloropyrrolidine-2,5-dione",
+        ),
+        ("O=C1NC(=O)CC(O)C1", "4-hydroxypiperidine-2,6-dione"),
+        ("O=C1N(CC)C(=O)CCCCC1", "1-ethylazocane-2,8-dione"),
+        ("O=C1NC(=O)CCCCCCCC1", "1-azacycloundecane-2,11-dione"),
+        (
+            "O=C1N(F)C(=O)CCCCCCCCCC1",
+            "1-fluoro-1-azacyclotridecane-2,13-dione",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(smiles).unwrap();
+        for _ in 0..2 {
+            let named = EnglishIupac2013Engine
+                .name_graph(
+                    &target,
+                    &NamingOptions {
+                        kind: NameKind::Preferred,
+                        language: NamingLanguage::English,
+                    },
+                )
+                .unwrap_or_else(|e| panic!("{smiles}: {e:?}"));
+            assert_eq!(named.name, expected);
+            assert!(
+                named
+                    .decisions
+                    .iter()
+                    .any(|d| d.source_section.starts_with("P-66.2.1"))
+            );
+            target.atoms.rotate_left(2);
+            target.atoms[1..].reverse();
+            target.bonds.reverse();
+        }
+        let input = NameInput {
+            name: expected.into(),
+            kind: Some(NameKind::Preferred),
+            language: NamingLanguage::English,
+        };
+        let a = analyze_name(&input, &Default::default())
+            .unwrap_or_else(|e| panic!("{expected}: {e:?}"));
+        assert_eq!(a.supplied.designation, Some(D::Preferred), "{expected}");
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert!(
+            parse(expected, NameKind::Preferred)
+                .graph
+                .is_isomorphic_to(&target)
+                .unwrap()
+        );
+    }
+}
+
+#[test]
+fn imide_sources_do_not_borrow_selected_numbering() {
+    use chemsema_nomenclature::{analyze_name, english::general::NameDesignation as D, smiles};
+    for (name, sm, d) in [
+        ("succinimide", "O=C1NC(=O)CC1", Some(D::GeneralSystematic)),
+        (
+            "4-bromo-3-chloropyrrolidine-2,5-dione",
+            "O=C1NC(=O)C(Cl)C1Br",
+            None,
+        ),
+        ("4-methylpyrrolidine-2,5-dione", "O=C1NC(=O)C(C)C1", None),
+    ] {
+        let input = NameInput {
+            name: name.into(),
+            kind: Some(NameKind::Preferred),
+            language: NamingLanguage::English,
+        };
+        let a =
+            analyze_name(&input, &Default::default()).unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert_eq!(a.supplied.designation, d, "{name}");
+        assert!(a.input_requirement.is_err());
+        assert!(
+            a.parsed
+                .graph
+                .is_isomorphic_to(&smiles::parse_smiles(sm).unwrap())
+                .unwrap()
+        );
+    }
+}
+
+#[test]
+fn fused_parent_has_independent_acid_and_imide_sites() {
+    use chemsema_nomenclature::{analyze_name, english::general::NameDesignation as D, smiles};
+    for (sm, word) in [
+        (
+            "O=C(O)c1ccc(N3C(=O)CCC3=O)c2ccccc12",
+            "4-(2,5-dioxopyrrolidin-1-yl)naphthalene-1-carboxylic acid",
+        ),
+        (
+            "O=C(O)c1cc(N3C(=O)CCC3=O)cc2ccccc12",
+            "3-(2,5-dioxopyrrolidin-1-yl)naphthalene-1-carboxylic acid",
+        ),
+        (
+            "O=C(O)c1cccc2cc(N3C(=O)c4ccccc4C3=O)ccc12",
+            "6-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-carboxylic acid",
+        ),
+        (
+            "O=C(O)c1cccc2ccc(N3C(=O)c4ccccc4C3=O)cc12",
+            "7-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-carboxylic acid",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(4);
+        g.bonds.reverse();
+        let opts = NamingOptions {
+            kind: NameKind::Preferred,
+            language: NamingLanguage::English,
+        };
+        let named = EnglishIupac2013Engine
+            .name_graph(&g, &opts)
+            .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert_eq!(named.name, word);
+        let report = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(opts.kind),
+                language: opts.language,
+            },
+            &Default::default(),
+        )
+        .unwrap();
+        assert_eq!(report.supplied.designation, Some(D::Preferred));
+        assert!(report.input_requirement.is_ok());
+        let reconstructed = EnglishIupac2013Engine
+            .name_graph(&report.parsed.graph, &opts)
+            .unwrap();
+        assert_eq!(reconstructed.name, word);
+    }
+    for (name, d) in [
+        ("7-phthalimido-1-naphthoic acid", Some(D::GeneralSystematic)),
+        (
+            "6-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-4-carboxylic acid",
+            None,
+        ),
+    ] {
+        let report = analyze_name(
+            &NameInput {
+                name: name.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap();
+        assert_eq!(report.supplied.designation, d);
+        assert!(report.input_requirement.is_err());
+        assert_eq!(
+            report.parsed.canonical_name,
+            "7-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-carboxylic acid"
+        );
+    }
+}

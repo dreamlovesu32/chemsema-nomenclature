@@ -1771,9 +1771,12 @@ fn direct_hidden_carbon_amide_source(name: &str) -> Result<Option<(ChemicalGraph
 
 // P-66.1.3/.5.1: the disjoint lexical domains distinguish a carbonyl
 // inside the N ring from an actual exterior N-acyl bond before any selection.
-fn direct_carbon_amide_source(name:&str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>, bool)>, NamingFailure> {
-    if let Some((graph,d)) = super::ester_owner::lactam_source(name)? {return Ok(Some((graph,d,true)));}
-    Ok(direct_hidden_carbon_amide_source(name)?.map(|(g,d)|(g,d,false)))
+enum AmideSourceFamily { Exterior, Lactam, Imide, ImideAcid }
+fn direct_carbon_amide_source(name:&str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>, AmideSourceFamily)>, NamingFailure> {
+    if let Some((graph,d)) = super::p66_imides::imide_acid::source(name)? {return Ok(Some((graph,d,AmideSourceFamily::ImideAcid)));}
+    if let Some((graph,d)) = super::ester_owner::imide_source(name)? {return Ok(Some((graph,d,AmideSourceFamily::Imide)));}
+    if let Some((graph,d)) = super::ester_owner::lactam_source(name)? {return Ok(Some((graph,d,AmideSourceFamily::Lactam)));}
+    Ok(direct_hidden_carbon_amide_source(name)?.map(|(g,d)|(g,d,AmideSourceFamily::Exterior)))
 }
 
 pub(super) fn carbon_amide_source_designation(name:&str) -> Option<Option<super::general::NameDesignation>> {
@@ -1781,11 +1784,16 @@ pub(super) fn carbon_amide_source_designation(name:&str) -> Option<Option<super:
 }
 
 pub(crate) fn parse_direct_carbon_amide_public(input:&crate::NameInput, evidence:&mut Option<crate::name_analysis::NameEvidence>) -> Result<Option<crate::NameParseResult>, NamingFailure> {
-    let Some((graph,designation,lactam)) = direct_carbon_amide_source(&input.name)? else {return Ok(None);};
+    let Some((graph,designation,family)) = direct_carbon_amide_source(&input.name)? else {return Ok(None);};
     // P-12.4: optional selected-name analysis cannot reject a constructed
     // permitted General source or confer its own properties on that source.
-    let selected = if lactam {super::p66_cyclic_amides::name_p66_1_5_preferred(&graph)} else {name_p66_1_2_3_preferred(&graph)};
-    *evidence = Some(crate::name_analysis::NameEvidence::from_selection(&input.name,designation,Some(false),&selected,"P-66.1.3/P-66.1.5.1/P-64.3/P-12.4"));
+    let (selected,section) = match family {
+        AmideSourceFamily::Lactam => (super::p66_cyclic_amides::name_p66_1_5_preferred(&graph),"P-66.1.5.1/P-64.3/P-12.4"),
+        AmideSourceFamily::ImideAcid => (super::p66_imides::name_p66_2_preferred(&graph),"P-66.2.2/P-25.3.3/P-65.1/P-12.4"),
+        AmideSourceFamily::Imide => (super::p66_imides::name_p66_2_preferred(&graph),"P-66.2.1/P-64.3/P-12.4"),
+        AmideSourceFamily::Exterior => (name_p66_1_2_3_preferred(&graph),"P-66.1.3/P-64.3/P-12.4"),
+    };
+    *evidence = Some(crate::name_analysis::NameEvidence::from_selection(&input.name,designation,Some(false),&selected,section));
     if input.kind.is_some_and(|kind| !designation.is_some_and(|d|d.satisfies(kind))) {return Err(unsupported("direct carbon-amide source does not establish the requested name qualification"));}
     let (canonical_name,kind,decisions,warnings) = match selected {
         Ok(n)=>(n.name,n.kind,n.decisions,n.warnings),

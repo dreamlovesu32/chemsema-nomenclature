@@ -96,7 +96,7 @@ fn cyclic_word(size: usize, element: u8, z: u8, locant: usize) -> String {
     }
 }
 impl CyclicPseudoketonePlan {
-    fn lactam_result(&self, name: String, kind: NameKind) -> NamingResult {
+    fn nitrogen_result(&self, name: String, kind: NameKind) -> NamingResult {
         NamingResult {
             name,
             kind,
@@ -110,7 +110,10 @@ impl CyclicPseudoketonePlan {
         &self.graph
     }
     pub(super) fn is_anhydride(&self) -> bool {
-        self.carbonyls.len() == 2
+        self.ring_element == 8 && self.carbonyls.len() == 2
+    }
+    pub(crate) fn is_imide(&self) -> bool {
+        self.ring_element == 7 && self.carbonyls.len() == 2
     }
     fn suffix_locants(&self) -> Vec<usize> {
         let mut locants = self
@@ -159,7 +162,10 @@ impl CyclicPseudoketonePlan {
                     .collect::<Vec<_>>()
             ),
         );
-        if self.ring_element == 7 {
+        if self.is_imide() {
+            decision.rule_id = "en.iupac2013.p66.2.1.mapped-imide".into();
+            decision.source_section = "P-66.2.1/P-22/P-14.4/P-64.3.1/P-16".into();
+        } else if self.ring_element == 7 {
             decision.rule_id = "en.iupac2013.p66.1.5.1.mapped-lactam".into();
             decision.source_section = "P-66.1.5.1/P-22/P-14.4/P-64.5.2.1/P-16".into();
         }
@@ -174,8 +180,8 @@ impl CyclicPseudoketonePlan {
         }
         // P-14.3.4.5: exhaustive uniform substitution includes the N-H
         // of the parent. Compare complete child words, independent of IDs.
-        let capacity = 2 * (self.ring.len() - 1 - self.carbonyls.len())
-            + usize::from(self.ring_element == 7);
+        let capacity =
+            2 * (self.ring.len() - 1 - self.carbonyls.len()) + usize::from(self.ring_element == 7);
         if self.substituents.len() != capacity || capacity == 0 {
             return Ok(false);
         }
@@ -193,9 +199,15 @@ impl CyclicPseudoketonePlan {
                 "complete cyclic pseudoketone has no retained designation in this construction",
             ));
         }
-        if self.ring_element == 7 && kind == NameKind::Systematic && self.substituents.is_empty() {
+        if self.ring_element == 7
+            && !self.is_imide()
+            && kind == NameKind::Systematic
+            && self.substituents.is_empty()
+        {
             let n = self.ring.len() - 1;
-            return Ok(self.lactam_result(format!("{}ano-{n}-lactam", plan::carbon_root(n)?), kind));
+            return Ok(
+                self.nitrogen_result(format!("{}ano-{n}-lactam", plan::carbon_root(n)?), kind)
+            );
         }
         // P-65.6.3.5.1 method2 is retained here for the existing unsubstituted
         // O-lactones only; do not drop actual branches to reuse that spelling.
@@ -264,7 +276,7 @@ impl CyclicPseudoketonePlan {
             plan::render_derived_residue_groups(&groups, &derived, &simple_locanted)
         }
         .ok_or_else(|| failure("cyclic child multiplier outside current lexical vocabulary"))?;
-        let parent = if self.is_anhydride() {
+        let parent = if self.carbonyls.len() == 2 {
             // P-64.3.1/P-65.7.7.1: both carbonyls belong to the
             // physical heterocyclic parent, not two separate ester arms.
             format!(
@@ -292,7 +304,7 @@ impl CyclicPseudoketonePlan {
             )
         };
         if self.ring_element == 7 {
-            return Ok(self.lactam_result(name, NameKind::Preferred));
+            return Ok(self.nitrogen_result(name, NameKind::Preferred));
         }
         let section = if self.is_anhydride() {
             "P-65.7.7.1/P-64.3.1/P-22.2.2/P-22.2.3/P-14.4/P-16"
@@ -332,6 +344,51 @@ fn physical_cycle(g: &ChemicalGraphV1) -> Option<BTreeSet<String>> {
             core.remove(&id);
         }
     }
+    // P-66.2.1/P-29: an N-organyl imide may have a pendant cycle.
+    // Cut only the N-to-child bridge; both acyl sites must remain on
+    // the same physical ring. Fused and multiply attached paths stay out.
+    let mut cuts = Vec::new();
+    for n in g
+        .atoms
+        .iter()
+        .filter(|a| a.atomic_number == 7 && core.contains(&a.id))
+    {
+        let neighbors = adjacent(g, &n.id);
+        let carbonyls = neighbors
+            .iter()
+            .filter(|(c, k)| {
+                c.atomic_number == 6
+                    && *k == BondKind::Single
+                    && core.contains(&c.id)
+                    && adjacent(g, &c.id)
+                        .iter()
+                        .any(|(a, b)| a.atomic_number == 8 && *b == BondKind::Double)
+            })
+            .map(|(a, _)| a.id.clone())
+            .collect::<BTreeSet<_>>();
+        if carbonyls.len() != 2 {
+            continue;
+        }
+        for (child, kind) in neighbors {
+            if kind != BondKind::Single
+                || child.atomic_number != 6
+                || !core.contains(&child.id)
+                || carbonyls.contains(&child.id)
+            {
+                continue;
+            }
+            let branch = rooted_residue::component(g, &child.id, &n.id, &core);
+            if branch.is_disjoint(&carbonyls) {
+                cuts.push(branch);
+            }
+        }
+    }
+    if cuts.len() > 1 {
+        return None;
+    }
+    if let Some(branch) = cuts.pop() {
+        core.retain(|a| !branch.contains(a));
+    }
     if core.len() < 3
         || plan::carbon_root(core.len()).is_err()
         || core.iter().any(|id| {
@@ -353,7 +410,7 @@ pub fn plan_cyclic(g: &ChemicalGraphV1) -> Result<Option<CyclicEsterPlan>, Namin
 pub(crate) fn plan_lactam(
     g: &ChemicalGraphV1,
 ) -> Result<Option<CyclicPseudoketonePlan>, NamingFailure> {
-    Ok(plan_pseudoketone(g)?.filter(|p| p.ring_element == 7))
+    Ok(plan_pseudoketone(g)?.filter(|p| p.ring_element == 7 && !p.is_imide()))
 }
 pub(crate) fn plan_pseudoketone(
     g: &ChemicalGraphV1,
@@ -412,15 +469,15 @@ pub(crate) fn plan_pseudoketone(
     // P-64.3.1/P-65.7.7.1: the two adjacent C(=O) sites on one
     // ring oxygen define a real cyclic monoanhydride. Other mixed suffix
     // families still need their own complete principal-group comparison.
-    // P-66.1.5.1: exclude imides, thiolactams and lactims here.
-    if hetero.atomic_number == 7 && (candidates.len() != 1 || double.atomic_number != 8) {
+    // P-66.1.5.1/P-66.2.1: one or two actual adjacent carbonyls
+    // on ring nitrogen. Thio analogues require a separate rule.
+    if hetero.atomic_number == 7 && candidates.iter().any(|(_, d)| d.atomic_number != 8) {
         return Ok(None);
     }
-    let anhydride = candidates.len() == 2
-        && core.len() >= 4
-        && hetero.atomic_number == 8
+    let paired = candidates.len() == 2
+        && (hetero.atomic_number == 7 || hetero.atomic_number == 8 && core.len() >= 4)
         && candidates.iter().all(|(_, d)| d.atomic_number == 8);
-    if candidates.len() != 1 && !anhydride {
+    if candidates.len() != 1 && !paired {
         return Ok(None);
     }
     let owned = candidates
@@ -483,7 +540,11 @@ pub(crate) fn plan_pseudoketone(
             if core.contains(&atom.id) || suffix_atoms.contains(&atom.id) {
                 continue;
             }
-            if parent == &hetero.id && (atom.atomic_number != 6 || kind != BondKind::Single) {
+            if parent == &hetero.id
+                && (kind != BondKind::Single
+                    || !(atom.atomic_number == 6
+                        || paired && matches!(atom.atomic_number, 9 | 17 | 35 | 53)))
+            {
                 return Ok(None);
             }
             if covered.contains(&atom.id) {
@@ -598,7 +659,7 @@ pub(crate) fn plan_pseudoketone(
             .collect(),
         substituents,
     };
-    if anhydride {
+    if paired {
         let mut reversed = plan.clone();
         reversed.ring = std::iter::once(plan.ring[0].clone())
             .chain(plan.ring[1..].iter().rev().cloned())
@@ -610,7 +671,12 @@ pub(crate) fn plan_pseudoketone(
                     return Err(NamingFailure::Unresolved {
                         message: "cyclic suffix/prefix criteria leave nonequivalent numberings"
                             .into(),
-                        rule_area: "P-14.4/P-65.7.7.1".into(),
+                        rule_area: if plan.is_imide() {
+                            "P-14.4/P-66.2.1"
+                        } else {
+                            "P-14.4/P-65.7.7.1"
+                        }
+                        .into(),
                         causes: vec![],
                     });
                 }
@@ -654,7 +720,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         graph,
         plan,
         designation,
-        anhydride,
+        paired: anhydride,
     } = parsed;
     let construction = plan.map(EsterOwnerConstruction::Cyclic);
     let selected=construction.as_ref().ok_or_else(||failure("cyclic pseudoketone requires an unimplemented parent, senior-class or child comparison")).and_then(|p|p.render(NameKind::Preferred));
@@ -675,16 +741,31 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
 pub(crate) fn lactam_source(
     name: &str,
 ) -> Result<Option<(ChemicalGraphV1, Option<D>)>, NamingFailure> {
-    Ok(parse_cycle(name, true)?.map(|p| (p.graph, p.designation)))
+    Ok(parse_cycle(name, true)?
+        .filter(|p| !p.paired)
+        .map(|p| (p.graph, p.designation)))
+}
+pub(crate) fn imide_source(
+    name: &str,
+) -> Result<Option<(ChemicalGraphV1, Option<D>)>, NamingFailure> {
+    if !name.ends_with("-dione") && name != "succinimide" {
+        return Ok(None);
+    }
+    Ok(parse_cycle(name, true)?
+        .filter(|p| p.paired)
+        .map(|p| (p.graph, p.designation)))
 }
 struct ParsedCycle {
     graph: ChemicalGraphV1,
     plan: Option<CyclicPseudoketonePlan>,
     designation: Option<D>,
-    anhydride: bool,
+    paired: bool,
 }
 
 fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, NamingFailure> {
+    if nitrogen && name == "succinimide" {
+        return assemble_cycle(5, 7, 8, vec![2, 5], "", true, true);
+    }
     if !name.ends_with("one") && !name.ends_with("lactam") && !name.ends_with("anhydride") {
         return Ok(None);
     }
@@ -782,7 +863,7 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
             if ring_element == 8 && name == format!("{}ano-{}-lactone", root, size - 1) {
                 source = Some((size, 8, 8, vec![2], "", true, true));
             }
-            if size >= 4 && ring_element == 8 {
+            if nitrogen || size >= 4 && ring_element == 8 {
                 // P-64.3.1/P-65.7.7.1: source locants bind real suffix
                 // atoms directly. Inferior locants still construct their own graph.
                 if let Some((prefix, tail)) = name.rsplit_once(&format!("{stem}e-"))
@@ -804,7 +885,7 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
                                         == stem.starts_with(|c: char| c.is_ascii_digit()));
                             source = Some((
                                 size,
-                                8,
+                                ring_element,
                                 8,
                                 locants,
                                 prefix.strip_suffix('-').unwrap_or(prefix),
@@ -813,6 +894,9 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
                             ));
                         }
                     }
+                }
+                if nitrogen {
+                    continue;
                 }
                 let acid_carbons = size - 1;
                 if name == format!("{}anedioic anhydride", root)
@@ -845,9 +929,20 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
         return Ok(None);
     };
     // P-66.1.5.1: non-adjacent ketones are outside the lactam domain.
-    if nitrogen && locants[0] != 2 && locants[0] != size {
+    if nitrogen && locants.iter().any(|&l| l != 2 && l != size) {
         return Ok(None);
     }
+    assemble_cycle(size, ring_element, z, locants, prefix, syntax, general)
+}
+fn assemble_cycle(
+    size: usize,
+    ring_element: u8,
+    z: u8,
+    locants: Vec<usize>,
+    prefix: &str,
+    syntax: bool,
+    general: bool,
+) -> Result<Option<ParsedCycle>, NamingFailure> {
     let Some(ast) = parser::cyclic_pseudoketone_ast(prefix, size, ring_element, &locants, z)?
     else {
         return Ok(None);
@@ -880,6 +975,6 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
         graph,
         plan,
         designation,
-        anhydride: locants.len() == 2,
+        paired: locants.len() == 2,
     }))
 }
