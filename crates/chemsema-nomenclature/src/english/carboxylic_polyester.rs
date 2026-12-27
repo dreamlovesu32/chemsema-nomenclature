@@ -25,6 +25,7 @@ pub struct CarboxylicPolyesterPlan {
     numbering: Vec<String>,
     locants_required: bool,
     alcohol_competition: bool,
+    compared_complete_names: bool,
 }
 impl CarboxylicPolyesterPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -156,6 +157,9 @@ impl CarboxylicPolyesterPlan {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
+        }
+        if self.compared_complete_names {
+            named.decisions.push(trace("P-45.5","compared both complete ester names after tied prefix numbers and locants in a standard-valence domain"));
         }
         named.decisions.extend(acid.decisions);
         named.decisions.push(self.mapping_decision());
@@ -537,6 +541,7 @@ pub fn plan_carboxylic_polyester(
         numbering,
         locants_required: ambiguous,
         alcohol_competition: false,
+        compared_complete_names: false,
     }))
 }
 
@@ -616,7 +621,7 @@ fn competing_acids(
         if acid.parent_family()!=ParentFamily::BenzoicParent || !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid
             && matches!(&a.occurrence,crate::chemistry::FunctionalOccurrence::Carboxyl{carbon,..} if carbon==&site.carbon)){return Ok(None);}
         // P45.2.1-.3: count, sorted locants, then locants in citation
-        // order. A name string is never a final tie-breaker.
+        // order. Only a remaining tie can reach P-45.5.
         let (locants, cited) = acid.prefix_locant_key();
         candidates.push((
             (std::cmp::Reverse(locants.len()), locants, cited),
@@ -626,11 +631,25 @@ fn competing_acids(
         ));
     }
     if candidates[0].0 == candidates[1].0 {
-        return Err(NamingFailure::Unresolved {
-            message: "nonequivalent ester parents remain tied after prefix locants".into(),
-            rule_area: "P-45.2.2/P-45.2.3".into(),
-            causes: vec![],
-        });
+        let mut plans = Vec::new();
+        for (_, acid, site, ids) in candidates {
+            let Some(mut p) = single_site(original, g, acid, site, ids, false)? else {
+                return Err(NamingFailure::Unresolved {
+                    message: "a tied ester candidate lacks a complete organyl map".into(),
+                    rule_area: "P-45.5".into(),
+                    causes: vec![],
+                });
+            };
+            p.compared_complete_names = true;
+            plans.push(p);
+        }
+        let [left, right]: [CarboxylicPolyesterPlan; 2] = plans
+            .try_into()
+            .map_err(|_| invalid("expected two benzoic candidates"))?;
+        return super::ester_assembly::preferred_finalist(g, left, right, |p| {
+            p.render(NameKind::Preferred)
+        })
+        .map(Some);
     }
     let index = usize::from(candidates[1].0 < candidates[0].0);
     let (_, acid, site, ids) = candidates.swap_remove(index);
@@ -674,6 +693,7 @@ fn single_site(
         numbering,
         locants_required: false,
         alcohol_competition,
+        compared_complete_names: false,
     }))
 }
 

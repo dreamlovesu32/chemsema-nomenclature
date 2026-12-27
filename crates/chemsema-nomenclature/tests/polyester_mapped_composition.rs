@@ -185,7 +185,7 @@ fn aromatic_parent_counts_ignore_component_and_atom_order() {
 }
 
 #[test]
-fn competing_ester_positions_break_count_ties_or_remain_unresolved() {
+fn competing_ester_positions_precede_complete_name_comparison() {
     let graph=smiles::parse_smiles("COC(=O)c1ccccc1OC(=O)c1ccc(Cl)cc1").unwrap();
     let name=structure_to_name(&graph,&opts()).unwrap();
     assert_eq!(name.name,"methyl 2-[(4-chlorobenzoyl)oxy]benzoate");
@@ -197,7 +197,12 @@ fn competing_ester_positions_break_count_ties_or_remain_unresolved() {
     assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&tied).unwrap());
     assert!(a.input_requirement.is_err());
     assert_eq!(a.supplied.designation,None);
-    assert!(matches!(structure_to_name(&tied,&opts()),Err(NamingFailure::Unresolved{..})));
+    let winner=structure_to_name(&tied,&opts()).unwrap();
+    assert_eq!(winner.name,"4-(methoxycarbonyl)phenyl 4-chlorobenzoate");
+    assert!(winner.decisions.iter().any(|d|d.source_section=="P-45.5"));
+    pair("COC(=O)c1ccc(OC(=O)c2ccc(Cl)cc2)cc1",&winner.name,1,false);
+    // Vary the alkyl component independently of the acid rings.
+    pair("CCOC(=O)c1ccc(OC(=O)c2ccc(Cl)cc2)cc1","4-(ethoxycarbonyl)phenyl 4-chlorobenzoate",1,false);
 }
 
 #[test]
@@ -294,5 +299,36 @@ fn ring_chain_source_does_not_borrow_the_preferred_attachment() {
         let a=analyze_name(&input(wrong),&Default::default()).unwrap_or_else(|e|panic!("{wrong} {e:?}"));
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&gold).unwrap());
         assert!(a.input_requirement.is_err(),"{wrong}");
+    }
+}
+
+#[test]
+fn competing_polyol_chains_retain_the_other_ester_sites() {
+    for (sm,name,other) in [
+        ("C1(C(OC(=O)CCC)COC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1",
+         "1-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}ethane-1,2-diyl 1-butanoate 2-propanoate",
+         "1-{2-[1-(butanoyloxy)-2-(propanoyloxy)ethyl]cyclohexyl}ethane-1,2-diyl 2-acetate 1-formate"),
+        ("C1(C(OC(=O)C)COC=O)CC(C(OC(=O)CC)COC(=O)CCCC)CC1",
+         "1-{3-[1-(acetyloxy)-2-(formyloxy)ethyl]cyclopentyl}ethane-1,2-diyl 2-pentanoate 1-propanoate",
+         "1-{3-[2-(pentanoyloxy)-1-(propanoyloxy)ethyl]cyclopentyl}ethane-1,2-diyl 1-acetate 2-formate"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..3 {
+            let p=english::ester_owner::plan_alcohol_polyester(&g).unwrap().unwrap();
+            assert_eq!(p.graph(),&g);
+            assert!(p.locants_required);
+            assert_eq!(p.arms.len(),2);
+            assert_eq!(p.render(NameKind::Preferred).unwrap().name,name);
+            let named=structure_to_name(&g,&opts()).unwrap();
+            assert_eq!(named.name,name);
+            assert!(named.decisions.iter().any(|d|d.source_section=="P-45.5"));
+            g.atoms.rotate_left(9);g.bonds.reverse();
+        }
+        for source in [name,other] {
+            let a=analyze_name(&input(source),&Default::default()).unwrap();
+            assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+            assert_eq!(a.input_requirement.is_ok(),source==name);
+            assert_eq!(a.supplied.designation,if source==name {Some(NameDesignation::Preferred)}else{None});
+        }
     }
 }

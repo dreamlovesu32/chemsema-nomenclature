@@ -28,7 +28,7 @@ pub(crate) fn plan_alcohol_organyl(reference:&ChemicalGraphV1,oxygens:&BTreeSet<
 #[derive(Debug,Clone)]
 pub struct PolyolAcidArm {pub oxygen:String,pub carrier:String,pub acyl:AcylSubstituentPlan}
 #[derive(Debug,Clone)]
-pub struct AlcoholPolyesterPlan {graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
+pub struct AlcoholPolyesterPlan {competing_chains:bool,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
 struct Anion {word:String,substituted:bool}
 fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
     let acid=acyl.acid_reference_parent();
@@ -70,6 +70,10 @@ impl AlcoholPolyesterPlan {
         if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.1.2.2","multiplied two equivalent terminal arms on the same ring atom and preserved the other ester as a mapped acyloxyalkyl prefix"));
         }
+        if self.competing_chains {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44/P-45.2","two equal-length fully esterified chains with equal suffix and ring-prefix locants"));
+            named.decisions.push(trace("P-45.5","compared both complete functional class names after the parent criteria tied"));
+        }
         named.decisions.push(self.mapping_decision());if self.alcohol.compound().is_none(){named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));}named.decisions.extend(self.alcohol.parent().parent_selection_steps().iter().map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
         if let Some(e)=issue {named.warnings.push(format!("General construction; complete Preferred qualification unavailable: {e:?}"));}
         Ok(named)
@@ -90,15 +94,19 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     if parts.senior_alcohol_site(g)?.is_some(){return Ok(None);}
     let index=*alcohols.first().unwrap();
     if let Some(plan)=compound::repeated_pair(g,&parts,index)? {return Ok(Some(plan));}
+    if let Some(plan)=compound::competing_chains(g,&parts,index)?{return Ok(Some(plan));}
     let reference=parts.alcohol_reference(g,index)?;
     let recovered=parts.sites.iter().map(|s|s.oxygen.clone()).collect::<BTreeSet<_>>();
     let Some(alcohol)=plan_alcohol_organyl(&reference,&recovered)?else{return Err(pending("actual alcoholic component needs its complete compound/polyvalent parent operation"));};
+    finish_alcohol_plan(g,&parts,reference,recovered,alcohol)
+}
+fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:ChemicalGraphV1,recovered:BTreeSet<String>,alcohol:AlcoholOrganylPlan)->Result<Option<AlcoholPolyesterPlan>,NamingFailure>{
     let reference_facts=crate::chemistry::functional_occurrences(&reference).map_err(|m|invalid(&m))?;
     let hydroxyls=reference_facts.iter().filter_map(|a|match a {crate::chemistry::FunctionalOccurrence::Hydroxy {oxygen,..}=>Some(oxygen.clone()),_=>None}).collect::<BTreeSet<_>>();
     if !recovered.is_subset(&hydroxyls){return Err(pending("actual ester oxygen is absent from its hydrolytic alcohol reference"));}
     if alcohol.parent().groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAlcohol){return Err(pending("alcoholic component has another principal suffix operation"));}
     let mut arms=Vec::new();
-    for site in &parts.sites {let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Err(pending("actual acid component lacks its complete carboxylate parent"));};arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});}
+    for site in parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)) {let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Err(pending("actual acid component lacks its complete carboxylate parent"));};arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});}
     // P15.3/P29.4: the complete concatenated map includes every arm.
     // Different acid allocations need their own composite source-locant rule;
     // do not grant PIN by flattening local component locants into integers.
@@ -119,9 +127,9 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     let mut keyed=numberings.into_iter().map(|n|Ok((key(&n)?,n))).collect::<Result<Vec<_>,NamingFailure>>()?;keyed.sort_by(|a,b|a.0.cmp(&b.0));let (best,numbering)=keyed.first().ok_or_else(||pending("no equivalent alcohol numbering remains"))?.clone();
     for (_,other) in keyed.iter().filter(|(k,_)|*k==best){if !super::super::rooted_residue::numbered_graph_equivalent(g,&numbering,other){return Err(pending("acid citation criteria leave nonequivalent whole-ester numberings"));}}
     let sites=arms.iter().map(|a|(a.carrier.clone(),a.carrier.clone(),a.oxygen.clone())).collect::<Vec<_>>();
-    let fragments=parts.sites.iter().map(|s|fragment(g,&parts.components[s.acid_component],&s.carbon)).collect::<Vec<_>>();let bindings=(0..arms.len()).map(|i|(i,None)).collect::<Vec<_>>();
+    let fragments=parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)).map(|s|fragment(g,&parts.components[s.acid_component],&s.carbon)).collect::<Vec<_>>();let bindings=(0..arms.len()).map(|i|(i,None)).collect::<Vec<_>>();
     let (_,ambiguous)=allocate(&reference,&sites,&positions(&numbering,&arms)?,&fragments,&bindings)?;
-    Ok(Some(AlcoholPolyesterPlan {graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
+    Ok(Some(AlcoholPolyesterPlan {competing_chains:false,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
 pub(crate) struct WrittenAlcohol {pub(crate) graph:ChemicalGraphV1,pub(crate) sites:Vec<(String,String)>,pub(crate) numbering:Vec<String>,pub(crate) qualified:bool}

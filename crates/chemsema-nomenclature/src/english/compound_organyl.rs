@@ -90,7 +90,7 @@ pub(super) fn repeated_pair(g:&ChemicalGraphV1,parts:&EsterComponents,index:usiz
     if plan.central.parent_family()!=ParentFamily::SaturatedCarbonRing
         || !plan.central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
     let numbering=plan.numbering();
-    Ok(Some(AlcoholPolyesterPlan {graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
+    Ok(Some(AlcoholPolyesterPlan {competing_chains:false,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
 }
 // P15/P29/P65: direct composition AST. Central and arm source syntax are
 // interpreted independently; no generated full name is compared for admission.
@@ -154,3 +154,59 @@ fn append_arms(mut graph:ChemicalGraphV1,roots:Vec<String>,mut numbering:Vec<Str
  Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified}))
 }
 fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bonds.iter().any(|b|b.id==format!("compound-source-b-{n}")){n+=1;}format!("compound-source-b-{n}")}
+
+// P-65.6.3.3.4.2. Two disjoint pendant polyol chains. Establish
+// equal P44/P45.2 keys structurally before comparing the complete names.
+pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:usize)->Result<Option<AlcoholPolyesterPlan>,NamingFailure>{
+    if parts.sites.len()<4 || g.bonds.len()!=g.atoms.len() || !crate::english::plan::p45_5_simple_domain(g){return Ok(None);}
+    let ids=&parts.components[index];
+    let carbons=g.atoms.iter().filter(|a|ids.contains(&a.id)&&a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+    if ids.len()!=carbons.len()+parts.sites.len() || g.bonds.iter().any(|b|b.atoms.iter().all(|id|ids.contains(id))&&b.kind!=BondKind::Single){return Ok(None);}
+    let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))? else{return Ok(None);};
+    let ring=cycle.into_iter().collect::<BTreeSet<_>>();
+    let mut outside=carbons.difference(&ring).cloned().collect::<BTreeSet<_>>();
+    let carriers=parts.sites.iter().map(|s|s.organyl.clone()).collect::<BTreeSet<_>>();
+    if carriers!=outside || carriers.len()!=parts.sites.len(){return Ok(None);}
+    // Distinct straight-chain alkanoates only. Repeated acids may
+    // require an independent multiplicative construction.
+    let mut lengths=BTreeSet::new();
+    for site in &parts.sites {
+        let acid=&parts.components[site.acid_component];
+        if !lengths.insert(acid.len())||g.atoms.iter().filter(|a|acid.contains(&a.id)&&a.id!=site.oxo).any(|a|
+            a.atomic_number!=6||adjacent(g,&a.id).iter().filter(|(n,_)|n.atomic_number==6).count()>2||
+            adjacent(g,&a.id).iter().any(|(n,k)|n.id!=site.oxo&&*k!=BondKind::Single)){return Ok(None);}
+    }
+    let mut paths=Vec::new();
+    for anchor in &ring {
+        let mut next=adjacent(g,anchor).into_iter().filter(|(n,_)|carriers.contains(&n.id)).map(|(n,_)|n.id.clone()).collect::<Vec<_>>();
+        if next.is_empty(){continue;}
+        let mut path=Vec::new();
+        while let Some(id)=next.pop(){
+            if !next.is_empty()||!outside.remove(&id){return Ok(None);}
+            next.extend(adjacent(g,&id).into_iter().filter(|(n,_)|outside.contains(&n.id)).map(|(n,_)|n.id.clone()));
+            path.push(id);
+        }
+        paths.push(path);
+    }
+    let [left,right]=paths.as_slice() else{return Ok(None);};
+    if !outside.is_empty()||left.len()!=right.len(){return Ok(None);}
+    let candidate=|path:&[String]|->Result<AlcoholPolyesterPlan,NamingFailure>{
+        let mut keep=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+        let mut recovered=BTreeSet::new();
+        for site in parts.sites.iter().filter(|s|path.contains(&s.organyl)){
+            recovered.insert(site.oxygen.clone());
+            for id in &parts.components[site.acid_component]{keep.remove(id);}
+        }
+        let (mut reference,_)=fragment(g,&keep,&path[0]);
+        reference.assumptions.clear();
+        for a in &mut reference.atoms {if recovered.contains(&a.id){a.implicit_hydrogens=1;}}
+        crate::engine::validate_public_graph_semantics(&reference)?;
+        let mapped=crate::english::plan::plan_alcohol_chain_reference(&reference,path,&recovered)?.and_then(|p|p.structure)
+            .ok_or_else(||pending("pendant polyol requires a complete substituted ring prefix"))?;
+        let mut plan=finish_alcohol_plan(g,parts,reference,recovered,AlcoholOrganylPlan::Simple(mapped))?.ok_or_else(||pending("missing pendant alcohol plan"))?;
+        if plan.numbering!=path{return Err(pending("ring prefix must have the first chain locant"));}
+        plan.competing_chains=true;
+        Ok(plan)
+    };
+    super::super::ester_assembly::preferred_finalist(g,candidate(left)?,candidate(right)?,|p|p.render(NameKind::Preferred)).map(Some)
+}

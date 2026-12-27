@@ -21,12 +21,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     source(
-        "1-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}ethane-1,2-diyl 1-butanoate 2-propanoate",
-        NameKind::Preferred,
-        "C1(C(OC(=O)CCC)COC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1",
-        "complex-ring-chain",
-    ),
-    source(
         "6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate",
         NameKind::Preferred,
         "CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1",
@@ -206,9 +200,6 @@ fn result(source: &SourceName) -> NamingResult {
         _ => "P-65.6.3.3.4.2",
     };
     let summary = match source.method {
-        "complex-ring-chain" => {
-            "selected and numbered the senior ring-based alcoholic component before constructing its ester substituents"
-        }
         "heterocycle-seniority" => {
             "selected the nitrogen heterocycle as senior to the carbocyclic ring"
         }

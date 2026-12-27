@@ -365,7 +365,7 @@ fn select_paths_in_context(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[Gr
 // C/N/O/halogen domain, every atom must have its standard bonding number.
 // Other substituent domains retain Unresolved until their prior criteria
 // are joined; name order cannot silently stand in for lambda/isotope rules.
-fn p45_5_simple_domain(g:&ChemicalGraphV1)->bool {
+pub(crate) fn p45_5_simple_domain(g:&ChemicalGraphV1)->bool {
     g.stereo.is_empty()&&g.atoms.iter().all(|a| {
         a.isotope.is_none()&&a.formal_charge==0&&a.radical==RadicalState::None
             &&matches!(a.atomic_number,6|7|8|9|17|35|53)

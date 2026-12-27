@@ -100,6 +100,7 @@ pub(crate) mod amido_prefix;
 pub(super) mod cross_n_acid;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
+pub(crate) use carbon_parent::p45_5_simple_domain;
 #[path="carbon_cycle_parent.rs"]
 mod carbon_cycle_parent;
 #[path="hydroxy_parent.rs"]
@@ -2200,6 +2201,14 @@ pub(crate) fn plan_amido_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->
 // P-29.3.2/P-65.6.3.3.3: only the actual esterified OH sites
 // supply the organyl free valences. Remaining OH/oxo groups are prefixes.
 // Oxygen identities keep distinct geminal occurrences on the same carbon.
+pub(crate) fn plan_alcohol_chain_reference(g:&ChemicalGraphV1,path:&[String],oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
+    let groups=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Hydroxy {carbon,oxygen}if oxygens.contains(oxygen)=>Some(GroupAssignment {occurrence:f.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
+    if groups.len()!=oxygens.len()||groups.is_empty(){return Ok(None);}
+    if groups.iter().any(|a|!path.contains(&a.parent_atom)){return Ok(None);}
+    let scope=FunctionalPrefixScope {role:GroupRole::PrincipalAlcohol,sites:oxygens.clone()};
+    carbon_parent::select_paths_for_prefix_reference(g,vec![path.to_vec(),path.iter().rev().cloned().collect()],&groups,&scope)
+}
 pub(crate) fn plan_alcohol_attachment_reference(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
     let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let groups=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Hydroxy {carbon,oxygen}if oxygens.contains(oxygen)=>Some(GroupAssignment {occurrence:f.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
@@ -2333,7 +2342,11 @@ fn plan_organic_graph_on_path(
     let partial_ester_roles=!acids.is_empty() && !esters.is_empty() && ionic_nitrogens.is_none()
         && (ionic_oxygen.is_none() || acids.len()==1 && ionic_oxygen.is_some_and(|site|acids.iter().any(|f|
             matches!(f,FunctionalOccurrence::Carboxyl {hydroxy,..} if hydroxy==site))));
-    if acids.len() + esters.len() > 1 && !neutral_polyacids && !partial_ester_roles {
+    // P65.6.3.3.4.2: residual ester sites inside the complete
+    // off-chain substituent of a private alcohol reference only.
+    let child_esters=acids.is_empty() && matches!(context,ParentRoleContext::FunctionalPrefix(scope) if scope.role==GroupRole::PrincipalAlcohol)
+        && forced_path.is_some_and(|path|esters.iter().all(|f|matches!(f,FunctionalOccurrence::Ester {carbon,organyl,..} if !path.contains(carbon)&&!path.contains(organyl))));
+    if acids.len() + esters.len() > 1 && !neutral_polyacids && !partial_ester_roles && !child_esters {
         // P-65.6.2.3.1: only the private ionic reference may select one
         // actual charged acid site and keep the remaining neutral acids as
         // prefixes. Ordinary neutral polyacid suffix selection is unchanged.

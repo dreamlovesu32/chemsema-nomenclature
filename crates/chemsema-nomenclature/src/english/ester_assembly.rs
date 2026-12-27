@@ -53,6 +53,30 @@ pub(super) fn alcohol_arm(
     path.reverse();
     Some((current.to_owned(), path))
 }
+// P-45.5 (PDF417): only complete, already tied candidates may
+// enter this comparison. No raw string ordering or storage fallback.
+pub(super) fn preferred_finalist<T>(
+    g: &ChemicalGraphV1,
+    left: T,
+    right: T,
+    render: impl Fn(&T) -> Result<NamingResult, NamingFailure>,
+) -> Result<T, NamingFailure> {
+    if super::super::plan::p45_5_simple_domain(g) {
+        let l = render(&left)?;
+        let r = render(&right)?;
+        match super::super::preferred::compare_iupac_alphanumerical_names(&l.name, &r.name) {
+            std::cmp::Ordering::Less => return Ok(left),
+            std::cmp::Ordering::Greater => return Ok(right),
+            std::cmp::Ordering::Equal => {}
+        }
+    }
+    Err(NamingFailure::Unresolved {
+        message: "ester parent maps remain tied or require another earlier criterion".into(),
+        rule_area: "P-45.3/P-45.4/P-45.5".into(),
+        causes: vec![],
+    })
+}
+
 impl EsterComponents {
     // P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2. Two identical monoacids
     // on a single hydrocarbon ring with unequal unbranched alcohol arms.
