@@ -31,12 +31,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     // P-66.2.1: cyclic imides are preferably heterocyclic pseudoketones.
     // Imide/dicarboximide acid-class constructions remain general.
     pin(
-        "1H-pyrrole-2,5-dione",
-        "N1C(C=CC1=O)=O",
-        Method::CyclicPseudoketonePin,
-    ),
-    general("pyrrole-2,5-dione", "N1C(C=CC1=O)=O", Method::ImideGeneral),
-    pin(
         "hexahydro-1H-isoindole-1,3(2H)-dione",
         "C1(NC(C2CCCCC12)=O)=O",
         Method::CyclicPseudoketonePin,

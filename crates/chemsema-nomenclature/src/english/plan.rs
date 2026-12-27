@@ -126,6 +126,8 @@ pub enum ParentFamily {
     SaturatedChalcogenRing { atomic_number:u8 },
     /// P-66.1.5.1: ring nitrogen with one possible attachment.
     SaturatedNitrogenRing,
+    /// P-22.2.1/P-58.2: residual 3=4 after the two suffix operations.
+    MancudeDioneRing {atomic_number:u8},
     SaturatedCarbonChain,
     /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
     UnsaturatedCarbonChain,
@@ -1236,7 +1238,7 @@ impl MappedNamePlan {
         } else {match self.family {
             // P-22/P-65.6.3.5: the cyclic owner consumes the actual
             // graph and map rather than a carbon-chain string fallback.
-            ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing => return super::ester_owner::plan_pseudoketone(&self.graph)?
+            ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing|ParentFamily::MancudeDioneRing {..} => return super::ester_owner::plan_pseudoketone(&self.graph)?
                 .ok_or_else(||unsupported("cyclic parent requires its mapped pseudoketone owner"))?.render(NameKind::Preferred),
             ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing if principal.is_none()=>NamingResult {
                 name:self.carbon_parent_hydride_word()?,

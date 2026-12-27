@@ -35,12 +35,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     // pseudoketones.  The suffix name is preferred; the acyl construction is
     // only a general alternative where the source displays one.
     pin(
-        "piperidin-2-one",
-        "N1C(CCCC1)=O",
-        "P-64.1.2.1",
-        "cyclic-pseudoketone",
-    ),
-    pin(
         "1,3-dioxan-2-one",
         "O1C(=O)OCCC1",
         "P-64.1.2.1",
@@ -752,18 +746,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-64.3.2",
         "acyl-general",
     ),
-    pin(
-        "3-(2-oxopropyl)piperidin-2-one",
-        "O=C(CC1C(NCCC1)=O)C",
-        "P-64.5.2.1/P-52.2.8",
-        "ring-preferred-with-oxo-prefix",
-    ),
-    general(
-        "3-acetylpiperidin-2-one",
-        "O=C(CC1C(NCCC1)=O)C",
-        "P-64.5.2.1",
-        "acyl-prefix-general",
-    ),
     general(
         "1-(2-oxopiperidin-3-yl)propan-2-one",
         "O=C(CC1C(NCCC1)=O)C",
@@ -1134,18 +1116,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "retained-parent-general",
     ),
     pin(
-        "1-hydroxy-1H-pyrrole-2,5-dione",
-        "ON1C(=O)C=CC1=O",
-        "P-64.7.1",
-        "pseudoketone-senior-to-hydroxy",
-    ),
-    pin(
-        "3-aminoazepan-2-one",
-        "NC1C(=O)NCCCC1",
-        "P-64.7.1",
-        "pseudoketone-senior-to-amine",
-    ),
-    pin(
         "3-imino-2,3-dihydro-1H-isoindol-1-one",
         "N=C1NC(=O)c2ccccc12",
         "P-64.7.1",
@@ -1249,12 +1219,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "O=C1C(=O)c2cccc3cccc1c23",
         "P-64.2.1.3",
         "obsolete-trivial-name-replacement",
-    ),
-    pin(
-        "pyrrolidin-2-one",
-        "O=C1NCCC1",
-        "P-64.2.1.3/P-64.3.1",
-        "obsolete-trivial-name-replacement-and-cyclic-pseudoketone-suffix",
     ),
     pin(
         "diphenylethanedione",
@@ -1382,7 +1346,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     if let Some(result)=fused_carbonyl::name(graph)? {return Ok(result);}
     // P-64.3.1/P-65.7.7.1: actual cyclic suffix/child ownership is
     // shared with the public plan, including historical direct consumers.
-    if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {return plan.render(kind);}
+    if let Some(plan)=super::ester_owner::plan_pseudoketone(graph)? {return plan.render(kind);}
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -1410,6 +1374,17 @@ pub(crate) fn parse_p64_source_form(
     if kind!=NameKind::Retained {if let Some(parsed)=fused_carbonyl::parse(name)? {return Ok(parsed);}}
     // P-12.4/P-64.3.1: interpret source positions once in the owner
     // grammar; exact source permission is independent of its selected output.
+    // P-64.7.1: the N-containing ring uses the same real suffix
+    // positions and the same independent qualification as the P-66 owner.
+    let cyclic_n=if name.ends_with("-dione") {super::ester_owner::imide_source(name)?}
+        else {super::ester_owner::lactam_source(name)?};
+    if let Some((graph,d))=cyclic_n {
+        if !d.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("nitrogen pseudoketone source lacks requested qualification"));}
+        let mut named=name_with_kind(&graph,NameKind::Preferred)?;
+        named.name=name.into();
+        if d==Some(super::general::NameDesignation::GeneralSystematic){named.kind=NameKind::Systematic;}
+        return Ok((graph,named));
+    }
     if let Some(source)=super::ester_owner::analyze_source(name)?
         &&matches!(source.construction,Some(super::ester_owner::EsterOwnerConstruction::Cyclic(_))) {
         if !source.designation.is_some_and(|d|d.satisfies(kind)) {
@@ -1532,17 +1507,6 @@ fn result(source: &SourceName) -> NamingResult {
             rule_id: "en.iupac2013.p65.6.3.5.other-cyclic-ester".into(),
             source_section: "P-65.6.3.5.4/P-64.1.2.1".into(),
             summary: "classified the cyclic carbonate constitution as an other cyclic ester and retained its preferred heterocyclic pseudoketone name".into(),
-        });
-    }
-    if source.name == "pyrrolidin-2-one" {
-        // P-66.1.5.1 classifies this intramolecular amide as a lactam and
-        // selects the P-64.3.1 heterocyclic pseudoketone method for its PIN.
-        // Keep a separate decision so both chapters retain their own source
-        // identity when the earlier P-64 engine route wins.
-        decisions.push(RuleDecision {
-            rule_id: "en.iupac2013.p66.1.5.1.lactam-pseudoketone".into(),
-            source_section: "P-66.1.5.1/P-64.3.1".into(),
-            summary: "classified the intramolecular amide as a lactam and selected the heterocyclic pseudoketone method for its preferred name".into(),
         });
     }
     NamingResult {

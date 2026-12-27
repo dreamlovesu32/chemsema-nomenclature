@@ -206,7 +206,7 @@ fn unsupported(feature: &str) -> NamingFailure {
 // occupy the hydrogens left by the written ring and its suffix operations.
 fn cyclic_hydrogen_count(family: ParentFamily, locants: &[usize], i: usize) -> usize {
     if i == 1 {
-        usize::from(family == ParentFamily::SaturatedNitrogenRing)
+        usize::from(matches!(family,ParentFamily::SaturatedNitrogenRing|ParentFamily::MancudeDioneRing {atomic_number:7}))
     } else if locants.contains(&i) {
         0
     } else {
@@ -1467,7 +1467,7 @@ fn finish_selected_organic_ast(
                 ||principal.external_locants().is_some()
                 && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
                 ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1})
-                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing)
+                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing|ParentFamily::MancudeDioneRing {..})
                 ||matches!(principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..})&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent);
             if !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring
                 &&!(principal==OrganicPrincipalAst::Hydride&&matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {return Ok(None);}
@@ -1484,7 +1484,7 @@ fn finish_selected_organic_ast(
             } else if let OrganicPrincipalAst::CyclicPseudoketone {locants,..}=&principal
                 && count>1 && prefixes.is_empty() && carbon_units.is_empty() && tail.is_empty()
                 && matches!(&unit,MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..}) {
-                let sites=(1..=carbons).flat_map(|i|std::iter::repeat_n(i,cyclic_hydrogen_count(family,locants,i))).collect::<Vec<_>>();
+                let sites=(1..=carbons).flat_map(|i|std::iter::repeat_n(i,cyclic_hydrogen_count(family,locants,i).saturating_sub(usize::from(matches!(family,ParentFamily::MancudeDioneRing {..})&&matches!(i,3|4))))).collect::<Vec<_>>();
                 if sites.len()!=count {return Ok(None);}
                 sites
             } else if principal==OrganicPrincipalAst::Hydride&&removed_h_sites.is_none()
@@ -1945,10 +1945,10 @@ fn finish_selected_organic_ast(
 
 // P-22/P-64.5/.6/P-65.6.3.5: reuse the detachable-prefix grammar on
 // an actual typed cyclic parent, never a fictitious chain/name projection.
-pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8)
+pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8,mancude:bool)
     ->Result<Option<OrganicNameAst>,NamingFailure> {
-    finish_selected_organic_ast(Some((prefix.into(),if ring_element==7 {ParentFamily::SaturatedNitrogenRing}else{ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element}},size,
-        OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,vec![],true,None,false,None,0,0)
+    finish_selected_organic_ast(Some((prefix.into(),if mancude {ParentFamily::MancudeDioneRing {atomic_number:ring_element}}else if ring_element==7 {ParentFamily::SaturatedNitrogenRing}else{ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element}},size,
+        OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,if mancude {vec![(3,BondKind::Double)]}else{vec![]},true,None,false,None,0,0)
 }
 
 // P-62.2.1.1.1/.3: anilino shares aniline's actual ring/N prefix
@@ -2124,7 +2124,10 @@ fn interpret_organic_ast_with_group(
     }
     // P-65.6.3.3.1/P-31: ester anion suffix formation keeps the acid
     // parent's actual unsaturation rather than manufacturing a saturated stem.
-    if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
+    let dione=matches!(ast.family,ParentFamily::MancudeDioneRing {atomic_number:7|8})
+        && ast.carbons==5 && ast.parent_multiple_bonds==[(3,BondKind::Double)]
+        && matches!(&ast.principal,OrganicPrincipalAst::CyclicPseudoketone {locants,double_chalcogen:8} if locants==&[2,5]);
+    if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain||dione)
         || (ast.family==ParentFamily::UnsaturatedCarbonChain && ast.principal.external_locants().is_none() && !matches!(ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
@@ -2133,7 +2136,7 @@ fn interpret_organic_ast_with_group(
     }
     for i in 0..ast.carbons {
         // P-22/P-65.6.3.5: this numbered skeleton contains its real heteroatom.
-        let z=if i==0 {if ast.family==ParentFamily::SaturatedNitrogenRing {7}else if let ParentFamily::SaturatedChalcogenRing {atomic_number}=ast.family {atomic_number}else{6}}else{6};
+        let z=if i==0 {if ast.family==ParentFamily::SaturatedNitrogenRing {7}else if let ParentFamily::SaturatedChalcogenRing {atomic_number}|ParentFamily::MancudeDioneRing {atomic_number}=ast.family {atomic_number}else{6}}else{6};
         add(&mut g, z);
     }
     for i in 1..ast.carbons {
@@ -2163,13 +2166,13 @@ fn interpret_organic_ast_with_group(
     }
     let mut principal_group = None;
     // P-22.1/P-66.6.1.1.3: preserve the actual saturated closure.
-    if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
+    if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing|ParentFamily::MancudeDioneRing {..}) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
     match ast.principal {
         OrganicPrincipalAst::CyclicPseudoketone {ref locants,double_chalcogen} => {
             // P-64.5/.6/P-65.6.3.5: an actual exocyclic double atom;
             // cyclic owner construction, not classical ketone validation,
             // retains and qualifies the corresponding principal atom map.
-            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52}|ParentFamily::SaturatedNitrogenRing)||ast.carbons<3
+            if !dione&&!matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52}|ParentFamily::SaturatedNitrogenRing)||ast.carbons<3
                 ||ast.family==ParentFamily::SaturatedNitrogenRing&&(locants.len()>2||double_chalcogen!=8)
                 ||locants.is_empty()||locants.iter().any(|&l|l<2||l>ast.carbons)
                 ||locants.iter().collect::<std::collections::BTreeSet<_>>().len()!=locants.len()
@@ -2690,7 +2693,7 @@ match p {
 fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure> {
     // P-22/P-65.6.3.5: the actual cyclic owner qualifies its numbered
     // parent/suffix map; the carbon-chain comparator cannot authorize it.
-    if matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing) {return Ok(());}
+    if matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing|ParentFamily::MancudeDioneRing {..}) {return Ok(());}
     let reverse = |n: usize| {
         if matches!(
             ast.family,
@@ -3170,7 +3173,7 @@ pub(super) fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->
             // written locants merely from their internal structural root.
             // P-16.3.2/.4(a,b): having a locant requires enclosure,
             // but only actual substitution makes this component compound.
-            let retained=matches!(inner,"tert-butyl"|"benzyl"|"benzylidene"|"benzylidyne"|"isopropyl"|"isopropylidene");
+            let retained=matches!(inner,"acetonyl"|"tert-butyl"|"benzyl"|"benzylidene"|"benzylidyne"|"isopropyl"|"isopropylidene");
             let complex=!retained && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {prefixes,..}|MononuclearSubstituentAst::CarbonRing {prefixes,..} if !prefixes.is_empty());
             let has_locants=!retained && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {attachment_locant,parent_multiple_bonds,..} if *attachment_locant!=1 || !parent_multiple_bonds.is_empty() && inner.contains('-'));
             let framed=text.starts_with(['(','[','{']);
@@ -3185,6 +3188,11 @@ pub(super) fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->
 // P-29.2/P-29.3.2/P-57.1.1.1/P-57.1.3: actual terminal/internal roots,
 // including General-only endpoint method2 and unsubstituted isopropyl.
 pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbonResidueWord>, NamingFailure> {
+    // P-64.5.1/.2.1: acetonyl has a methylene root; acetyl
+    // attaches directly at its carbonyl and is parsed by the acyl grammar.
+    if unit=="acetonyl" {
+        return parsed_carbon_residue(3,1,crate::graph::FreeValenceOrderV1::Single,&[],"2-oxo",true,true);
+    }
     let simple=|unit|Some(ParsedCarbonResidueWord {unit,general_form:false,syntax_qualified:true,syntax_without_parent_selection:true});
     // P-57.1.2: retain a real four-carbon tert-butyl tree; no substitution
     // is applied to the retained word itself.

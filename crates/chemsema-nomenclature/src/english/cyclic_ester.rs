@@ -9,6 +9,7 @@ pub struct CyclicPseudoketonePlan {
     pub ring_element: u8,
     pub double_atom: String,
     pub double_element: u8,
+    pub ring_double_bond: Option<[String; 2]>,
     pub carbonyls: Vec<(String, String)>,
     pub substituents: Vec<SubstituentAttachment>,
 }
@@ -97,12 +98,20 @@ fn cyclic_word(size: usize, element: u8, z: u8, locant: usize) -> String {
 }
 impl CyclicPseudoketonePlan {
     fn nitrogen_result(&self, name: String, kind: NameKind) -> NamingResult {
+        let mut decisions = vec![self.mapping_decision()];
+        if kind == NameKind::Preferred {
+            decisions.push(RuleDecision {
+                rule_id:"en.iupac2013.p64.mapped-cyclic-pseudoketone".into(),
+                source_section:"P-64.3.1/P-64.7.1".into(),
+                summary:format!("kept the ring carbonyls {:?} as suffixes before subordinate hydroxy and amino groups",self.carbonyls),
+            });
+        }
         NamingResult {
             name,
             kind,
             language: NamingLanguage::English,
             rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-            decisions: vec![self.mapping_decision()],
+            decisions,
             warnings: vec![],
         }
     }
@@ -169,6 +178,19 @@ impl CyclicPseudoketonePlan {
             decision.rule_id = "en.iupac2013.p66.1.5.1.mapped-lactam".into();
             decision.source_section = "P-66.1.5.1/P-22/P-14.4/P-64.5.2.1/P-16".into();
         }
+        if self.ring_element==7&&self.graph.bonds.iter().any(|b|b.kind==BondKind::Double &&
+            b.atoms.iter().any(|id|self.graph.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8))
+            &&!self.carbonyls.iter().any(|(_,o)|b.atoms.contains(o))) {
+            decision.source_section.push_str("/P-64.5.2.1/P-52.2.8");
+        }
+        if let Some(edge) = &self.ring_double_bond {
+            decision
+                .source_section
+                .push_str("/P-22.2.1/P-14.7.1/P-58.2.4");
+            decision
+                .summary
+                .push_str(&format!("; retained actual ring double bond {:?}", edge));
+        }
         decision
     }
     // P-14.3.4.5/.6: prefix omission is independent of whether the
@@ -180,8 +202,12 @@ impl CyclicPseudoketonePlan {
         }
         // P-14.3.4.5: exhaustive uniform substitution includes the N-H
         // of the parent. Compare complete child words, independent of IDs.
-        let capacity =
-            2 * (self.ring.len() - 1 - self.carbonyls.len()) + usize::from(self.ring_element == 7);
+        let capacity = 2
+            * (self.ring.len()
+                - 1
+                - self.carbonyls.len()
+                - usize::from(self.ring_double_bond.is_some()))
+            + usize::from(self.ring_element == 7);
         if self.substituents.len() != capacity || capacity == 0 {
             return Ok(false);
         }
@@ -226,7 +252,11 @@ impl CyclicPseudoketonePlan {
         }
         // P-65.7.7.1 method2: the unbranched real diacid skeleton has
         // ring_size-1 carbons; no other atom/child is discarded for this name.
-        if kind == NameKind::Systematic && self.is_anhydride() && self.substituents.is_empty() {
+        if kind == NameKind::Systematic
+            && self.is_anhydride()
+            && self.ring_double_bond.is_none()
+            && self.substituents.is_empty()
+        {
             let mut named = result(
                 format!(
                     "{}anedioic anhydride",
@@ -276,7 +306,16 @@ impl CyclicPseudoketonePlan {
             plan::render_derived_residue_groups(&groups, &derived, &simple_locanted)
         }
         .ok_or_else(|| failure("cyclic child multiplier outside current lexical vocabulary"))?;
-        let parent = if self.carbonyls.len() == 2 {
+        let parent = if self.ring_double_bond.is_some() {
+            // P-22.2.1/P-14.7.1/P-58.2.4: indicated hydrogen belongs
+            // to the parent before N-substitution. Both carbonyls remain.
+            let root = if self.is_imide() {
+                "1H-pyrrole"
+            } else {
+                "furan"
+            };
+            format!("{root}-2,5-dione")
+        } else if self.carbonyls.len() == 2 {
             // P-64.3.1/P-65.7.7.1: both carbonyls belong to the
             // physical heterocyclic parent, not two separate ester arms.
             format!(
@@ -440,13 +479,16 @@ pub(crate) fn plan_pseudoketone(
     } else if !matches!(hetero.atomic_number, 8 | 16 | 34 | 52) || hetero.implicit_hydrogens != 0 {
         return Ok(None);
     }
-    if core.iter().any(|id| {
-        adjacent(g, id)
-            .iter()
-            .any(|(a, k)| core.contains(&a.id) && *k != BondKind::Single)
-    }) {
-        return Ok(None);
-    }
+    let internal = g
+        .bonds
+        .iter()
+        .filter(|b| b.atoms.iter().all(|id| core.contains(id)) && b.kind != BondKind::Single)
+        .collect::<Vec<_>>();
+    let ring_double_bond = match internal.as_slice() {
+        [] => None,
+        [b] if core.len() == 5 && b.kind == BondKind::Double => Some(b.atoms.clone()),
+        _ => return Ok(None),
+    };
     let candidates = adjacent(g, &hetero.id)
         .into_iter()
         .filter(|(a, k)| core.contains(&a.id) && a.atomic_number == 6 && *k == BondKind::Single)
@@ -477,6 +519,9 @@ pub(crate) fn plan_pseudoketone(
     let paired = candidates.len() == 2
         && (hetero.atomic_number == 7 || hetero.atomic_number == 8 && core.len() >= 4)
         && candidates.iter().all(|(_, d)| d.atomic_number == 8);
+    if ring_double_bond.is_some() && !paired {
+        return Ok(None);
+    }
     if candidates.len() != 1 && !paired {
         return Ok(None);
     }
@@ -487,12 +532,25 @@ pub(crate) fn plan_pseudoketone(
     // P-41/P-64.5.2.1/P-65.6.3.5.1: an acid/ester/nitrile/amide or
     // competing carbonyl needs an actual class/parent comparison first.
     let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
+    // P-64.5.2.1/P-52.2.8: one external ketone can compete
+    // for one suffix. The actual ring wins that tie. More suffixes,
+    // terminal aldehydes and bonds to heteroatoms require other programs.
+    let outside=facts.iter().filter_map(|f|match f {
+        crate::chemistry::FunctionalOccurrence::Carbonyl {carbon,..} if !owned.contains(carbon)=>Some(carbon),
+        _=>None,
+    }).collect::<Vec<_>>();
+    if !outside.is_empty() {
+        let [site]=outside.as_slice() else{return Ok(None);};
+        if core.contains(*site)||hetero.atomic_number!=7||paired
+            || adjacent(g,site).iter().filter(|(a,k)|a.atomic_number==6&&*k==BondKind::Single).count()!=2 {
+            return Ok(None);
+        }
+    }
     if facts.iter().any(|f| match f {
         crate::chemistry::FunctionalOccurrence::Carboxyl { .. }
         | crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide { .. }
         | crate::chemistry::FunctionalOccurrence::Nitrile { .. } => true,
-        crate::chemistry::FunctionalOccurrence::Carbonyl { carbon: c, .. }
-        | crate::chemistry::FunctionalOccurrence::Ester { carbon: c, .. }
+        crate::chemistry::FunctionalOccurrence::Ester { carbon: c, .. }
         | crate::chemistry::FunctionalOccurrence::ChalcogenEster { carbon: c, .. } => {
             !owned.contains(c)
         }
@@ -508,9 +566,12 @@ pub(crate) fn plan_pseudoketone(
             .into_iter()
             .filter(|(a, _)| core.contains(&a.id) && &a.id != previous)
             .collect::<Vec<_>>();
-        let [(next, BondKind::Single)] = next.as_slice() else {
+        let [(next, kind)] = next.as_slice() else {
             return Ok(None);
         };
+        if *kind != BondKind::Single && (ring.len() != 3 || *kind != BondKind::Double) {
+            return Ok(None);
+        }
         if ring.contains(&next.id) {
             return Ok(None);
         }
@@ -543,7 +604,9 @@ pub(crate) fn plan_pseudoketone(
             if parent == &hetero.id
                 && (kind != BondKind::Single
                     || !(atom.atomic_number == 6
-                        || paired && matches!(atom.atomic_number, 9 | 17 | 35 | 53)))
+                        || paired
+                            && (matches!(atom.atomic_number, 9 | 17 | 35 | 53)
+                                || atom.atomic_number == 8 && atom.implicit_hydrogens == 1)))
             {
                 return Ok(None);
             }
@@ -651,6 +714,7 @@ pub(crate) fn plan_pseudoketone(
         graph: g.clone(),
         ring,
         ring_element: hetero.atomic_number,
+        ring_double_bond,
         double_atom: double.id.clone(),
         double_element: double.atomic_number,
         carbonyls: candidates
@@ -764,7 +828,58 @@ struct ParsedCycle {
 
 fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, NamingFailure> {
     if nitrogen && name == "succinimide" {
-        return assemble_cycle(5, 7, 8, vec![2, 5], "", true, true);
+        return assemble_cycle(5, 7, 8, vec![2, 5], "", true, true, false);
+    }
+    // P-65.7.7.1/P-66.2.1: these roots carry a residual 3=4
+    // bond after the two suffix operations. Read 1H before outer prefixes.
+    let roots: &[(&str, bool)] = if nitrogen {
+        &[("1H-pyrrole", false), ("pyrrole", true)]
+    } else {
+        &[("furan", false)]
+    };
+    for &(root, general) in roots {
+        if let Some(prefix) = name.strip_suffix(&format!("{root}-2,5-dione")) {
+            // P-58.2.4 and P-65.7.7.1: 3,4-dihydro removes the
+            // remaining double bond before ordinary prefix attachment.
+            if !nitrogen && let Some(outer) = prefix.strip_suffix("3,4-dihydro") {
+                return assemble_cycle(
+                    5,
+                    8,
+                    8,
+                    vec![2, 5],
+                    outer.strip_suffix('-').unwrap_or(outer),
+                    outer.is_empty() || outer.ends_with('-'),
+                    true,
+                    false,
+                );
+            }
+            if prefix.ends_with("hydro") || prefix.ends_with("benzo") {
+                continue;
+            }
+            let syntax = prefix.is_empty() || prefix.ends_with('-') == root.starts_with('1');
+            return assemble_cycle(
+                5,
+                if nitrogen { 7 } else { 8 },
+                8,
+                vec![2, 5],
+                prefix.strip_suffix('-').unwrap_or(prefix),
+                syntax,
+                general,
+                true,
+            );
+        }
+    }
+    if !nitrogen && let Some(word) = name.strip_suffix("maleic anhydride") {
+        // P-14.3.4.3: the two alkene hydrogens are equivalent in
+        // the maleic acid reference. The displayed mono-halo construction
+        // binds either to the symmetry representative at parent position 3.
+        if word.is_empty() {
+            return assemble_cycle(5, 8, 8, vec![2, 5], "", true, true, true);
+        }
+        if matches!(word, "fluoro" | "chloro" | "bromo" | "iodo") {
+            return assemble_cycle(5, 8, 8, vec![2, 5], &format!("3-{word}"), true, true, true);
+        }
+        return Ok(None);
     }
     if !name.ends_with("one") && !name.ends_with("lactam") && !name.ends_with("anhydride") {
         return Ok(None);
@@ -932,7 +1047,16 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
     if nitrogen && locants.iter().any(|&l| l != 2 && l != size) {
         return Ok(None);
     }
-    assemble_cycle(size, ring_element, z, locants, prefix, syntax, general)
+    assemble_cycle(
+        size,
+        ring_element,
+        z,
+        locants,
+        prefix,
+        syntax,
+        general,
+        false,
+    )
 }
 fn assemble_cycle(
     size: usize,
@@ -942,8 +1066,10 @@ fn assemble_cycle(
     prefix: &str,
     syntax: bool,
     general: bool,
+    mancude: bool,
 ) -> Result<Option<ParsedCycle>, NamingFailure> {
-    let Some(ast) = parser::cyclic_pseudoketone_ast(prefix, size, ring_element, &locants, z)?
+    let Some(ast) =
+        parser::cyclic_pseudoketone_ast(prefix, size, ring_element, &locants, z, mancude)?
     else {
         return Ok(None);
     };

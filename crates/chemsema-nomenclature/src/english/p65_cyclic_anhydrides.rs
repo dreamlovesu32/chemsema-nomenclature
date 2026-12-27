@@ -33,16 +33,6 @@ struct SourceName {
 const SOURCE_NAMES: &[SourceName] = &[
     // P-65.7.7.1: method (1), heterocyclic pseudoketones, supplies PINs.
     general(
-        "3,4-dihydrofuran-2,5-dione",
-        "O=C1CCC(=O)O1",
-        Method::CyclicPseudoketone,
-    ),
-    general(
-        "3-methyl-3,4-dihydrofuran-2,5-dione",
-        "CC1CC(=O)OC1=O",
-        Method::CyclicPseudoketone,
-    ),
-    general(
         "2-methylbutanedioic anhydride",
         "CC1CC(=O)OC1=O",
         Method::AcidClass,
@@ -50,22 +40,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     general(
         "methylsuccinic anhydride",
         "CC1CC(=O)OC1=O",
-        Method::AcidClass,
-    ),
-    pin(
-        "furan-2,5-dione",
-        "O=C1C=CC(=O)O1",
-        Method::CyclicPseudoketone,
-    ),
-    general("maleic anhydride", "O=C1C=CC(=O)O1", Method::AcidClass),
-    pin(
-        "3-bromofuran-2,5-dione",
-        "O=C1C(Br)=CC(=O)O1",
-        Method::CyclicPseudoketone,
-    ),
-    general(
-        "bromomaleic anhydride",
-        "O=C1C(Br)=CC(=O)O1",
         Method::AcidClass,
     ),
     pin(

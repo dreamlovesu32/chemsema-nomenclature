@@ -339,3 +339,118 @@ fn fused_parent_has_independent_acid_and_imide_sites() {
         );
     }
 }
+
+#[test]
+fn residual_ring_bond_survives_suffix_operations() {
+    use chemsema_nomenclature::{analyze_name, english::general::NameDesignation as D, smiles};
+    for (sm, word) in [
+        ("O=C1OC(=O)C=C1", "furan-2,5-dione"),
+        ("O=C1OC(=O)C=C1Br", "3-bromofuran-2,5-dione"),
+        ("O=C1OC(=O)C(Cl)=C1Br", "3-bromo-4-chlorofuran-2,5-dione"),
+        ("O=C1OC(=O)C(C)=C1C", "dimethylfuran-2,5-dione"),
+        ("O=C1NC(=O)C=C1", "1H-pyrrole-2,5-dione"),
+        ("ON1C(=O)C=CC1=O", "1-hydroxy-1H-pyrrole-2,5-dione"),
+        ("NC1C(=O)NCCCC1", "3-aminoazepan-2-one"),
+        ("O=C1N(C)C(=O)C=C1", "1-methyl-1H-pyrrole-2,5-dione"),
+        ("O=C1NC(=O)C=C1Cl", "3-chloro-1H-pyrrole-2,5-dione"),
+        (
+            "O=C1N(CC)C(=O)C(Br)=C1Cl",
+            "3-bromo-4-chloro-1-ethyl-1H-pyrrole-2,5-dione",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(3);
+        g.bonds.reverse();
+        let opts = NamingOptions {
+            kind: NameKind::Preferred,
+            language: NamingLanguage::English,
+        };
+        let named = EnglishIupac2013Engine
+            .name_graph(&g, &opts)
+            .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert_eq!(named.name, word);
+        let report = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(opts.kind),
+                language: opts.language,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert_eq!(report.supplied.designation, Some(D::Preferred), "{word}");
+        assert!(report.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+        assert!(
+            parse(word, NameKind::Preferred)
+                .graph
+                .is_isomorphic_to(&g)
+                .unwrap()
+        );
+    }
+    for (sm, word, d) in [
+        (
+            "O=C1NC(=O)C=C1",
+            "pyrrole-2,5-dione",
+            Some(D::GeneralSystematic),
+        ),
+        (
+            "O=C1OC(=O)CC1",
+            "3,4-dihydrofuran-2,5-dione",
+            Some(D::GeneralSystematic),
+        ),
+        (
+            "O=C1OC(=O)C(C)C1",
+            "3-methyl-3,4-dihydrofuran-2,5-dione",
+            Some(D::GeneralSystematic),
+        ),
+        (
+            "O=C1OC(=O)C=C1",
+            "maleic anhydride",
+            Some(D::GeneralSystematic),
+        ),
+        (
+            "O=C1OC(=O)C=C1Br",
+            "bromomaleic anhydride",
+            Some(D::GeneralSystematic),
+        ),
+        ("O=C1NC(=O)C=C1Cl", "4-chloro-1H-pyrrole-2,5-dione", None),
+    ] {
+        let report = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert_eq!(report.supplied.designation, d, "{word}");
+        assert!(report.input_requirement.is_err());
+        assert!(
+            report
+                .parsed
+                .graph
+                .is_isomorphic_to(&smiles::parse_smiles(sm).unwrap())
+                .unwrap()
+        );
+    }
+}
+
+#[test]
+fn cyclic_acetonyl_and_acetyl_keep_distinct_roots() {
+ use chemsema_nomenclature::{analyze_name,english::general::NameDesignation as D,smiles};
+ for (sm,word,d,pin) in [
+ ("CC(=O)CC1C(=O)NCCC1","3-acetonylpiperidin-2-one",D::GeneralSystematic,"3-(2-oxopropyl)piperidin-2-one"),
+ ("CC(=O)CC1C(=O)NCCC1","3-(2-oxopropyl)piperidin-2-one",D::Preferred,"3-(2-oxopropyl)piperidin-2-one"),
+ ("CC(=O)C1C(=O)NCCC1","3-acetylpiperidin-2-one",D::Preferred,"3-acetylpiperidin-2-one"),
+ ("CCC(=O)CC1CC(=O)NC1","4-(2-oxobutyl)pyrrolidin-2-one",D::Preferred,"4-(2-oxobutyl)pyrrolidin-2-one"),
+ ] {
+ let g=smiles::parse_smiles(sm).unwrap();
+ let named=EnglishIupac2013Engine.name_graph(&g,&NamingOptions{kind:NameKind::Preferred,language:NamingLanguage::English}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+ assert_eq!(named.name,pin);
+ let a=analyze_name(&NameInput{name:word.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English},&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+ assert_eq!(a.supplied.designation,Some(d),"{word}");
+ assert_eq!(a.input_requirement.is_ok(),d==D::Preferred);
+ assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+ }
+}
