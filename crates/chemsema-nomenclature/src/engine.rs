@@ -2597,6 +2597,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
+        if let Some(named)=crate::english::imidic_site::name_acid(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
         // P-41/P-66.5.4.2: do not transfer neutral ester priority
         // to a zwitterionic suffix or confuse a salt with an ester.
         if let Some(named)=crate::english::nitrile_ester::name(graph)? {
@@ -2778,12 +2781,8 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 return finish_public_name_result(result, options.kind);
             }
         }
-        // P-65.1.3.4/P-66.1.1.3.2: hydroxamic acids are named as
-        // N-hydroxy amides, but P-65.1.3 supplies the functional-replacement
-        // classification and the preferred/general boundary. Resolve the
-        // directly reviewed complete graphs before the broader P-66/P-68
-        // amide and hydroxylamine routes, preserving that cross-chapter
-        // authority in the public decision trace.
+        // Only the residual heterocyclic and combined replacement domains
+        // reach this legacy source route. The mapped amide owns C(=O)-NH-OH.
         let p6513_early = match options.kind {
             NameKind::Preferred => name_p65_1_3_source_preferred(graph),
             NameKind::Systematic => name_p65_1_3_source_systematic(graph),
@@ -2792,23 +2791,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 rule_area: "P-65.1.3 functional-replacement acids".into(),
             }),
         };
-        if let Ok(mut result) = p6513_early {
-            // P-65.1.3.4 defines the hydroxamic-acid functional replacement,
-            // while P-66.1.1.3.2 supplies the preferred N-hydroxy-amide form.
-            // The early P-65 route must therefore retain both authorities in
-            // the decision trace instead of making P-66 disappear.
-            if result.name.starts_with("N-hydroxy") {
-                result.decisions.push(RuleDecision {
-                    rule_id: "en.iupac2013.p66.1.1.3.2.n-hydroxy-amide".into(),
-                    source_section: "P-66.1.1.3.2".into(),
-                    summary: "expressed the preferred name as an N-hydroxy amide rather than the general hydroxamic-acid class name".into(),
-                });
-                result.decisions.push(RuleDecision {
-                    rule_id: "en.iupac2013.p-68.3.1.1.1.1.n-hydroxy-amide".into(),
-                    source_section: "P-68.3.1.1.1.1".into(),
-                    summary: "treated acyl substitution on hydroxylamine as the senior N-hydroxy amide construction; the hydroxamic-acid form remains general nomenclature only".into(),
-                });
-            }
+        if let Ok(result) = p6513_early {
             return finish_public_name_result(result, options.kind);
         }
         // P-65.1.4/P-41: peroxycarboxylic acids retain acid seniority and
@@ -3329,6 +3312,9 @@ impl EnglishIupac2013Engine {
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
+        if let Some(parsed)=crate::english::imidic_site::parse_acid(input,context,evidence)? {
+            return Ok(parsed);
+        }
         // P-67.1.3.3: the written constituents determine actual OH
         // condensations before any canonical name selection.
         if crate::english::p67_derivatives::neutral_bridges(&input.name).is_some() {
@@ -4457,29 +4443,8 @@ impl EnglishIupac2013Engine {
             });
         }
 
-        // P-65.1.3, PDF pp. 576-580: imidic, hydrazonic, hydroximic,
-        // and hydroxamic source names have distinct preferred/general status.
-        // Resolve them before broad functional-class parsers can erase the
-        // replacement atom or promote a former suffix to preferred status.
-        if let Ok(mut result) = parse_p65_1_3_source(&input.name, input.kind) {
-            // P-65.1.3.4 and P-68.3.1.1.1.1 print the same hydroxamic
-            // structures from their acid-replacement and hydroxylamine
-            // viewpoints. Preserve both authorities on the public parse;
-            // "not acetohydroxamic acid" in P-68 means not a PIN, while
-            // P-65 explicitly permits that form in general nomenclature.
-            if matches!(
-                input.name.as_str(),
-                "N-hydroxyacetamide"
-                    | "acetohydroxamic acid"
-                    | "N-hydroxycyclohexanecarboxamide"
-                    | "cyclohexanecarbohydroxamic acid"
-            ) {
-                result.decisions.push(RuleDecision {
-                    rule_id: "en.iupac2013.p-68.3.1.1.1.1.hydroxamic-cross-reference".into(),
-                    source_section: "P-68.3.1.1.1.1".into(),
-                    summary: "applied the hydroxylamine rule that acyl substitution is named as an N-hydroxy amide for a PIN; the hydroxamic-acid form is general nomenclature".into(),
-                });
-            }
+        // P-65.1.3: only the residual unprojected source domains.
+        if let Ok(result) = parse_p65_1_3_source(&input.name, input.kind) {
             return Ok(NameParseResult {
                 graph: result.graph,
                 canonical_name: result.canonical_name,

@@ -95,6 +95,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "acetimidoyl",
         "CC=N",
@@ -118,6 +119,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "formimidoyl",
         "C=N",
@@ -141,6 +143,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-carboximidoyl",
     ),
+    #[cfg(test)]
     general(
         "benzimidoyl",
         "c1ccccc1C=N",
@@ -164,6 +167,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-diimidoyl",
     ),
+    #[cfg(test)]
     general(
         "oxalimidoyl",
         "N=CC=N",
@@ -178,6 +182,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "methanehydrazonoyl",
         "C=NN",
@@ -185,6 +190,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-hydrazonoyl",
     ),
+    #[cfg(test)]
     general(
         "formohydrazonoyl",
         "C=NN",
@@ -199,6 +205,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "ethanehydrazonoyl",
         "CC=NN",
@@ -206,6 +213,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "systematic-hydrazonoyl",
     ),
+    #[cfg(test)]
     general(
         "acetohydrazonoyl",
         "CC=NN",
@@ -220,6 +228,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "N-hydroxybenzenecarboximidoyl",
         "c1ccccc1C=NO",
@@ -227,6 +236,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "n-hydroxy-systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "N-hydroxybenzimidoyl",
         "c1ccccc1C=NO",
@@ -234,6 +244,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "benzenecarbohydroximoyl",
         "c1ccccc1C=NO",
@@ -598,6 +609,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
     // P-65.1.7.3.2, PDF pp. 590-591: retained general imidic and
     // hydrazonic acid names change `ic acid` to `oyl`; systematic forms are
     // preferred.
+    #[cfg(test)]
     general(
         "propionimidoyl",
         "CCC=N",
@@ -621,6 +633,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "acrylohydrazonoyl",
         "C=CC=NN",
@@ -628,6 +641,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "general-retained-hydrazonoyl",
     ),
+    #[cfg(test)]
     pref(
         "prop-2-enehydrazonoyl",
         "C=CC=NN",
@@ -642,6 +656,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "succinimidoyl",
         "N=CCCC=N",
@@ -665,6 +680,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "terephthalimidoyl",
         "N=Cc1ccc(C=N)cc1",
@@ -764,6 +780,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "functional-replacement-oyl",
     ),
+    #[cfg(test)]
     general(
         "butyrimidoyl",
         "CCCC=N",
@@ -785,6 +802,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "functional-replacement-oyl",
     ),
+    #[cfg(test)]
     general(
         "malonimidoyl",
         "N=CCC=N",
@@ -853,6 +871,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "cyclopentanecarboximidoyl",
         "C1CCCC1C=N",
@@ -881,6 +900,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "carbothioic-acid-to-carbothioyl",
     ),
+    #[cfg(test)]
     pref(
         "1-methylcyclopentane-1-carbohydrazonoyl",
         "C1(C)(C=NN)CCCC1",

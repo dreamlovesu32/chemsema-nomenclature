@@ -312,8 +312,11 @@ impl MappedNamePlan {
     // P-65.1.7.1/.2: an actual externally attached acid-site map
     // realizes carbonyl without changing its parent or reparsing acid text.
     pub(crate) fn external_carbonyl_word(&self)->Result<String,NamingFailure> {
-        if terminal_suffix_parent::external_role(self)!=Some(GroupRole::PrincipalAcid) {return Err(unsupported("carbonyl operation lacks its external acid map"));}
-        terminal_suffix_parent::word(self,"carbonyl")
+        self.external_acid_operation("carbonyl")
+    }
+    pub(crate) fn external_acid_operation(&self,suffix:&str)->Result<String,NamingFailure> {
+        if terminal_suffix_parent::external_role(self)!=Some(GroupRole::PrincipalAcid) {return Err(unsupported("suffix operation lacks its external acid map"));}
+        terminal_suffix_parent::word(self,suffix)
     }
 
     // P-62.2.3/P-16.3.4/.5/P-16.5.1.1: subordinate R groups are

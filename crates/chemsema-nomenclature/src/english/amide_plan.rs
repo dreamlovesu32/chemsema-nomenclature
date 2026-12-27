@@ -50,6 +50,11 @@ impl MappedAmidePlan {
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
             if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..})
                 &&self.graph.atoms.iter().any(|a|a.id==c.parent_atom&&a.atomic_number==7&&a.implicit_hydrogens==1)) {
+                named.decisions.push(crate::RuleDecision {
+                    rule_id:"en.iupac2013.p-65.1.3.4.hydroxamic".into(),
+                    source_section:"P-65.1.3.4".into(),
+                    summary:"the actual C(=O)-NH-OH linkage admits the general hydroxamic suffix and selects an N-hydroxy amide for the preferred name".into(),
+                });
                 named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.3.2.n-hydroxy-amide".into(),
                     source_section:"P-66.1.1.3.2".into(),summary:"named the actual carbonyl-bound NH-OH group as an N-hydroxy amide".into()});
             }

@@ -23,48 +23,56 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-65.1.3.1.1, PDF pp. 576-577: replace carboxyl =O by =NH.
+    #[cfg(test)]
     pair(
         "methanimidic acid",
         "formimidic acid",
         "C(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pair(
         "ethanimidic acid",
         "acetimidic acid",
         "CC(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pair(
         "benzenecarboximidic acid",
         "benzimidic acid",
         "c1ccccc1C(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pair(
         "butanimidic acid",
         "butyrimidic acid",
         "CCCC(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pair(
         "butanediimidic acid",
         "succinimidic acid",
         "N=C(O)CCC(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pair(
         "ethanediimidic acid",
         "oxalimidic acid",
         "N=C(O)C(=N)O",
         "P-65.1.3.1.1",
     ),
+    #[cfg(test)]
     pin(
         "cyclohexanecarboximidic acid",
         "C1CCCCC1C(=N)O",
         "P-65.1.3.1.1",
         "carboximidic-suffix",
     ),
+    #[cfg(test)]
     pair(
         "benzene-1,2-dicarboximidic acid",
         "phthalimidic acid",
@@ -73,18 +81,21 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-65.1.3.1.2, PDF pp. 577-578: a senior group makes the imidic
     // function a prefix. At the end of a chain, hydroxy + imino is the PIN.
+    #[cfg(test)]
     pin(
         "2-(C-hydroxycarbonimidoyl)cyclopentane-1-carboxylic acid",
         "O=C(O)C1CCCC1C(=N)O",
         "P-65.1.3.1.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pin(
         "4-(C-hydroxycarbonimidoyl)benzoic acid",
         "O=C(O)c1ccc(C(=N)O)cc1",
         "P-65.1.3.1.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pair(
         "4-hydroxy-4-iminobutanoic acid",
         "3-(C-hydroxycarbonimidoyl)propanoic acid",
@@ -98,48 +109,56 @@ const SOURCE_NAMES: &[SourceName] = &[
         "compound-functional-replacement",
     ),
     // P-65.1.3.2.1, PDF p. 578: replace carboxyl =O by =NNH2.
+    #[cfg(test)]
     pair(
         "methanehydrazonic acid",
         "formohydrazonic acid",
         "C(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pair(
         "ethanehydrazonic acid",
         "acetohydrazonic acid",
         "CC(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pair(
         "benzenecarbohydrazonic acid",
         "benzohydrazonic acid",
         "c1ccccc1C(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pair(
         "butanehydrazonic acid",
         "butyrohydrazonic acid",
         "CCCC(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pair(
         "butanedihydrazonic acid",
         "succinohydrazonic acid",
         "NN=C(O)CCC(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pair(
         "ethanedihydrazonic acid",
         "oxalohydrazonic acid",
         "NN=C(O)C(=NN)O",
         "P-65.1.3.2.1",
     ),
+    #[cfg(test)]
     pin(
         "cyclohexanecarbohydrazonic acid",
         "C1CCCCC1C(=NN)O",
         "P-65.1.3.2.1",
         "carbohydrazonic-suffix",
     ),
+    #[cfg(test)]
     pair(
         "benzene-1,2-dicarbohydrazonic acid",
         "phthalohydrazonic acid",
@@ -148,18 +167,21 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-65.1.3.2.2, PDF pp. 578-579: compound prefixes are used on ring
     // parents; hydroxy + hydrazinylidene is selected at a chain terminus.
+    #[cfg(test)]
     pin(
         "2-(C-hydroxycarbonohydrazonoyl)cyclopentane-1-carboxylic acid",
         "O=C(O)C1CCCC1C(=NN)O",
         "P-65.1.3.2.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pin(
         "4-(C-hydroxycarbonohydrazonoyl)benzoic acid",
         "O=C(O)c1ccc(C(=NN)O)cc1",
         "P-65.1.3.2.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pair(
         "5-hydrazinylidene-5-hydroxypentanoic acid",
         "4-(C-hydroxycarbonohydrazonoyl)butanoic acid",
@@ -168,18 +190,21 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-65.1.3.3.1, PDF pp. 579-580: preferred names are N-hydroxy
     // derivatives of imidic acids; the old hydroximic suffix is general.
+    #[cfg(test)]
     pair(
         "N-hydroxyethanimidic acid",
         "acetohydroximic acid",
         "CC(=NO)O",
         "P-65.1.3.3.1",
     ),
+    #[cfg(test)]
     pair(
         "N-hydroxybenzenecarboximidic acid",
         "benzohydroximic acid",
         "c1ccccc1C(=NO)O",
         "P-65.1.3.3.1",
     ),
+    #[cfg(test)]
     SourceName {
         name: "N-hydroxybutanimidic acid",
         smiles: "CCCC(=NO)O",
@@ -187,8 +212,11 @@ const SOURCE_NAMES: &[SourceName] = &[
         section: "P-65.1.3.3.1",
         method: "n-hydroxy-imidic-suffix",
     },
+    #[cfg(test)]
     general("butyrohydroximic acid", "CCCC(=NO)O", "P-65.1.3.3.1"),
+    #[cfg(test)]
     general("butanohydroximic acid", "CCCC(=NO)O", "P-65.1.3.3.1"),
+    #[cfg(test)]
     SourceName {
         name: "N1,N4-dihydroxybutanediimidic acid",
         smiles: "ON=C(O)CCC(=NO)O",
@@ -196,7 +224,9 @@ const SOURCE_NAMES: &[SourceName] = &[
         section: "P-65.1.3.3.1",
         method: "n-hydroxy-imidic-suffix",
     },
+    #[cfg(test)]
     general("succinohydroximic acid", "ON=C(O)CCC(=NO)O", "P-65.1.3.3.1"),
+    #[cfg(test)]
     general(
         "butanedihydroximic acid",
         "ON=C(O)CCC(=NO)O",
@@ -208,25 +238,29 @@ const SOURCE_NAMES: &[SourceName] = &[
         "c1cc[nH]c1C(=NO)O",
         "P-65.1.3.3.1",
     ),
+    #[cfg(test)]
     pair(
-        "N1,N4-dihydroxybenzene-1,4-dicarboximidic acid",
+        "N1,N′4-dihydroxybenzene-1,4-dicarboximidic acid",
         "terephthalohydroximic acid",
         "ON=C(O)c1ccc(C(=NO)O)cc1",
         "P-65.1.3.3.1",
     ),
     // P-65.1.3.3.2, PDF p. 580.
+    #[cfg(test)]
     pin(
         "2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid",
         "O=C(O)C1CCCC1C(=NO)O",
         "P-65.1.3.3.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pin(
         "4-(C,N-dihydroxycarbonimidoyl)benzoic acid",
         "O=C(O)c1ccc(C(=NO)O)cc1",
         "P-65.1.3.3.2",
         "compound-prefix",
     ),
+    #[cfg(test)]
     pair(
         "5-hydroxy-5-(hydroxyimino)pentanoic acid",
         "4-(C,N-dihydroxycarbonimidoyl)butanoic acid",
@@ -234,12 +268,14 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-65.1.3.3.2",
     ),
     // P-65.1.3.4, PDF p. 580: hydroxamic acids are N-hydroxy amides.
+    #[cfg(test)]
     pair(
         "N-hydroxyacetamide",
         "acetohydroxamic acid",
         "CC(=O)NO",
         "P-65.1.3.4",
     ),
+    #[cfg(test)]
     pair(
         "N-hydroxycyclohexanecarboxamide",
         "cyclohexanecarbohydroxamic acid",
@@ -280,6 +316,7 @@ const fn pin(
     }
 }
 
+#[cfg(test)]
 const fn general(name: &'static str, smiles: &'static str, section: &'static str) -> SourceName {
     SourceName {
         name,
@@ -419,6 +456,14 @@ mod tests {
                     kind: Some(source.kind),
                 })
                 .unwrap_or_else(|error| panic!("{} parse: {error:?}", source.name));
+            assert!(
+                source_graph(source)
+                    .unwrap()
+                    .is_isomorphic_to(&parsed.graph)
+                    .unwrap(),
+                "{}",
+                source.name
+            );
             let named = engine
                 .name_graph(
                     &parsed.graph,
@@ -428,6 +473,9 @@ mod tests {
                     },
                 )
                 .unwrap_or_else(|error| panic!("{} name: {error:?}", source.name));
+            if source.kind == NameKind::Preferred {
+                assert_eq!(named.name, source.name);
+            }
             assert_eq!(named.name, parsed.canonical_name);
             assert!(
                 named

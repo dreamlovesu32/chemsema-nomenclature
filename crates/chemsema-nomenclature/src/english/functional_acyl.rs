@@ -14,6 +14,8 @@ pub enum FunctionalAcylKind {
     Seleno,
     Telluro,
     Imino,
+    Hydroxyimino,
+    Hydrazinylidene,
 }
 impl FunctionalAcylKind {
     pub fn atomic_number(self) -> u8 {
@@ -22,7 +24,7 @@ impl FunctionalAcylKind {
             Self::Thio => 16,
             Self::Seleno => 34,
             Self::Telluro => 52,
-            Self::Imino => 7,
+            Self::Imino | Self::Hydroxyimino | Self::Hydrazinylidene => 7,
         }
     }
     fn from_atom(a: &AtomV1) -> Option<Self> {
@@ -45,6 +47,8 @@ impl FunctionalAcylKind {
             Self::Seleno => "selanylidene",
             Self::Telluro => "tellanylidene",
             Self::Imino => "imino",
+            Self::Hydroxyimino => "hydroxyimino",
+            Self::Hydrazinylidene => "hydrazinylidene",
         }
     }
     fn suffix(self) -> &'static str {
@@ -54,6 +58,8 @@ impl FunctionalAcylKind {
             Self::Seleno => "selenoyl",
             Self::Telluro => "telluroyl",
             Self::Imino => "imidoyl",
+            Self::Hydroxyimino => "imidoyl",
+            Self::Hydrazinylidene => "hydrazonoyl",
         }
     }
     fn external_suffix(self) -> &'static str {
@@ -63,6 +69,8 @@ impl FunctionalAcylKind {
             Self::Seleno => "carboselenoyl",
             Self::Telluro => "carbotelluroyl",
             Self::Imino => "carboximidoyl",
+            Self::Hydroxyimino => "carboximidoyl",
+            Self::Hydrazinylidene => "carbohydrazonoyl",
         }
     }
     fn from_prefix(word: &str) -> Option<(Self, bool)> {
@@ -101,7 +109,7 @@ impl MappedFunctionalAcyl {
             || (self.sites.len() == 1 && n <= 2)
             || (self.sites.len() == 2 && n == 2);
         if retained_basis {
-            return if self.kinds[0] == FunctionalAcylKind::Imino {
+            return if self.kinds[0].atomic_number() == 7 {
                 "P-65.1.7.2.2"
             } else {
                 "P-65.1.7.2.3"
@@ -115,7 +123,7 @@ impl MappedFunctionalAcyl {
             "P-65.1.7.4.2"
         } else if self.sites.len() == 2
             && (3..=5).contains(&n)
-            && self.kinds[0] != FunctionalAcylKind::Imino
+            && self.kinds[0].atomic_number() != 7
         {
             "P-65.1.7.4.3"
         } else {
@@ -134,6 +142,9 @@ impl MappedFunctionalAcyl {
     pub fn word(&self) -> Result<String, NamingFailure> {
         if self.all_oxo() {
             return self.base.word();
+        }
+        if !self.mixed() && self.kinds[0].atomic_number() == 7 {
+            return super::imidic_site::word(self, super::imidic_site::Operation::Acyl);
         }
         let parent = &self.base.parent;
         let n = parent.numbering().len();
@@ -173,59 +184,16 @@ impl MappedFunctionalAcyl {
             .sites
             .iter()
             .all(|(c, _)| !parent.numbering().iter().any(|p| &p.atom == c));
-        let root = if parent.parent_family() == ParentFamily::BenzoicParent && self.sites.len() == 1
-        {
-            format!("benzene{}", kind.external_suffix())
-        } else if external {
-            let mut anchors = parent
-                .groups()
-                .iter()
-                .filter(|g| g.role == super::plan::GroupRole::PrincipalAcid)
-                .map(|g| {
-                    parent
-                        .numbering()
-                        .iter()
-                        .position(|a| a.atom == g.parent_atom)
-                        .unwrap()
-                        + 1
-                })
-                .collect::<Vec<_>>();
-            anchors.sort_unstable();
-            let positions = if n == 1 {
-                String::new()
-            } else {
-                format!(
-                    "-{}-",
-                    anchors
-                        .iter()
-                        .map(|n| n.to_string())
-                        .collect::<Vec<_>>()
-                        .join(",")
-                )
-            };
-            let count =
-                super::fundamentals::basic_numerical_term(self.sites.len()).map_err(unsupported)?;
-            format!(
-                "{}ane{positions}{count}{}",
-                super::plan::carbon_root(n)?,
-                kind.external_suffix()
-            )
+        let root = if external {
+            parent.external_acid_operation(kind.external_suffix())?
         } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
             && self.sites.len() == 1
         {
-            if kind == FunctionalAcylKind::Imino {
-                format!("{}animidoyl", super::plan::carbon_root(n)?)
-            } else {
-                format!("{}ane{}", super::plan::carbon_root(n)?, kind.suffix())
-            }
+            format!("{}ane{}", super::plan::carbon_root(n)?, kind.suffix())
         } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
             && self.sites.len() == 2
         {
-            if kind == FunctionalAcylKind::Imino {
-                format!("{}anediimidoyl", super::plan::carbon_root(n)?)
-            } else {
-                format!("{}anebis({})", super::plan::carbon_root(n)?, kind.suffix())
-            }
+            format!("{}anebis({})", super::plan::carbon_root(n)?, kind.suffix())
         } else {
             return Err(unsupported("functional acyl suffix family"));
         };
@@ -256,6 +224,8 @@ pub(crate) fn plan_functional_acyl(
     if free.sites.is_empty() {
         return Ok(None);
     }
+    if !fragment.stereo.is_empty() || fragment.components.len()!=1 || fragment.components[0].count!=1
+        || fragment.atoms.iter().any(|a|a.formal_charge!=0 || a.isotope.is_some() || a.radical!=RadicalState::None) {return Ok(None);}
     let mut projection = fragment.clone();
     let mut kinds = Vec::new();
     let mut sites = Vec::new();
@@ -273,18 +243,16 @@ pub(crate) fn plan_functional_acyl(
             return Ok(None);
         };
         let atom = fragment.atoms.iter().find(|a| &a.id == *id).unwrap();
-        let Some(kind) = FunctionalAcylKind::from_atom(atom) else {
-            return Ok(None);
+        let kind = if let Some((kind, child)) = super::imidic_site::terminal(fragment, atom) {
+            if let Some(id) = child {
+                super::imidic_site::remove_terminal(&mut projection, id);
+            }
+            kind
+        } else {
+            let Some(kind) = FunctionalAcylKind::from_atom(atom) else {return Ok(None)};
+            if fragment.bonds.iter().filter(|b|b.atoms.contains(&atom.id)).count()!=1 {return Ok(None);}
+            kind
         };
-        if fragment
-            .bonds
-            .iter()
-            .filter(|b| b.atoms.contains(&atom.id))
-            .count()
-            != 1
-        {
-            return Ok(None);
-        }
         let projected = projection
             .atoms
             .iter_mut()
@@ -304,6 +272,9 @@ pub(crate) fn plan_functional_acyl(
         kinds,
         sites,
     };
+    if result.mixed() && result.kinds.iter().any(|k|matches!(k,FunctionalAcylKind::Hydroxyimino|FunctionalAcylKind::Hydrazinylidene)){
+        return Err(unresolved("mixed N-substituted acyl sites need a separate prefix comparison"));
+    }
     // P-65.1.7.5/P-14.4: store the actual winning mapping in the plan,
     // rather than selecting an alternative only while rendering a string.
     if result.mixed()
@@ -436,6 +407,10 @@ impl ParsedFunctionalAcyl {
 pub fn parse_functional_acyl_structure(
     word: &str,
 ) -> Result<Option<ParsedFunctionalAcyl>, NamingFailure> {
+    if let Some((reference, kind)) = super::imidic_site::parse(word, super::imidic_site::Operation::Acyl)? {
+        let kinds = vec![kind;reference.sites.len()];
+        return Ok(Some(qualify_reference(reference,kinds)));
+    }
     if let Some(parsed) = parse_mixed(word)? {
         return Ok(Some(parsed));
     }
@@ -443,20 +418,9 @@ pub fn parse_functional_acyl_structure(
         FunctionalAcylKind::Thio,
         FunctionalAcylKind::Seleno,
         FunctionalAcylKind::Telluro,
-        FunctionalAcylKind::Imino,
     ] {
         let normalized = if let Some(stem) = word.strip_suffix(kind.external_suffix()) {
             Some(format!("{stem}carbonyl"))
-        } else if kind == FunctionalAcylKind::Imino {
-            if let Some(stem) = word
-                .strip_suffix("diimidoyl")
-                .and_then(|s| s.strip_suffix('e'))
-            {
-                Some(format!("{stem}edioyl"))
-            } else {
-                word.strip_suffix("imidoyl")
-                    .map(|stem| format!("{stem}oyl"))
-            }
         } else if let Some(stem) = word
             .strip_suffix(&format!("bis({})", kind.suffix()))
             .and_then(|s| s.strip_suffix('e'))
