@@ -301,12 +301,12 @@ impl EsterComponents {
                 _ => continue,
             };
             let index = owner[carbon];
-            // Restrict the acid-side extension to actual diacids.
+            // Polyacids and hydroxy-acid junctions may retain free prefixes.
             // A monoacid embedded in a terminal acyloxy child retains
             // its own qualification. Amino acids need the P103 comparison.
             let eligible = match (alcohol_sites[index], acid_ports[index]) {
                 (true, 0) => true,
-                (false, 2) => !matches!(fact, F::Amino { .. }),
+                (false, 2..) | (true, 1) => !matches!(fact, F::Amino { .. }),
                 _ => false,
             };
             if eligible && owner[atom] == index && carbons.contains(carbon.as_str()) {
@@ -732,8 +732,19 @@ impl EsterComponents {
     ) -> Result<bool, NamingFailure> {
         if self.sites.len() != 4
             || self.components.len() != 5
-            || g.bonds.len() > g.atoms.len() + 2
             || !self.independent_acid_alcohol_tree()
+        {
+            return Ok(false);
+        }
+        self.simple_carbon_components(g, Some(center))
+    }
+
+    pub(super) fn simple_carbon_components(
+        &self,
+        g: &ChemicalGraphV1,
+        bridge: Option<usize>,
+    ) -> Result<bool, NamingFailure> {
+        if g.bonds.len() > g.atoms.len() + 2
             || !crate::english::plan::p45_5_simple_domain(g)
             || g.atoms.iter().any(|a| {
                 a.atomic_number != 6
@@ -753,7 +764,7 @@ impl EsterComponents {
             // Each component is connected by construction. P15.3 permits
             // a substituted saturated bridge even with inequivalent ends.
             if edges + 1 == ids.len() {
-                if index == center
+                if Some(index) == bridge
                     && (ids.len() < 4 || internal().any(|b| b.kind != BondKind::Single))
                 {
                     return Ok(false);
@@ -775,7 +786,7 @@ impl EsterComponents {
                 return Ok(false);
             };
             let core = ring.iter().cloned().collect::<BTreeSet<_>>();
-            if index == center
+            if Some(index) == bridge
                 && (core != carbons
                     || ids
                         .iter()

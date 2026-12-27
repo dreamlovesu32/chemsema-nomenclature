@@ -925,3 +925,25 @@ fn phane_terminal_allocation_uses_both_levels_of_the_written_locant() {
         assert!(a.input_requirement.is_err());
     }
 }
+
+#[test]
+fn dual_role_hydroxy_acids_keep_free_prefixes_and_all_principal_ports() {
+    for (sm,word,n,locants) in [
+        ("COC(=O)C(O)CC(=O)OCC(=O)OC","4-(2-methoxy-2-oxoethyl) 1-methyl 2-hydroxybutanedioate",2,true),
+        ("COC(=O)C(O)COC(=O)CCC(=O)OC","2-hydroxy-3-methoxy-3-oxopropyl methyl butanedioate",2,false),
+        ("COC(=O)C(O)COC(=O)CCC(=O)OCC(O)C(=O)OC","bis(2-hydroxy-3-methoxy-3-oxopropyl) butanedioate",2,false),
+        ("COC(=O)COC(=O)c1cc(C(=O)OCC(=O)OC)cc(C(=O)OCC(=O)OC)c1","tris(2-methoxy-2-oxoethyl) benzene-1,3,5-tricarboxylate",3,false),
+        ("COC(=O)COC(=O)CC(O)(C(=O)OCC(=O)OC)CC(=O)OCC(=O)OC","tris(2-methoxy-2-oxoethyl) 2-hydroxypropane-1,2,3-tricarboxylate",3,false),
+        ("COC(=O)CC(O)C(=O)OCC(=O)OC","1-(2-methoxy-2-oxoethyl) 4-methyl 2-hydroxybutanedioate",2,true),
+        ("COC(=O)CC(O)(C(=O)OCC(=O)OC)CC(=O)OC","2-(2-methoxy-2-oxoethyl) 1,3-dimethyl 2-hydroxypropane-1,2,3-tricarboxylate",3,true),
+        ("COC(=O)COC(=O)CC(O)(C(=O)OC)CC(=O)OC","1-(2-methoxy-2-oxoethyl) 2,3-dimethyl 2-hydroxypropane-1,2,3-tricarboxylate",3,true),
+    ] {
+        pair(sm,word,n,locants);
+    }
+    for omitted in [
+        "2-methoxy-2-oxoethyl methyl 2-hydroxybutanedioate",
+        "2-methoxy-2-oxoethyl dimethyl 2-hydroxypropane-1,2,3-tricarboxylate",
+    ] {
+        assert!(matches!(name_to_structure(&input(omitted)),Err(NamingFailure::Ambiguous {..})),"{omitted}");
+    }
+}

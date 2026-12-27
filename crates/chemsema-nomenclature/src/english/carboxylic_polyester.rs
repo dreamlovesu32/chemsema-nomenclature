@@ -439,17 +439,11 @@ fn map_polyacid(
         if !partition.terminal_hydroxy_acids(principal, &alcohols) {
             return Ok(None);
         }
-        // P-51.4.1: defer networks with further hetero-unit or
-        // replacement obligations. Only ester oxygen atoms in this domain.
-        let ester_atoms = partition
-            .sites
-            .iter()
-            .flat_map(|s| [&s.oxygen, &s.oxo])
-            .collect::<BTreeSet<_>>();
-        if main.len() != 2
-            || g.atoms.iter().any(|a| {
-                !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53) && !ester_atoms.contains(&a.id)
-            })
+        // P-51.4.1: each arm has at most one hydroxy-acid junction.
+        // Any path between terminal alcohols has at most two internal
+        // carrier oxygens even when the principal acid has more ports.
+        if !partition.simple_carbon_components(g, None)?
+            || g.atoms.iter().any(|a| a.atomic_number == 7)
         {
             return Ok(None);
         }
