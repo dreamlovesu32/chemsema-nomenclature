@@ -20,6 +20,7 @@ mod context;
 mod cross_chapter;
 mod cyclic;
 mod functional;
+pub(crate) use functional::name_polyether_diacid;
 pub mod fundamentals;
 pub mod general;
 mod halogen;

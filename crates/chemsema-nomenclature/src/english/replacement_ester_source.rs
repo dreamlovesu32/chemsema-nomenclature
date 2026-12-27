@@ -23,17 +23,21 @@ fn read_positions(text: &str, n: usize, qualified: &mut bool) -> Result<Vec<usiz
     values.sort_unstable();
     Ok(values)
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ChainRole {
+    Dioate,
+    Residue,
+    FreeAcid,
+}
 impl ChainSource {
-    fn numbered(
-        body: &str,
-        mut qualified: bool,
-        residue: bool,
-    ) -> Result<Option<Self>, NamingFailure> {
+    fn numbered(body: &str, role: ChainRole) -> Result<Option<Self>, NamingFailure> {
+        let mut qualified = true;
+        let residue = role == ChainRole::Residue;
         let tokens = body.split('-').collect::<Vec<_>>();
         let (carbonyls, oxa, stem, ends) = match tokens.as_slice() {
             [x, m, a, s, e] if !residue => (Some((*x, *m)), *a, *s, Some(*e)),
             [a, s, e] if !residue => (None, *a, *s, Some(*e)),
-            [a, s] if residue => (None, *a, *s, None),
+            [a, s] if role != ChainRole::Dioate => (None, *a, *s, None),
             [x, m, a, s] if residue => (Some((*x, *m)), *a, *s, None),
             _ => return Ok(None),
         };
@@ -183,7 +187,7 @@ pub(in super::super) fn written_polyether(
         if body.split('-').count() != 2 {
             continue;
         }
-        let Some(chain) = ChainSource::numbered(body, true, true)? else {
+        let Some(chain) = ChainSource::numbered(body, ChainRole::Residue)? else {
             continue;
         };
         let oxa = &chain.positions.oxa;
@@ -335,7 +339,7 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
     if !body.contains("oxa") {
         return Ok(None);
     }
-    let Some(s) = ChainSource::numbered(body, true, false)? else {
+    let Some(s) = ChainSource::numbered(body, ChainRole::Dioate)? else {
         return Ok(None);
     };
     let mut chain = vec![Carbon; s.n];
@@ -441,7 +445,7 @@ fn mixed_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let Some((body, free)) = hetero.strip_suffix("-yl").and_then(|s| s.rsplit_once('-')) else {
         return Ok(None);
     };
-    let Some(s) = ChainSource::numbered(body, true, true)? else {
+    let Some(s) = ChainSource::numbered(body, ChainRole::Residue)? else {
         return Ok(None);
     };
     if s.positions.oxo.is_empty() {
@@ -537,7 +541,7 @@ fn separate_ends(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let Some(body) = body.strip_suffix("-dioate") else {
         return Ok(None);
     };
-    let Some(source) = ChainSource::numbered(body, true, false)? else {
+    let Some(source) = ChainSource::numbered(body, ChainRole::Dioate)? else {
         return Ok(None);
     };
     allocate_source(organyls, source, false)
@@ -603,4 +607,41 @@ fn allocate_source(
         selected,
         section: SECTION,
     }))
+}
+
+// P-65.1.2. Decode both forms without asking the graph renderer to
+// qualify the source. Only the frozen P-51.4.1.2 example licenses omission.
+pub(crate) fn free_diacid(
+    name: &str,
+) -> Result<Option<(ChemicalGraphV1, usize, Option<D>)>, NamingFailure> {
+    let Some(tail) = name.strip_suffix("dioic acid") else {
+        return Ok(None);
+    };
+    let explicit = tail.ends_with('-');
+    let body = tail.strip_suffix('-').unwrap_or(tail);
+    if !body.contains("oxa")
+        || body.matches('-').count() != 1 + usize::from(explicit)
+        || !body.starts_with(|c: char| c.is_ascii_digit())
+    {
+        return Ok(None);
+    }
+    let Some(chain) = ChainSource::numbered(body, ChainRole::FreeAcid)? else {
+        return Ok(None);
+    };
+    let n = chain.n;
+    let locants = &chain.positions.oxa;
+    if !free_ether_positions(n, locants) {
+        return Ok(None);
+    }
+    let reverse: Vec<_> = locants.iter().rev().map(|i| n + 1 - i).collect();
+    let designation = if !chain.qualified || *locants > reverse {
+        None
+    } else if acid_locant_conflict(n, locants) {
+        Some(D::GeneralSystematic)
+    } else {
+        explicit.then_some(D::Preferred)
+    };
+    let (graph, _) = chain.skeleton(None)?;
+    crate::engine::validate_public_graph_semantics(&graph)?;
+    Ok(Some((graph, n, designation)))
 }

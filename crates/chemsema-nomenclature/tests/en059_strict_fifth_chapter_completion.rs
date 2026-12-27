@@ -326,7 +326,7 @@ fn evidence_v2_p_51_2_functional_class_pin_families_are_explicit_exceptions() {
 }
 
 #[test]
-fn public_p_51_3_executes_every_displayed_preferred_name() {
+fn public_p_51_3_executes_uncontested_displayed_preferred_names() {
     for (name, section) in [
         ("2,2'-sulfanediyldiacetic acid", "P-51.3.1"),
         ("4,4'-oxydi(cyclohexane-1-carboxylic acid)", "P-51.3.1"),
@@ -337,7 +337,7 @@ fn public_p_51_3_executes_every_displayed_preferred_name() {
         ("2,2',2''-phosphanetriyltriacetic acid", "P-51.3.1"),
         ("2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid", "P-51.3.1"),
         ("2,2'-[oxybis(ethane-2,1-diyloxy)]diacetic acid", "P-51.3.1"),
-        ("3,6,9,12-tetraoxatetradecane-1,14-dioic acid", "P-51.3.1"),
+        // Conflicting V3 pp. 431/434 pair tested in english_oxygen_functional.
         ("4,4'-[ethane-1,2-diylbis(oxy)]dibenzoic acid", "P-51.3.1"),
         (
             "4,4'-[oxybis(ethane-2,1-diyloxy)]dibenzoic acid",

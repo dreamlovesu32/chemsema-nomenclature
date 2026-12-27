@@ -1,6 +1,6 @@
 //! P-51.4.1 / P-65.6.3.3.4.3. Linear polyester anion skeleton.
 //! Original endpoint ester oxygens are outside the heterounit count.
-use super::ester_assembly::{attach_fragments, EsterComponents};
+use super::ester_assembly::{EsterComponents, attach_fragments};
 use super::*;
 use crate::english::{alkane, plan, preferred as pref};
 const SECTION: &str = "P-65.6.3.3.4.3/P-51.4.1";
@@ -33,7 +33,13 @@ impl ReplacementEsterPlan {
         &self.graph
     }
     pub(super) fn mapping_decision(&self) -> RuleDecision {
-        trace(SECTION,&format!("fixed replacement chain {:?}, terminal alcohol oxygens {:?}, skeletal O positions {:?}, oxo positions {:?}",self.chain,self.ports,self.positions.oxa,self.positions.oxo))
+        trace(
+            SECTION,
+            &format!(
+                "fixed replacement chain {:?}, terminal alcohol oxygens {:?}, skeletal O positions {:?}, oxo positions {:?}",
+                self.chain, self.ports, self.positions.oxa, self.positions.oxo
+            ),
+        )
     }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
         if kind == NameKind::Retained {
@@ -63,7 +69,10 @@ impl ReplacementEsterPlan {
         );
         named.decisions.push(trace("P-51.4.1.2/P-65.1.2/P-65.6.3.3.2.1", "numbered the skeletal oxygens before the oxo groups and retained both terminal ester positions"));
         if self.terminals.children.iter().any(polyether) {
-            named.decisions.push(trace("P-51.4.1/P-29.3.2", "numbered the terminal polyether independently of the replacement acid"));
+            named.decisions.push(trace(
+                "P-51.4.1/P-29.3.2",
+                "numbered the terminal polyether independently of the replacement acid",
+            ));
         }
         named.decisions.push(self.mapping_decision());
         Ok(named)
@@ -333,4 +342,17 @@ pub(super) fn nested_polyether(g: &ChemicalGraphV1) -> bool {
             }
             _ => false,
         })
+}
+
+pub(in crate::english) use source::free_diacid;
+pub(crate) fn free_ether_positions(n: usize, oxa: &[usize]) -> bool {
+    oxa.len() >= 4
+        && oxa[0] > 2
+        && oxa[oxa.len() - 1] + 1 < n
+        && oxa.windows(2).all(|p| p[1] > p[0] + 1)
+}
+// V3 pp. 431 and 434 mark different suffix spellings PIN for this
+// same numbered parent. The exception withholds PIN only for the free acid.
+pub(crate) fn acid_locant_conflict(n: usize, oxa: &[usize]) -> bool {
+    n == 14 && oxa == [3, 6, 9, 12]
 }

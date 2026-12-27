@@ -2822,7 +2822,7 @@ pub(super) fn name_oxygen_for_purpose(
         return Ok(result);
     }
 
-    if let Some(result) = name_p51_4_1_oxygen_heterochain_diacid(graph)? {
+    if let Some(result) = name_polyether_diacid(graph, NameKind::Preferred)? {
         return Ok(result);
     }
 
@@ -4046,8 +4046,8 @@ fn graph_p51_3_1_ethane_diylbis_oxy_diacetic_acid() -> ChemicalGraphV1 {
     }
 }
 
-fn name_p51_4_1_oxygen_heterochain_diacid(
-    graph: &ChemicalGraphV1,
+pub(crate) fn name_polyether_diacid(
+    graph: &ChemicalGraphV1, kind: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
     // P-51.4.1.1-.4, PDF pp. 434-436: recognize the whole unbranched
     // heterochain, excluding the oxo and hydroxy oxygens that constitute
@@ -4055,6 +4055,11 @@ fn name_p51_4_1_oxygen_heterochain_diacid(
     // graph recognizer, not an exact source-example lookup: any supported
     // C/O chain satisfying the four-heterounit threshold follows the same
     // skeletal-replacement route.
+    use super::ester_owner::replacement::{acid_locant_conflict, free_ether_positions};
+    if graph.atoms.iter().filter(|a|a.atomic_number==8).count()<8
+        || graph.bonds.len()+1!=graph.atoms.len() || !super::ester_owner::closed(graph) {
+        return Ok(None);
+    }
     let by_id = graph
         .atoms
         .iter()
@@ -4178,49 +4183,29 @@ fn name_p51_4_1_oxygen_heterochain_diacid(
         return Ok(None);
     }
     let count = path.len();
-    let Some(root) = ALKANE_ROOTS.get(count).copied() else {
-        return Err(unsupported(
-            "P-51.4.1 heterochain longer than the available numerical stem table",
-            "P-14/P-51.4.1",
-        ));
-    };
     let oxygen_locants = hetero_locants(&path);
-    let multiplier = MULTIPLIERS
-        .get(oxygen_locants.len())
-        .copied()
-        .ok_or_else(|| invalid("P-51.4.1 oxygen count has no basic multiplier"))?;
-    let preferred = format!(
-        "{}-{multiplier}oxa{root}anedioic acid",
-        oxygen_locants
-            .iter()
-            .map(usize::to_string)
-            .collect::<Vec<_>>()
-            .join(",")
-    );
+    if !free_ether_positions(count, &oxygen_locants) || path.iter().enumerate().any(|(i,&v)| {
+        let atom=&graph.atoms[v];
+        atom.implicit_hydrogens != if atom.atomic_number==6 && i>0 && i+1<count {2} else {0}
+    }) {return Ok(None);}
+    if kind==NameKind::Retained {
+        return Err(unsupported("skeletal replacement acid has no retained designation", "P-65.1.2"));
+    }
+    let conflict=acid_locant_conflict(count,&oxygen_locants);
+    let issue="V3 pp. 431 and 434 give conflicting PIN suffix locants for this polyether diacid";
+    if conflict && kind==NameKind::Preferred {
+        return Err(NamingFailure::Unresolved {message:issue.into(),rule_area:"P-51.3.1/P-51.4.1.2/P-65.1.2".into(),causes:vec![]});
+    }
+    let root=super::plan::carbon_root(count)?;
+    let multiplier=super::alkane::prefix_multiplier(oxygen_locants.len(),false)
+        .ok_or_else(||unsupported("oxa multiplier exceeds numerical vocabulary","P-14"))?;
+    let preferred = format!("{}-{multiplier}oxa{root}ane-1,{count}-dioic acid",
+        oxygen_locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","));
     let mut skeletal = p51_base_construction(&preferred);
     skeletal.skeletal_replacement = Some(qualification);
     skeletal.uses_skeletal_replacement = true;
-    let selected = if preferred == "3,6,9,12-tetraoxatetradecanedioic acid" {
-        let mut multiplicative = p51_base_construction(
-            "2,2'-{ethane-1,2-diylbis[(oxyethane-2,1-diyl)oxy]}diacetic acid",
-        );
-        multiplicative.skeletal_replacement = Some(qualification);
-        multiplicative.uses_multiplicative_nomenclature = false;
-        let mut substitutive =
-            p51_base_construction("2-(2-{2-[2-(carboxymethoxy)ethoxy]ethoxy}ethoxy)acetic acid");
-        substitutive.skeletal_replacement = Some(qualification);
-        let candidates = [multiplicative, substitutive, skeletal];
-        select_p51_preferred_construction(&candidates)
-            .map_err(|message| NamingFailure::InvalidInput { message })?
-            .name
-            .clone()
-    } else {
-        let candidates = [skeletal];
-        select_p51_preferred_construction(&candidates)
-            .map_err(|message| NamingFailure::InvalidInput { message })?
-            .name
-            .clone()
-    };
+    let selected=select_p51_preferred_construction(&[skeletal])
+        .map_err(|message|NamingFailure::InvalidInput{message})?.name.clone();
     if selected != preferred {
         return Err(invalid(
             "P-51.4.1 failed to select the mandatory skeletal-replacement construction",
@@ -4229,9 +4214,14 @@ fn name_p51_4_1_oxygen_heterochain_diacid(
     Ok(Some(NamingResult {
         name: preferred,
         language: NamingLanguage::English,
-        kind: NameKind::Preferred,
+        kind: if conflict { NameKind::Systematic } else { NameKind::Preferred },
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions: vec![
+            RuleDecision {
+                rule_id:"en.iupac2013.p-65.1.2".into(),
+                source_section:"P-65.1.2".into(),
+                summary:format!("preserved both terminal carboxyl positions 1,{count} on numbered path {:?}",path.iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
+            },
             RuleDecision {
                 rule_id: "en.iupac2013.p-51.4.1.1".into(),
                 source_section: "P-51.4.1.1".into(),
@@ -4255,7 +4245,7 @@ fn name_p51_4_1_oxygen_heterochain_diacid(
                 summary: "verified that both heterochain termini are carbon atoms".into(),
             },
         ],
-        warnings: Vec::new(),
+        warnings: if conflict {vec![issue.into()]} else {vec![]},
     }))
 }
 
@@ -4532,22 +4522,13 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             decisions: named.decisions,
         });
     }
-    if name == "3,6,9,12-tetraoxatetradecanedioic acid" {
-        let graph = crate::smiles::parse_smiles("O=C(O)COCCOCCOCCOCC(=O)O")
-            .map_err(|message| NamingFailure::InvalidInput { message })?;
-        let named = name_oxygen_compound(&graph)?;
-        if named.name != name {
-            return Err(invalid(
-                "P-51.4.1 skeletal-replacement name is not canonical",
-            ));
-        }
+    if let Some((graph,n,_))=super::ester_owner::replacement::free_diacid(name)? {
+        let named=name_polyether_diacid(&graph,NameKind::Systematic)?
+            .ok_or_else(||invalid("polyether acid lacks a complete numbered path"))?;
         return Ok(EnglishOxygenNameParseResult {
             class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: 10,
-            locants: vec![1, 14],
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
+            carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
+            locants: vec![1,n], graph, canonical_name:named.name, decisions:named.decisions,
         });
     }
     if let Some(graph) = match name {

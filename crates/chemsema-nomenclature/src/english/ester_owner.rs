@@ -6,7 +6,7 @@ use super::{general::NameDesignation as D,plan::{SubstituentAttachment,Substitue
 fn failure(message:&str)->NamingFailure {NamingFailure::Unsupported {feature:message.into(),rule_area:"P-65 ester owner construction and source qualification".into()}}
 fn invalid(message:&str)->NamingFailure {NamingFailure::InvalidInput {message:message.into()}}
 fn trace(section:&str,message:&str)->RuleDecision {RuleDecision {rule_id:"en.iupac2013.ester-owner-construction".into(),source_section:section.into(),summary:message.into()}}
-fn closed(g:&ChemicalGraphV1)->bool {
+pub(super) fn closed(g:&ChemicalGraphV1)->bool {
     // P-12.4: an owner cannot drop unrepresented descriptors or components.
     g.components.len()==1&&g.components[0].count==1&&g.stereo.is_empty()
         && g.free_valence_topology().is_ok_and(|f|f.sites.is_empty())
@@ -53,7 +53,7 @@ pub(crate) use alcohol_polyester::{AlcoholOrganylPlan,plan_alcohol_organyl,writt
 #[path="polyester_network.rs"]
 mod polyester_network;
 #[path="replacement_ester.rs"]
-mod replacement;
+pub(super) mod replacement;
 #[path="phane_ester.rs"]
 mod phane;
 pub use phane::{PhaneEsterPlan,plan_phane_ester};
@@ -293,22 +293,31 @@ fn ordinary_locant_spelling(written:&str,value:usize)->bool {
     value>0&&written==value.to_string()
 }
 pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<NameParseResult>,NamingFailure> {
-    let Some(source)=analyze_source(&input.name)? else {return Ok(None);};
-    let retained=source.designation.map(|d|matches!(d,D::RetainedPreferred|D::RetainedGeneral));
-    let mut proof=crate::name_analysis::NameEvidence::from_selection(&input.name,source.designation,retained,&source.selected,source.section);
-    if let Some(construction)=&source.construction {proof.supplied.evidence.push(construction.mapping_evidence());}
+    // The free acid and ester share the numbered skeleton and source
+    // evidence contract. A free acid has no ester assembly or organyl ports.
+    let (graph,designation,selected,section,construction)=if let Some((graph,_,designation))=replacement::free_diacid(&input.name)? {
+        let selected=super::name_polyether_diacid(&graph,NameKind::Preferred)
+            .and_then(|n|n.ok_or_else(||invalid("incomplete polyether acid path")));
+        (graph,designation,selected,"P-51.4.1.2/P-65.1.2",None)
+    } else {
+        let Some(OwnerSource {graph,designation,selected,section,construction,..})=analyze_source(&input.name)? else {return Ok(None);};
+        (graph,designation,selected,section,construction)
+    };
+    let retained=designation.map(|d|matches!(d,D::RetainedPreferred|D::RetainedGeneral));
+    let mut proof=crate::name_analysis::NameEvidence::from_selection(&input.name,designation,retained,&selected,section);
+    if let Some(construction)=&construction {proof.supplied.evidence.push(construction.mapping_evidence());}
     // P-12/P-100: a proved General spelling keeps the actual
     // unavailable Preferred cause; general-use admission remains independent.
-    if source.designation.is_some_and(|d|!d.satisfies(NameKind::Preferred)) {
-        proof.supplied.qualification_issue=source.selected.as_ref().err().cloned();
+    if designation.is_some_and(|d|!d.satisfies(NameKind::Preferred)) {
+        proof.supplied.qualification_issue=selected.as_ref().err().cloned();
     }
-    if source.designation.is_none() {
+    if designation.is_none() {
         // P-12.4: preserve the actual owning selection failure. Syntax/
         // writing failure is distinct from an unrelated legacy route nonmatch.
-        proof.supplied.qualification_issue=Some(source.selected.as_ref().err().cloned().unwrap_or_else(||failure("source organyl multiplier, enclosure, citation order or suffix spelling is not qualified")));
+        proof.supplied.qualification_issue=Some(selected.as_ref().err().cloned().unwrap_or_else(||failure("source numbering, multiplier, enclosure, citation order or suffix spelling is not qualified")));
     }
     // P-12.4: both strict admission and analysis consume the same proof.
     proof.supplied.check(input.kind)?;*evidence=Some(proof);
-    let (canonical_name,kind,decisions,warnings)=source.selected.map_or_else(|error|(input.name.clone(),NameKind::Systematic,vec![],vec![format!("{error:?}")]),|n|(n.name,n.kind,n.decisions,n.warnings));
-    Ok(Some(NameParseResult {graph:source.graph,canonical_name,kind,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings}))
+    let (canonical_name,kind,decisions,warnings)=selected.map_or_else(|error|(input.name.clone(),NameKind::Systematic,vec![],vec![format!("{error:?}")]),|n|(n.name,n.kind,n.decisions,n.warnings));
+    Ok(Some(NameParseResult {graph,canonical_name,kind,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings}))
 }

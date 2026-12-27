@@ -2620,6 +2620,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if options.kind==NameKind::Systematic {
             if let Some(named)=crate::english::plan::name_hydroxy_functional_class(graph)? {return finish_verified_name_result(named);}
         }
+        if let Some(named)=crate::english::name_polyether_diacid(graph,options.kind)? {
+            return finish_verified_name_result(named);
+        }
         // P-65.2.1/P-65.6.3.3.7.2.1/.5.1: these closed, fully mapped
         // owner domains exclude senior/other ester classes and do not compete
         // with acyl attachments or ionic species. Consume their construction

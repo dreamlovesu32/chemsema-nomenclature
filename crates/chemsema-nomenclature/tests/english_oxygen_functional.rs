@@ -877,7 +877,7 @@ fn public_p51_3_2_maximizes_identical_parent_occurrences() {
 
 #[test]
 fn public_p51_4_1_selects_the_skeletal_replacement_diacid() {
-    let preferred = "3,6,9,12-tetraoxatetradecanedioic acid";
+    let preferred = "3,6,9,12-tetraoxapentadecane-1,15-dioic acid";
     let parsed = name_to_structure(&NameInput {
         name: preferred.into(),
         language: NamingLanguage::English,
@@ -1944,5 +1944,55 @@ fn fourth_chapter_real_route_keeps_halogen_below_the_alcohol_parent() {
         })
         .unwrap();
         assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    }
+}
+
+#[test]
+fn public_p51_4_1_conflicting_suffixes_preserve_both_structures_without_pin() {
+    use chemsema_nomenclature::NamingFailure;
+    let graph=parse_smiles("O=C(O)COCCOCCOCCOCC(=O)O").unwrap();
+    let mut options=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    assert!(matches!(structure_to_name(&graph,&options), Err(NamingFailure::Unresolved{..})));
+    options.kind=NameKind::Systematic;
+    let general=structure_to_name(&graph,&options).unwrap();
+    assert_eq!(general.kind,NameKind::Systematic);
+    assert!(!general.warnings.is_empty());
+    assert_eq!(general.name,"3,6,9,12-tetraoxatetradecane-1,14-dioic acid");
+    for name in ["3,6,9,12-tetraoxatetradecane-1,14-dioic acid","3,6,9,12-tetraoxatetradecanedioic acid"] {
+        let mut input=NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
+        let parsed=name_to_structure(&input).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+        assert!(parse_oxygen_name(name).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        input.kind=Some(NameKind::Preferred);
+        assert!(matches!(name_to_structure(&input),Err(NamingFailure::Unresolved{..})));
+    }
+}
+#[test]
+fn public_p51_4_1_real_paths_number_oxa_before_suffixes() {
+    for (sm,name) in [
+        ("O=C(O)COCOCCOCCCOCC(=O)O","3,5,8,12-tetraoxatetradecane-1,14-dioic acid"),
+        ("O=C(O)COCCOCCOCCOCCC(=O)O","3,6,9,12-tetraoxapentadecane-1,15-dioic acid"),
+        ("O=C(O)COCCOCCOCCOCCOCC(=O)O","3,6,9,12,15-pentaoxaheptadecane-1,17-dioic acid"),
+        ("O=C(O)COCCOCCOCCOCCCCCCCCCC(=O)O","3,6,9,12-tetraoxadocosane-1,22-dioic acid"),
+    ] {
+        let mut graph=parse_smiles(sm).unwrap();
+        let source=NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+        assert!(name_to_structure(&source).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        for i in 1..5 {
+            graph.atoms.swap(i,2*i+1);
+            graph.bonds.rotate_right(i);
+            let actual=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+            assert_eq!(actual.name,name);
+        }
+    }
+    for name in ["4,7,10,13-tetraoxapentadecane-1,15-dioic acid","3,6,9,12-tetraoxapentadecanedioic acid"] {
+        let mut source=NameInput{name:name.into(),language:NamingLanguage::English,kind:None};
+        let graph=parse_smiles("O=C(O)COCCOCCOCCOCCC(=O)O").unwrap();
+        assert!(name_to_structure(&source).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        source.kind=Some(NameKind::Systematic);
+        assert!(name_to_structure(&source).is_err());
+    }
+    for name in ["3,6,9,12-tetraoxapentadecane-1,14-dioic acid","3,6,6,12-tetraoxapentadecane-1,15-dioic acid"] {
+        assert!(name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:None}).is_err());
     }
 }

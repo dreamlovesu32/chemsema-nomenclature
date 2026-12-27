@@ -125,15 +125,6 @@ const P513_SOURCE_EXAMPLES: &[P513SourceExample] = &[
     },
     P513SourceExample {
         section: "P-51.3.1",
-        preferred_name: "3,6,9,12-tetraoxatetradecane-1,14-dioic acid",
-        smiles: "O=C(O)COCCOCCOCCOCC(=O)O",
-        choice: SourceChoice::SkeletalReplacement {
-            identical_parents: 2,
-            multiplicative_alternative: "2,2'-[ethane-1,2-diylbis(oxyethane-2,1-diyloxy)]diacetic acid",
-        },
-    },
-    P513SourceExample {
-        section: "P-51.3.1",
         preferred_name: "4,4'-[ethane-1,2-diylbis(oxy)]dibenzoic acid",
         smiles: "C(COc1ccc(C(=O)O)cc1)Oc1ccc(C(=O)O)cc1",
         choice: SourceChoice::Multiplicative {
