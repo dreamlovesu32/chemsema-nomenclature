@@ -64,37 +64,7 @@ pub(super) fn terminal<'a>(g: &'a ChemicalGraphV1, n: &AtomV1) -> Option<(K, Opt
     };
     Some((k, Some(&a.id)))
 }
-pub(super) fn remove_terminal(g: &mut ChemicalGraphV1, id: &str) {
-    g.atoms.retain(|a| a.id != id);
-    g.bonds.retain(|b| !b.atoms.iter().any(|x| x == id));
-    g.components[0].atoms.retain(|x| x != id);
-}
-fn attach(g: &mut ChemicalGraphV1, root: &str, z: u8) {
-    let id = (0..)
-        .map(|i| format!("imidic-child-{i}"))
-        .find(|id| g.atoms.iter().all(|a| a.id != *id))
-        .unwrap();
-    let bond = (0..)
-        .map(|i| format!("imidic-link-{i}"))
-        .find(|id| g.bonds.iter().all(|b| b.id != *id))
-        .unwrap();
-    g.atoms.push(AtomV1 {
-        id: id.clone(),
-        atomic_number: z,
-        implicit_hydrogens: if z == 8 { 1 } else { 2 },
-        formal_charge: 0,
-        isotope: None,
-        radical: RadicalState::None,
-    });
-    g.bonds.push(BondV1 {
-        id: bond,
-        atoms: [root.into(), id.clone()],
-        kind: BondKind::Single,
-        dative_direction: None,
-    });
-    g.components[0].atoms.push(id);
-}
-
+use super::acid_replacement::{attach, remove_terminal};
 fn n_prefix(k: K, sites: &[usize], family: F) -> Result<String, Error> {
     if k != K::Hydroxyimino {
         return Ok(String::new());
@@ -425,53 +395,18 @@ pub(crate) fn parse_acid(
     } else {
         return Ok(None);
     };
-    if context == Context::Substituent {
-        return Err(unsupported("closed imidic acid requires molecular context"));
-    }
-    g.validate().map_err(invalid)?;
-    crate::engine::validate_public_graph_semantics(&g)?;
-    use super::general::NameDesignation as D;
-    let selected = name_acid(&g, NameKind::Preferred)
-        .and_then(|p| p.ok_or_else(|| unsupported("imidic parent selection unavailable")));
-    let designation = if !qualified {
-        None
-    } else if general {
-        Some(D::GeneralSystematic)
-    } else if selected.is_ok() {
-        Some(D::Preferred)
-    } else {
-        None
-    };
-    let mut proof = crate::name_analysis::NameEvidence::from_selection(
-        &input.name,
-        designation,
-        Some(false),
-        &selected,
-        "P-65.1.3",
-    );
-    proof.supplied.qualification_issue = selected.as_ref().err().cloned();
-    proof.supplied.check(input.kind)?;
-    *evidence = Some(proof);
-    let (canonical_name, kind, decisions, warnings) = selected.map_or_else(
-        |err| {
-            (
-                input.name.clone(),
-                NameKind::Systematic,
-                vec![],
-                vec![format!("{err:?}")],
-            )
+    super::acid_replacement::finish(
+        input,
+        context,
+        evidence,
+        super::acid_replacement::Source {
+            graph: g,
+            qualified,
+            general,
         },
-        |n| (n.name, n.kind, n.decisions, n.warnings),
-    );
-    Ok(Some(NameParseResult {
-        graph: g,
-        canonical_name,
-        kind,
-        decisions,
-        warnings,
-        language: NamingLanguage::English,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-    }))
+        "P-65.1.3",
+        name_acid,
+    )
 }
 
 fn install_ligand(g: &mut ChemicalGraphV1, id: &str, kind: K) -> Result<(), Error> {
@@ -534,62 +469,29 @@ fn subordinate(g: &ChemicalGraphV1, site: &str) -> Result<Option<NamingResult>, 
     {
         return Ok(None);
     }
-    let n = carbons.len();
-    let name = if let Some(path) = super::plan::chain(g, &carbons) {
-        if n < 4
-            || ![site, acid.as_str()]
-                .iter()
-                .all(|id| path[0] == *id || path[n - 1] == *id)
-        {
-            return Ok(None);
+    let mut view = g.clone();
+    if let Some(id) = child {
+        remove_terminal(&mut view, id);
+    }
+    let atom = view.atoms.iter_mut().find(|a| a.id == nitrogen.id).unwrap();
+    atom.atomic_number = 8;
+    atom.implicit_hydrogens = 0;
+    let Some(position) = super::acid_replacement::position(&view, acid, site)? else {
+        return Ok(None);
+    };
+    let name = match position {
+        super::acid_replacement::Position::Chain(n) => {
+            let parts = match k {
+                K::Imino => format!("{n}-hydroxy-{n}-imino"),
+                K::Hydrazinylidene => format!("{n}-hydrazinylidene-{n}-hydroxy"),
+                K::Hydroxyimino => format!("{n}-hydroxy-{n}-(hydroxyimino)"),
+                _ => unreachable!(),
+            };
+            format!("{parts}{}anoic acid", super::plan::carbon_root(n)?)
         }
-        let root = super::plan::carbon_root(n)?;
-        let parts = match k {
-            K::Imino => format!("{n}-hydroxy-{n}-imino"),
-            K::Hydrazinylidene => format!("{n}-hydrazinylidene-{n}-hydroxy"),
-            K::Hydroxyimino => format!("{n}-hydroxy-{n}-(hydroxyimino)"),
-            _ => unreachable!(),
-        };
-        format!("{parts}{root}anoic acid")
-    } else {
-        let mut view = g.clone();
-        if let Some(id) = child {
-            remove_terminal(&mut view, id);
+        super::acid_replacement::Position::Ring(index, parent) => {
+            format!("{index}-({}){parent}", compound(k))
         }
-        let atom = view.atoms.iter_mut().find(|a| a.id == nitrogen.id).unwrap();
-        atom.atomic_number = 8;
-        atom.implicit_hydrogens = 0;
-        let Some(plan) =
-            super::plan::plan_acyl_reference(&view, &[acid.clone()].into_iter().collect())?
-                .and_then(|p| p.structure)
-        else {
-            return Ok(None);
-        };
-        if !matches!(
-            plan.parent_family(),
-            F::BenzoicParent | F::SaturatedCarbonRing
-        ) || plan.numbering().len() + 2 != n
-        {
-            return Ok(None);
-        }
-        let [group] = plan.substituents() else {
-            return Ok(None);
-        };
-        if group.attachment_atom != site {
-            return Ok(None);
-        }
-        let index = plan
-            .numbering()
-            .iter()
-            .position(|a| a.atom == group.parent_atom)
-            .ok_or_else(|| invalid("missing imidic prefix anchor"))?
-            + 1;
-        let parent = if plan.parent_family() == F::BenzoicParent {
-            "benzoic acid".to_owned()
-        } else {
-            plan.external_acid_operation("carboxylic acid")?
-        };
-        format!("{index}-({}){parent}", compound(k))
     };
     let (section, clause) = match k {
         K::Imino => ("P-65.1.3.1", "P-65.1.3.1.2"),
@@ -613,10 +515,6 @@ fn subordinate(g: &ChemicalGraphV1, site: &str) -> Result<Option<NamingResult>, 
 }
 
 fn parse_subordinate(name: &str) -> Result<Option<(ChemicalGraphV1, bool, bool)>, Error> {
-    use super::organic_parser::{
-        OrganicPrefixAst as B, OrganicPrincipalAst as A, interpret_suffix_parent_ast,
-        parse_multiplicative_parent_ast,
-    };
     if !name.ends_with("ic acid")
         || !name.contains("imino") && !name.contains("imidoyl") && !name.contains("hydraz")
     {
@@ -651,65 +549,24 @@ fn parse_subordinate(name: &str) -> Result<Option<(ChemicalGraphV1, bool, bool)>
     let Some((kind, parent, external)) = token else {
         return Ok(None);
     };
-    // The detached imidic group already occupies a carbon position.
-    // Count that junction when qualifying the written suffix locant.
-    let Some(mut ast) = parse_multiplicative_parent_ast(parent)? else {
+    use super::acid_replacement::{Binding, PrefixSite, interpret};
+    let Some(PrefixSite {
+        graph: mut g,
+        oxo: id,
+        qualified,
+        chain,
+    }) = interpret(
+        parent,
+        site,
+        if external {
+            Binding::External
+        } else {
+            Binding::Incorporated
+        },
+    )?
+    else {
         return Ok(None);
     };
-    if !ast.prefixes.is_empty()
-        || site > ast.carbons
-        || !matches!(&ast.principal, A::Acid | A::Polyacid { external: true, .. })
-    {
-        return Ok(None);
-    }
-    let chain = ast.family == F::SaturatedCarbonChain;
-    let mut qualified = !ast.general_form && !ast.unqualified_syntax;
-    if chain {
-        if site != ast.carbons || site < if external { 3 } else { 4 } {
-            return Ok(None);
-        }
-    } else if external && matches!(ast.family, F::BenzoicParent | F::SaturatedCarbonRing) {
-        if ast.family == F::SaturatedCarbonRing
-            && !matches!(&ast.principal,A::Polyacid{locants,..} if locants.as_slice()==[1])
-        {
-            return Ok(None);
-        }
-        qualified &= site <= ast.carbons / 2 + 1;
-    } else {
-        return Ok(None);
-    }
-    if external {
-        ast.prefixes.push(B::Carboxy { locant: site });
-    } else {
-        ast.prefixes
-            .extend([B::Hydroxy { locant: site }, B::Oxo { locant: site }]);
-    }
-    let (mut g, group) = interpret_suffix_parent_ast(&ast)?;
-    let acid = match group {
-        Some(super::organic_parser::OrganicPrincipalGroupAtoms::Acid { carbon, .. }) => carbon,
-        Some(super::organic_parser::OrganicPrincipalGroupAtoms::Polyacid { sites })
-            if sites.len() == 1 =>
-        {
-            sites[0].0.clone()
-        }
-        _ => return Ok(None),
-    };
-    let mut oxides = g
-        .bonds
-        .iter()
-        .filter(|b| b.kind == BondKind::Double && !b.atoms.contains(&acid))
-        .filter_map(|b| {
-            b.atoms
-                .iter()
-                .find(|id| g.atoms.iter().any(|a| &a.id == *id && a.atomic_number == 8))
-        });
-    let id = oxides
-        .next()
-        .ok_or_else(|| invalid("missing subordinate double bond"))?
-        .clone();
-    if oxides.next().is_some() {
-        return Err(invalid("ambiguous imidic binding"));
-    }
     install_ligand(&mut g, &id, kind)?;
     Ok(Some((g, qualified, chain && external)))
 }

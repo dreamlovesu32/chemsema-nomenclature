@@ -198,6 +198,8 @@ pub enum FunctionalOccurrence {
         oxo: String,
         hydroxy: String,
     },
+    /// Physical C(=O)-O-OH connectivity, without assigning suffix priority.
+    Peroxycarboxyl {carbon:String,oxo:String,proximal:String,terminal:String},
     Ester {
         carbon: String,
         oxo: String,
@@ -376,6 +378,13 @@ pub fn functional_occurrences(
                     if let Some((organyl, BondKind::Single)) =
                         others.iter().find(|(a, _)| a.id != carbon.id)
                     {
+                        if organyl.atomic_number==8 && organyl.implicit_hydrogens==1
+                            && organyl.formal_charge==0 && single_o.formal_charge==0
+                            && organyl.radical==crate::graph::RadicalState::None && single_o.radical==crate::graph::RadicalState::None
+                            && neighbors(&organyl.id).len()==1 {
+                            facts.push(FunctionalOccurrence::Peroxycarboxyl{carbon:carbon.id.clone(),oxo:atom.id.clone(),
+                                proximal:single_o.id.clone(),terminal:organyl.id.clone()});
+                        }
                         if organyl.atomic_number == 6 {
                             facts.push(FunctionalOccurrence::Ester {
                                 carbon: carbon.id.clone(),

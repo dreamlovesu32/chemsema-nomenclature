@@ -245,7 +245,7 @@ pub(crate) fn plan_functional_acyl(
         let atom = fragment.atoms.iter().find(|a| &a.id == *id).unwrap();
         let kind = if let Some((kind, child)) = super::imidic_site::terminal(fragment, atom) {
             if let Some(id) = child {
-                super::imidic_site::remove_terminal(&mut projection, id);
+                super::acid_replacement::remove_terminal(&mut projection, id);
             }
             kind
         } else {

@@ -23,48 +23,63 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-65.1.4.1, PDF pp. 580-581: the suffix is modified by an infix.
+    #[cfg(test)]
     pin("methaneperoxoic acid", "C(=O)OO", "peroxoic-suffix"),
+    #[cfg(test)]
     general("peroxyformic acid", "C(=O)OO", "retained-peroxy-prefix"),
+    #[cfg(test)]
     general("performic acid", "C(=O)OO", "contracted-retained-name"),
+    #[cfg(test)]
     pin("ethaneperoxoic acid", "CC(=O)OO", "peroxoic-suffix"),
+    #[cfg(test)]
     general("peroxyacetic acid", "CC(=O)OO", "retained-peroxy-prefix"),
+    #[cfg(test)]
     general("peracetic acid", "CC(=O)OO", "contracted-retained-name"),
+    #[cfg(test)]
     pin("hexaneperoxoic acid", "CCCCCC(=O)OO", "peroxoic-suffix"),
+    #[cfg(test)]
     pin(
         "benzenecarboperoxoic acid",
         "c1ccccc1C(=O)OO",
         "carboperoxoic-suffix",
     ),
+    #[cfg(test)]
     general(
         "peroxybenzoic acid",
         "c1ccccc1C(=O)OO",
         "retained-peroxy-prefix",
     ),
+    #[cfg(test)]
     general(
         "perbenzoic acid",
         "c1ccccc1C(=O)OO",
         "contracted-retained-name",
     ),
+    #[cfg(test)]
     pin(
         "amino(oxo)ethaneperoxoic acid",
         "NC(=O)C(=O)OO",
         "systematic-substituent-prefixes",
     ),
+    #[cfg(test)]
     general(
         "peroxyoxamic acid",
         "NC(=O)C(=O)OO",
         "retained-peroxy-prefix",
     ),
+    #[cfg(test)]
     pin(
         "cyclohexanecarboperoxoic acid",
         "C1CCCCC1C(=O)OO",
         "carboperoxoic-suffix",
     ),
+    #[cfg(test)]
     pin(
         "ethanediperoxoic acid",
         "OOC(=O)C(=O)OO",
         "diperoxoic-suffix",
     ),
+    #[cfg(test)]
     general(
         "diperoxyoxalic acid",
         "OOC(=O)C(=O)OO",
@@ -72,36 +87,42 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-65.1.4.2, PDF pp. 581-582: use separate hydroperoxy + oxo at
     // an acyclic terminus; use carbonoperoxoyl elsewhere.
+    #[cfg(test)]
     pin_section(
         "6-hydroperoxy-6-oxohexanoic acid",
         "O=C(O)CCCCC(=O)OO",
         "P-65.1.4.2",
         "terminal-hydroperoxy-and-oxo-prefixes",
     ),
+    #[cfg(test)]
     general_section(
         "5-carbonoperoxoylpentanoic acid",
         "O=C(O)CCCCC(=O)OO",
         "P-65.1.4.2",
         "nonpreferred-terminal-carbonoperoxoyl",
     ),
+    #[cfg(test)]
     general_section(
         "5-(hydroperoxycarbonyl)pentanoic acid",
         "O=C(O)CCCCC(=O)OO",
         "P-65.1.4.2",
         "general-compound-prefix",
     ),
+    #[cfg(test)]
     pin_section(
         "2-carbonoperoxoylbenzoic acid",
         "O=C(O)c1ccccc1C(=O)OO",
         "P-65.1.4.2",
         "preferred-carbonoperoxoyl-prefix",
     ),
+    #[cfg(test)]
     general_section(
         "2-(hydroperoxycarbonyl)benzoic acid",
         "O=C(O)c1ccccc1C(=O)OO",
         "P-65.1.4.2",
         "general-compound-prefix",
     ),
+    #[cfg(test)]
     general_section(
         "monoperoxyphthalic acid",
         "O=C(O)c1ccccc1C(=O)OO",
@@ -122,10 +143,12 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
 ];
 
+#[cfg(test)]
 const fn pin(name: &'static str, smiles: &'static str, method: &'static str) -> SourceName {
     pin_section(name, smiles, "P-65.1.4.1", method)
 }
 
+#[cfg(test)]
 const fn general(name: &'static str, smiles: &'static str, method: &'static str) -> SourceName {
     general_section(name, smiles, "P-65.1.4.1", method)
 }
@@ -265,6 +288,8 @@ mod tests {
                     kind: Some(source.kind),
                 })
                 .unwrap_or_else(|error| panic!("{} parse: {error:?}", source.name));
+            assert!(source_graph(source).unwrap().is_isomorphic_to(&parsed.graph).unwrap(),"{}",source.name);
+            if source.kind==NameKind::Preferred {assert_eq!(parsed.canonical_name,source.name);}
             let named = engine
                 .name_graph(
                     &parsed.graph,

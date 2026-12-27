@@ -3,6 +3,8 @@ pub mod acyl_nitrogen;
 pub mod acyl_role;
 pub mod functional_acyl;
 pub(crate) mod imidic_site;
+mod acid_replacement;
+pub(crate) mod peroxy_acid;
 pub mod ester_owner;
 pub mod acyl_class_plan;
 mod alkane;
