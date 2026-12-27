@@ -70,7 +70,7 @@ impl ReplacementEsterPlan {
 pub fn plan_replacement_ester(
     g: &ChemicalGraphV1,
 ) -> Result<Option<ReplacementEsterPlan>, NamingFailure> {
-    if g.bonds.len() + 1 != g.atoms.len()
+    if g.bonds.len() > g.atoms.len() + 1
         || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 8
         || !closed(g)
         || g.atoms

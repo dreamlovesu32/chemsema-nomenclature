@@ -107,7 +107,7 @@ pub(super) fn select(g: &ChemicalGraphV1) -> Result<Option<HydropyridinePlan>, N
         || g.components[0].count != 1
         || !g.stereo.is_empty()
         || g.bonds.len() < g.atoms.len()
-        || g.bonds.len() > g.atoms.len() + 1
+        || g.bonds.len() > g.atoms.len() + 3
         || g.atoms.iter().any(|a| {
             a.isotope.is_some()
                 || a.radical != RadicalState::None
@@ -220,7 +220,13 @@ pub(super) fn select(g: &ChemicalGraphV1) -> Result<Option<HydropyridinePlan>, N
         Some(None) if nitro.is_empty() => None,
         _ => return Ok(None),
     };
-    if g.bonds.len() != g.atoms.len() + usize::from(phenyl.is_some()) {
+    let core = &parts.components[a.acid_component];
+    if g.bonds
+        .iter()
+        .filter(|b| b.atoms.iter().all(|id| core.contains(id)))
+        .count()
+        != core.len() + usize::from(phenyl.is_some())
+    {
         return Ok(None);
     }
     let size = 6 + 4 + 2 * usize::from(methyl) + aryl.len() + 3 * nitro.len();
@@ -336,8 +342,21 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     };
     syntax &= w.syntax && !w.explicit;
     let graph = w.graph;
-    let plan = select(&graph)?
-        .ok_or_else(|| failure("hydropyridine ring does not match written roles"))?;
+    let plan = match select(&graph) {
+        Ok(Some(plan)) => plan,
+        Ok(None) => return Err(failure("hydropyridine ring does not match written roles")),
+        Err(e @ NamingFailure::Unresolved { .. }) => {
+            return Ok(Some(OwnerSource {
+                family: EsterOwnerFamily::Hydropyridine,
+                graph,
+                construction: None,
+                designation: None,
+                selected: Err(e),
+                section: SECTION,
+            }))
+        }
+        Err(e) => return Err(e),
+    };
     syntax &= plan.pattern == written;
     let selected = plan.render(NameKind::Preferred);
     Ok(Some(OwnerSource {

@@ -1243,3 +1243,43 @@ fn multiplied_ester_organyls_retain_branches_and_prefixes() {
         assert!(name_to_structure(&NameInput{kind:Some(NameKind::Systematic),..input(word)}).is_err(),"{word}");
     }
 }
+
+#[test]
+fn paired_cyclic_terminals_preserve_ring_budget_and_suffix_orientation() {
+    for (word,sm) in [
+        ("methyl phenyl 3,3′-oxydibenzoate","COC(=O)c1cccc(Oc2cccc(C(=O)Oc3ccccc3)c2)c1"),
+        ("cyclohexyl methyl 4,4′-oxybis(2-bromobenzoate)","COC(=O)c1c(Br)cc(Oc2ccc(C(=O)OC3CCCCC3)c(Br)c2)cc1"),
+        ("methyl phenyl butanedioylbis(oxy-2,1-phenylene)dibutanedioate","COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1"),
+        ("dicyclohexyl 3,6,9,12-tetraoxatetradecane-1,14-dioate","C1CCCCC1OC(=O)COCCOCCOCCOCC(=O)OC1CCCCC1"),
+        ("1-methyl 15-phenyl 3,6,9,12-tetraoxapentadecane-1,15-dioate","COC(=O)COCCOCCOCCOCCC(=O)Oc1ccccc1"),
+        ("15-methyl 1-phenyl 3,6,9,12-tetraoxapentadecane-1,15-dioate","c1ccccc1OC(=O)COCCOCCOCCOCCC(=O)OC"),
+        ("diphenyl 1,4-dihydropyridine-3,5-dicarboxylate","c1ccccc1OC(=O)C1=CNC=C(C(=O)Oc2ccccc2)C1"),
+        ("cyclopropyl methyl 2,6-dimethyl-4-(2-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate","COC(=O)C1=C(C)NC(C)=C(C(=O)OC2CC2)C1c1ccccc1[N+](=O)[O-]"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for n in [0,6] {
+            g.atoms.rotate_left(n);
+            g.bonds.reverse();
+            let pin=structure_to_name(&g,&opts()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert_eq!(pin.name,word);
+        }
+        let parsed=name_to_structure(&input(word)).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let symmetric=smiles::parse_smiles("COC(=O)C1=CC=CC(OC2=CC=CC(C(=O)OC3=CC=CC=C3)=C2)=C1").unwrap();
+    assert_eq!(structure_to_name(&symmetric,&opts()).unwrap().name,"methyl phenyl 3,3′-oxydibenzoate");
+    for (word,sm) in [
+        ("diphenyl 3,3′-oxydibenzoate","c1ccccc1OC(=O)c1cccc(Oc2cccc(C(=O)Oc3ccccc3)c2)c1"),
+        ("diphenyl butanedioylbis(oxy-2,1-phenylene)dibutanedioate","c1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1"),
+        ("diphenyl 2,6-dimethyl-4-phenyl-1,4-dihydropyridine-3,5-dicarboxylate","c1ccccc1OC(=O)C1=C(C)NC(C)=C(C(=O)Oc2ccccc2)C1c1ccccc1"),
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err());
+        assert!(name_to_structure(&input(word)).is_err(),"{word}");
+        let result=structure_to_name(&g,&opts());
+        assert!(matches!(&result,Err(NamingFailure::Unresolved{rule_area,..}) if rule_area.contains("P-52.2.5.1")),"{sm} {result:?}");
+    }
+    assert!(matches!(name_to_structure(&input("methyl phenyl 3,6,9,12-tetraoxapentadecane-1,15-dioate")),Err(NamingFailure::Ambiguous{..})));
+}

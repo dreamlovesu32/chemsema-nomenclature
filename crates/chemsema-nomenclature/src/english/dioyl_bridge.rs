@@ -86,7 +86,7 @@ fn mapped_acids(
     parts: &EsterComponents,
 ) -> Result<Option<ThreeAcids>, NamingFailure> {
     if parts.sites.len() != 6
-        || g.bonds.len() != g.atoms.len() + 1
+        || !(g.atoms.len() + 1..=g.atoms.len() + 3).contains(&g.bonds.len())
         || !parts.independent_acid_alcohol_tree()
     {
         return Ok(None);
@@ -123,6 +123,10 @@ fn mapped_acids(
     ) else {
         return Ok(None);
     };
+    if g.bonds.len() == g.atoms.len() + 3 {
+        super::ester_assembly::TerminalPair::map(g, parts, &[&a.terminal, &b.terminal])?;
+        return Ok(None);
+    }
     Ok(Some(ThreeAcids {
         index: mid[0].acid_component,
         center,

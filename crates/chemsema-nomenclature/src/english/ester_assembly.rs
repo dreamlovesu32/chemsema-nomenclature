@@ -1008,6 +1008,7 @@ impl TerminalPair {
     ) -> Result<Option<Self>, NamingFailure> {
         let mut arms = Vec::new();
         let mut roots = Vec::new();
+        let mut has_ring = false;
         for endpoint in endpoints {
             let mut allowed = parts.components[endpoint.alcohol_component].clone();
             allowed.remove(&endpoint.oxygen);
@@ -1028,17 +1029,49 @@ impl TerminalPair {
             else {
                 return Ok(None);
             };
-            if !matches!(
-                arm.structure,
+            // P52.2.5.1: only the callers with a proved non-phane
+            // skeleton may add isolated cyclic alcohols. Count the
+            // original graph here, including both terminal residues.
+            let edges = g
+                .bonds
+                .iter()
+                .filter(|b| b.atoms.iter().all(|id| allowed.contains(id)))
+                .count();
+            let covered = match &arm.structure {
                 SubstituentStructure::Hydrocarbyl {
                     order: FreeValenceOrderV1::Single,
                     ..
+                } => edges + 1 == allowed.len(),
+                SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
+                    if edges == allowed.len() =>
+                {
+                    has_ring = true;
+                    let carbons = g
+                        .atoms
+                        .iter()
+                        .filter(|a| a.atomic_number == 6 && allowed.contains(&a.id))
+                        .map(|a| a.id.clone())
+                        .collect::<BTreeSet<_>>();
+                    crate::chemistry::simple_carbon_cycle(g, &carbons)
+                        .map_err(|m| invalid(&m))?
+                        .is_some_and(|c| c.contains(&endpoint.organyl))
                 }
-            ) {
+                _ => false,
+            };
+            if !covered {
                 return Ok(None);
             }
             roots.push(fragment(g, &allowed, &endpoint.organyl));
             arms.push(arm);
+        }
+        if has_ring && g.bonds.len() >= g.atoms.len() + 3 {
+            return Err(NamingFailure::Unresolved {
+                message:
+                    "cyclic alcohols require a whole-structure comparison with phane nomenclature"
+                        .into(),
+                rule_area: "P-52.2.5.1/P-65.6.3.3.4.4".into(),
+                causes: vec![],
+            });
         }
         let terminals: [SubstituentAttachment; 2] = arms
             .try_into()

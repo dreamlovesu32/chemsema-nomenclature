@@ -93,7 +93,7 @@ pub(super) fn classify(
     if a.acid_component != b.acid_component
         || parts.components.len() != 3
         || !parts.independent_acid_alcohol_tree()
-        || g.bonds.len() != g.atoms.len() + 1
+        || !(g.atoms.len() + 1..=g.atoms.len() + 3).contains(&g.bonds.len())
     {
         return Ok(None);
     }
