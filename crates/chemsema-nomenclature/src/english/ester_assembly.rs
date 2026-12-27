@@ -386,6 +386,18 @@ pub(super) fn attach(
     fragments: &[(ChemicalGraphV1, String)],
     assignment: &[usize],
 ) -> Result<ChemicalGraphV1, NamingFailure> {
+    let ports = sites.iter().map(|s| s.2.as_str()).collect::<Vec<_>>();
+    attach_fragments(base, &ports, fragments, assignment)
+}
+
+// P-29/P-65.6. Both an O-H port and an aromatic C-H port become a
+// single bond. A source fragment can also carry an already open root.
+pub(super) fn attach_fragments(
+    base: &ChemicalGraphV1,
+    ports: &[&str],
+    fragments: &[(ChemicalGraphV1, String)],
+    assignment: &[usize],
+) -> Result<ChemicalGraphV1, NamingFailure> {
     let mut g = base.clone();
     let mut used = g
         .atoms
@@ -410,11 +422,11 @@ pub(super) fn attach(
         id
     };
     for (i, &unit) in assignment.iter().enumerate() {
-        let oxygen = &sites[i].2;
+        let port = ports[i];
         g.atoms
             .iter_mut()
-            .find(|a| &a.id == oxygen)
-            .unwrap()
+            .find(|a| a.id == port)
+            .ok_or_else(|| invalid("absent attachment port"))?
             .implicit_hydrogens = 0;
         let (f, root) = &fragments[unit];
         let mut map = BTreeMap::new();
@@ -437,7 +449,7 @@ pub(super) fn attach(
         }
         g.bonds.push(BondV1 {
             id: next_bond(),
-            atoms: [oxygen.clone(), map[root].clone()],
+            atoms: [port.into(), map[root].clone()],
             kind: BondKind::Single,
             dative_direction: None,
         });

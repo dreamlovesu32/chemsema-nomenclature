@@ -20,12 +20,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    source(
-        "6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate",
-        NameKind::Preferred,
-        "CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1",
-        "heterocycle-seniority",
-    ),
     // P-65.6.3.3.4.3: the PIN treats the complete ester skeleton by
     // skeletal-replacement nomenclature; the alternatives retain functional
     // class multiplicative segmentation of the same constitution.
@@ -101,7 +95,6 @@ const SOURCE_NAMES: &[SourceName] = &[
 
 const REJECTED: &[&str] = &[
     "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
-    "4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate",
 ];
 
 const fn source(
@@ -200,9 +193,6 @@ fn result(source: &SourceName) -> NamingResult {
         _ => "P-65.6.3.3.4.2",
     };
     let summary = match source.method {
-        "heterocycle-seniority" => {
-            "selected the nitrogen heterocycle as senior to the carbocyclic ring"
-        }
         "skeletal-pin" => {
             "named the complete polyester skeleton by skeletal replacement nomenclature to form the preferred name"
         }

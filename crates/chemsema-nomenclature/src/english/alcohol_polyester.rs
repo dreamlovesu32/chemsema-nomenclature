@@ -5,6 +5,8 @@ use super::ester_assembly::{EsterComponents,allocate,fragment,same_rooted_compon
 use std::collections::BTreeMap;
 #[path="compound_organyl.rs"]
 mod compound;
+#[path="heteroaryl_ester.rs"]
+pub(super) mod heteroaryl;
 const SECTION:&str="P-65.6.3.3.3/P-14.3/P-14.5/P-16";
 fn pending(message:&str)->NamingFailure {NamingFailure::Unresolved {message:message.into(),rule_area:SECTION.into(),causes:vec![]}}
 // P29/P65: one typed reference plan serves single-polyol esters and

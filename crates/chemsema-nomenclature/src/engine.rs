@@ -2674,6 +2674,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // P65.6.3.3.4.1: a proved actual ester-component star owns
         // this network; source rows and dispatch order do not select it.
         if let Some(plan)=crate::english::ester_owner::plan_network(graph)? {return finish_verified_name_result(plan.render(options.kind)?);}
+        if let Some(plan)=crate::english::ester_owner::plan_heteroaryl_ester(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         if let Some(plan)=crate::english::ester_owner::plan_alcohol_polyester(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }

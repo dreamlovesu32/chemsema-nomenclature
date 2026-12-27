@@ -332,3 +332,50 @@ fn competing_polyol_chains_retain_the_other_ester_sites() {
         }
     }
 }
+
+#[test]
+fn nitrogen_ring_outranks_the_carbocyclic_alcohol() {
+    for (sm,name,wrong) in [
+        ("CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1","6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate","4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate"),
+        ("CCC(=O)Oc1cccc(-c2ccnc(OC(=O)CCC)c2)c1","4-[3-(propanoyloxy)phenyl]pyridin-2-yl butanoate","3-[2-(butanoyloxy)pyridin-4-yl]phenyl propanoate"),
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let p=english::ester_owner::plan_heteroaryl_ester(&g).unwrap().expect("missing N ring");
+        assert_eq!(p.graph(),&g);
+        assert_eq!(p.render(NameKind::Preferred).unwrap().name,name);
+        assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+        for word in [name,wrong] {
+            let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+            assert_eq!(a.input_requirement.is_ok(),word==name,"{word}");
+        }
+    }
+}
+
+#[test]
+fn nitrogen_ring_numbering_is_physical_and_yl_precedes_the_prefix() {
+    for sm in [
+        "CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1",
+        "CC(=O)OC1=CC=C(C2=NC=C(OC(=O)C)C=C2)C=C1",
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for i in 1..=5 {
+            g.atoms.rotate_left(i);g.bonds.reverse();
+            for b in &mut g.bonds{b.atoms.reverse();}
+            assert_eq!(structure_to_name(&g,&opts()).unwrap().name,"6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate");
+        }
+    }
+    let g=smiles::parse_smiles("CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1").unwrap();
+    for word in ["2-[4-(acetyloxy)phenyl]pyridin-5-yl acetate","06-[4-(acetyloxy)phenyl]pyridin-3-yl acetate","6-(4-(acetyloxy)phenyl)pyridin-3-yl acetate"] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    for word in ["1-[4-(acetyloxy)phenyl]pyridin-3-yl acetate","3-[4-(acetyloxy)phenyl]pyridin-3-yl acetate","4-[2-(acetyloxy)pyridin-2-yl]phenyl acetate"] {
+        assert!(name_to_structure(&input(word)).is_err());
+    }
+    for sm in ["CC(=O)Oc1ccc(-C2NCC(OC(=O)C)CC2)cc1","CC(=O)Oc1ccc(-c2ncc(OC(=O)C)nc2)cc1","CC(=O)Oc1ccc(-c2ncc(OC(=O)[13CH3])cc2)cc1"] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        assert!(english::ester_owner::plan_heteroaryl_ester(&g).unwrap().is_none());
+    }
+}
