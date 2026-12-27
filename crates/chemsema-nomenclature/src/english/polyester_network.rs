@@ -176,7 +176,7 @@ impl EsterNetworkPlan {
                 ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
             )
         {
-            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and at most two internal oxygens per path; neither a linear phane nor a replacement chain"));
+            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and at most three internal oxygens per path; neither a linear phane nor a replacement chain"));
         }
         if grouped {
             n.decisions.push(trace("P-65.6.3.2.2/P-65.6.3.3.4.1","applied the grouped General multiplier to the monoester unit after mapping both attachments"));
@@ -349,8 +349,8 @@ fn mapped_star(
         ));
     };
     // P51.4.1: in a star without peripheral monoacids, a path
-    // visits at most two arms. Only their inner ester oxygens can be
-    // internal heterounits. Apply the ring and bridge checks to the
+    // visits at most two arms. Their inner ester oxygens and a certified
+    // central ether can supply up to three internal heterounits. Apply the ring and bridge checks to the
     // whole star, including arms outside that path (P52.2.5.1).
     let simple_star =
         parts.sites.len() == 2 * count && parts.simple_carbon_components(g, Some(central_index))?;

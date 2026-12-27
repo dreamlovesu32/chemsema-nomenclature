@@ -1113,8 +1113,8 @@ fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>,
 
 impl EsterComponents {
     // P51.4.1, P52.2.5.1, P65.6.3.3.4. Two terminal ester
-    // oxygens belong to the characteristic groups. Only two internal
-    // ether positions remain. Count independent rings on the actual
+    // oxygens belong to the characteristic groups. At most three internal
+    // heterounits remain. Count independent rings on the actual
     // cut components, excluding fused/bridged systems and linear phanes.
     pub(super) fn simple_diacid_network(
         &self,
@@ -1135,10 +1135,42 @@ impl EsterComponents {
         g: &ChemicalGraphV1,
         bridge: Option<usize>,
     ) -> Result<bool, NamingFailure> {
+        // P51.4.1: in a two-diacid star, two internal ester
+        // oxygens and one central ether leave the physical chain
+        // below the four-unit threshold. Do not exempt terminal
+        // or multiple ether oxygens on the basis of total O count.
+        let mut central_ether = None;
+        if let Some(index) = bridge {
+            if self.sites.len() == 4
+                && self.components.len() == 5
+                && self.polyacid_ports().len() == 2
+                && self.independent_acid_alcohol_tree()
+            {
+                let oxygens = self
+                    .sites
+                    .iter()
+                    .filter(|s| s.alcohol_component == index)
+                    .map(|s| s.oxygen.clone())
+                    .collect::<BTreeSet<_>>();
+                if oxygens.len() == 2
+                    && g.atoms.iter().any(|a| {
+                        self.components[index].contains(&a.id)
+                            && a.atomic_number == 8
+                            && !oxygens.contains(&a.id)
+                    })
+                {
+                    let reference = self.alcohol_reference(g, index)?;
+                    if let Some((Bridge::Oxy, [left, _])) = alcohol_bridge(&reference, &oxygens)? {
+                        central_ether = Some(left.central);
+                    }
+                }
+            }
+        }
         if g.bonds.len() > g.atoms.len() + 2
             || !crate::english::plan::p45_5_simple_domain(g)
             || g.atoms.iter().any(|a| {
                 a.atomic_number != 6
+                    && central_ether.as_ref() != Some(&a.id)
                     && !self.prefix_atoms.contains_key(&a.id)
                     && !self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id)
             })
@@ -1407,6 +1439,11 @@ impl EsterComponents {
             let (site_a, arm_a) = arm(a.component)?;
             let (site_b, arm_b) = arm(b.component)?;
             let alcohol = self.alcohol_reference(&normalized, *center)?;
+            let oxygens = BTreeSet::from([site_a.2.clone(), site_b.2.clone()]);
+            // P51.3.1: unique terminal allocation does not certify two
+            // equal paths from an oxygen centre to the repeated acids.
+            let unequal_ether = matches!(alcohol_bridge(&alcohol,&oxygens)?,
+                Some((Bridge::Oxy,[x,y])) if !x.equivalent_path(&y));
             let (_, ambiguous) = allocate(
                 &alcohol,
                 &[site_a, site_b],
@@ -1414,7 +1451,8 @@ impl EsterComponents {
                 &[arm_a, arm_b],
                 &[(0, None), (1, None)],
             )?;
-            if ambiguous {
+
+            if ambiguous || unequal_ether {
                 return Ok(Some(DiacidChoice::Finalists(a.component, b.component)));
             }
             return Ok(None);

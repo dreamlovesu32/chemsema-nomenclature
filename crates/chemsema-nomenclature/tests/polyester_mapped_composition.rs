@@ -1334,3 +1334,65 @@ fn shorter_pendant_source_does_not_inherit_the_preferred_designation() {
     assert!(a.input_requirement.is_err());
     assert_eq!(a.supplied.designation,None);
 }
+
+#[test]
+fn ether_linked_diacids_compare_every_acid_and_preserve_the_other_arm() {
+    for (sm, name) in [
+        (
+            "COC(=O)CCC(=O)OCCOCCOC(=O)CC(=O)OC",
+            "2-{2-[(3-methoxy-3-oxopropanoyl)oxy]ethoxy}ethyl methyl butanedioate",
+        ),
+        (
+            "CCOC(=O)CCCC(=O)OCCCOCCOC(=O)CCC(=O)OC",
+            "ethyl 3-{2-[(4-methoxy-4-oxobutanoyl)oxy]ethoxy}propyl pentanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OCCOCCCOC(=O)CCC(=O)OC",
+            "3-{2-[(4-methoxy-4-oxobutanoyl)oxy]ethoxy}propyl methyl butanedioate",
+        ),
+        (
+            "CCOC(=O)CCC(=O)OCCOCCCOC(=O)CCC(=O)OC",
+            "3-{2-[(4-ethoxy-4-oxobutanoyl)oxy]ethoxy}propyl methyl butanedioate",
+        ),
+    ] {
+        pair(sm, name, 2, false);
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(7);
+        g.bonds.reverse();
+        assert_eq!(structure_to_name(&g, &opts()).unwrap().name, name);
+    }
+}
+
+#[test]
+fn ether_linked_diacids_bind_source_parent_and_count_internal_units() {
+    for (sm, other) in [
+        (
+            "COC(=O)CCC(=O)OCCOCCOC(=O)CC(=O)OC",
+            "2-{2-[(4-methoxy-4-oxobutanoyl)oxy]ethoxy}ethyl methyl propanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OCCOCCCOC(=O)CCC(=O)OC",
+            "2-{3-[(4-methoxy-4-oxobutanoyl)oxy]propoxy}ethyl methyl butanedioate",
+        ),
+        (
+            "CCOC(=O)CCC(=O)OCCOCCCOC(=O)CCC(=O)OC",
+            "ethyl 2-{3-[(4-methoxy-4-oxobutanoyl)oxy]propoxy}ethyl butanedioate",
+        ),
+    ] {
+        let g = smiles::parse_smiles(sm).unwrap();
+        let a = analyze_name(&input(other), &Default::default())
+            .unwrap_or_else(|e| panic!("{other}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err(), "{other}");
+    }
+    let g = smiles::parse_smiles("CCOC(=O)CCC(=O)OCCOCCOCCOC(=O)CC(=O)OC").unwrap();
+    assert_eq!(
+        structure_to_name(&g, &opts()).unwrap().name,
+        "17-ethyl 1-methyl 3,14-dioxo-4,7,10,13-tetraoxaheptadecane-1,17-dioate"
+    );
+    assert!(
+        english::ester_owner::plan_carboxylic_polyester(&g)
+            .unwrap()
+            .is_none()
+    );
+}

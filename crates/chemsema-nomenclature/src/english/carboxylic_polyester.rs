@@ -214,7 +214,7 @@ fn ester_bearing_organyl(child: &SubstituentAttachment) -> bool {
     };
     branches.iter().any(|b| {
         matches!(&b.structure, S::ChalcogenEther { atomic_number: 8, child, .. }
-                if matches!(child.structure, S::Acyl { .. }))
+                if matches!(child.structure, S::Acyl { .. }) || ester_bearing_organyl(child))
             || matches!(b.structure, S::Alkoxycarbonyl { .. })
             || matches!(b.structure, S::Oxo { .. })
                 && branches.iter().any(|a| {
@@ -240,7 +240,10 @@ fn written_ester_unit(unit: &parser::MononuclearSubstituentAst) -> bool {
     else {
         return false;
     };
-    prefixes.iter().any(|p|matches!(p,P::Acyloxy{..}|P::Alkoxycarbonyl{..}) ||
+    // An acyloxy on the next carbon chain is still inside the
+    // same organyl. Follow only oxygen-linked residues, as in the plan.
+    prefixes.iter().any(|p|matches!(p,P::ChalcogenEther{atomic_number:8,unit,..} if written_ester_unit(unit))
+        || matches!(p,P::Acyloxy{..}|P::Alkoxycarbonyl{..}) ||
         matches!(p,P::Oxo{locant} if prefixes.iter().any(|a|matches!(a,P::Alkoxy{locant:l,..}|P::ChalcogenEther{locant:l,atomic_number:8,..} if locant==l))))
 }
 pub(super) fn written_ester_organyl(
