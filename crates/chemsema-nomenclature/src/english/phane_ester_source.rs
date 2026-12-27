@@ -7,11 +7,10 @@ impl Parent {
             self.length
                 + 5 * self.rings.len()
                 + self.oxo.len()
-                + self.suffix.len()
-                    * match self.term {
-                        Term::Phenyl => 9,
-                        Term::Alkyl(n) => n + 3,
-                    },
+                + match self.term {
+                    Term::Phenyl => 9,
+                    Term::Alkyl([a, b]) => a + b + 6,
+                },
         )?;
         let mut g = Builder {
             atoms: Vec::new(),
@@ -38,7 +37,8 @@ impl Parent {
                             let a = g.benzene(&[1])?[0];
                             g.join(o, a, BondKind::Single);
                         }
-                        Term::Alkyl(n) => {
+                        Term::Alkyl(sizes) => {
+                            let n = sizes[usize::from(i != 1)];
                             let mut last = o;
                             for j in 1..=n {
                                 let a = g.add(6, if j == n { 3 } else { 2 });
@@ -82,15 +82,73 @@ impl Parent {
     }
 }
 
+// P26.4.3.1. Both the suffix and its alcohol refer to the same
+// primary superatom and superscript local atom.
+fn read_composite(text: &str) -> Result<((usize, usize), bool), NamingFailure> {
+    let (a, b) = text.split_at(text.bytes().take_while(u8::is_ascii_digit).count());
+    let i = a
+        .parse::<usize>()
+        .map_err(|_| invalid("invalid superatom locant"))?;
+    let k = orthography::parse_superscript_number(b)
+        .map_err(|m| invalid(&m))?
+        .ok_or_else(|| invalid("missing local locant"))?;
+    Ok((
+        (i, k),
+        ordinary_locant_spelling(a, i) && b == orthography::superscript_number(k),
+    ))
+}
+
+#[derive(Clone, Copy)]
+struct WrittenEnd<'a> {
+    word: &'a str,
+    size: usize,
+    label: Option<(usize, usize)>,
+    canonical: bool,
+}
+fn read_end(text: &str) -> Result<Option<WrittenEnd<'_>>, NamingFailure> {
+    let (label, word, canonical) = if let Some((ls, w)) = text.split_once('-') {
+        let (label, canonical) = read_composite(ls)?;
+        (Some(label), w, canonical)
+    } else {
+        (None, text, true)
+    };
+    let Some(size) = word.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
+        return Ok(None);
+    };
+    Ok(Some(WrittenEnd {
+        word,
+        size,
+        label,
+        canonical,
+    }))
+}
+
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     if !name.contains("benzen") || !name.contains("phane-") || !name.ends_with("carboxylate") {
         return Ok(None);
     }
-    let Some((head, body)) = name.split_once(' ') else {
+    let Some((head, body)) = name.rsplit_once(' ') else {
         return Ok(None);
     };
+    let mut pending = None;
     let (term, count, mut syntax) = if head == "phenyl" {
         (Term::Phenyl, 1, true)
+    } else if let Some((left, right)) = head.split_once(' ') {
+        let Some(a) = read_end(left)? else {
+            return Ok(None);
+        };
+        let Some(b) = read_end(right)? else {
+            return Ok(None);
+        };
+        pending = Some([a, b]);
+        (
+            Term::Alkyl([a.size, b.size]),
+            2,
+            a.canonical
+                && b.canonical
+                && a.size != b.size
+                && pref::compare_iupac_alphanumerical_names(a.word, b.word).is_lt(),
+        )
     } else {
         let Some(w) = head.strip_prefix("di") else {
             return Ok(None);
@@ -103,7 +161,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             return Ok(None);
         };
         (
-            Term::Alkyl(n),
+            Term::Alkyl([n, n]),
             2,
             (w != word) == multiplied_simple_enclosure(word),
         )
@@ -190,23 +248,17 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     }
     let mut suffix = Vec::new();
     for w in ends.split(',') {
-        let (a, b) = w.split_at(w.bytes().take_while(u8::is_ascii_digit).count());
-        let i = a
-            .parse::<usize>()
-            .map_err(|_| invalid("invalid superatom locant"))?;
-        let k = orthography::parse_superscript_number(b)
-            .map_err(|m| invalid(&m))?
-            .ok_or_else(|| invalid("missing local locant"))?;
+        let ((i, k), canonical) = read_composite(w)?;
         if i != 1 && i != length || suffix.iter().any(|(n, _)| *n == i) {
             return Err(invalid("invalid terminal composite ester locant"));
         }
-        syntax &= ordinary_locant_spelling(a, i) && b == orthography::superscript_number(k);
+        syntax &= canonical;
         suffix.push((i, k));
     }
     if suffix.len() != count {
         return Err(invalid("wrong number of carboxylate sites"));
     }
-    let written = Parent {
+    let mut written = Parent {
         length,
         rings,
         oxa,
@@ -214,10 +266,51 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         suffix,
         term,
     };
+    if let Some(ends) = pending {
+        // Bind to written composite suffix locants before selecting the
+        // parent. Supplying one position fixes the other by exclusion.
+        let mut slots = [None; 2];
+        let mut sizes = [0; 2];
+        for (j, end) in ends.iter().enumerate() {
+            if let Some(pos) = end.label {
+                if !written.suffix.contains(&pos) {
+                    return Err(invalid("terminal does not identify an ester suffix"));
+                }
+                slots[j] = Some(usize::from(pos.0 != 1));
+            }
+        }
+        let first = match slots {
+            [Some(a), Some(b)] if a == b => {
+                return Err(invalid("duplicate phane alcohol position"))
+            }
+            [Some(a), _] => a,
+            [None, Some(b)] => 1 - b,
+            [None, None] => 0,
+        };
+        sizes[first] = ends[0].size;
+        sizes[1 - first] = ends[1].size;
+        written.term = Term::Alkyl(sizes);
+    }
     let graph = written.build()?;
     let Some(plan) = plan_phane_ester(&graph)? else {
         return Err(failure("unresolved phane ester topology"));
     };
+    if let Some(ends) = pending {
+        let required = ends[0].size != ends[1].size && !plan.parent.symmetric_acid();
+        if required && ends.iter().all(|x| x.label.is_none()) {
+            return Err(NamingFailure::Ambiguous {
+                message:
+                    "different alcohols on inequivalent phane ester sites need composite locants"
+                        .into(),
+            });
+        }
+        syntax &= ends.iter().all(|x| x.label.is_some() == required);
+        // Equivalent parent ends can be exchanged without changing
+        // the supplied structure. Retain the actual graph above.
+        if !required {
+            written.term = plan.parent.term.clone();
+        }
+    }
     syntax &= written == plan.parent
         && amp.superatoms == written.hydride().amplificants[0].superatoms
         && hydride.render().map_err(|m| invalid(&m))? == parent;

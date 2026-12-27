@@ -23,7 +23,7 @@ enum Node {
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Term {
     Phenyl,
-    Alkyl(usize),
+    Alkyl([usize; 2]),
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Parent {
@@ -58,7 +58,39 @@ fn numbers(values: &[usize]) -> String {
         .collect::<Vec<_>>()
         .join(",")
 }
+fn composite((i, k): (usize, usize)) -> String {
+    format!("{i}{}", orthography::superscript_number(k))
+}
 impl Parent {
+    // In the isolated benzena path domain the full parent map
+    // (including local acid sites) determines reflection symmetry.
+    fn reflected(&self) -> Self {
+        let mirror = |i: usize| self.length + 1 - i;
+        Self {
+            length: self.length,
+            rings: self
+                .rings
+                .iter()
+                .map(|(&i, v)| (mirror(i), v.clone()))
+                .collect(),
+            oxa: self.oxa.iter().rev().map(|&i| mirror(i)).collect(),
+            oxo: self.oxo.iter().rev().map(|&i| mirror(i)).collect(),
+            suffix: self
+                .suffix
+                .iter()
+                .rev()
+                .map(|&(i, k)| (mirror(i), k))
+                .collect(),
+            term: match self.term {
+                Term::Phenyl => Term::Phenyl,
+                Term::Alkyl([a, b]) => Term::Alkyl([b, a]),
+            },
+        }
+    }
+    fn symmetric_acid(&self) -> bool {
+        order_key(self) == order_key(&self.reflected())
+    }
+
     fn hydride(&self) -> PhaneParentName {
         // P26.3.2.1: collect all equal attachment sets, including
         // nonconsecutive terminal rings, before applying the multiplier.
@@ -103,15 +135,14 @@ impl Parent {
     fn name(&self) -> Result<String, NamingFailure> {
         let head = match self.term {
             Term::Phenyl => "phenyl".into(),
-            Term::Alkyl(n) => {
-                let w = format!("{}yl", plan::carbon_root(n)?);
-                let word = if multiplied_simple_enclosure(&w) {
-                    enclose(&w)
+            Term::Alkyl([a, b]) => super::ester_assembly::terminal_alkyl_words(
+                [a, b],
+                if a != b && !self.symmetric_acid() {
+                    Some([composite(self.suffix[0]), composite(self.suffix[1])])
                 } else {
-                    w
-                };
-                format!("di{word}")
-            }
+                    None
+                },
+            )?,
         };
         let prefix = alkane::prefix_multiplier(self.oxo.len(), false)
             .ok_or_else(|| failure("oxo multiplier"))?;
@@ -120,7 +151,8 @@ impl Parent {
         let labels = self
             .suffix
             .iter()
-            .map(|(i, k)| format!("{i}{}", orthography::superscript_number(*k)))
+            .copied()
+            .map(composite)
             .collect::<Vec<_>>()
             .join(",");
         let parent = self.hydride().render().map_err(|m| failure(&m))?;
@@ -243,7 +275,7 @@ fn candidate(
                 ]);
                 incoming = s;
             }
-            Term::Alkyl(k) => {
+            Term::Alkyl([_, k]) => {
                 let next = parts
                     .sites
                     .iter()
@@ -330,18 +362,7 @@ fn candidate(
 // Reverse the physical nodes and remap each internal ring so its first
 // attachment still faces the lower numbered node (P26.3.2.2).
 fn orient_monoester(parent: &mut Parent, path: &mut [Node]) -> Option<()> {
-    let mirror = |i: usize| parent.length + 1 - i;
-    let reverse = Parent {
-        rings: parent
-            .rings
-            .iter()
-            .map(|(&i, v)| (mirror(i), v.clone()))
-            .collect(),
-        oxa: parent.oxa.iter().rev().map(|&i| mirror(i)).collect(),
-        oxo: parent.oxo.iter().rev().map(|&i| mirror(i)).collect(),
-        suffix: parent.suffix.iter().map(|&(i, k)| (mirror(i), k)).collect(),
-        ..parent.clone()
-    };
+    let reverse = parent.reflected();
     if order_key(&reverse) < order_key(parent) {
         for (&i, locants) in &parent.rings {
             if let [1, k] = locants.as_slice() {
@@ -409,9 +430,12 @@ pub fn plan_phane_ester(
             let Some(k) = alcohol_path(g, &parts, a).map(|v| v.len()) else {
                 return Ok(None);
             };
+            let Some(j) = alcohol_path(g, &parts, b).map(|v| v.len()) else {
+                return Ok(None);
+            };
             let (Some(left), Some(right)) = (
-                candidate(g, &parts, a, Term::Alkyl(k)),
-                candidate(g, &parts, b, Term::Alkyl(k)),
+                candidate(g, &parts, a, Term::Alkyl([k, j])),
+                candidate(g, &parts, b, Term::Alkyl([j, k])),
             ) else {
                 return Ok(None);
             };

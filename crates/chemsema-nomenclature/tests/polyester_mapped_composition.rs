@@ -509,6 +509,10 @@ fn phane_mapped_linear_ester_bridges_and_local_positions(){
         ("dimethyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
         ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8(1,2),15(1,4)-tetrabenzenadocosaphane-1⁴,22³-dicarboxylate","COC(=O)c1ccc(C(=O)OCCOC(=O)c2ccccc2C(=O)OCCOC(=O)c3ccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)cc3)cc1"),
         ("phenyl 2,5,8-trioxo-3,6,9-trioxa-1,10(1),4(1,2),7(1,4)-tetrabenzenadecaphane-10³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3ccc(OC(=O)c4ccccc4OC(=O)c5ccccc5)cc3)c2"),
+        ("ethyl methyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1"),
+        ("1³-ethyl 23³-methyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("23³-ethyl 1³-methyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OCC)c4)c3)cc2)c1"),
+        ("22³-ethyl 1⁴-methyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8(1,2),15(1,4)-tetrabenzenadocosaphane-1⁴,22³-dicarboxylate","COC(=O)c1ccc(C(=O)OCCOC(=O)c2ccccc2C(=O)OCCOC(=O)c3ccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)cc3)cc1"),
         ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2"),
         ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1"),
         ("diethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)c2)c1"),
@@ -549,7 +553,6 @@ fn phane_ester_positions_retain_original_structure_and_threshold(){
     ]{assert!(english::ester_owner::analyze_source(source).is_err());}
     for sm in [
         "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OC)c3)c2)c1",
-        "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)c2)c1",
         "O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4ccccc4)c3)c2",
         "CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1C",
     ]{assert!(english::ester_owner::plan_phane_ester(&smiles::parse_smiles(sm).unwrap()).unwrap().is_none());}
@@ -899,5 +902,26 @@ fn phane_opposite_numbering_preserves_graph_without_pin_qualification() {
         let a=analyze_name(&input(source),&Default::default()).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap(),"{source}");
         assert!(a.input_requirement.is_err(),"{source}");
+    }
+}
+
+#[test]
+fn phane_terminal_allocation_uses_both_levels_of_the_written_locant() {
+    let acid="2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate";
+    let gold=smiles::parse_smiles("CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1").unwrap();
+    let swapped=name_to_structure(&input(&format!("23³-ethyl 1³-methyl {acid}"))).unwrap();
+    assert!(!swapped.graph.is_isomorphic_to(&gold).unwrap());
+    let reverse="23³-ethyl 1³-methyl 2,8,10,15,17,22-hexaoxo-3,7,11,14,18,21-hexaoxa-1,23(1),9(1,3),16(1,4)-tetrabenzenatricosaphane-1³,23³-dicarboxylate";
+    let a=analyze_name(&input(reverse),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert!(matches!(analyze_name(&input(&format!("ethyl methyl {acid}")),&Default::default()),Err(NamingFailure::Ambiguous{..})));
+    for head in ["1³-ethyl 1³-methyl","1²-ethyl 23³-methyl","8³-ethyl 23³-methyl","1-ethyl 23-methyl"] {
+        assert!(english::ester_owner::analyze_source(&format!("{head} {acid}")).is_err());
+    }
+    for head in ["23³-methyl 1³-ethyl","1³-ethyl methyl","ethyl 23³-methyl"] {
+        let a=analyze_name(&input(&format!("{head} {acid}")),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err());
     }
 }

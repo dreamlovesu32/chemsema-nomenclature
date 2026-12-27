@@ -41,33 +41,10 @@ impl ReplacementEsterPlan {
         }
         let n = self.chain.len();
         let [a, b] = self.terminal_sizes;
-        let (left, right) = (
-            format!("{}yl", plan::carbon_root(a)?),
-            format!("{}yl", plan::carbon_root(b)?),
-        );
-        let word = if a == b {
-            format!(
-                "di{}",
-                if multiplied_simple_enclosure(&left) {
-                    enclose(&left)
-                } else {
-                    left
-                }
-            )
-        } else {
-            let mut ends = [(1, left), (n, right)];
-            ends.sort_by(|a, b| pref::compare_iupac_alphanumerical_names(&a.1, &b.1));
-            ends.into_iter()
-                .map(|(i, w)| {
-                    if self.locants_required {
-                        format!("{i}-{w}")
-                    } else {
-                        w
-                    }
-                })
-                .collect::<Vec<_>>()
-                .join(" ")
-        };
+        let word = super::ester_assembly::terminal_alkyl_words(
+            [a, b],
+            self.locants_required.then(|| ["1".into(), n.to_string()]),
+        )?;
         let Positions { oxa, oxo } = &self.positions;
         let mut named = result(
             format!(

@@ -903,6 +903,34 @@ impl EsterComponents {
     }
 }
 
+// P65.6.3.3.2.1 and P14.5. Keep the suffix map paired with
+// each terminal group while sorting by the unlocanted organyl.
+pub(super) fn terminal_alkyl_words(
+    [a, b]: [usize; 2],
+    labels: Option<[String; 2]>,
+) -> Result<String, NamingFailure> {
+    let left = format!("{}yl", crate::english::plan::carbon_root(a)?);
+    if a == b {
+        let unit = if multiplied_simple_enclosure(&left) {
+            enclose(&left)
+        } else {
+            left
+        };
+        return Ok(format!("di{unit}"));
+    }
+    let right = format!("{}yl", crate::english::plan::carbon_root(b)?);
+    let mut ends = [(0, left), (1, right)];
+    ends.sort_by(|a, b| crate::english::preferred::compare_iupac_alphanumerical_names(&a.1, &b.1));
+    Ok(ends
+        .into_iter()
+        .map(|(i, w)| match &labels {
+            Some(ls) => format!("{}-{w}", ls[i]),
+            None => w,
+        })
+        .collect::<Vec<_>>()
+        .join(" "))
+}
+
 // Physical ring and alcohol maps shared by phanes and multiplied acids.
 pub(super) fn map_ring(
     cycle: &[String],
