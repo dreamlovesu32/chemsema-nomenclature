@@ -46,11 +46,16 @@ impl ReplacementEsterPlan {
             self.locants_required.then(|| ["1".into(), n.to_string()]),
         )?;
         let Positions { oxa, oxo } = &self.positions;
+        // P65.1.2/P65.6.3.3.4.3: replacement fixes the
+        // numbering of both suffix sites even on a pure polyether.
+        let prefix = if oxo.is_empty() {
+            String::new()
+        } else {
+            format!("{}-{}oxo-", locants(oxo), multiplier(oxo.len())?)
+        };
         let mut named = result(
             format!(
-                "{word} {}-{}oxo-{}-{}oxa{}ane-1,{n}-dioate",
-                locants(oxo),
-                multiplier(oxo.len())?,
+                "{word} {prefix}{}-{}oxa{}ane-1,{n}-dioate",
                 locants(oxa),
                 multiplier(oxa.len())?,
                 plan::carbon_root(n)?
@@ -58,6 +63,7 @@ impl ReplacementEsterPlan {
             NameKind::Preferred,
             SECTION,
         );
+        named.decisions.push(trace("P-51.4.1.2/P-65.1.2/P-65.6.3.3.2.1", "numbered the skeletal oxygens before the oxo groups and retained both terminal ester positions"));
         named.decisions.push(self.mapping_decision());
         Ok(named)
     }
@@ -67,7 +73,7 @@ pub fn plan_replacement_ester(
     g: &ChemicalGraphV1,
 ) -> Result<Option<ReplacementEsterPlan>, NamingFailure> {
     if g.bonds.len() + 1 != g.atoms.len()
-        || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 12
+        || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 8
         || !closed(g)
         || g.atoms.iter().any(|a| !matches!(a.atomic_number, 6 | 8))
     {
@@ -77,29 +83,27 @@ pub fn plan_replacement_ester(
     let Some(parts) = EsterComponents::from_facts(g, &facts)? else {
         return Ok(None);
     };
-    // Non-star chains with at least three diacid units and two
-    // linear alcohol leaves. A branched or cyclic method needs separate rules.
+    // P51.4.1 counts heterounits on the actual unbranched path.
+    // A diol can supply ether oxygens, and a hydroxy acid can
+    // connect consecutive esters in the same direction. Preserve
+    // the two suffix sites of a diacid. A monoacid must also be
+    // an alcohol-side junction, never a third independent end.
     let ports_by_acid = parts.polyacid_ports();
-    if parts.sites.len() < 6
-        || !parts.independent_acid_alcohol_tree()
-        || ports_by_acid.len() * 2 != parts.sites.len()
+    let alcohols = parts
+        .sites
+        .iter()
+        .map(|s| s.alcohol_component)
+        .collect::<BTreeSet<_>>();
+    if ports_by_acid.is_empty()
+        || parts.components.len() != parts.sites.len() + 1
         || ports_by_acid.values().any(|v| v.len() != 2)
+        || parts.sites.iter().any(|s| {
+            !ports_by_acid.contains_key(&s.acid_component) && !alcohols.contains(&s.acid_component)
+        })
     {
         return Ok(None);
     }
     plan::check_mapped_atom_budget(g.atoms.len())?;
-    let acids = parts
-        .sites
-        .iter()
-        .map(|s| s.acid_component)
-        .collect::<BTreeSet<_>>();
-    if parts
-        .sites
-        .iter()
-        .any(|s| acids.contains(&s.alcohol_component))
-    {
-        return Ok(None);
-    }
     let carbonyl = parts
         .sites
         .iter()

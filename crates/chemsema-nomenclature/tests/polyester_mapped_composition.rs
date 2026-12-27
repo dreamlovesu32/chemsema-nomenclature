@@ -406,6 +406,9 @@ fn replacement_heterounits_exclude_terminal_esters() {
 #[test]
 fn replacement_general_sources_keep_method_and_actual_connectivity(){
     for (word,sm,pin) in [
+        ("dimethyl ethane-1,2-diylbis(oxyethane-2,1-diyl) dipropanedioate","COC(=O)CC(=O)OCCOCCOCCOC(=O)CC(=O)OC","dimethyl 3,14-dioxo-4,7,10,13-tetraoxahexadecane-1,16-dioate"),
+        ("dimethyl 3,6,9,12-tetraoxatetradecane-1,14-diyl dipropanedioate","COC(=O)CC(=O)OCCOCCOCCOCCOCCOC(=O)CC(=O)OC","dimethyl 3,20-dioxo-4,7,10,13,16,19-hexaoxadocosane-1,22-dioate"),
+        ("dimethyl ethane-1,2-diylbis(oxyethane-2,1-diyl) di(pentanedioate)","COC(=O)CCCC(=O)OCCOCCOCCOC(=O)CCCC(=O)OC","dimethyl 5,16-dioxo-6,9,12,15-tetraoxaicosane-1,20-dioate"),
         ("dimethyl methylenebis(carbonyloxyethane-2,1-diyl) dipropanedioate","COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OC","dimethyl 3,8,10,15-tetraoxo-4,7,11,14-tetraoxaheptadecane-1,17-dioate"),
         ("dimethyl ethane-1,2-diylbis(carbonyloxyethane-2,1-diyl) dibutanedioate","COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC","dimethyl 4,9,12,17-tetraoxo-5,8,13,16-tetraoxaicosane-1,20-dioate"),
         ("dimethyl 6,8-dioxo-2,5,9,12-tetraoxatridecane-1,13-diyl dipropanedioate","COC(=O)CC(=O)OCOCCOC(=O)CC(=O)OCCOCOC(=O)CC(=O)OC","dimethyl 3,10,12,19-tetraoxo-4,6,9,13,16,18-hexaoxahenicosane-1,21-dioate"),
@@ -1082,4 +1085,48 @@ fn dioyl_bridge_tied_adjacent_pairs_compare_both_complete_names() {
     let a=analyze_name(&input(single),&Default::default()).unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1").unwrap()).unwrap());
     assert!(a.input_requirement.is_err());
+}
+
+#[test]
+fn replacement_ether_carriers_count_heterounits_instead_of_ester_sites() {
+    for (word,sm) in [
+        ("dimethyl 3,14-dioxo-4,7,10,13-tetraoxahexadecane-1,16-dioate","COC(=O)CC(=O)OCCOCCOCCOC(=O)CC(=O)OC"),
+        ("ethyl methyl 3,14-dioxo-4,7,10,13-tetraoxahexadecane-1,16-dioate","CCOC(=O)CC(=O)OCCOCCOCCOC(=O)CC(=O)OC"),
+        ("1-ethyl 17-methyl 3,14-dioxo-4,7,10,13-tetraoxaheptadecane-1,17-dioate","CCOC(=O)CC(=O)OCCOCCOCCOC(=O)CCC(=O)OC"),
+        ("17-ethyl 1-methyl 3,14-dioxo-4,7,10,13-tetraoxaheptadecane-1,17-dioate","COC(=O)CC(=O)OCCOCCOCCOC(=O)CCC(=O)OCC"),
+        ("dimethyl 4,18-dioxo-5,8,11,14,17-pentaoxahenicosane-1,21-dioate","COC(=O)CCC(=O)OCCOCCOCCOCCOC(=O)CCC(=O)OC"),
+        ("dimethyl 4,7,10,13-tetraoxo-3,6,11,14-tetraoxahexadecane-1,16-dioate","COC(=O)COC(=O)COC(=O)CCC(=O)OCC(=O)OCC(=O)OC"),
+        ("dimethyl 4,7,9,12-tetraoxo-3,6,10,13-tetraoxapentadecane-1,15-dioate","COC(=O)COC(=O)COC(=O)CC(=O)OCC(=O)OCC(=O)OC"),
+        ("dimethyl 4,7,10,13-tetraoxo-3,6,9,14-tetraoxahexadecane-1,16-dioate","COC(=O)COC(=O)COC(=O)COC(=O)CCC(=O)OCC(=O)OC"),
+        ("dimethyl 3,6,9,12-tetraoxatetradecane-1,14-dioate","COC(=O)COCCOCCOCCOCC(=O)OC"),
+        ("ethyl methyl 3,6,9,12-tetraoxatetradecane-1,14-dioate","CCOC(=O)COCCOCCOCCOCC(=O)OC"),
+        ("15-ethyl 1-methyl 3,6,9,12-tetraoxapentadecane-1,15-dioate","COC(=O)COCCOCCOCCOCCC(=O)OCC"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        graph.atoms.rotate_left(9);
+        graph.bonds.reverse();
+        let plan=english::ester_owner::plan_replacement_ester(&graph).unwrap().unwrap_or_else(||panic!("{word}"));
+        assert_eq!(plan.graph(),&graph);
+        assert_eq!(plan.render(NameKind::Preferred).unwrap().name,word);
+        assert_eq!(structure_to_name(&graph,&opts()).unwrap().name,word);
+        assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+    }
+    for sm in [
+        "COC(=O)CC(=O)OCCOCCOC(=O)CC(=O)OC",
+        "COC(=O)CC(=O)OCCOCCOCCOC(=O)[13CH2]C(=O)OC",
+        "COC(=O)CC(=O)OCCOCC(O)CCOC(=O)CC(=O)OC",
+    ] {
+        let graph=smiles::parse_smiles(sm).unwrap();
+        assert!(english::ester_owner::plan_replacement_ester(&graph).unwrap().is_none());
+    }
+    assert!(matches!(name_to_structure(&input("ethyl methyl 3,14-dioxo-4,7,10,13-tetraoxaheptadecane-1,17-dioate")),Err(NamingFailure::Ambiguous{..})));
+    for word in [
+        "dimethyl 4,7,10,13-tetraoxapentadecane-1,15-dioate",
+        "dimethyl 3,6,9,12-tetraoxatetradecane-1,13-dioate",
+        "dimethyl 3,6,9,12-tetraoxatetradecanedioate",
+        "dimethyl 3,6-dioxo-3,6,9,12-tetraoxatetradecane-1,14-dioate",
+        "dimethyl ethane-1,2-diylbis(oxyethane-1,2-diyl) dipropanedioate",
+    ] {
+        assert!(name_to_structure(&input(word)).is_err(),"{word}");
+    }
 }

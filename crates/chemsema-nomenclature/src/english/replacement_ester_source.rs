@@ -29,22 +29,15 @@ impl ChainSource {
         let Some((head, body)) = name.split_once(' ') else {
             return Ok(None);
         };
-        let Some(head) = head.strip_prefix("di") else {
+        let Some((head, qualified)) = doubled_word(head) else {
             return Ok(None);
         };
         let Some(body) = body.strip_suffix("-dioate") else {
             return Ok(None);
         };
-        let (head, enclosed) =
-            if let Some(word) = head.strip_prefix('(').and_then(|s| s.strip_suffix(')')) {
-                (word, true)
-            } else {
-                (head, false)
-            };
         let Some(terminal) = head.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
             return Ok(None);
         };
-        let qualified = enclosed == multiplied_simple_enclosure(head);
         Self::numbered(body, terminal, qualified, false)
     }
     fn numbered(
@@ -54,13 +47,11 @@ impl ChainSource {
         residue: bool,
     ) -> Result<Option<Self>, NamingFailure> {
         let tokens = body.split('-').collect::<Vec<_>>();
-        let (oxo, m, oxa, stem, ends) = match tokens.as_slice() {
-            [x, m, a, s, e] if !residue => (*x, *m, *a, *s, Some(*e)),
-            [x, m, a, s] if residue => (*x, *m, *a, *s, None),
+        let (carbonyls, oxa, stem, ends) = match tokens.as_slice() {
+            [x, m, a, s, e] if !residue => (Some((*x, *m)), *a, *s, Some(*e)),
+            [a, s, e] if !residue => (None, *a, *s, Some(*e)),
+            [x, m, a, s] if residue => (Some((*x, *m)), *a, *s, None),
             _ => return Ok(None),
-        };
-        let Some(oxom) = m.strip_suffix("oxo") else {
-            return Ok(None);
         };
         let Some((oxam, root)) = stem
             .strip_suffix(if residue { "an" } else { "ane" })
@@ -93,8 +84,19 @@ impl ChainSource {
             }
         }
         let oxa = read_positions(oxa, n, &mut qualified)?;
-        let oxo = read_positions(oxo, n, &mut qualified)?;
-        if multiplier(oxa.len())? != oxam || multiplier(oxo.len())? != oxom {
+        let oxo = if let Some((labels, word)) = carbonyls {
+            let Some(term) = word.strip_suffix("oxo") else {
+                return Ok(None);
+            };
+            let positions = read_positions(labels, n, &mut qualified)?;
+            if multiplier(positions.len())? != term {
+                return Err(invalid("oxo multiplier disagrees with locants"));
+            }
+            positions
+        } else {
+            Vec::new()
+        };
+        if multiplier(oxa.len())? != oxam {
             return Err(invalid("oxa or oxo multiplier disagrees with locants"));
         }
         if oxa.iter().chain(&oxo).any(|&i| i == 1 || i == n) || oxa.iter().any(|i| oxo.contains(i))
@@ -268,7 +270,10 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
         let mut chain = Vec::new();
         let mut side = Vec::new();
         let mut qualified = true;
-        if let Some(segment) = arm.strip_prefix("carbonyloxy") {
+        if let Some(segment) = arm.strip_prefix("carbonyloxy").or_else(|| {
+            arm.strip_prefix("oxy")
+                .filter(|_| !centre.ends_with("anedioyl"))
+        }) {
             let Some((n, q)) = linear_diyl(centre, true)? else {
                 return Ok(None);
             };
@@ -277,7 +282,10 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
             };
             qualified &= q && d;
             chain.resize(n, Carbon);
-            side.extend([Carbonyl, Oxygen]);
+            if arm.starts_with("carbonyloxy") {
+                side.push(Carbonyl);
+            }
+            side.push(Oxygen);
             side.extend(std::iter::repeat_n(Carbon, k));
         } else if let Some(root) = centre.strip_suffix("anedioyl") {
             let Some(n) = alkane::parse_alkane_root(root) else {
@@ -321,7 +329,7 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
     let Some(body) = word.strip_suffix("-diyl") else {
         return Ok(None);
     };
-    if !body.contains("oxa") || !body.contains("oxo") {
+    if !body.contains("oxa") {
         return Ok(None);
     }
     let Some(s) = ChainSource::numbered(body, 0, true, false)? else {
@@ -348,28 +356,36 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
     };
     Ok(Some((chain, s.qualified && s.positions <= other)))
 }
+fn doubled_word(text: &str) -> Option<(&str, bool)> {
+    let rest = text.strip_prefix("di")?;
+    let enclosed = rest.strip_prefix('(').and_then(|s| s.strip_suffix(')'));
+    let word = enclosed.unwrap_or(rest);
+    Some((
+        word,
+        enclosed.is_some() == multiplied_simple_enclosure(word),
+    ))
+}
 fn general_chain(name: &str) -> Result<Option<ChainSource>, NamingFailure> {
     let words = name.split(' ').collect::<Vec<_>>();
     let [head, middle, acid] = words.as_slice() else {
         return Ok(None);
     };
-    let Some(root) = acid
-        .strip_prefix("di")
-        .and_then(|s| s.strip_suffix("anedioate"))
-    else {
+    let Some((acid, aq)) = doubled_word(acid) else {
         return Ok(None);
     };
-    let Some(n) = alkane::parse_alkane_root(root) else {
+    let Some((head, hq)) = doubled_word(head) else {
+        return Ok(None);
+    };
+    let Some(n) = acid
+        .strip_suffix("anedioate")
+        .and_then(alkane::parse_alkane_root)
+    else {
         return Ok(None);
     };
     if n < 3 {
         return Ok(None);
     }
-    let Some(terminal) = head
-        .strip_prefix("di")
-        .and_then(|s| s.strip_suffix("yl"))
-        .and_then(alkane::parse_alkane_root)
-    else {
+    let Some(terminal) = head.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
         return Ok(None);
     };
     let Some((centre, qualified)) = central_units(middle)? else {
@@ -396,9 +412,7 @@ fn general_chain(name: &str) -> Result<Option<ChainSource>, NamingFailure> {
         oxo: indices(Carbonyl),
     };
     plan::check_mapped_atom_budget(total + 2 * terminal + 4 + positions.oxo.len())?;
-    let qualified = qualified
-        && !multiplied_simple_enclosure(&head[2..])
-        && !multiplied_simple_enclosure(&acid[2..]);
+    let qualified = qualified && aq && hq;
     Ok(Some(ChainSource {
         n: total,
         terminal,
