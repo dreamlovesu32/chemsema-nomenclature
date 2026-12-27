@@ -677,3 +677,52 @@ fn maximal_multiplication_preserves_the_complete_distinct_arm() {
         assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})), "{word}");
     }
 }
+
+#[test]
+fn multiple_prefix_arms_preserve_maximum_unique_multiplicity() {
+    let options=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    // The independent target binds terminal alkyl lengths along a fixed
+    // polyol chain, including all 2+2 positional isomers up to reflection.
+    let target=|lengths:&[usize]| {
+        let mut sm=String::new();
+        for &n in lengths {
+            sm.push_str("C(OC(=O)CCC(=O)O");
+            sm.push_str(&"C".repeat(n));
+            sm.push(')');
+        }
+        smiles::parse_smiles(&sm).unwrap()
+    };
+    let mut failures=Vec::new();
+    let mut targets=Vec::<ChemicalGraphV1>::new();
+    for (lengths,word) in [
+        (&[2,2,1,1][..],"diethyl 3,4-bis[(4-methoxy-4-oxobutanoyl)oxy]butane-1,2-diyl dibutanedioate"),
+        (&[2,1,2,1],"diethyl 2,4-bis[(4-methoxy-4-oxobutanoyl)oxy]butane-1,3-diyl dibutanedioate"),
+        (&[2,1,1,2],"diethyl 2,3-bis[(4-methoxy-4-oxobutanoyl)oxy]butane-1,4-diyl dibutanedioate"),
+        (&[1,2,2,1],"diethyl 1,4-bis[(4-methoxy-4-oxobutanoyl)oxy]butane-2,3-diyl dibutanedioate"),
+        (&[2,1,1,1,2],"trimethyl 1,5-bis[(4-ethoxy-4-oxobutanoyl)oxy]pentane-2,3,4-triyl tributanedioate"),
+        (&[1,1,2,2,3],"diethyl 4,5-bis[(4-methoxy-4-oxobutanoyl)oxy]-1-[(4-oxo-4-propoxybutanoyl)oxy]pentane-2,3-diyl dibutanedioate"),
+        (&[1,2,1,2,3],"diethyl 1,3-bis[(4-methoxy-4-oxobutanoyl)oxy]-5-[(4-oxo-4-propoxybutanoyl)oxy]pentane-2,4-diyl dibutanedioate"),
+    ] {
+        let mut g=target(lengths);
+        assert!(targets.iter().all(|t|!t.is_isomorphic_to(&g).unwrap()));
+        targets.push(g.clone());
+        for _ in 0..2{
+            let n=structure_to_name(&g,&options).unwrap();
+            assert_eq!(n.name,word);
+            assert!(n.decisions.iter().any(|d|d.source_section.contains("P-51.3.2.1")));
+            g.atoms.sort_by_key(|a|a.id.bytes().fold(0u32,|v,b|(v*31+u32::from(b))%53));
+            g.bonds.reverse();
+        }
+        let input=NameInput{name:word.into(),language:options.language,kind:Some(options.kind)};
+        match name_to_structure(&input) {
+            Ok(p) if p.graph.is_isomorphic_to(&g).unwrap()=>(),
+            Ok(_)=>failures.push(format!("{lengths:?} wrong graph")),
+            Err(e)=>failures.push(format!("{lengths:?} {e:?}")),
+        }
+    }
+    assert!(failures.is_empty(),"{failures:?}");
+    for word in ["diethyl dimethyl butane-1,2,3,4-tetrayl tetrabutanedioate","diethyl methyl 4-[(4-methoxy-4-oxobutanoyl)oxy]butane-1,2,3-triyl tributanedioate"]{
+        assert!(matches!(name_to_structure(&NameInput{name:word.into(),kind:None,language:options.language}),Err(NamingFailure::Ambiguous{..})));
+    }
+    assert!(matches!(structure_to_name(&target(&[1,2,3,4]),&options),Err(NamingFailure::Unresolved{..})));
+}

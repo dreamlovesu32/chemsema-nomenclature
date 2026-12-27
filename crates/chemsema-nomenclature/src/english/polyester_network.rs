@@ -33,7 +33,7 @@ pub struct EsterNetworkPlan {
     terminal_groups: Vec<(usize, usize)>,
     terminal_locant: Option<usize>,
     compared_adjacent: bool,
-    central_prefix: Option<String>,
+    central_prefixes: BTreeSet<String>,
     preferred_issue: Option<NamingFailure>,
 }
 // P-65.6.3.2.2 (V3 PDF 614, BBerrors 11 Dec 2023) retains a
@@ -193,9 +193,9 @@ impl EsterNetworkPlan {
         {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","peripheral esters expressed on complete organyl groups attached to repeated diacid parents"));
         }
-        if let Some(oxygen) = &self.central_prefix {
+        if !self.central_prefixes.is_empty() {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
-                &format!("full allocation is nonunique; retained {} allocatable acids and the complete acyloxy arm at oxygen {oxygen}", self.arms.len())));
+                &format!("full allocation is nonunique; retained {} allocatable acids and the complete acyloxy arms at oxygens {:?}", self.arms.len(), self.central_prefixes)));
         } else if self.compared_adjacent {
             n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "unlike phenylene link positions preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
@@ -579,7 +579,7 @@ fn mapped_star(
         terminal_groups,
         terminal_locant,
         compared_adjacent: false,
-        central_prefix: None,
+        central_prefixes: BTreeSet::new(),
         preferred_issue,
     };
     if !ambiguous {
@@ -616,89 +616,172 @@ fn mapped_star(
     ))
 }
 
-// P15.3.3.2.1/P51.3.2.1. Once all n arms fail uniqueness,
-// a unique allocation of n-1 arms is maximal. Keep the omitted
-// ester intact on the central parent. Never enumerate all subsets.
+// P-15.3.3.2.1/P-51.3.2.1: search by decreasing number of
+// multiplied parents. Mark all omitted oxygens together. Two individual
+// sites can be equivalent while an adjacent and an opposite pair are not.
+// A unique solution at this depth excludes every deeper decomposition.
 fn partial_star(
     plan: EsterNetworkPlan,
     g: &ChemicalGraphV1,
     sites: &[(String, String, String)],
     fragments: &[ArmFragment],
 ) -> Result<EsterNetworkPlan, NamingFailure> {
-    let mut candidates: Vec<EsterNetworkPlan> = Vec::new();
-    for omit in 0..sites.len() {
-        let keep = (0..sites.len()).filter(|&i| i != omit).collect::<Vec<_>>();
-        let oxygen = &sites[omit].2;
-        let mut duplicate = false;
-        for previous in &candidates {
-            if let Some(other) = &previous.central_prefix {
-                duplicate |= same_rooted_component(g, oxygen, g, other)?;
+    use std::collections::HashMap;
+    // A set automorphism can only permute sites in the same orbit.
+    // Classify individual oxygens once, then compare entire sets only
+    // within the same orbit multiset. Orbit numbers never rank names.
+    let mut orbits = Vec::new();
+    let mut representatives: Vec<&str> = Vec::new();
+    for (_, _, oxygen) in sites {
+        let mut class = representatives.len();
+        for (i, other) in representatives.iter().enumerate() {
+            if same_rooted_component(g, oxygen, g, other)? {
+                class = i;
+                break;
             }
         }
-        if duplicate {
-            continue;
+        if class == representatives.len() {
+            representatives.push(oxygen);
         }
-        let mut ids = plan.components.components[plan.central_index].clone();
-        ids.extend(fragments[omit].0.atoms.iter().map(|a| a.id.clone()));
-        let (mut base, _) = fragment(g, &ids, oxygen);
-        let ports = keep.iter().map(|&i| sites[i].clone()).collect::<Vec<_>>();
-        let free = ports.iter().map(|s| s.2.clone()).collect::<BTreeSet<_>>();
-        for atom in &mut base.atoms {
-            if free.contains(&atom.id) {
-                atom.implicit_hydrogens += 1;
+        orbits.push(class);
+    }
+    let mut frontier = vec![BTreeSet::<usize>::new()];
+    let mut visited = 0usize;
+    let mut charge = || {
+        visited += 1;
+        if visited > 4096 {
+            return Err(NamingFailure::ResourceLimit {
+                resource: "ester central prefix allocations and symmetry checks".into(),
+                limit: 4096,
+                actual: visited,
+                rule_area: SECTION.into(),
+            });
+        }
+        Ok(())
+    };
+    for _ in 1..sites.len() - 1 {
+        let mut next = Vec::new();
+        let mut candidates = Vec::new();
+        let mut seen = BTreeSet::new();
+        let mut marked = HashMap::<Vec<usize>, Vec<HashMap<String, usize>>>::new();
+        for previous in &frontier {
+            for i in 0..sites.len() {
+                let mut omit = previous.clone();
+                if !omit.insert(i) || !seen.insert(omit.clone()) {
+                    continue;
+                }
+                charge()?;
+                let mut key = omit.iter().map(|&j| orbits[j]).collect::<Vec<_>>();
+                key.sort_unstable();
+                let bucket = marked.entry(key).or_default();
+                let colors = omit
+                    .iter()
+                    .map(|&j| (sites[j].2.clone(), 1))
+                    .collect::<HashMap<_, _>>();
+                let mut equivalent = false;
+                for prior in bucket.iter() {
+                    charge()?;
+                    if g.is_isomorphic_to_with_atom_colors(g, &colors, prior)
+                        .map_err(|m| invalid(&m))?
+                    {
+                        equivalent = true;
+                        break;
+                    }
+                }
+                if equivalent {
+                    continue;
+                }
+                bucket.push(colors);
+                if let Some(candidate) = partial_allocation(&plan, g, sites, fragments, &omit)? {
+                    candidates.push(candidate);
+                } else {
+                    next.push(omit);
+                }
             }
         }
-        base.validate().map_err(|m| invalid(&m))?;
-        let mut children = Vec::new();
-        let mut groups = Vec::new();
-        for &i in &keep {
-            let arm = &fragments[i];
-            if let Some(index) = matching_group(&children, &groups, arm)? {
-                groups[index].1 += 1;
-            } else {
-                groups.push((children.len(), 1));
-            }
-            children.push(arm.clone());
+        let mut choices = candidates.into_iter();
+        if let Some(first) = choices.next() {
+            return choices.try_fold(first, |a, b| {
+                super::ester_assembly::preferred_finalist(g, a, b, |p| {
+                    p.render(NameKind::Preferred)
+                })
+            });
         }
-        let (assembled, ambiguous) = allocate_arms(&base, &ports, &children, &groups)?;
-        if ambiguous {
-            continue;
+        frontier = next;
+    }
+    Err(unresolved(
+        "no unique allocation of at least two complete acid parents",
+    ))
+}
+
+fn partial_allocation(
+    plan: &EsterNetworkPlan,
+    g: &ChemicalGraphV1,
+    sites: &[(String, String, String)],
+    fragments: &[ArmFragment],
+    omit: &BTreeSet<usize>,
+) -> Result<Option<EsterNetworkPlan>, NamingFailure> {
+    let keep = (0..sites.len())
+        .filter(|i| !omit.contains(i))
+        .collect::<Vec<_>>();
+    let mut ids = plan.components.components[plan.central_index].clone();
+    for &i in omit {
+        ids.extend(fragments[i].0.atoms.iter().map(|a| a.id.clone()));
+    }
+    let (mut base, _) = fragment(g, &ids, &sites[0].2);
+    let ports = keep.iter().map(|&i| sites[i].clone()).collect::<Vec<_>>();
+    let free = ports.iter().map(|s| s.2.clone()).collect::<BTreeSet<_>>();
+    for atom in &mut base.atoms {
+        if free.contains(&atom.id) {
+            atom.implicit_hydrogens += 1;
         }
-        if !assembled.is_isomorphic_to(g).map_err(|m| invalid(&m))? {
-            return Err(invalid("partial multiplication changed a complete arm"));
+    }
+    base.validate().map_err(|m| invalid(&m))?;
+    let mut children = Vec::new();
+    let mut groups = Vec::new();
+    for &i in &keep {
+        let arm = &fragments[i];
+        if let Some(index) = matching_group(&children, &groups, arm)? {
+            groups[index].1 += 1;
+        } else {
+            groups.push((children.len(), 1));
         }
-        let alcohol = plan_alcohol_organyl(&base, &free)?
-            .ok_or_else(|| unresolved("substituted centre needs a complete acyloxy plan"))?;
-        if let Some(issue) = alcohol.parent().and_then(MappedNamePlan::preferred_issue) {
-            return Err(issue);
-        }
-        if alcohol.compound().is_some()
-            || !alcohol
-                .parent().ok_or_else(||unresolved("partial multiplication requires a carbon parent"))?
-                .substituents()
-                .iter()
-                .any(|s| s.attachment_atom == *oxygen && crate::english::plan::is_o_acyl_child(s))
+        children.push(arm.clone());
+    }
+    let (assembled, ambiguous) = allocate_arms(&base, &ports, &children, &groups)?;
+    if ambiguous {
+        return Ok(None);
+    }
+    if !assembled.is_isomorphic_to(g).map_err(|m| invalid(&m))? {
+        return Err(invalid("partial multiplication changed a complete arm"));
+    }
+    let alcohol = plan_alcohol_organyl(&base, &free)?
+        .ok_or_else(|| unresolved("substituted centre needs a complete acyloxy plan"))?;
+    if let Some(issue) = alcohol.parent().and_then(MappedNamePlan::preferred_issue) {
+        return Err(issue);
+    }
+    let parent = alcohol
+        .parent()
+        .ok_or_else(|| unresolved("partial multiplication requires a carbon parent"))?;
+    for &i in omit {
+        if !parent
+            .substituents()
+            .iter()
+            .any(|s| s.attachment_atom == sites[i].2 && crate::english::plan::is_o_acyl_child(s))
         {
             return Err(unresolved(
-                "remaining acid needs its original mapped central oxygen",
+                "each remaining acid needs its original mapped central oxygen",
             ));
         }
-        let mut candidate = plan.clone();
-        candidate.arms = keep.iter().map(|&i| plan.arms[i].clone()).collect();
-        candidate.terminal_groups = groups;
-        candidate.numbering = alcohol.numbering();
-        candidate.alcohol = alcohol;
-        candidate.central_prefix = Some(oxygen.clone());
-        candidate.render(NameKind::Preferred)?;
-        candidates.push(candidate);
     }
-    let mut choices = candidates.into_iter();
-    let first = choices
-        .next()
-        .ok_or_else(|| unresolved("no unique allocation after expressing one complete arm as a prefix"))?;
-    choices.try_fold(first, |a, b| {
-        super::ester_assembly::preferred_finalist(g, a, b, |p| p.render(NameKind::Preferred))
-    })
+    let mut candidate = plan.clone();
+    candidate.arms = keep.iter().map(|&i| plan.arms[i].clone()).collect();
+    candidate.terminal_groups = groups;
+    candidate.numbering = alcohol.numbering();
+    candidate.alcohol = alcohol;
+    candidate.central_prefixes = omit.iter().map(|&i| sites[i].2.clone()).collect();
+    candidate.render(NameKind::Preferred)?;
+    Ok(Some(candidate))
 }
 type ArmFragment = (ChemicalGraphV1, String);
 fn matching_group(
