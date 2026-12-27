@@ -107,9 +107,10 @@ fn p66151_saturated_lactams_are_generated_across_ring_sizes() {
         ("N1C(=O)CCCCCC1", "azocan-2-one", "heptano-7-lactam"),
         (
             "N1C(=O)CCCCCCC1",
-            "1-azacyclononan-2-one",
+            "azonan-2-one",
             "octano-8-lactam",
         ),
+        ("N1C(=O)CCCCCCCC1", "azecan-2-one", "nonano-9-lactam"),
     ] {
         let input = chemsema_nomenclature::smiles::parse_smiles(smiles)
             .unwrap_or_else(|error| panic!("{smiles}: {error:?}"));
@@ -373,5 +374,96 @@ fn p661523_saturated_cyclic_sulfinamides_stay_in_heterocycle_nomenclature() {
         // Keep the independent acid-class/oxide source check: changing the
         // request contract does not discard the valid General spelling.
         assert!(graph(general,NameKind::Systematic).is_isomorphic_to(&input).unwrap());
+    }
+}
+
+#[test]
+fn cyclic_suffixes_retain_real_n_and_c_sites_and_large_ring_closure() {
+    use chemsema_nomenclature::{analyze_name, english::general::NameDesignation, smiles};
+    for (smiles, expected) in [
+        ("O=C1N(C)CCC1", "1-methylpyrrolidin-2-one"),
+        ("O=C1NCC(C)C1", "4-methylpyrrolidin-2-one"),
+        ("O=C1NCCC1Cl", "3-chloropyrrolidin-2-one"),
+        ("O=C1NCC(O)C1", "4-hydroxypyrrolidin-2-one"),
+        ("O=C1N(CC)C(C)CC1", "1-ethyl-5-methylpyrrolidin-2-one"),
+        ("O=C1N(C)C1(C)C", "trimethylaziridin-2-one"),
+        ("O=C1N(C)C1", "1-methylaziridin-2-one"),
+        ("O=C1NC1C", "3-methylaziridin-2-one"),
+        ("O=C1NCCCCCCC1", "azonan-2-one"),
+        ("O=C1NCCCCCCCC1", "azecan-2-one"),
+        ("O=C1NCCCCCCCCC1", "1-azacycloundecan-2-one"),
+        ("O=C1NCCCCCCCCCCCCCCCCCCC1", "1-azacyclohenicosan-2-one"),
+        ("O=C1OCCCCCCCCCCCCCCCCCCC1", "1-oxacyclohenicosan-2-one"),
+        (
+            "O=C1OC(=O)CCCCCCCCCCCCCCCCCC1",
+            "1-oxacyclohenicosane-2,21-dione",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(smiles).unwrap();
+        target.atoms.rotate_left(2);
+        target.atoms[1..].reverse();
+        target.bonds.reverse();
+        let options = NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        };
+        let named = EnglishIupac2013Engine
+            .name_graph(&target, &options)
+            .unwrap_or_else(|e| panic!("{smiles}: {e:?}"));
+        assert_eq!(named.name, expected, "{smiles}");
+        let input = NameInput {
+            name: expected.into(),
+            language: options.language,
+            kind: Some(options.kind),
+        };
+        let report = analyze_name(&input, &Default::default())
+            .unwrap_or_else(|e| panic!("{expected}: {e:?}"));
+        assert_eq!(
+            report.supplied.designation,
+            Some(NameDesignation::Preferred),
+            "{expected}"
+        );
+        assert!(
+            report.parsed.graph.is_isomorphic_to(&target).unwrap(),
+            "{expected}"
+        );
+        assert!(
+            graph(expected, NameKind::Preferred)
+                .is_isomorphic_to(&target)
+                .unwrap(),
+            "{expected}"
+        );
+    }
+}
+
+#[test]
+fn lactam_numbering_and_source_properties_require_their_own_proof() {
+    use chemsema_nomenclature::{analyze_name, smiles};
+    let target = smiles::parse_smiles("O=C1N(C)CCC1").unwrap();
+    let input = NameInput {
+        name: "1-methylpyrrolidin-5-one".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    let report = analyze_name(&input, &Default::default()).unwrap();
+    assert!(report.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(report.supplied.designation.is_none());
+    assert!(report.input_requirement.is_err());
+    for name in [
+        "1,3,3-trimethylaziridin-2-one",
+        "methylaziridin-2-one",
+        "1-azacyclononan-2-one",
+        "1-azacyclodecan-2-one",
+        "octano-8-lactam",
+    ] {
+        assert!(
+            EnglishIupac2013Engine
+                .parse_name(&NameInput {
+                    name: name.into(),
+                    ..input.clone()
+                })
+                .is_err(),
+            "{name}"
+        );
     }
 }

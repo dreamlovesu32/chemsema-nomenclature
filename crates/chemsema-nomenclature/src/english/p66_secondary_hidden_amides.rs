@@ -1772,7 +1772,7 @@ fn direct_hidden_carbon_amide_source(name: &str) -> Result<Option<(ChemicalGraph
 // P-66.1.3/.5.1: the disjoint lexical domains distinguish a carbonyl
 // inside the N ring from an actual exterior N-acyl bond before any selection.
 fn direct_carbon_amide_source(name:&str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>, bool)>, NamingFailure> {
-    if let Some((graph,d)) = super::p66_cyclic_amides::direct_simple_lactam_source(name)? {return Ok(Some((graph,Some(d),true)));}
+    if let Some((graph,d)) = super::ester_owner::lactam_source(name)? {return Ok(Some((graph,d,true)));}
     Ok(direct_hidden_carbon_amide_source(name)?.map(|(g,d)|(g,d,false)))
 }
 

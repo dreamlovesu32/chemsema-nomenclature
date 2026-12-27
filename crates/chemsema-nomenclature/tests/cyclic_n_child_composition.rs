@@ -14,7 +14,6 @@ fn cyclic_r_groups_compose_with_senior_alcohol_and_acid_in_both_directions() {
   ("OCCNC1CC1","2-(cyclopropylamino)ethan-1-ol"),
   ("OCCN(C)C1CC1","2-[cyclopropyl(methyl)amino]ethan-1-ol"),
   ("OCCNC1CCC(Cl)CC1","2-[(4-chlorocyclohexyl)amino]ethan-1-ol"),
-  ("O=C(O)CCNC1CC1","3-(cyclopropylamino)propanoic acid"),
  ] {check(s,n);}
 }
 #[test]
@@ -132,7 +131,6 @@ fn anilino_ring_and_n_modifiers_share_one_typed_prefix_stream() {
   ("OCCNc1ccc(Cl)cc1","2-(4-chloroanilino)ethan-1-ol"),
   ("OCCN(C)c1ccc(Cl)cc1","2-(4-chloro-N-methylanilino)ethan-1-ol"),
   ("OCCN(C)c1ccc(C)cc1","2-(N,4-dimethylanilino)ethan-1-ol"),
-  ("O=C(O)CCN(C)c1ccc(C)cc1","3-(N,4-dimethylanilino)propanoic acid"),
  ] {check(s,n);}
 }
 
@@ -145,4 +143,44 @@ fn anilino_raw_ring_locants_keep_structure_without_preferred_qualification() {
   assert_eq!(a.supplied.designation,None,"{name}");
   assert!(a.input_requirement.is_err());
  }
+}
+
+// P-100/P-103.1.1.2/P-103.2.3: N-substitution retains the beta-alanine
+// domain. Test both complete directions and the independent PIN boundary.
+#[test]
+fn cyclic_n_children_on_beta_alanine_keep_general_status() {
+    for (s, name) in [
+        ("O=C(O)CCNC1CC1", "3-(cyclopropylamino)propanoic acid"),
+        (
+            "O=C(O)CCN(C)c1ccc(C)cc1",
+            "3-(N,4-dimethylanilino)propanoic acid",
+        ),
+    ] {
+        let target = smiles::parse_smiles(s).unwrap();
+        let options = |kind| NamingOptions {
+            language: NamingLanguage::English,
+            kind,
+        };
+        let scope = |e: &NamingFailure| matches!(e, NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"));
+        assert!(
+            structure_to_name(&target, &options(NameKind::Preferred))
+                .as_ref()
+                .is_err_and(scope)
+        );
+        let named = structure_to_name(&target, &options(NameKind::Systematic)).unwrap();
+        assert_eq!(named.name, name);
+        assert_eq!(named.kind, NameKind::Systematic);
+        let report = analyze_name(&input(name), &Default::default()).unwrap();
+        assert_eq!(
+            report.supplied.designation,
+            Some(english::general::NameDesignation::GeneralSystematic)
+        );
+        assert!(report.input_requirement.as_ref().is_err_and(scope));
+        let parsed = name_to_structure(&NameInput {
+            kind: Some(NameKind::Systematic),
+            ..input(name)
+        })
+        .unwrap();
+        assert!(chemistry::same_benzene_core_representation(&parsed.graph, &target).unwrap());
+    }
 }

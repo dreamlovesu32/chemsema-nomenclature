@@ -1,7 +1,7 @@
 //! P-65: actual ester-owner constructions carry source evidence to both APIs.
 use std::collections::BTreeSet;
 use crate::{*,graph::*};
-use super::{alkane::ALKANE_ROOTS,general::NameDesignation as D,plan::{SubstituentAttachment,SubstituentStructure}};
+use super::{general::NameDesignation as D,plan::{SubstituentAttachment,SubstituentStructure}};
 
 fn failure(message:&str)->NamingFailure {NamingFailure::Unsupported {feature:message.into(),rule_area:"P-65 ester owner construction and source qualification".into()}}
 fn invalid(message:&str)->NamingFailure {NamingFailure::InvalidInput {message:message.into()}}
@@ -24,6 +24,7 @@ fn result(name:String,kind:NameKind,section:&str)->NamingResult {
 #[path="cyclic_ester.rs"]
 mod cyclic;
 pub use cyclic::{CyclicEsterPlan,plan_cyclic};
+pub(crate) use cyclic::{plan_lactam,plan_pseudoketone,lactam_source};
 
 #[path="ester_assembly.rs"]
 pub(crate) mod ester_assembly;

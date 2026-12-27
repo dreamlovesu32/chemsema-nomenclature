@@ -16,7 +16,6 @@ pub(crate) struct P6615ParseResult {
 
 #[derive(Clone, Copy)]
 enum Method {
-    LactamPseudoketone,
     LactamAcidClass,
     LactimPseudoketone,
     LactimAcidClass,
@@ -39,24 +38,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    // P-66.1.5.1: heterocyclic pseudoketones are PINs; lactam/lactim
-    // acid-class constructions remain general alternatives.
-    pin(
-        "pyrrolidin-2-one",
-        "N1C(CCC1)=O",
-        Method::LactamPseudoketone,
-    ),
-    general("butano-4-lactam", "N1C(CCC1)=O", Method::LactamAcidClass),
-    pin(
-        "1-azacyclotridecan-2-one",
-        "N1C(CCCCCCCCCCC1)=O",
-        Method::LactamPseudoketone,
-    ),
-    general(
-        "dodecano-12-lactam",
-        "N1C(CCCCCCCCCCC1)=O",
-        Method::LactamAcidClass,
-    ),
     pin(
         "3,4,5,6-tetrahydropyridin-2-ol",
         "N1=C(CCCC1)O",
@@ -184,22 +165,15 @@ pub(crate) fn name_p66_1_5_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(plan) = super::ester_owner::plan_lactam(graph)? {
+        return plan.render(kind);
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
             .map_err(invalid)?
         {
             return Ok(result(source));
-        }
-    }
-    if let Some(ring_size) = saturated_lactam_ring_size(graph)? {
-        let name = match kind {
-            NameKind::Preferred => preferred_lactam_name(ring_size),
-            NameKind::Systematic => general_lactam_name(ring_size),
-            _ => None,
-        };
-        if let Some(name) = name {
-            return Ok(generated_lactam_result(&name, kind));
         }
     }
     if kind == NameKind::Systematic
@@ -257,19 +231,15 @@ pub(crate) fn parse_p66_1_5(name: &str, kind: NameKind) -> Result<P6615ParseResu
             kind,
         });
     }
-    let ring_size = (3..=32).find(|size| match kind {
-        NameKind::Preferred => preferred_lactam_name(*size).as_deref() == Some(name),
-        NameKind::Systematic => general_lactam_name(*size).as_deref() == Some(name),
-        _ => false,
-    });
-    if let Some(ring_size) = ring_size {
-        let graph = saturated_lactam_graph(ring_size)?;
+    if let Some((graph, designation)) = super::ester_owner::lactam_source(name)?
+        && designation.is_some_and(|d| d.satisfies(kind))
+    {
         let named = name_with_kind(&graph, kind)?;
         return Ok(P6615ParseResult {
             graph,
             canonical_name: named.name,
             decisions: named.decisions,
-            kind,
+            kind: named.kind,
         });
     }
     if kind == NameKind::Systematic
@@ -333,230 +303,6 @@ pub(crate) fn parse_p66_1_5(name: &str, kind: NameKind) -> Result<P6615ParseResu
     Err(unsupported(
         "name is not in the implemented P-66.1.5 grammar",
     ))
-}
-
-fn saturated_lactam_ring_size(graph: &ChemicalGraphV1) -> Result<Option<usize>, NamingFailure> {
-    if !graph.stereo.is_empty() || graph.components.len() != 1 || graph.atoms.len() < 4 {
-        return Ok(None);
-    }
-    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
-    let oxygens = (0..indexed.atoms.len())
-        .filter(|index| {
-            indexed.atoms[*index].atomic_number == 8
-                && indexed.adjacency[*index].len() == 1
-                && indexed.bond_kind(*index, indexed.adjacency[*index][0]) == Some(BondKind::Double)
-        })
-        .collect::<Vec<_>>();
-    if oxygens.len() != 1 {
-        return Ok(None);
-    }
-    let oxygen = oxygens[0];
-    let carbonyl = indexed.adjacency[oxygen][0];
-    if indexed.atoms[carbonyl].atomic_number != 6 {
-        return Ok(None);
-    }
-    let core = (0..indexed.atoms.len())
-        .filter(|index| *index != oxygen)
-        .collect::<std::collections::HashSet<_>>();
-    if core
-        .iter()
-        .filter(|index| indexed.atoms[**index].atomic_number == 7)
-        .count()
-        != 1
-        || core
-            .iter()
-            .any(|index| !matches!(indexed.atoms[*index].atomic_number, 6 | 7))
-        || indexed.adjacency[carbonyl]
-            .iter()
-            .copied()
-            .filter(|neighbor| {
-                core.contains(neighbor) && indexed.atoms[*neighbor].atomic_number == 7
-            })
-            .count()
-            != 1
-        || graph.bonds.iter().any(|bond| {
-            let left = indexed
-                .atoms
-                .iter()
-                .position(|atom| atom.id == bond.atoms[0])
-                .unwrap();
-            let right = indexed
-                .atoms
-                .iter()
-                .position(|atom| atom.id == bond.atoms[1])
-                .unwrap();
-            core.contains(&left) && core.contains(&right) && bond.kind != BondKind::Single
-        })
-    {
-        return Ok(None);
-    }
-    // P-66.1.5.1: every skeletal atom of the unmodified lactam
-    // must lie on the same actual cycle. Edge count alone also admits
-    // an N-acyl smaller ring with a pendant carbonyl/alkyl branch.
-    if core.iter().any(|id|indexed.adjacency[*id].iter().filter(|n|core.contains(n)).count()!=2) {return Ok(None);}
-    let mut reached=std::collections::HashSet::new();let mut pending=vec![carbonyl];
-    while let Some(id)=pending.pop(){if !reached.insert(id){continue;}pending.extend(indexed.adjacency[id].iter().copied().filter(|n|core.contains(n)));}
-    if reached!=core {return Ok(None);}
-    let ring_edges = graph
-        .bonds
-        .iter()
-        .filter(|bond| {
-            let left = indexed
-                .atoms
-                .iter()
-                .position(|atom| atom.id == bond.atoms[0])
-                .unwrap();
-            let right = indexed
-                .atoms
-                .iter()
-                .position(|atom| atom.id == bond.atoms[1])
-                .unwrap();
-            core.contains(&left) && core.contains(&right)
-        })
-        .count();
-    (ring_edges == core.len())
-        .then_some(core.len())
-        .map_or(Ok(None), |size| Ok(Some(size)))
-}
-
-fn preferred_lactam_name(ring_size: usize) -> Option<String> {
-    let retained = match ring_size {
-        3 => Some("aziridin"),
-        4 => Some("azetidin"),
-        5 => Some("pyrrolidin"),
-        6 => Some("piperidin"),
-        7 => Some("azepan"),
-        8 => Some("azocan"),
-        _ => None,
-    };
-    if let Some(parent) = retained {
-        return Some(format!("{parent}-2-one"));
-    }
-    let alkane = super::alkane::alkane_parent_name(ring_size)?;
-    Some(format!(
-        "1-azacyclo{}-2-one",
-        alkane.strip_suffix('e').expect("alkane ends in e")
-    ))
-}
-
-fn general_lactam_name(ring_size: usize) -> Option<String> {
-    let carbon_count = ring_size.checked_sub(1)?;
-    let alkane = super::alkane::alkane_parent_name(carbon_count)?;
-    Some(format!(
-        "{}o-{carbon_count}-lactam",
-        alkane.strip_suffix('e').expect("alkane ends in e")
-    ))
-}
-
-// P-66.1.5.1/P-22.2: intrinsic simple ring stems and the acid-class
-// morphology construct the actual ring; no forward-name enumeration admits input.
-pub(super) fn direct_simple_lactam_source(name: &str) -> Result<Option<(ChemicalGraphV1, super::general::NameDesignation)>, NamingFailure> {
-    use super::general::NameDesignation as D;
-    let size = name.strip_suffix("-2-one").and_then(|stem| match stem {
-        "aziridin" => Some(3), "azetidin" => Some(4), "pyrrolidin" => Some(5),
-        "piperidin" => Some(6), "azepan" => Some(7), "azocan" => Some(8), _ => None,
-    });
-    if let Some(size) = size {return Ok(Some((saturated_lactam_graph(size)?, D::Preferred)));}
-    let Some(body) = name.strip_suffix("-lactam") else {return Ok(None);};
-    let Some((acid, locant)) = body.rsplit_once('-') else {return Ok(None);};
-    let Some(root) = acid.strip_suffix("ano") else {return Ok(None);};
-    let Some(count) = super::alkane::parse_alkane_root(root) else {return Ok(None);};
-    // P-66.1.5.1: this source operation closes terminal N to the acid
-    // carbon. Internal/substituted closures belong to the general ring plan.
-    if !(2..=7).contains(&count) || locant != count.to_string() {return Ok(None);}
-    Ok(Some((saturated_lactam_graph(count + 1)?, D::GeneralSystematic)))
-}
-
-fn saturated_lactam_graph(ring_size: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    if ring_size < 3 {
-        return Err(invalid(
-            "P-66.1.5 lactam ring requires at least three skeletal atoms",
-        ));
-    }
-    let mut atoms = Vec::with_capacity(ring_size + 1);
-    atoms.push(AtomV1 {
-        id: "p6615-n1".into(),
-        atomic_number: 7,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens: 1,
-    });
-    atoms.push(AtomV1 {
-        id: "p6615-c2".into(),
-        atomic_number: 6,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens: 0,
-    });
-    for index in 2..ring_size {
-        atoms.push(AtomV1 {
-            id: format!("p6615-c{}", index + 1),
-            atomic_number: 6,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 2,
-        });
-    }
-    atoms.push(AtomV1 {
-        id: "p6615-o".into(),
-        atomic_number: 8,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens: 0,
-    });
-    let mut bonds = Vec::with_capacity(ring_size + 1);
-    for index in 0..ring_size {
-        bonds.push(BondV1 {
-            id: format!("p6615-rb{}", index + 1),
-            atoms: [
-                atoms[index].id.clone(),
-                atoms[(index + 1) % ring_size].id.clone(),
-            ],
-            kind: BondKind::Single,
-            dative_direction: None,
-        });
-    }
-    bonds.push(BondV1 {
-        id: "p6615-ob".into(),
-        atoms: [atoms[1].id.clone(), atoms[ring_size].id.clone()],
-        kind: BondKind::Double,
-        dative_direction: None,
-    });
-    let atom_ids = atoms.iter().map(|atom| atom.id.clone()).collect();
-    let graph = ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms,
-        bonds,
-        components: vec![ComponentV1 {
-            id: "p6615-c1".into(),
-            atoms: atom_ids,
-            count: 1,
-        }],
-        stereo: Vec::new(),
-        assumptions: Vec::new(),
-    };
-    graph.validate().map_err(invalid)?;
-    Ok(graph)
-}
-
-fn generated_lactam_result(name: &str, kind: NameKind) -> NamingResult {
-    NamingResult {
-        name: name.into(), language: NamingLanguage::English, kind,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p66.1.5.1.saturated-lactam.generated".into(),
-            source_section: if kind == NameKind::Preferred { "P-66.1.5.1/P-64.3" } else { "P-66.1.5.1" }.into(),
-            summary: if kind == NameKind::Preferred {
-                "recognized a saturated monocyclic lactam and selected the heterocyclic pseudoketone PIN"
-            } else {
-                "recognized a saturated monocyclic lactam and generated the permitted amino-acid-parent lactam name"
-            }.into(),
-        }], warnings: Vec::new(),
-    }
 }
 
 fn saturated_lactim_ring_size(graph: &ChemicalGraphV1) -> Result<Option<usize>, NamingFailure> {
@@ -1352,11 +1098,6 @@ fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
 
 fn result(source: &SourceName) -> NamingResult {
     let (section, method, summary) = match source.method {
-        Method::LactamPseudoketone => (
-            "P-66.1.5.1/P-64.3",
-            "lactam-pseudoketone",
-            "selected the heterocyclic pseudoketone method for the lactam PIN",
-        ),
         Method::LactamAcidClass => (
             "P-66.1.5.1",
             "lactam-acid-class-general",

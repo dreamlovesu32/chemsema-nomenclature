@@ -2627,8 +2627,13 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::ester_owner::plan_carbonic(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
-        if let Some(plan)=crate::english::ester_owner::plan_cyclic(graph)? {
-            return finish_verified_name_result(plan.render(options.kind)?);
+        if let Some(plan)=crate::english::ester_owner::plan_pseudoketone(graph)? {
+            // P-12.4/P-66.1.5.1: a Systematic request admits this PIN.
+            // Acid-class lactam names remain independent General sources.
+            let kind=if plan.ring_element==7&&options.kind==NameKind::Systematic {
+                NameKind::Preferred
+            } else {options.kind};
+            return finish_verified_name_result(plan.render(kind)?);
         }
         // P-65.6.3.3.2.1: independent ester arms retain their original
         // atoms and share actual acid-parent selection before legacy rows.

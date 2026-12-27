@@ -202,13 +202,25 @@ fn unsupported(feature: &str) -> NamingFailure {
 
 // P-14.3.4.6: all skeletal parent H share carbon2 for these actual suffix
 // topologies. Child/carrier hydrogens are not parent numbering positions.
-fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Option<usize> {
+// P-14.3.4.5/P-22: both simple prefixes and complete carbon children
+// occupy the hydrogens left by the written ring and its suffix operations.
+fn cyclic_hydrogen_count(family: ParentFamily, locants: &[usize], i: usize) -> usize {
+    if i == 1 {
+        usize::from(family == ParentFamily::SaturatedNitrogenRing)
+    } else if locants.contains(&i) {
+        0
+    } else {
+        2
+    }
+}
+
+fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize,family:ParentFamily)->Option<usize> {
     // P-14.3.4.2(a)/P-16.5.1.3.2: methanol has one skeletal position;
     // an amino suffix instead has independently substitutable N-H sites.
     if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Hydride) {return Some(1);}
-    // P-14.3.4.6/P-22: in a three-membered cyclic pseudoketone,
-    // heteroatom1 and suffix carbon2 leave only carbon3 with skeletal H.
-    if carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.as_slice()==[2]) {return Some(3);}
+    // P-14.3.4.6/P-22: in a three-membered chalcogen pseudoketone,
+    // only carbon3 bears H. Ring N would also have a substitutable H.
+    if family!=ParentFamily::SaturatedNitrogenRing&&carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.as_slice()==[2]) {return Some(3);}
     // P-14.3.4.3/P-16.5.1.3.2: both actual inline acid endpoints
     // leave carbon2 as the only skeletal substitution position.
     if carbons==3&&matches!(principal,OrganicPrincipalAst::Polyacid {locants,external:false} if locants.as_slice()==[1,3]) {return Some(2);}
@@ -1390,19 +1402,19 @@ fn finish_selected_organic_ast(
         };
         // P-16.5.1.3.2: the source grouping depends on the selected
         // parent's actual substitutable positions, not its generated spelling.
-        let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons).is_some();
+        let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons,family).is_some();
         let later_simple=unlocanted && !citation_words.is_empty();
         // P-66.1.1.4.3: a complete amido source is the same actual
         // substituted N node with an acid-derived carbonyl child.
         if let Some(token)=super::plan::amido_prefix::parse_token(word,unlocanted)? {
-            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;token.count]}else{return Err(unsupported("amido prefix requires actual parent locants"));};
+            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons,family) {vec![l;token.count]}else{return Err(unsupported("amido prefix requires actual parent locants"));};
             if positions.len()!=token.count {return Err(invalid("amido multiplier and locants disagree"));}
             syntax_qualified &= token.syntax_qualified;general_form |= token.general_form;citation_words.push(token.citation_word.clone());
             for locant in positions {prefixes.push(OrganicPrefixAst::SubstitutedAmino {locant,children:token.children.clone(),citation_word:token.citation_word.clone()});}
             rest=token.tail.strip_prefix('-').unwrap_or(token.tail);continue;
         }
         if let Some(token)=super::plan::carbamoyl_prefix::parse_token(word,unlocanted)? {
-            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;token.count]}else{return Err(unsupported("carbamoyl prefix requires actual parent locants"));};
+            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons,family) {vec![l;token.count]}else{return Err(unsupported("carbamoyl prefix requires actual parent locants"));};
             if positions.len()!=token.count {return Err(invalid("carbamoyl count and locants disagree"));}
             syntax_qualified &= token.qualified;general_form |= token.general;
             citation_words.push(token.word.clone());
@@ -1412,7 +1424,7 @@ fn finish_selected_organic_ast(
         // P-65.6.3.2.3/P-16: retain the complete ester direction and
         // child grammar before an internal acyl/alkyl ending can match.
         if let Some(token)=super::plan::ester_prefix::parse_token(word,unlocanted)? {
-            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;token.count]}else{return Err(unsupported("ester prefix requires actual parent locants"));};
+            let positions=if let Some(ls)=locants {ls}else if let Some(l)=sole_parent_prefix_position(&principal,carbons,family) {vec![l;token.count]}else{return Err(unsupported("ester prefix requires actual parent locants"));};
             if positions.len()!=token.count {return Err(invalid("ester prefix multiplier and locants disagree"));}
             syntax_qualified &= token.qualified;general_form |= token.general;
             citation_words.push(token.word.clone());
@@ -1426,7 +1438,7 @@ fn finish_selected_organic_ast(
         // acid-reference/free-valence child, never an enumerated whole graph.
         if let Some((tail,count,source,citation_word,qualified))=acyl_prefix_token(word,later_simple,unlocanted)? {
             let positions=if let Some(ls)=locants {ls}
-                else if let Some(l)=sole_parent_prefix_position(&principal,carbons) {vec![l;count]}
+                else if let Some(l)=sole_parent_prefix_position(&principal,carbons,family) {vec![l;count]}
                 else {return Err(unsupported("acyl prefix requires its actual parent locants"));};
             if positions.len()!=count {return Err(invalid("acyl multiplier and locants disagree"));}
             citation_words.push(citation_word.clone());syntax_qualified &= qualified;
@@ -1455,7 +1467,7 @@ fn finish_selected_organic_ast(
                 ||principal.external_locants().is_some()
                 && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
                 ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1})
-                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..})
+                ||matches!(family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing)
                 ||matches!(principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..})&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent);
             if !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring
                 &&!(principal==OrganicPrincipalAst::Hydride&&matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {return Ok(None);}
@@ -1463,12 +1475,18 @@ fn finish_selected_organic_ast(
             // grammars must retain applicability; this numeric C-prefix
             // grammar cannot seize their unlocanted retained N words.
             let positions=if let Some(positions)=locants {
-                if sole_parent_prefix_position(&principal,carbons).is_some() {general_form=true;}
+                if sole_parent_prefix_position(&principal,carbons,family).is_some() {general_form=true;}
                 positions
-            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {
+            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons,family) {
                 // P-14.3.4.6: e.g. methylpropanedinitrile has one
                 // substitutable skeletal position; keep the actual attachment.
                 vec![position;count]
+            } else if let OrganicPrincipalAst::CyclicPseudoketone {locants,..}=&principal
+                && count>1 && prefixes.is_empty() && carbon_units.is_empty() && tail.is_empty()
+                && matches!(&unit,MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..}) {
+                let sites=(1..=carbons).flat_map(|i|std::iter::repeat_n(i,cyclic_hydrogen_count(family,locants,i))).collect::<Vec<_>>();
+                if sites.len()!=count {return Ok(None);}
+                sites
             } else if principal==OrganicPrincipalAst::Hydride&&removed_h_sites.is_none()
                 &&(matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)||carbons==2)
                 &&count==1&&prefixes.is_empty()&&carbon_units.is_empty()&&tail.is_empty() {vec![1]}
@@ -1514,10 +1532,10 @@ fn finish_selected_organic_ast(
                 if locs.len()!=token.count{return Err(invalid("aminooxy count and locants disagree"));}
                 // P-14.3.4.6: source structure remains available, but an
                 // explicit unique substitution locant is not preferred.
-                if sole_parent_prefix_position(&principal,carbons).is_some(){general_form=true;}
+                if sole_parent_prefix_position(&principal,carbons,family).is_some(){general_form=true;}
                 locs
             }
-                else if let Some(position)=sole_parent_prefix_position(&principal,carbons){vec![position;token.count]}
+                else if let Some(position)=sole_parent_prefix_position(&principal,carbons,family){vec![position;token.count]}
                 else{return Err(unsupported("aminooxy prefix requires explicit parent locants"));};
             // P-16.2.4.1(b): a following locant needs its separator;
             // a terminal parent word must not acquire a dangling one.
@@ -1532,9 +1550,9 @@ fn finish_selected_organic_ast(
         if let Some(token)=super::plan::chalcogen_residue::parse_token(word,later_simple)? {
             let positions=if let Some(locs)=locants {
                 if locs.len()!=token.count {return Err(invalid("chalcogen prefix count and locants disagree"));}
-                if sole_parent_prefix_position(&principal,carbons).is_some() {general_form=true;}
+                if sole_parent_prefix_position(&principal,carbons,family).is_some() {general_form=true;}
                 locs
-            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {vec![position;token.count]}
+            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons,family) {vec![position;token.count]}
                 // P-14.3.4.2(b,c): unlike unique-position parents,
                 // equivalent positions permit omission only for one
                 // complete substituent, never an ambiguous polysubstitution.
@@ -1652,7 +1670,7 @@ fn finish_selected_organic_ast(
         // two-carbon retained parent whose only substitutable site is carbon2.
         // P-14.3.4/P-64.2.1.2: lexical reading of an omitted-locant
         // retained prefix stream does not prove a unique site allocation.
-        let omitted_locant_prefix_stream=sole_parent_prefix_position(&principal,carbons).is_some()
+        let omitted_locant_prefix_stream=sole_parent_prefix_position(&principal,carbons,family).is_some()
             || carbonyl_spelling==Some(CarbonylParentSpelling::Acetone);
         if !tail.is_empty() && !tail.starts_with('-') && carbons != 1 && !omitted_locant_prefix_stream {
             return Ok(None);
@@ -1748,7 +1766,7 @@ fn finish_selected_organic_ast(
         else if carbons == 2 && count == 1 && principal == OrganicPrincipalAst::Hydride {
             // P-14.3.4.2(b): a monosubstituted homogeneous two-atom chain.
             vec![1]
-        } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {
+        } else if let Some(position)=sole_parent_prefix_position(&principal,carbons,family) {
             // P-14.3.4.6/P-65.1.1: the acetic parent has one substitutable
             // skeletal position. P-14.3.4.6 is independent of whether the
             // acid reference spelling is retained or General systematic; its
@@ -1768,10 +1786,8 @@ fn finish_selected_organic_ast(
                         usize::from(i != 1)
                     } else if family == ParentFamily::BenzeneParent {
                         1
-                    } else if let ParentFamily::SaturatedChalcogenRing {..}=family {
-                        // P-14.3.4.5/P-22/P-64: count the actual parent
-                        // compound's C-H positions after its suffix operation.
-                        if i==1||matches!(&principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.contains(&i)) {0}else{2}
+                    } else if let OrganicPrincipalAst::CyclicPseudoketone {locants,..}=&principal {
+                        cyclic_hydrogen_count(family,locants,i)
                     } else if family==ParentFamily::SaturatedCarbonRing {2
                     } else if carbons == 1 {
                         4
@@ -1931,7 +1947,7 @@ fn finish_selected_organic_ast(
 // an actual typed cyclic parent, never a fictitious chain/name projection.
 pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8)
     ->Result<Option<OrganicNameAst>,NamingFailure> {
-    finish_selected_organic_ast(Some((prefix.into(),ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element},size,
+    finish_selected_organic_ast(Some((prefix.into(),if ring_element==7 {ParentFamily::SaturatedNitrogenRing}else{ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element}},size,
         OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,vec![],true,None,false,None,0,0)
 }
 
@@ -2117,7 +2133,7 @@ fn interpret_organic_ast_with_group(
     }
     for i in 0..ast.carbons {
         // P-22/P-65.6.3.5: this numbered skeleton contains its real heteroatom.
-        let z=if i==0 {if let ParentFamily::SaturatedChalcogenRing {atomic_number}=ast.family {atomic_number}else{6}}else{6};
+        let z=if i==0 {if ast.family==ParentFamily::SaturatedNitrogenRing {7}else if let ParentFamily::SaturatedChalcogenRing {atomic_number}=ast.family {atomic_number}else{6}}else{6};
         add(&mut g, z);
     }
     for i in 1..ast.carbons {
@@ -2147,13 +2163,14 @@ fn interpret_organic_ast_with_group(
     }
     let mut principal_group = None;
     // P-22.1/P-66.6.1.1.3: preserve the actual saturated closure.
-    if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
+    if ast.family==ParentFamily::SaturatedCarbonRing||matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing) {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
     match ast.principal {
         OrganicPrincipalAst::CyclicPseudoketone {ref locants,double_chalcogen} => {
             // P-64.5/.6/P-65.6.3.5: an actual exocyclic double atom;
             // cyclic owner construction, not classical ketone validation,
             // retains and qualifies the corresponding principal atom map.
-            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52})||ast.carbons<3
+            if !matches!(ast.family,ParentFamily::SaturatedChalcogenRing {atomic_number:8|16|34|52}|ParentFamily::SaturatedNitrogenRing)||ast.carbons<3
+                ||ast.family==ParentFamily::SaturatedNitrogenRing&&(locants.len()!=1||double_chalcogen!=8)
                 ||locants.is_empty()||locants.iter().any(|&l|l<2||l>ast.carbons)
                 ||locants.iter().collect::<std::collections::BTreeSet<_>>().len()!=locants.len()
                 ||!matches!(double_chalcogen,8|16|34|52) {return Err(invalid("cyclic pseudoketone parent/suffix is inconsistent"));}
@@ -2673,7 +2690,7 @@ match p {
 fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure> {
     // P-22/P-65.6.3.5: the actual cyclic owner qualifies its numbered
     // parent/suffix map; the carbon-chain comparator cannot authorize it.
-    if matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}) {return Ok(());}
+    if matches!(ast.family,ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing) {return Ok(());}
     let reverse = |n: usize| {
         if matches!(
             ast.family,

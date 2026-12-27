@@ -124,6 +124,8 @@ pub struct AtomLocant {
 pub enum ParentFamily {
     /// P-22/P-64.5/P-65.6.3.5: a real saturated single-chalcogen cycle.
     SaturatedChalcogenRing { atomic_number:u8 },
+    /// P-66.1.5.1: ring nitrogen with one possible attachment.
+    SaturatedNitrogenRing,
     SaturatedCarbonChain,
     /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
     UnsaturatedCarbonChain,
@@ -1234,7 +1236,7 @@ impl MappedNamePlan {
         } else {match self.family {
             // P-22/P-65.6.3.5: the cyclic owner consumes the actual
             // graph and map rather than a carbon-chain string fallback.
-            ParentFamily::SaturatedChalcogenRing {..} => return super::ester_owner::plan_cyclic(&self.graph)?
+            ParentFamily::SaturatedChalcogenRing {..}|ParentFamily::SaturatedNitrogenRing => return super::ester_owner::plan_pseudoketone(&self.graph)?
                 .ok_or_else(||unsupported("cyclic parent requires its mapped pseudoketone owner"))?.render(NameKind::Preferred),
             ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing if principal.is_none()=>NamingResult {
                 name:self.carbon_parent_hydride_word()?,
