@@ -310,6 +310,9 @@ pub(crate) fn select_carboxylic(
     let Some(partition) = super::ester_assembly::EsterComponents::from_facts(g, &facts)? else {
         return Ok(None);
     };
+    if let Some(plan) = super::dioyl_bridge::select(g, &partition)? {
+        return Ok(Some(EsterOwnerConstruction::DioylBridge(plan)));
+    }
     if let [a, b] = partition.sites.as_slice() {
         if a.acid_component == b.acid_component && g.bonds.len() == g.atoms.len() + 1 {
             let normalized =
@@ -936,8 +939,12 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                     .into(),
         });
     }
-    let construction =
-        plan_carboxylic_polyester(&graph)?.map(EsterOwnerConstruction::CarboxylicPolyester);
+    let construction = select_carboxylic(&graph)?;
+    // A central-acid spelling can reconstruct the same graph but does
+    // not express both multiplied outer acids.
+    if matches!(construction, Some(EsterOwnerConstruction::DioylBridge(_))) {
+        syntax = false;
+    }
     if let Some(EsterOwnerConstruction::CarboxylicPolyester(plan)) = &construction {
         // P-14.3/P-65.6.3.3.2.1: only written organyl positions claim
         // the full ester numbering. Without them the acid map plus unique

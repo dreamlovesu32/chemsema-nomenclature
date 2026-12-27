@@ -26,22 +26,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-]",
         "fully-esterified",
     ),
-    source(
-        "dimethyl butanedioylbis(oxy-2,1-phenylene)dibutanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
-        "multiplicative-1",
-    ),
-    source(
-        "butanedioylbis(oxy-2,1-phenylene) bis(methyl butanedioate)",
-        NameKind::Systematic,
-        "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
-        "multiplicative-2",
-    ),
-];
-
-const REJECTED: &[&str] = &[
-    "bis{2-[(4-methoxy-4-oxobutanoyl)oxy]phenyl} butanedioate",
 ];
 
 const fn source(
@@ -56,10 +40,6 @@ const fn source(
         smiles,
         method,
     }
-}
-
-pub(crate) fn p65_6_3_3_2_rejected_name(name: &str) -> bool {
-    REJECTED.contains(&name)
 }
 
 pub(crate) fn name_p65_6_3_3_2_preferred(
@@ -102,11 +82,6 @@ pub(crate) fn parse_p65_6_3_3_2(
     name: &str,
     kind: NameKind,
 ) -> Result<P656332ParseResult, NamingFailure> {
-    if p65_6_3_3_2_rejected_name(name) {
-        return Err(NamingFailure::InvalidInput {
-            message: format!("{name} is rejected by P-65.6.3.3.2 parent/multiplicative selection"),
-        });
-    }
     // P-65.6.3.3.2.1/P-12.4: direct source interpretation and its
     // own designation replace the old generate-and-string-compare gate.
     if super::ester_owner::analyze_source(name)?.is_some_and(|s|s.family==super::ester_owner::EsterOwnerFamily::CarboxylicPolyester) {
@@ -137,15 +112,6 @@ fn result(source: &SourceName) -> NamingResult {
     let summary = match source.method {
         "fully-esterified" => {
             "cited all hydroxylic organyl components before the one acid-component anion; identical organyl groups take multiplicative prefixes and different groups use alphanumerical order"
-        }
-        "retained-acid" => {
-            "retained an authorized acid-derived anion name as a nonpreferred retained alternative"
-        }
-        "multiplicative-1" => {
-            "used preferred method (1), citing every hydroxylic organyl component before the multiplied acid-component name"
-        }
-        "multiplicative-2" => {
-            "retained method (2) as a general alternative because the two hydroxylic organyl components are identical"
         }
         _ => unreachable!(),
     };
@@ -206,12 +172,7 @@ mod tests {
                 source.name
             );
         }
-        for rejected in REJECTED {
-            assert!(matches!(
-                parse_p65_6_3_3_2(rejected, NameKind::Preferred),
-                Err(NamingFailure::InvalidInput { .. })
-            ));
-        }
+
     }
 
     #[test]

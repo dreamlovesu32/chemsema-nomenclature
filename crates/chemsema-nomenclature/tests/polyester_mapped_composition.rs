@@ -647,3 +647,40 @@ fn complete_ester_owner_designation_precedes_subordinate_prefix_hints(){
         assert_eq!(english::general::qualified_public_name_designation(wrong,NameKind::Preferred),None);
     }
 }
+#[test]
+fn dioyl_bridge_acids_multiply_both_outer_parents(){
+ for (sm,pin,general) in [
+ ("COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC","dimethyl butanedioylbis(oxy-2,1-phenylene)dibutanedioate","butanedioylbis(oxy-2,1-phenylene) bis(methyl butanedioate)"),
+ ("CCOC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)Oc2cccc(OC(=O)CCC(=O)OCC)c2)c1","diethyl butanedioylbis(oxy-3,1-phenylene)dibutanedioate","butanedioylbis(oxy-3,1-phenylene) bis(ethyl butanedioate)"),
+ ("CCOC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)Oc2ccc(OC(=O)CC(=O)OC)cc2)cc1","ethyl methyl propanedioylbis(oxy-4,1-phenylene)dipropanedioate","")
+ ]{
+ let mut g=smiles::parse_smiles(sm).unwrap();g.atoms.rotate_left(8);g.bonds.reverse();
+ let n=structure_to_name(&g,&opts()).unwrap();assert_eq!(n.name,pin);assert_eq!(n.iupac_designation(),Some(NameDesignation::Preferred));
+ for word in [pin,general].into_iter().filter(|s|!s.is_empty()){
+ let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap(),"{word}");
+ assert_eq!(a.supplied.designation,Some(if word==pin{NameDesignation::Preferred}else{NameDesignation::GeneralSystematic}));
+ assert_eq!(a.input_requirement.is_ok(),word==pin);
+ }
+ }
+ let sm="COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC";
+ let g=smiles::parse_smiles(sm).unwrap();
+ for wrong in ["bis{2-[(4-methoxy-4-oxobutanoyl)oxy]phenyl} butanedioate","dimethyl butanedioylbis(oxy-1,2-phenylene)dibutanedioate"]{
+ let a=analyze_name(&input(wrong),&Default::default()).unwrap_or_else(|e|panic!("{wrong}: {e:?}"));
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+ assert!(a.input_requirement.is_err(),"{wrong}");
+ }
+}
+
+#[test]
+fn dioyl_bridge_acids_do_not_borrow_symmetry_or_drop_descriptors(){
+ for invalid in ["dimethyl butanedioylbis(oxy-1,1-phenylene)dibutanedioate","dimethyl butanedioylbis(oxy2,1-phenylene)dibutanedioate","dimethyl butanedioylbis(oxy-7,1-phenylene)dibutanedioate"]{
+ assert!(name_to_structure(&input(invalid)).is_err(),"{invalid}");
+ }
+ for sm in [
+ "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1",
+ "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)OC",
+ "COC(=O)CCC(=O)Oc1ccccc1OC(=O)[13CH2]CC(=O)Oc1ccccc1OC(=O)CCC(=O)OC"]{
+ let g=smiles::parse_smiles(sm).unwrap();assert!(structure_to_name(&g,&opts()).is_err(),"{sm}");
+ }
+}

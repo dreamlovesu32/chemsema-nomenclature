@@ -141,7 +141,7 @@ use crate::english::{
     p64_source_section_for_name, p65_1_1_rejected_retained_acid, p65_1_2_rejected_source_name,
     p65_1_5_rejected_source_name, p65_1_6_rejected_source_name, p65_1_7_rejected_source_name,
     p65_1_8_rejected_source_name, p65_3_rejected_source_name, p65_6_3_3_1_rejected_name,
-    p65_6_3_3_2_rejected_name, p65_6_3_3_7_rejected_name,
+    p65_6_3_3_7_rejected_name,
     p65_6_3_4_rejected_name, p65_6_3_5_rejected_name, p65_7_3_5_rejected_name,
     p65_7_7_rejected_name, p66_1_1_1_2_rejected_name, p66_1_1_3_3_5_rejected_name,
     p66_1_1_3_rejected_name, p66_1_1_4_3_5_rejected_name, p66_1_2_3_rejected_name,
@@ -6674,11 +6674,6 @@ impl EnglishIupac2013Engine {
                     result.decisions,
                     result.kind,
                 )),
-                Err(error @ NamingFailure::InvalidInput { .. })
-                    if p65_6_3_3_2_rejected_name(&input.name) =>
-                {
-                    return Err(error);
-                }
                 Err(error) => failures.push(error),
             }
             match parse_p65_6_3_3_3(&input.name, kind) {

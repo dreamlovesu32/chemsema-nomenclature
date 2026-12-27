@@ -785,4 +785,43 @@ impl Builder {
         self.join(c, o, BondKind::Double);
         c
     }
+
+    pub(super) fn diacid_chain(&mut self, n: usize) -> [usize; 2] {
+        let start = self.carbonyl();
+        let mut last = start;
+        for _ in 2..n {
+            let c = self.add(6, 2);
+            self.join(last, c, BondKind::Single);
+            last = c;
+        }
+        let end = self.carbonyl();
+        self.join(last, end, BondKind::Single);
+        [start, end]
+    }
+    pub(super) fn ester_alkyl(&mut self, c: usize, n: usize) {
+        let mut last = self.add(8, 0);
+        self.join(c, last, BondKind::Single);
+        for j in 1..=n {
+            let next = self.add(6, if j == n { 3 } else { 2 });
+            self.join(last, next, BondKind::Single);
+            last = next;
+        }
+    }
+    pub(super) fn finish(self) -> Result<ChemicalGraphV1, NamingFailure> {
+        let components = vec![ComponentV1 {
+            id: "acid".into(),
+            atoms: self.atoms.iter().map(|a| a.id.clone()).collect(),
+            count: 1,
+        }];
+        let g = ChemicalGraphV1 {
+            schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+            atoms: self.atoms,
+            bonds: self.bonds,
+            components,
+            stereo: vec![],
+            assumptions: vec![],
+        };
+        crate::engine::validate_public_graph_semantics(&g)?;
+        Ok(g)
+    }
 }

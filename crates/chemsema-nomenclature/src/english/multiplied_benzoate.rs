@@ -135,7 +135,7 @@ impl MultipliedBenzoatePlan {
         Ok(n)
     }
 }
-fn alcohol_words(a: usize, b: usize) -> Result<String, NamingFailure> {
+pub(super) fn alcohol_words(a: usize, b: usize) -> Result<String, NamingFailure> {
     let x = alkyl(a)?;
     if a == b {
         return Ok(format!(
@@ -157,7 +157,7 @@ pub(super) fn multiplied(original: &ChemicalGraphV1, bridge: Bridge) -> Multipli
         bridge,
     }
 }
-fn length(word: &str) -> Result<usize, NamingFailure> {
+pub(super) fn length(word: &str) -> Result<usize, NamingFailure> {
     let n = word
         .strip_suffix("yl")
         .and_then(alkane::parse_alkane_root)
@@ -199,29 +199,9 @@ impl Written {
             }
             let c = b.carbonyl();
             b.join(c, ring[0], BondKind::Single);
-            let mut last = b.add(8, 0);
-            b.join(c, last, BondKind::Single);
-            for j in 1..=self.alcohols[i] {
-                let next = b.add(6, if j == self.alcohols[i] { 3 } else { 2 });
-                b.join(last, next, BondKind::Single);
-                last = next;
-            }
+            b.ester_alkyl(c, self.alcohols[i]);
         }
-        let components = vec![ComponentV1 {
-            id: "acid".into(),
-            atoms: b.atoms.iter().map(|a| a.id.clone()).collect(),
-            count: 1,
-        }];
-        let g = ChemicalGraphV1 {
-            schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-            atoms: b.atoms,
-            bonds: b.bonds,
-            components,
-            stereo: vec![],
-            assumptions: vec![],
-        };
-        crate::engine::validate_public_graph_semantics(&g)?;
-        Ok(g)
+        b.finish()
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
@@ -291,18 +271,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             && (links[0] != 4 || n < 4);
         (ns, D::GeneralSystematic)
     } else {
-        let ns = if let Some((x, y)) = head.split_once(' ') {
-            [length(x)?, length(y)?]
-        } else {
-            let w = head
-                .strip_prefix("di")
-                .ok_or_else(|| invalid("missing alcohol multiplier"))?;
-            [length(
-                w.strip_prefix('(')
-                    .and_then(|v| v.strip_suffix(')'))
-                    .unwrap_or(w),
-            )?; 2]
-        };
+        let ns = parse_alcohols(head)?;
         if ns[0] != ns[1] && links[0].min(8 - links[0]) != links[1].min(8 - links[1]) {
             return Err(NamingFailure::Ambiguous {
                 message: "unequal benzoate positions need alcohol locants".into(),
@@ -343,4 +312,20 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         selected,
         section: SECTION,
     }))
+}
+
+pub(super) fn parse_alcohols(head: &str) -> Result<[usize; 2], NamingFailure> {
+    let ns = if let Some((x, y)) = head.split_once(' ') {
+        [length(x)?, length(y)?]
+    } else {
+        let w = head
+            .strip_prefix("di")
+            .ok_or_else(|| invalid("missing alcohol multiplier"))?;
+        [length(
+            w.strip_prefix('(')
+                .and_then(|v| v.strip_suffix(')'))
+                .unwrap_or(w),
+        )?; 2]
+    };
+    Ok(ns)
 }
