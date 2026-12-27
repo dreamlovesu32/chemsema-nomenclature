@@ -2597,6 +2597,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
+        // P-41/P-66.5.4.2: do not transfer neutral ester priority
+        // to a zwitterionic suffix or confuse a salt with an ester.
+        if let Some(named)=crate::english::nitrile_ester::name(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
         // P-63.1.2 method2: a General request may select the actual
         // simple hydrocarbon organyl + alcohol construction. Its complete
         // closed domain contains no competing higher functional class.
@@ -3654,6 +3659,7 @@ impl EnglishIupac2013Engine {
             });
         }
 
+        if let Some(parsed)=crate::english::nitrile_ester::parse(input,evidence)? {return Ok(parsed);}
         // P-66.6.3/P-12.4: actual external chalcogen source construction
         // carries source properties independently of optional PIN output.
         if let Some(parsed)=crate::english::parse_mapped_ring_chalcogen_source(input,evidence)? {return Ok(parsed);}

@@ -1,5 +1,7 @@
 //! P-66.5 nitriles, cyanides, and nitrile oxides.
 
+#[path="nitrile_ester.rs"]
+pub(crate) mod ester;
 use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
 use crate::graph::{AtomV1, BondKind, BondV1, IndexedGraph, RadicalState};
 use crate::{
@@ -429,18 +431,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-66.5.4.1/P-74",
         "zwitterion-general",
     ),
-    pin(
-        "4-(methoxycarbonyl)benzonitrile oxide",
-        "COC(=O)c1ccc(C#[N+][O-])cc1",
-        "P-66.5.4.2",
-        "nitrile-oxide-whole-name",
-    ),
-    pin(
-        "sodium 4-[(oxo-λ5-azanylidene)methyl]benzoate",
-        "[Na+].[O-]C(=O)c1ccc(C#[N+][O-])cc1",
-        "P-66.5.4.2",
-        "lambda-oxo-prefix-pin",
-    ),
 ];
 
 const REJECTED_NAMES: &[&str] = &[
@@ -450,7 +440,7 @@ const REJECTED_NAMES: &[&str] = &[
     "oxomalononitrile",
     "2-iminopropanedinitrile",
     "2-hydrazonopropanedinitrile",
-    "methyl 4-[(oxo-λ5-azanylidine)methyl]benzoate",
+    "methyl 4-[(oxo-λ5-azanylidyne)methyl]benzoate",
     "methyl 4-isofulminatobenzoate",
     "sodium 4-isofulminatobenzoate",
 ];
@@ -685,27 +675,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 "counted the oxygen-linked carbonic units and selected the polycarbonic dicyanide functional-class name",
             ));
         }
-        // P-66.5.4.2/P-41/P-65.6.2: method (1) names a nitrile oxide as
-        // a complete class name only while that group supplies the parent.
-        // A carboxylate salt is senior, so the same C#N(+)-O(-) group is
-        // cited from its carbon attachment as the compound prefix
-        // `[(oxo-λ5-azanylidene)methyl]`.  This branch performs that
-        // senior-parent decision on the actual ionic graph; it is not a
-        // spelling alias for the source example.
-        if let Some(name) = generated_nitrile_oxide_benzoate_salt_name(graph)? {
-            return Ok(generated_special_nitrile_result(
-                &name,
-                "P-66.5.4.2/P-41/P-65.6.2",
-                "generated-lambda-oxo-prefix-benzoate-salt",
-                "kept the senior benzoate salt parent and cited the carbon-attached nitrile oxide by the compound lambda/oxo prefix",
-            ));
-        }
-        // P-66.5.4.1/P-74.2.2.2.1.2: method (1), which supplies the PIN,
-        // appends the class word to the complete nitrile name.  Remove the
-        // terminal chalcogen only long enough to run the existing P-66.5
-        // parent/prefix decision path; this preserves every already
-        // executable complete mononitrile name instead of enumerating
-        // separate linear, cyclic, and substituted tables here.
         if let Some(name) = generated_complete_nitrile_chalcogenide_name(graph)? {
             return Ok(generated_special_nitrile_result(
                 &name,
@@ -806,7 +775,6 @@ pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult,
             .or(parse_generated_monosubstituted_benzonitrile_name(name)?)
             .or(parse_polycarbonic_dicyanide_via_acid(name)?)
             .or(parse_generated_polycarbonic_dicyanide_name(name)?)
-            .or(parse_generated_nitrile_oxide_benzoate_salt_name(name)?)
             .or(parse_generated_complete_nitrile_chalcogenide_name(name)?);
         if let Some(graph) = generated {
             let named = name_with_kind(&graph, kind)?;
@@ -2668,68 +2636,6 @@ const NITRILE_CHALCOGENIDES: [(u8, &str); 4] = [
     (52, "telluride"),
 ];
 
-const P6654_MONOVALENT_CATIONS: [(&str, &str); 5] = [
-    ("lithium", "[Li+]"),
-    ("sodium", "[Na+]"),
-    ("potassium", "[K+]"),
-    ("rubidium", "[Rb+]"),
-    ("caesium", "[Cs+]"),
-];
-
-fn nitrile_oxide_benzoate_salt_name(cation: &str, locant: usize) -> String {
-    format!("{cation} {locant}-[(oxo-λ5-azanylidene)methyl]benzoate")
-}
-
-fn nitrile_oxide_benzoate_salt_graph(
-    cation_smiles: &str,
-    locant: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-66.5.4.2, PDF p. 684: the prefix carbon is attached directly to
-    // the benzoate ring.  Fix the carboxylate-bearing carbon as locant 1;
-    // benzene symmetry reduces the remaining single-substituent positions
-    // to ortho (2), meta (3), and para (4).
-    let anion = match locant {
-        2 => "[O-]C(=O)c1c(C#[N+][O-])cccc1",
-        3 => "[O-]C(=O)c1cc(C#[N+][O-])ccc1",
-        4 => "[O-]C(=O)c1ccc(C#[N+][O-])cc1",
-        _ => return Err(invalid("P-66.5.4.2 benzoate locant must be 2, 3, or 4")),
-    };
-    crate::smiles::parse_smiles(&format!("{anion}.{cation_smiles}")).map_err(invalid)
-}
-
-fn generated_nitrile_oxide_benzoate_salt_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<String>, NamingFailure> {
-    for (cation, cation_smiles) in P6654_MONOVALENT_CATIONS {
-        for locant in 2..=4 {
-            let candidate = nitrile_oxide_benzoate_salt_graph(cation_smiles, locant)?;
-            if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                return Ok(Some(nitrile_oxide_benzoate_salt_name(cation, locant)));
-            }
-        }
-    }
-    Ok(None)
-}
-
-fn parse_generated_nitrile_oxide_benzoate_salt_name(
-    name: &str,
-) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    for (cation, cation_smiles) in P6654_MONOVALENT_CATIONS {
-        let Some(rest) = name.strip_prefix(&format!("{cation} ")) else {
-            continue;
-        };
-        for locant in 2..=4 {
-            let expected = nitrile_oxide_benzoate_salt_name(cation, locant);
-            if name == expected
-                && rest == format!("{locant}-[(oxo-λ5-azanylidene)methyl]benzoate")
-            {
-                return nitrile_oxide_benzoate_salt_graph(cation_smiles, locant).map(Some);
-            }
-        }
-    }
-    Ok(None)
-}
-
 fn neutral_nitrile_nitrogens(indexed: &IndexedGraph) -> Vec<usize> {
     // P-66.5.1/P-66.5.4.1: a neutral nitrile nitrogen is terminal and
     // triply bonded to carbon.  Keeping this predicate structural prevents
@@ -2925,6 +2831,7 @@ pub(crate) fn complete_chalcogenide_source(
     name: &str,
 ) -> Option<(ChemicalGraphV1, Option<super::general::NameDesignation>)> {
     use super::general::NameDesignation as D;
+    if let Some(pair)=ester::source(name).ok().flatten(){return Some(pair);}
     for (atomic_number, class_word) in NITRILE_CHALCOGENIDES {
         let Some(base) = name.strip_suffix(&format!(" {class_word}")) else {continue;};
         let Some(parsed) = super::organic_parser::parse_organic_name(base).ok().flatten() else {continue;};

@@ -153,8 +153,19 @@ fn p665_generated_cyano_alkanoic_acids_are_publicly_bidirectional() {
         );
         // P-66.5.1.1.4 now uses the shared atom-mapped role assignment,
         // replacing the old generator-specific ID (not the chemical check).
-        let mapped=chemsema_nomenclature::english::plan::plan_organic_graph(&parsed.graph).unwrap().unwrap().structure.unwrap();
-        assert_eq!(mapped.groups().iter().filter(|g|g.role==chemsema_nomenclature::english::plan::GroupRole::CyanoPrefix).count(),1);
+        let mapped = chemsema_nomenclature::english::plan::plan_organic_graph(&parsed.graph)
+            .unwrap()
+            .unwrap()
+            .structure
+            .unwrap();
+        assert_eq!(
+            mapped
+                .groups()
+                .iter()
+                .filter(|g| g.role == chemsema_nomenclature::english::plan::GroupRole::CyanoPrefix)
+                .count(),
+            1
+        );
     }
 }
 
@@ -178,9 +189,12 @@ fn p665_generated_cyano_cycloalkane_carboxylic_acids_are_publicly_bidirectional(
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
         assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.5.1.1.4")
-        }));
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section.contains("P-66.5.1.1.4") })
+        );
     }
 }
 
@@ -203,9 +217,12 @@ fn p665_generated_polycyano_cycloalkane_carboxylic_acids_are_publicly_bidirectio
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
         assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.5.1.1.4")
-        }));
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section.contains("P-66.5.1.1.4") })
+        );
     }
     assert!(
         EnglishIupac2013Engine
@@ -220,11 +237,11 @@ fn p665_generated_polycyano_cycloalkane_carboxylic_acids_are_publicly_bidirectio
 
 #[test]
 fn p665_generated_polycyano_alkanoic_acids_are_publicly_bidirectional() {
-    for (name,count) in [
-        ("2,2-dicyanopropanoic acid",2),
-        ("2,3-dicyanobutanoic acid",2),
-        ("2,2,3-tricyanobutanoic acid",3),
-        ("3,3,3-tricyanopropanoic acid",3),
+    for (name, count) in [
+        ("2,2-dicyanopropanoic acid", 2),
+        ("2,3-dicyanobutanoic acid", 2),
+        ("2,2,3-tricyanobutanoic acid", 3),
+        ("3,3,3-tricyanopropanoic acid", 3),
     ] {
         let parsed = parse(name, NameKind::Preferred);
         let named = EnglishIupac2013Engine
@@ -237,11 +254,25 @@ fn p665_generated_polycyano_alkanoic_acids_are_publicly_bidirectional() {
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
         assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.5.1.1.4")
-        }));
-        let mapped=chemsema_nomenclature::english::plan::plan_organic_graph(&parsed.graph).unwrap().unwrap().structure.unwrap();
-        assert_eq!(mapped.groups().iter().filter(|g|g.role==chemsema_nomenclature::english::plan::GroupRole::CyanoPrefix).count(),count);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section.contains("P-66.5.1.1.4") })
+        );
+        let mapped = chemsema_nomenclature::english::plan::plan_organic_graph(&parsed.graph)
+            .unwrap()
+            .unwrap()
+            .structure
+            .unwrap();
+        assert_eq!(
+            mapped
+                .groups()
+                .iter()
+                .filter(|g| g.role == chemsema_nomenclature::english::plan::GroupRole::CyanoPrefix)
+                .count(),
+            count
+        );
     }
 }
 
@@ -310,9 +341,12 @@ fn p665_generated_distributed_polycarbonitriles_use_lowest_locants() {
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
         assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.5.1.1.2")
-        }));
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section.contains("P-66.5.1.1.2") })
+        );
     }
     assert!(
         EnglishIupac2013Engine
@@ -402,9 +436,12 @@ fn p665_generated_cycloalkane_acyl_cyanides_round_trip() {
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
         assert_eq!(named.name, name);
-        assert!(named.decisions.iter().any(|decision| {
-            decision.source_section.contains("P-66.5.1.3.1")
-        }));
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section.contains("P-66.5.1.3.1") })
+        );
     }
 }
 
@@ -644,10 +681,7 @@ fn p665_external_carbonitriles_reuse_complete_aldehyde_parent_selection() {
             "3-bromo-5-(hydroxymethyl)furan-2-carbonitrile",
             "N#Cc1c(Br)cc(CO)o1",
         ),
-        (
-            "2-amino-5-methylfuran-3-carbonitrile",
-            "o1c(N)c(C#N)cc(C)1",
-        ),
+        ("2-amino-5-methylfuran-3-carbonitrile", "o1c(N)c(C#N)cc(C)1"),
         (
             "3-amino-5-nitrobenzonitrile",
             "N#Cc1cc(N)cc([N+](=O)[O-])c1",
@@ -743,10 +777,21 @@ fn p665_nitrile_oxide_becomes_lambda_oxo_prefix_under_senior_benzoate_salt() {
     // parent, cite the carbon-attached nitrile oxide by method (2).  The
     // non-source ortho/meta cases ensure this is executable composition,
     // not an isomorphism fixture for the printed sodium para example.
+    // P-66.5.4.2: -ylidene cannot designate the triple-bonded site.
     for name in [
         "lithium 2-[(oxo-λ5-azanylidene)methyl]benzoate",
-        "potassium 3-[(oxo-λ5-azanylidene)methyl]benzoate",
-        "caesium 4-[(oxo-λ5-azanylidene)methyl]benzoate",
+        "methyl 4-[(oxo-λ5-azanylidyne)methyl]benzoate",
+    ] {
+        assert!(EnglishIupac2013Engine.parse_name(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }).is_err(), "{name}");
+    }
+    for name in [
+        "lithium 2-[(oxo-λ5-azanylidyne)methyl]benzoate",
+        "potassium 3-[(oxo-λ5-azanylidyne)methyl]benzoate",
+        "caesium 4-[(oxo-λ5-azanylidyne)methyl]benzoate",
     ] {
         let parsed = parse(name, NameKind::Preferred);
         let named = EnglishIupac2013Engine
@@ -765,5 +810,125 @@ fn p665_nitrile_oxide_becomes_lambda_oxo_prefix_under_senior_benzoate_salt() {
                     .rule_id
                     .contains("generated-lambda-oxo-prefix-benzoate-salt")
         }));
+    }
+}
+
+#[test]
+fn charged_nitrile_class_changes_the_neutral_ester_comparison() {
+    use chemsema_nomenclature::{
+        analyze_name, chemistry, name_to_structure, smiles, structure_to_name,
+    };
+    let opts = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    for (sm, pin) in [
+        (
+            "[Na+].[O-]C(=O)c1ccc(C#[N+][O-])cc1",
+            "sodium 4-[(oxo-λ5-azanylidyne)methyl]benzoate",
+        ),
+        (
+            "[Li+].[O-]C(=O)c1ccccc1C#[N+][O-]",
+            "lithium 2-[(oxo-λ5-azanylidyne)methyl]benzoate",
+        ),
+        (
+            "[K+].[O-]C(=O)c1cccc(C#[N+][O-])c1",
+            "potassium 3-[(oxo-λ5-azanylidyne)methyl]benzoate",
+        ),
+        (
+            "COC(=O)c1ccc(C#[N+][O-])cc1",
+            "4-(methoxycarbonyl)benzonitrile oxide",
+        ),
+        (
+            "CCOC(=O)c1cccc(C#[N+][O-])c1",
+            "3-(ethoxycarbonyl)benzonitrile oxide",
+        ),
+        (
+            "CCCOC(=O)c1ccccc1C#[N+][O-]",
+            "2-(propoxycarbonyl)benzonitrile oxide",
+        ),
+        (
+            "COC(=O)c1ccccc1C#[N+][S-]",
+            "2-(methoxycarbonyl)benzonitrile sulfide",
+        ),
+        (
+            "CCOC(=O)c1ccc(C#[N+][Se-])cc1",
+            "4-(ethoxycarbonyl)benzonitrile selenide",
+        ),
+        (
+            "COC(=O)c1cccc(C#[N+][Te-])c1",
+            "3-(methoxycarbonyl)benzonitrile telluride",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.swap(1, 6);
+        g.atoms.rotate_left(3);
+        g.bonds.reverse();
+        let named = structure_to_name(&g, &opts).unwrap_or_else(|e| panic!("{sm} {e:?}"));
+        assert_eq!(named.name, pin);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|d| d.source_section.contains("P-66.5.4.2"))
+        );
+        let input = NameInput {
+            name: pin.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        };
+        let got = name_to_structure(&input).unwrap_or_else(|e| panic!("{pin} {e:?}"));
+        assert!(got.graph.is_isomorphic_to(&g).unwrap(), "{pin}");
+        assert_eq!(got.canonical_name, pin);
+        assert_eq!(
+            named.iupac_designation(),
+            Some(chemsema_nomenclature::english::general::NameDesignation::Preferred)
+        );
+        let a = analyze_name(&input, &Default::default()).unwrap();
+        assert_eq!(a.supplied.designation, named.iupac_designation(), "{pin}");
+    }
+    let neutral = smiles::parse_smiles("COC(=O)c1ccc(C#N)cc1").unwrap();
+    assert_eq!(
+        structure_to_name(&neutral, &opts).unwrap().name,
+        "methyl 4-cyanobenzoate"
+    );
+    let high = NameInput {
+        name: "5-(methoxycarbonyl)benzonitrile oxide".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    let analysis = analyze_name(&high, &Default::default()).unwrap();
+    assert!(analysis.input_requirement.is_err());
+    assert!(
+        chemistry::same_benzene_core_representation(
+            &analysis.parsed.graph,
+            &smiles::parse_smiles("COC(=O)c1cccc(C#[N+][O-])c1").unwrap()
+        )
+        .unwrap()
+    );
+}
+
+#[test]
+fn nitrile_oxide_projection_preserves_isotopes_counts_and_additional_components() {
+    use chemsema_nomenclature::{smiles, structure_to_name};
+    let opts = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let mut labeled = smiles::parse_smiles("COC(=O)c1ccc(C#[N+][O-])cc1").unwrap();
+    labeled
+        .atoms
+        .iter_mut()
+        .find(|a| a.formal_charge == -1)
+        .unwrap()
+        .isotope = Some(18);
+    let mut salt = smiles::parse_smiles("[Na+].[O-]C(=O)c1ccc(C#[N+][O-])cc1").unwrap();
+    salt.components[0].count = 2;
+    let extra = smiles::parse_smiles("COC(=O)c1ccc(C#[N+][O-])cc1.O").unwrap();
+    for g in [labeled, salt, extra] {
+        if let Ok(named) = structure_to_name(&g, &opts) {
+            assert_ne!(named.name, "4-(methoxycarbonyl)benzonitrile oxide");
+            assert_ne!(named.name, "sodium 4-[(oxo-λ5-azanylidyne)methyl]benzoate");
+        }
     }
 }

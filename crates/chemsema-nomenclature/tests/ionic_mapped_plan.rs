@@ -376,6 +376,24 @@ fn benzoate() -> ChemicalGraphV1 {
     )
 }
 #[test]
+fn external_carboxylate_maps_the_single_oxygen_on_a_substituted_ring() {
+    use BondKind::{Aromatic as a, Single as s, Double as d};
+    let target = mol(
+        &[(6,0,0),(6,0,1),(6,0,0),(6,0,1),(6,0,1),(6,0,1),
+          (6,0,0),(8,0,0),(8,-1,0),(17,0,0),(19,1,0)],
+        &[(0,1,a),(1,2,a),(2,3,a),(3,4,a),(4,5,a),(5,0,a),
+          (0,6,s),(6,7,d),(6,8,s),(2,9,s)], 1,
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: "potassium 3-chlorobenzenecarboxylate".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Systematic),
+    }).unwrap();
+    assert!(target.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(parsed.canonical_name, "potassium 3-chlorobenzoate");
+}
+
+#[test]
 fn input_designation_and_systematic_request_are_independent_of_canonical_pin() {
     use chemsema_nomenclature::english::{
         general::NameDesignation, ionic_plan::analyze_ionic_name,

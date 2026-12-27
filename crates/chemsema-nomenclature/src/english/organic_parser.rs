@@ -174,6 +174,22 @@ pub enum OrganicPrincipalGroupAtoms {
         oxygen: String,
     },
 }
+
+impl OrganicPrincipalGroupAtoms {
+    /// P-72.2.2.2: only a unique suffix site determines the departing proton.
+    /// The external carboxylic acid grammar also represents a single site.
+    pub(super) fn single_anion_oxygen(&self) -> Option<&String> {
+        match self {
+            Self::Alcohol { oxygen, .. } => Some(oxygen),
+            Self::Acid { hydroxy, .. } => Some(hydroxy),
+            Self::Polyacid { sites } => match sites.as_slice() {
+                [(_, _, hydroxy)] => Some(hydroxy),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ParsedOrganicName {
     pub ast: OrganicNameAst,
@@ -399,11 +415,9 @@ fn interpret_mapped_organic_ast_in_context(
             // The full multi-acid ester operation has its own later proof.
             OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if ester_prefix||amide_prefix=>false,
             OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent=>super::plan::source_parent_path_qualified(&graph,ast.carbons),
-            OrganicParentContext::OxygenAnion=>match &principal_group {
-                Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,oxygen),
-                Some(OrganicPrincipalGroupAtoms::Acid {hydroxy,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,hydroxy),
-                _=>false,
-            },
+            OrganicParentContext::OxygenAnion=>principal_group.as_ref()
+                .and_then(OrganicPrincipalGroupAtoms::single_anion_oxygen)
+                .is_some_and(|oxygen|super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,oxygen)),
         };
         if !parent_qualified&&context.is_neutral()
             &&(general_parent_alternative||matches!(ast.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)

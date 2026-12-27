@@ -4,7 +4,7 @@ use crate::graph::{AtomV1, BondKind, BondV1, ChemicalGraphV1, ComponentV1, Radic
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 // P-65.6.2.1/P-77: lexical ionic parent vocabulary, never complete salt answers.
-const CATIONS: &[(u8, i16, &str)] = &[
+pub(super) const CATIONS: &[(u8, i16, &str)] = &[
     (3, 1, "lithium"),
     (11, 1, "sodium"),
     (19, 1, "potassium"),
@@ -1579,14 +1579,10 @@ fn parse_organic_anion_component(
     let retained_acid_basis = matches!(form, AnionWordForm::HydrogenDiacid { retained: true });
     // P-72/P-65.6.2.3.1: use the group mapped by the AST interpreter,
     // never the first of multiple chemically different neutral carboxyl groups.
-    let site = match &parsed.principal_group {
-        Some(super::organic_parser::OrganicPrincipalGroupAtoms::Alcohol { oxygen, .. }) => {
-            oxygen.clone()
-        }
-        Some(super::organic_parser::OrganicPrincipalGroupAtoms::Acid { hydroxy, .. }) => {
-            hydroxy.clone()
-        }
-        _ => return Ok(None),
+    let Some(site) = parsed.principal_group.as_ref()
+        .and_then(|group| group.single_anion_oxygen()).cloned()
+    else {
+        return Ok(None);
     };
     let precursor_ast = parsed.ast.clone();
     // P-72.2.2.2/P-65.6.2.1/P-12.3: interpret lexical provenance
