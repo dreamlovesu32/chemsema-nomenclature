@@ -38,16 +38,14 @@ fn reversed_local_arm_locants_keep_structure_without_preferred_qualification() {
  assert!(name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
 }
 #[test]
-fn asymmetric_alcohol_arms_and_unequal_sites_require_separate_allocation() {
+fn identical_monoacids_keep_longer_alcohol_arm() {
  let gold=smiles::parse_smiles("CC(=O)OCCc1ccccc1CCCOC(=O)C").unwrap();
  let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
  let n=structure_to_name_with_context(&gold,&opts,NameInterpretationContext::Molecular).unwrap();
  assert_eq!(n.name,"3-{2-[2-(acetyloxy)ethyl]phenyl}propyl acetate");
  let p=name_to_structure(&NameInput {name:n.name,language:opts.language,kind:Some(opts.kind)}).unwrap();
  assert!(chemistry::same_benzene_core_representation(&p.graph,&gold).unwrap());
- for sm in ["CC(=O)OCCc1ccccc1CCCOC(=O)CC","CC(=O)OCCCc1c(Cl)cccc1CCCOC(=O)CC"] {
-  let g=smiles::parse_smiles(sm).unwrap();let e=structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular).unwrap_err();assert!(matches!(e,NamingFailure::Unresolved {..}|NamingFailure::Unsupported {..}));
- }
+
 }
 
 #[test]
@@ -163,4 +161,44 @@ fn compound_acid_assignment_rejects_ambiguous_and_flattened_positions(){
  for word in ["1,2-phenylenedi(propane-3,1-diyl) 7-acetate 10-propanoate","3-chloro-1,2-phenylenedi(propane-3,1-diyl) 7-acetate 10-propanoate"]{
  assert!(name_to_structure(&input(word)).is_err(),"{word}");
  }
+}
+
+#[test]
+fn unlike_acids_on_unequal_alcohol_arms_keep_the_selected_ring_or_chain() {
+    let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("3-{2-[2-(acetyloxy)ethyl]phenyl}propyl propanoate","CC(=O)OCCc1ccccc1CCCOC(=O)CC"),
+        ("3-{2-[2-(propanoyloxy)ethyl]phenyl}propyl acetate","CCC(=O)OCCc1ccccc1CCCOC(=O)C"),
+        ("4-[2-(propanoyloxy)ethyl]phenyl acetate","CC(=O)Oc1ccc(CCOC(=O)CC)cc1"),
+        ("4-[2-(acetyloxy)ethyl]phenyl propanoate","CCC(=O)Oc1ccc(CCOC(=O)C)cc1"),
+        ("4-[2-(butanoyloxy)ethyl]cyclohexyl acetate","CC(=O)OC1CCC(CCOC(=O)CCC)CC1"),
+        ("3-{2-[2-(acetyloxy)ethyl]cyclopentyl}propyl butanoate","CC(=O)OCCC1C(CCCOC(=O)CCC)CCC1"),
+        ("3-{2-[3-(acetyloxy)propyl]-3-chlorophenyl}propyl propanoate","CC(=O)OCCCc1c(Cl)cccc1CCCOC(=O)CC"),
+        ("3-{2-[3-(acetyloxy)propyl]-6-chlorophenyl}propyl propanoate","CCC(=O)OCCCc1c(Cl)cccc1CCCOC(=O)C"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(5);
+        for bond in &mut g.bonds {bond.atoms.reverse();}
+        let n=structure_to_name(&g,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}"));
+        assert!(n.decisions.iter().any(|d|d.source_section.contains(if word.contains("chloro"){"P-45.5"}else{"P-44.3.2"})));
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&a.graph,&g).unwrap() || a.graph.is_isomorphic_to(&g).unwrap());
+    }
+}
+
+#[test]
+fn competing_ester_alcohol_source_must_bind_the_selected_oxygen() {
+    for (sm,word) in [
+        ("CC(=O)OCCc1ccccc1CCCOC(=O)CC","2-{2-[3-(propanoyloxy)propyl]phenyl}ethyl acetate"),
+        ("CC(=O)Oc1ccc(CCOC(=O)CC)cc1","2-[4-(acetyloxy)phenyl]ethyl propanoate"),
+        ("CC(=O)OCCCc1c(Cl)cccc1CCCOC(=O)CC","3-{2-chloro-6-[3-(propanoyloxy)propyl]phenyl}propyl acetate"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let input=NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+        let a=analyze_name(&input,&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&gold).unwrap());
+        assert!(a.input_requirement.is_err(),"{word}");
+    }
 }

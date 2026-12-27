@@ -22,6 +22,7 @@ enum Selection {
     SingleAcid,
     CompetingDiacid(&'static str),
     AlcoholParent,
+    AlcoholFinalist,
     BenzoatePrefixes,
     BenzoateFinalist,
 }
@@ -160,6 +161,8 @@ impl CarboxylicPolyesterPlan {
         );
         if self.selection == Selection::AlcoholParent {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
+        } else if self.selection == Selection::AlcoholFinalist {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.2/P-45.5", "nonunique allocation on equal chains with one ring prefix at equal locants; compared both complete organyl and anion choices"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
@@ -178,7 +181,11 @@ impl CarboxylicPolyesterPlan {
         if self.selection == Selection::BenzoateFinalist {
             named.decisions.push(trace("P-45.5","compared both complete ester names after tied prefix numbers and locants in a standard-valence domain"));
         }
-        if self.sites.iter().any(|s| super::replacement::polyether(&s.organyl)) {
+        if self
+            .sites
+            .iter()
+            .any(|s| super::replacement::polyether(&s.organyl))
+        {
             named.decisions.push(trace("P-51.4.1/P-29.3.2", "numbered the terminal polyether independently of the acid suffix and before its free valence"));
         }
         named.decisions.extend(acid.decisions);
@@ -267,7 +274,8 @@ pub(super) fn organyl_word(
         word,
         "tert-butyl" | "benzyl" | "vinyl" | "allyl" | "isopropyl" | "isopropenyl"
     );
-    let compound = !retained && !super::replacement::polyether(child)
+    let compound = !retained
+        && !super::replacement::polyether(child)
         && matches!(&child.structure,SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..} if !branches.is_empty());
     let multiplier = super::super::alkane::prefix_multiplier(count, compound).ok_or_else(|| {
         failure("organyl multiplicative word exceeds the reviewed numerical grammar")
@@ -366,26 +374,49 @@ fn simple_carboxylic(
             return competing_acids(g, &partition, facts);
         }
     }
-    if let Some(site) = partition.senior_alcohol_site(g)? {
+    if let Some(choice) = partition.senior_alcohol_site(g)? {
         if super::super::plan::principal_functional_class(g, facts) != Some("esters")
             || !super::super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty()
         {
             return Ok(None);
         }
         super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
-        let acid_graph = partition.acid_reference(g, site.acid_component)?;
-        let Some(acid) =
-            super::super::plan::plan_organic_graph(&acid_graph)?.and_then(|p| p.structure)
-        else {
-            return Ok(None);
+        use super::ester_assembly::{preferred_finalist, AlcoholChoice, EsterCut};
+        let candidate = |site: &EsterCut,
+                         selection|
+         -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
+            let acid_graph = partition.acid_reference(g, site.acid_component)?;
+            let Some(acid) =
+                super::super::plan::plan_organic_graph(&acid_graph)?.and_then(|p| p.structure)
+            else {
+                return Ok(None);
+            };
+            if !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid&&matches!(&a.occurrence,crate::chemistry::FunctionalOccurrence::Carboxyl{carbon,..}if carbon==&site.carbon)){return Ok(None);}
+            let all = g.atoms.iter().map(|a| a.id.clone()).collect();
+            let ids = super::super::rooted_residue::component(g, &site.organyl, &site.oxygen, &all);
+            if ids.len() + acid_graph.atoms.len() != g.atoms.len() {
+                return Ok(None);
+            }
+            single_site(g, g, acid, site, ids, selection)
         };
-        if !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid&&matches!(&a.occurrence,crate::chemistry::FunctionalOccurrence::Carboxyl{carbon,..}if carbon==&site.carbon)){return Ok(None);}
-        let all = g.atoms.iter().map(|a| a.id.clone()).collect();
-        let ids = super::super::rooted_residue::component(g, &site.organyl, &site.oxygen, &all);
-        if ids.len() + acid_graph.atoms.len() != g.atoms.len() {
-            return Ok(None);
-        }
-        return single_site(g, g, acid, site, ids, Selection::AlcoholParent);
+        return match choice {
+            AlcoholChoice::Selected(site) => candidate(site, Selection::AlcoholParent),
+            AlcoholChoice::Finalists(a, b) => {
+                let complete = |site| {
+                    candidate(site, Selection::AlcoholFinalist)?.ok_or_else(|| {
+                        NamingFailure::Unresolved {
+                            message: "one alcohol attachment lacks a complete candidate".into(),
+                            rule_area: "P-65.6.3.3.4.2/P-45.5".into(),
+                            causes: vec![],
+                        }
+                    })
+                };
+                preferred_finalist(g, complete(a)?, complete(b)?, |p| {
+                    p.render(NameKind::Preferred)
+                })
+                .map(Some)
+            }
+        };
     }
     use super::ester_assembly::DiacidChoice;
     let ports = partition.polyacid_ports();

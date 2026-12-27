@@ -80,15 +80,19 @@ pub(super) fn preferred_finalist<T>(
     })
 }
 
+pub(super) enum AlcoholChoice<'a> {
+    Selected(&'a EsterCut),
+    Finalists(&'a EsterCut, &'a EsterCut),
+}
 impl EsterComponents {
-    // P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2. Two identical monoacids
+    // P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2. Two monoacids
     // on a single hydrocarbon ring with unequal unbranched alcohol arms.
     // A direct ring attachment outranks a chain. For two chains the
-    // longer one wins; equal chains remain in the concatenated method.
+    // longer one wins. Equal arms retain multiplication when unique.
     pub(super) fn senior_alcohol_site(
         &self,
         g: &ChemicalGraphV1,
-    ) -> Result<Option<&EsterCut>, NamingFailure> {
+    ) -> Result<Option<AlcoholChoice<'_>>, NamingFailure> {
         let [a, b] = self.sites.as_slice() else {
             return Ok(None);
         };
@@ -107,15 +111,19 @@ impl EsterComponents {
             .filter(|x| ids.contains(&x.id) && x.atomic_number == 6)
             .map(|x| x.id.clone())
             .collect::<BTreeSet<_>>();
-        if carbons.len() + 2 != ids.len() {
-            return Ok(None);
-        }
         let Some(ring) =
             crate::chemistry::simple_carbon_cycle(g, &carbons).map_err(|m| invalid(&m))?
         else {
             return Ok(None);
         };
         let core = ring.iter().cloned().collect::<BTreeSet<_>>();
+        // Keep ring-bound halogens in the comparison view. Other
+        // unclassified atoms cannot be ignored by this operation.
+        if g.atoms.iter().filter(|atom| ids.contains(&atom.id)).any(|atom| {
+            atom.atomic_number != 6 && atom.id != a.oxygen && atom.id != b.oxygen
+                && !(matches!(atom.atomic_number,9|17|35|53)
+                    && matches!(adjacent(g,&atom.id).as_slice(),[(n,BondKind::Single)] if core.contains(&n.id)))
+        }) {return Ok(None);}
         if super::super::plan::benzene_cycle(g, &core, &ring[0]).is_none()
             && g.bonds.iter().any(|bond| {
                 bond.atoms.iter().all(|id| core.contains(id)) && bond.kind != BondKind::Single
@@ -131,15 +139,50 @@ impl EsterComponents {
             return Ok(None);
         };
         let (x, y) = (x.len(), y.len());
-        if x == y || outside.len() + core.len() != carbons.len() {
+        if (x == 0 && y == 0) || outside.len() + core.len() != carbons.len() {
             return Ok(None);
         }
+        // P65.6.3.3.4.2 places the ring/chain comparison on the
+        // alcoholic component. A different alkanoate at the other end
+        // cannot shorten an arm or remove a direct ring attachment.
         let (left, l) = fragment(g, &self.components[a.acid_component], &a.carbon);
         let (right, r) = fragment(g, &self.components[b.acid_component], &b.carbon);
-        if !same_rooted_component(&left, &l, &right, &r)? {
-            return Ok(None);
+        let identical = same_rooted_component(&left, &l, &right, &r)?;
+        if !identical {
+            for site in [a, b] {
+                let ids = &self.components[site.acid_component];
+                if g.atoms
+                    .iter()
+                    .filter(|atom| ids.contains(&atom.id) && atom.id != site.oxo)
+                    .any(|atom| {
+                        atom.atomic_number != 6
+                            || adjacent(g, &atom.id)
+                                .iter()
+                                .any(|(n, k)| n.id != site.oxo && *k != BondKind::Single)
+                    })
+                {
+                    return Ok(None);
+                }
+            }
         }
-        Ok(Some(if x == 0 || y != 0 && x > y { a } else { b }))
+        if x == y {
+            if identical {
+                return Ok(None);
+            }
+            let reference = self.alcohol_reference(g, a.alcohol_component)?;
+            let reference = crate::chemistry::normalized_benzene_representation(&reference)
+                .map_err(|m| invalid(&m))?;
+            if same_rooted_component(&reference, &a.oxygen, &reference, &b.oxygen)? {
+                return Ok(None);
+            }
+            // P45.2: both acyclic alcohol parents have one ring prefix
+            // at the same locant. Neither arm can be suppressed before
+            // comparison of the complete P45.5 candidates.
+            return Ok(Some(AlcoholChoice::Finalists(a, b)));
+        }
+        Ok(Some(AlcoholChoice::Selected(
+            if x == 0 || y != 0 && x > y { a } else { b },
+        )))
     }
     // P44.1.1/P65.6.3.3.4.2: distinguish the actual multiport acid
     // candidates from peripheral monoacids. Keep every original cut.
