@@ -5,6 +5,9 @@ use super::*;
 pub(crate) struct CompoundOrganyl {
     central: Central,
     pub arms: Vec<CompoundArm>,
+    // Additional (carrier carbon, original ester oxygen) pairs per arm.
+    extra: Vec<Vec<(String, String)>>,
+    local_labels: Vec<usize>,
 }
 #[derive(Debug, Clone)]
 enum Central {
@@ -57,6 +60,18 @@ impl CompoundOrganyl {
         ))
     }
 
+    pub(super) fn extra_sites(&self) -> &[Vec<(String, String)>] {
+        &self.extra
+    }
+    fn local_sites(&self, i: usize) -> Result<Vec<usize>, NamingFailure> {
+        let path = &self.arms[i].path;
+        let mut sites = vec![1];
+        for (carbon, _) in &self.extra[i] {
+            sites.push(path.len() + 1 - locant(path, carbon)?);
+        }
+        sites.sort_unstable();
+        Ok(sites)
+    }
     pub fn numbering(&self) -> Vec<String> {
         let mut ids = match &self.central {
             Central::Carbon(p) => p
@@ -70,7 +85,13 @@ impl CompoundOrganyl {
             } => path.clone(),
             Central::Bridge { atom, .. } => vec![atom.clone()],
         };
-        ids.extend(self.arms.iter().flat_map(|a| a.path.iter().rev().cloned()));
+        for a in &self.arms {
+            if self.local_labels.first() == Some(&1) {
+                ids.extend(a.path.iter().cloned());
+            } else {
+                ids.extend(a.path.iter().rev().cloned());
+            }
+        }
         ids
     }
     pub fn word(&self) -> Result<String, NamingFailure> {
@@ -134,6 +155,20 @@ impl CompoundOrganyl {
         // P15.3.1.2.2.4 and frozen24June2020 P65 erratum: terminal
         // component's low locant faces the multiplied ester; cite that end last.
         let n = self.arms[0].path.len();
+        if !self.extra.is_empty() {
+            let labels = &self.local_labels;
+            let digits = labels
+                .iter()
+                .map(usize::to_string)
+                .collect::<Vec<_>>()
+                .join(",");
+            return Ok(format!(
+                "{head}{}({}ane-{digits}-{}yl)",
+                multiplier(self.arms.len())?,
+                crate::english::plan::carbon_root(n)?,
+                multiplier(labels.len())?
+            ));
+        }
         let arm = if n == 1 {
             "methylene".into()
         } else {
@@ -187,9 +222,108 @@ pub(super) fn plan(
                 group,
             },
             arms: vec![x, y],
+            extra: vec![],
+            local_labels: vec![],
         }));
     }
     plan_with_pendant(g, oxygens, false)
+}
+// P29.2 then P15.3.1.2.2.4: minimize all free valences as a
+// set, then the locants touching the multiplied parent. The central
+// attachment is written first even when it is not the lowest locant.
+fn central_first(n: usize, sites: &[usize]) -> bool {
+    let mut all = sites.to_vec();
+    all.push(n);
+    let reversed = all.iter().rev().map(|l| n + 1 - l).collect::<Vec<_>>();
+    reversed < all
+}
+fn arm_labels(n: usize, sites: &[usize]) -> Vec<usize> {
+    if central_first(n, sites) {
+        std::iter::once(1)
+            .chain(sites.iter().rev().map(|l| n + 1 - l))
+            .collect()
+    } else {
+        std::iter::once(n).chain(sites.iter().copied()).collect()
+    }
+}
+// A terminal ester identifies each arm. Remove the other recovered
+// hydroxyls only from a temporary skeleton. Every removed port must
+// map back to a carbon on one of the identical physical paths.
+pub(super) fn polyvalent(
+    g: &ChemicalGraphV1,
+    oxygens: &BTreeSet<String>,
+) -> Result<Option<CompoundOrganyl>, NamingFailure> {
+    if oxygens.len() < 4 || g.bonds.len() > g.atoms.len() {
+        return Ok(None);
+    }
+    let mut terminals = BTreeSet::new();
+    let mut extra = Vec::new();
+    for oxygen in oxygens {
+        let ns = adjacent(g, oxygen);
+        let [(c, BondKind::Single)] = ns.as_slice() else {
+            return Ok(None);
+        };
+        if c.atomic_number != 6 {
+            return Ok(None);
+        }
+        if c.implicit_hydrogens == 2 {
+            terminals.insert(oxygen.clone());
+        } else {
+            extra.push((c.id.clone(), oxygen.clone()));
+        }
+    }
+    if terminals.len() < 2 || extra.is_empty() || extra.len() % terminals.len() != 0 {
+        return Ok(None);
+    }
+    let mut skeleton = g.clone();
+    let removed = oxygens
+        .difference(&terminals)
+        .cloned()
+        .collect::<BTreeSet<_>>();
+    skeleton.atoms.retain(|a| !removed.contains(&a.id));
+    skeleton
+        .bonds
+        .retain(|b| b.atoms.iter().all(|a| !removed.contains(a)));
+    skeleton.components[0]
+        .atoms
+        .retain(|a| !removed.contains(a));
+    for (carbon, _) in &extra {
+        let c = skeleton
+            .atoms
+            .iter_mut()
+            .find(|a| &a.id == carbon)
+            .ok_or_else(|| invalid("missing alcohol carbon"))?;
+        c.implicit_hydrogens += 1;
+    }
+    crate::engine::validate_public_graph_semantics(&skeleton)?;
+    let Some(mut p) = plan(&skeleton, &terminals)? else {
+        return Ok(None);
+    };
+    if p.arms
+        .iter()
+        .any(|a| a.path.len() < 2 || !a.halogens.is_empty())
+        || p.dioxy_chain()
+    {
+        return Ok(None);
+    }
+    p.extra = vec![vec![]; p.arms.len()];
+    for (carbon, oxygen) in extra {
+        let Some(i) = p.arms.iter().position(|a| a.path.contains(&carbon)) else {
+            return Ok(None);
+        };
+        p.extra[i].push((carbon, oxygen));
+    }
+    let first = p.local_sites(0)?;
+    if first.len() < 2 || first.windows(2).any(|p| p[0] == p[1]) {
+        return Ok(None);
+    }
+    for i in 1..p.arms.len() {
+        if p.local_sites(i)? != first {
+            return Ok(None);
+        }
+    }
+    p.local_labels = arm_labels(p.arms[0].path.len(), &first);
+    Ok(Some(p))
 }
 fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)->Result<Option<CompoundOrganyl>,NamingFailure> {
  let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
@@ -217,7 +351,7 @@ fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)-
  let Some(central)=crate::english::plan::plan_alcohol_attachment_reference(&reference,&sites)?.and_then(|p|p.structure)else{return Ok(None);};
  if !matches!(central.parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing){return Ok(None);}
  arms.sort_by_key(|a|central.numbering().iter().position(|n|n.atom==a.central).unwrap());
- Ok(Some(CompoundOrganyl {central:Central::Carbon(central),arms}))
+ Ok(Some(CompoundOrganyl {central:Central::Carbon(central),arms,extra:vec![],local_labels:vec![]}))
 }
 // P-65.6.3.3.4.2 (PDF619), P-15.3.1.2.2. In a three-arm
 // saturated ring assembly two equal terminal groups on a single carbon
@@ -267,6 +401,7 @@ pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
  // The terminal unbranched arm is the last framed component;
  // earlier frames remain owned by the central substituent AST.
  let Some((head,inside))=word.rsplit_once('(')else{return Ok(None);};let Some(inside)=inside.strip_suffix(')')else{return Ok(None);};
+ if let Some(poly)=written_polyvalent(head,inside)?{return Ok(Some(poly));}
  if let Some(bridge)=written_bridge(head,inside)?{return Ok(Some(bridge));}
  let mut central=None;
  for (i,_) in head.char_indices().skip(1) {if let Ok(n)=crate::english::fundamentals::parse_basic_numerical_term(&head[i..]).or_else(|_|crate::english::fundamentals::parse_complex_numerical_term(&head[i..])) {if n>=2 {if let Some(c)=written_alcohol(&head[..i])? {if c.sites.len()==n {central=Some((c,n,&head[i..]));break;}}}}}
@@ -461,30 +596,7 @@ fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, Na
             central.qualified && direction && term == "bis",
         );
     }
-    let (z, h, modifier) = match centre {
-        "oxy" => (8, 0, None),
-        "azanediyl" => (7, 1, None),
-        _ => {
-            let Some(child) = centre
-                .strip_prefix('(')
-                .and_then(|s| s.strip_suffix("azanediyl)"))
-            else {
-                return Ok(None);
-            };
-            let node = if child == "nitroso" {
-                crate::english::amine_parser::AmineNSubstituentAst::Nitroso
-            } else {
-                let Some(n) = child
-                    .strip_suffix("yl")
-                    .and_then(crate::english::alkane::parse_alkane_root)
-                else {
-                    return Ok(None);
-                };
-                crate::english::amine_parser::AmineNSubstituentAst::Alkyl { carbons: n }
-            };
-            (7, 0, Some(node))
-        }
-    };
+    let Some((z,h,modifier))=written_centre(centre)? else{return Ok(None);};
     if z == 8 && inside.starts_with(|c: char| c.is_ascii_digit()) {
         return written_halo_arms(inside, term);
     }
@@ -616,4 +728,168 @@ fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>,
     }
     crate::engine::validate_public_graph_semantics(graph)?;
     Ok(Some(written))
+}
+
+// Direct AST for an alkane triyl or higher-valence terminal unit.
+// The first locant binds the central group, all others bind ester oxygens.
+fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, NamingFailure> {
+    let Some((body, term)) = inside.strip_suffix("yl").and_then(|s| s.rsplit_once('-')) else {
+        return Ok(None);
+    };
+    let Some((parent, positions)) = body.rsplit_once('-') else {
+        return Ok(None);
+    };
+    let Ok(count) = crate::english::fundamentals::parse_basic_numerical_term(term) else {
+        return Ok(None);
+    };
+    if count < 3 {
+        return Ok(None);
+    }
+    let Some(n) = parent
+        .strip_suffix("ane")
+        .and_then(crate::english::alkane::parse_alkane_root)
+    else {
+        return Ok(None);
+    };
+    if n < 2 {
+        return Ok(None);
+    }
+    let labels = positions
+        .split(',')
+        .map(|l| {
+            l.parse::<usize>()
+                .map_err(|_| invalid("invalid polyvalent arm position"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    if count != labels.len() || labels.iter().any(|&l| l == 0 || l > n) {
+        return Err(invalid("inconsistent polyvalent arm positions"));
+    }
+    if labels[0] != 1 && labels[0] != n {
+        return Err(pending("internal arm connection requires a branched path"));
+    }
+    let mut sites = labels[1..]
+        .iter()
+        .map(|&l| if labels[0] == 1 { n + 1 - l } else { l })
+        .collect::<Vec<_>>();
+    sites.sort_unstable();
+    if sites[0] != 1 || sites.windows(2).any(|p| p[0] == p[1]) {
+        return Err(pending(
+            "terminal arm requires a terminal port and distinct positions",
+        ));
+    }
+    let mut base = None;
+    let mut qualified = parent == format!("{}ane", crate::english::plan::carbon_root(n)?)
+        && labels == arm_labels(n, &sites)
+        && term == multiplier(count)?
+        && positions
+            == labels
+                .iter()
+                .map(usize::to_string)
+                .collect::<Vec<_>>()
+                .join(",");
+    let centre = head.strip_suffix("di").or_else(|| head.strip_suffix("bis"));
+    if let Some(centre) = centre
+        && let Some((z, h, modifier)) = written_centre(centre)?
+    {
+        qualified &= head.ends_with("di");
+        base = build_bridge(z, h, modifier, n, qualified)?;
+    } else {
+        for (i, _) in head.char_indices().skip(1) {
+            let Ok(m) = crate::english::fundamentals::parse_basic_numerical_term(&head[i..]) else {
+                continue;
+            };
+            if m < 2 {
+                continue;
+            }
+            let Some(central) = written_alcohol(&head[..i])? else {
+                continue;
+            };
+            if central.sites.len() != m || central.positions != AlcoholPositions::Parent {
+                continue;
+            }
+            qualified &= central.qualified && head[i..] == multiplier(m)?;
+            base = extend_arms(central, n)?;
+            break;
+        }
+    }
+    let Some(mut base) = base else {
+        return Ok(None);
+    };
+    let num = base.sites.len();
+    let graph = &mut base.graph;
+    crate::english::plan::check_mapped_atom_budget(graph.atoms.len() + num * (sites.len() - 1))?;
+    let start = base.numbering.len() - num * n;
+    for path in base.numbering[start..].chunks_exact_mut(n) {
+        for &l in &sites[1..] {
+            let carbon = &path[l - 1];
+            let c = graph
+                .atoms
+                .iter_mut()
+                .find(|a| &a.id == carbon)
+                .ok_or_else(|| invalid("missing polyvalent arm atom"))?;
+            c.implicit_hydrogens = c
+                .implicit_hydrogens
+                .checked_sub(1)
+                .ok_or_else(|| invalid("overfilled arm atom"))?;
+            let oxygen = format!("extra-arm-O-{}", graph.atoms.len());
+            graph.atoms.push(AtomV1 {
+                id: oxygen.clone(),
+                atomic_number: 8,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 1,
+            });
+            graph.bonds.push(BondV1 {
+                id: next_bond_id(graph),
+                atoms: [carbon.clone(), oxygen.clone()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            });
+            graph.components[0].atoms.push(oxygen.clone());
+            base.sites.push((carbon.clone(), oxygen));
+        }
+        if labels[0] == 1 {
+            path.reverse();
+        }
+    }
+    base.qualified = qualified;
+    crate::engine::validate_public_graph_semantics(graph)?;
+    Ok(Some(base))
+}
+
+fn written_centre(
+    centre: &str,
+) -> Result<
+    Option<(
+        u8,
+        u8,
+        Option<crate::english::amine_parser::AmineNSubstituentAst>,
+    )>,
+    NamingFailure,
+> {
+    Ok(Some(match centre {
+        "oxy" => (8, 0, None),
+        "azanediyl" => (7, 1, None),
+        _ => {
+            let Some(child) = centre
+                .strip_prefix('(')
+                .and_then(|s| s.strip_suffix("azanediyl)"))
+            else {
+                return Ok(None);
+            };
+            let node = if child == "nitroso" {
+                crate::english::amine_parser::AmineNSubstituentAst::Nitroso
+            } else {
+                let Some(n) = child
+                    .strip_suffix("yl")
+                    .and_then(crate::english::alkane::parse_alkane_root)
+                else {
+                    return Ok(None);
+                };
+                crate::english::amine_parser::AmineNSubstituentAst::Alkyl { carbons: n }
+            };
+            (7, 0, Some(node))
+        }
+    }))
 }

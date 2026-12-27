@@ -52,7 +52,19 @@ fn positions(numbering:&[String],arms:&[PolyolAcidArm])->Result<Vec<usize>,Namin
 impl AlcoholPolyesterPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
     fn issue(&self)->Option<NamingFailure> {super::super::general::select_preferred_issue(self.alcohol.parent().and_then(MappedNamePlan::preferred_issue).into_iter().chain(self.arms.iter().filter_map(|a|a.acyl.preferred_issue().cloned())))}
-    pub(super) fn mapping_decision(&self)->RuleDecision {if let Some(c)=self.alcohol.compound() {trace("P-15.3.1.2.2/P-29.4.2/P-65.6.3.3.3",&format!("retained central atom map and terminal arm maps {:?}; each tuple binds central atom, ordered arm carbons and original ester oxygen",c.arms.iter().map(|a|(&a.central,&a.path,&a.oxygen)).collect::<Vec<_>>()))}else{trace(SECTION,&format!("retained {} actual ester C/O/O ports, one hydrolytic alcohol parent and its original atom numbering",self.arms.len()))}}
+    pub(super) fn mapping_decision(&self)->RuleDecision {
+        if let Some(c)=self.alcohol.compound() {
+            let section=if c.extra_sites().is_empty() {
+                "P-15.3.1.2.2/P-29.4.2/P-65.6.3.3.3"
+            }else{
+                "P-15.3.1.2.2.4/P-29.2/P-29.3.2.2/P-65.6.3.3.3"
+            };
+            let arms=c.arms.iter().map(|a|(&a.central,&a.path,&a.oxygen)).collect::<Vec<_>>();
+            trace(section,&format!("central atoms, ordered arm carbons and terminal ester oxygen {arms:?}; additional carrier-oxygen pairs {:?}",c.extra_sites()))
+        }else{
+            trace(SECTION,&format!("retained {} actual ester C/O/O ports, one hydrolytic alcohol parent and its original atom numbering",self.arms.len()))
+        }
+    }
     pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {
         if kind==NameKind::Retained{return Err(failure("a complete polyvalent functional-class ester name is not a retained parent"));}
         let issue=self.issue();
@@ -122,6 +134,9 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     if let Some(plan)=compound::competing_chains(g,&parts,index)?{return Ok(Some(plan));}
     let reference=parts.alcohol_reference(g,index)?;
     let recovered=parts.sites.iter().map(|s|s.oxygen.clone()).collect::<BTreeSet<_>>();
+    if let Some(compound)=compound::polyvalent(&reference,&recovered)?{
+        return finish_alcohol_plan(g,&parts,reference,recovered,AlcoholOrganylPlan::Compound(compound));
+    }
     let Some(alcohol)=plan_alcohol_organyl(&reference,&recovered)?else{return Err(pending("actual alcoholic component needs its complete compound/polyvalent parent operation"));};
     finish_alcohol_plan(g,&parts,reference,recovered,alcohol)
 }

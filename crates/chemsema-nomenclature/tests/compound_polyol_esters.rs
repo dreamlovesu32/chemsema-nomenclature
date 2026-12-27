@@ -611,3 +611,120 @@ fn halo_ether_arms_reject_the_other_parent_as_preferred() {
         );
     }
 }
+
+#[test]
+fn polyvalent_alcohol_arms_map_each_ester_oxygen() {
+    for (sm, word) in [
+        (
+            "CC(=O)OCC(OC(C)=O)N(C)C(OC(C)=O)COC(C)=O",
+            "(methylazanediyl)di(ethane-1,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCCC(OC(C)=O)COC(C)=O",
+            "oxydi(butane-4,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCCC(OC(C)=O)COCC(OC(C)=O)CCOC(C)=O",
+            "oxydi(butane-1,2,4-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)c1ccc(C(OC(C)=O)COC(C)=O)cc1",
+            "1,4-phenylenedi(ethane-1,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CCC(=O)OCC(OC(=O)CC)C1CC(C(OC(=O)CC)COC(=O)CC)CCC1",
+            "cyclohexane-1,3-diyldi(ethane-1,1,2-triyl) tetrapropanoate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)COCC(OC(C)=O)COC(C)=O",
+            "oxydi(propane-3,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(OC(C)=O)OC(OC(C)=O)C(OC(C)=O)COC(C)=O",
+            "oxydi(propane-1,1,2,3-tetrayl) hexaacetate",
+        ),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word);
+            graph.atoms.rotate_left(7);
+            graph.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&graph, &a.parsed.graph).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+
+#[test]
+fn polyvalent_alcohol_arms_keep_ambiguous_sites_and_wrong_direction_distinct() {
+    let gold = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)CCOCCC(OC(C)=O)COC(C)=O").unwrap();
+    for word in [
+        "oxydi(butane-1,3,4-triyl) tetraacetate",
+        "oxydi(butane-4,2,1-triyl) tetraacetate",
+    ] {
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    let input = |word: &str| NameInput {
+        name: word.into(),
+        language: NamingLanguage::English,
+        kind: None,
+    };
+    assert!(matches!(
+        name_to_structure(&input("oxydi(propane-3,1,2-triyl) diacetate dipropanoate")),
+        Err(NamingFailure::Ambiguous { .. })
+    ));
+    for word in [
+        "oxydi(propane-3,1,2-triyl) triacetate",
+        "oxydi(propane-3,1,4-triyl) tetraacetate",
+        "oxydi(propane-3,1,1-triyl) tetraacetate",
+    ] {
+        assert!(name_to_structure(&input(word)).is_err(), "{word}");
+    }
+    let asymmetric = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)CCOC(C)=O").unwrap();
+    if let Ok(n) = structure_to_name(
+        &asymmetric,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    ) {
+        assert!(
+            name_to_structure(&input(&n.name))
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&asymmetric)
+                .unwrap()
+        );
+    }
+}
