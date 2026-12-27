@@ -101,7 +101,12 @@ pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
  let mut central=None;
  for (i,_) in head.char_indices().skip(1) {if let Ok(n)=crate::english::fundamentals::parse_basic_numerical_term(&head[i..]).or_else(|_|crate::english::fundamentals::parse_complex_numerical_term(&head[i..])) {if n>=2 {if let Some(c)=written_alcohol(&head[..i])? {if c.sites.len()==n {central=Some((c,n,&head[i..]));break;}}}}}
  let Some((mut central,n,term))=central else{return Ok(None);};
- let (length,qualified)=if inside=="methylene" {(1,term==crate::english::fundamentals::complex_numerical_term(n).map_err(|m|invalid(&m))?)}else{
+ let Some((length,direction))=linear_arm(inside)? else{return Ok(None);};
+ central.qualified &= direction && if length==1 {term==crate::english::fundamentals::complex_numerical_term(n).map_err(|m|invalid(&m))?}else{term==multiplier(n)?};
+ extend_arms(central,length)
+}
+fn linear_arm(inside:&str)->Result<Option<(usize,bool)>,NamingFailure>{
+ if inside=="methylene"{return Ok(Some((1,true)));}
   let Some(head)=inside.strip_suffix("-diyl")else{return Ok(None);};let Some((parent,labels))=head.rsplit_once('-')else{return Ok(None);};
   let Some(ast)=parser::parse_organic_ast(&format!("{parent}-1-ol"))?else{return Ok(None);};
   if ast.carbons<2||parent!=format!("{}ane",crate::english::plan::carbon_root(ast.carbons)?){return Ok(None);}
@@ -109,18 +114,43 @@ pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
   // P15.3.1.2.2.4: a nonterminal locant changes actual topology.
   // Never silently interpret an unimplemented branch as the terminal chain.
   if labels!=expected&&labels!=format!("1,{}",ast.carbons){return Err(pending("nonterminal compound arm needs its explicit branched attachment operation"));}
-  (ast.carbons,labels==expected&&term==multiplier(n)?)
- };
- crate::english::plan::check_mapped_atom_budget(central.graph.atoms.len()+n*length)?;
- let mut graph=central.graph.clone();let removed=central.sites.iter().map(|(_,o)|o.clone()).collect::<BTreeSet<_>>();graph.atoms.retain(|a|!removed.contains(&a.id));graph.bonds.retain(|b|b.atoms.iter().all(|a|!removed.contains(a)));
- let mut numbering=central.numbering.clone();let mut sites=Vec::new();let mut serial=0usize;
- for (carbon,_) in central.sites {
-  let mut previous=carbon;let mut arm=Vec::new();
+ Ok(Some((ast.carbons,labels==expected)))
+}
+// P-65.6.3.3.4.2 General multiplicative method. Each diacid OH
+// oxygen becomes a bridge. Only the outer OHs receive anion groups.
+pub(super) fn dioyl(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure>{
+ let Some((base,arm))=word.split_once("dioylbis(oxy")else{return Ok(None);};
+ let Some(inside)=arm.strip_suffix(')')else{return Ok(None);};
+ if inside.contains(['(',')','[',']','{','}']) {return Ok(None);}
+ let Some((length,direction))=linear_arm(inside)? else{return Ok(None);};
+ let Some(ast)=parser::parse_organic_ast(&format!("{base}dioic acid"))? else{return Ok(None);};
+ if ast.carbons<3 || base!=format!("{}ane",crate::english::plan::carbon_root(ast.carbons)?)
+     || !matches!(ast.principal,parser::OrganicPrincipalAst::Polyacid {external:false,..}) {return Ok(None);}
+ let (mut graph,group)=parser::interpret_suffix_parent_ast(&ast)?;
+ let Some(parser::OrganicPrincipalGroupAtoms::Polyacid {sites})=group else{return Ok(None);};
+ if sites.len()!=2{return Ok(None);}
+ let mut roots=Vec::new();
+ for (_,_,oxygen) in sites {
+    graph.atoms.iter_mut().find(|a|a.id==oxygen).ok_or_else(||invalid("missing diacid oxygen"))?.implicit_hydrogens=0;
+    roots.push(oxygen);
+ }
+ let numbering=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect();
+ append_arms(graph,roots,numbering,length,direction&&!ast.unqualified_syntax&&!ast.general_form)
+}
+fn extend_arms(central:WrittenAlcohol,length:usize)->Result<Option<WrittenAlcohol>,NamingFailure>{
+
+ let mut graph=central.graph;let removed=central.sites.iter().map(|(_,o)|o.clone()).collect::<BTreeSet<_>>();graph.atoms.retain(|a|!removed.contains(&a.id));graph.bonds.retain(|b|b.atoms.iter().all(|a|!removed.contains(a)));
+ append_arms(graph,central.sites.into_iter().map(|(c,_)|c).collect(),central.numbering,length,central.qualified)
+}
+fn append_arms(mut graph:ChemicalGraphV1,roots:Vec<String>,mut numbering:Vec<String>,length:usize,qualified:bool)->Result<Option<WrittenAlcohol>,NamingFailure>{
+ crate::english::plan::check_mapped_atom_budget(graph.atoms.len()+roots.len()*(length+1))?;
+ let mut sites=Vec::new();let mut serial=0usize;
+ for root in roots {
+  let mut previous=root;let mut arm=Vec::new();
   for _ in 0..length {let id=loop{let s=format!("compound-source-C-{serial}");serial+=1;if !graph.atoms.iter().any(|a|a.id==s){break s;}};graph.atoms.push(AtomV1 {id:id.clone(),atomic_number:6,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:2});let bid=next_bond_id(&graph);graph.bonds.push(BondV1 {id:bid,atoms:[previous,id.clone()],kind:BondKind::Single,dative_direction:None});previous=id.clone();arm.push(id);}
   let oxygen=loop{let s=format!("compound-source-O-{serial}");serial+=1;if !graph.atoms.iter().any(|a|a.id==s){break s;}};graph.atoms.push(AtomV1 {id:oxygen.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});let bid=next_bond_id(&graph);graph.bonds.push(BondV1 {id:bid,atoms:[previous.clone(),oxygen.clone()],kind:BondKind::Single,dative_direction:None});sites.push((previous,oxygen));numbering.extend(arm.iter().rev().cloned());
  }
  graph.components[0].atoms=graph.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&graph)?;
- central.qualified &= qualified;
- Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified:central.qualified}))
+ Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified}))
 }
 fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bonds.iter().any(|b|b.id==format!("compound-source-b-{n}")){n+=1;}format!("compound-source-b-{n}")}

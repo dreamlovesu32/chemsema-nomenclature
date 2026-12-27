@@ -179,7 +179,10 @@ fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFail
 }
 pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     let words=top_words(name)?;if words.len()<2{return Ok(None);}
-    let Some(alcohol)=written_alcohol(words[0])?else{return Ok(None);};let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
+    let dioyl=compound::dioyl(words[0])?;
+    let is_dioyl=dioyl.is_some();
+    let alcohol=if let Some(d)=dioyl {d}else{let Some(a)=written_alcohol(words[0])?else{return Ok(None);};a};
+    let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
     for &part in &words[1..] {
         let (labels,parsed)=if let Some(a)=counted_anion(part)?{all_explicit=false;(None,a)}else{
             let Some((labels,body))=part.split_once('-')else{return Ok(None);};let written=labels.split(',').collect::<Vec<_>>();let labels=written.iter().map(|s|s.parse::<usize>()).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("invalid alcohol ester anion locants"))?;
@@ -194,13 +197,19 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     if bindings.len()!=alcohol.sites.len(){return Err(invalid("anion count differs from actual multivalent organyl free valences"));}
     // P-65.6.3.3.3.1: actual identical acids form one multiplied
     // component even if the source splits them under lexical aliases.
-    for i in 0..fragments.len() {for j in i+1..fragments.len() {
-        let (a,ar)=&fragments[i];let (b,br)=&fragments[j];
-        if same_rooted_component(a,ar,b,br)? {syntax=false;}
-    }}
+    syntax &= super::ester_assembly::distinct_written_groups(&fragments)?;
     syntax &= acid_words.windows(2).all(|w|super::super::preferred::compare_iupac_alphanumerical_names(&w[0],&w[1]).is_lt());
+    if is_dioyl && explicit {return Err(pending("diacyl assembly locants require a specific component, not flattened arm positions"));}
     let sites=alcohol.sites.iter().map(|(c,o)|(c.clone(),c.clone(),o.clone())).collect::<Vec<_>>();let pos=alcohol.sites.iter().map(|(c,_)|locant(&alcohol.numbering,c)).collect::<Result<Vec<_>,_>>()?;
     let (graph,ambiguous)=allocate(&alcohol.graph,&sites,&pos,&fragments,&bindings)?;if ambiguous{return Err(NamingFailure::Ambiguous {message:"polyol ester source omits acid positions distinguishing different structures".into()});}
+    if is_dioyl {
+        // P15.3.1.2.2/P65.6.3.3.4.2: the two equivalent ends
+        // do not supply flattened whole-molecule attachment locants.
+        let construction=super::plan_carboxylic_polyester(&graph)?.map(EsterOwnerConstruction::CarboxylicPolyester);
+        let selected=construction.as_ref().ok_or_else(||pending("diacyl assembly requires further parent selection")).and_then(|p|p.render(NameKind::Preferred));
+        let designation=syntax.then_some(D::GeneralSystematic);
+        return Ok(Some(OwnerSource {family:EsterOwnerFamily::CarboxylicPolyester,graph,construction,designation,selected,section:"P-65.6.3.3.4.2/P-15.3.1.2.2"}));
+    }
     let plan=plan_alcohol_polyester(&graph)?;
     if let Some(p)=&plan {
         // Reconstructing the same molecule does not qualify a source

@@ -21,18 +21,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     source(
-        "propanedioylbis(oxyethane-2,1-diyl) diacetate",
-        NameKind::Systematic,
-        "CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C",
-        "general-multiplicative",
-    ),
-    source(
-        "butanedioylbis(oxyethane-2,1-diyl) acetate propanoate",
-        NameKind::Systematic,
-        "CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC",
-        "general-multiplicative",
-    ),
-    source(
         "1-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}ethane-1,2-diyl 1-butanoate 2-propanoate",
         NameKind::Preferred,
         "C1(C(OC(=O)CCC)COC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1",
@@ -218,9 +206,6 @@ fn result(source: &SourceName) -> NamingResult {
         _ => "P-65.6.3.3.4.2",
     };
     let summary = match source.method {
-        "general-multiplicative" => {
-            "retained the printed functional-class multiplicative construction as a general name only"
-        }
         "complex-ring-chain" => {
             "selected and numbered the senior ring-based alcoholic component before constructing its ester substituents"
         }

@@ -94,3 +94,42 @@ fn central_prefix_marks_and_arm_direction_are_qualified_separately() {
         assert!(a.input_requirement.is_err(),"{name}");
     }
 }
+
+#[test]
+fn dioyl_oxygen_bridges_are_general_sources_for_real_polyesters() {
+    for (word,sm,pin) in [
+        ("propanedioylbis(oxyethane-2,1-diyl) diacetate","CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C","bis[2-(acetyloxy)ethyl] propanedioate"),
+        ("butanedioylbis(oxyethane-2,1-diyl) acetate propanoate","CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC","2-(acetyloxy)ethyl 2-(propanoyloxy)ethyl butanedioate"),
+        ("pentanedioylbis(oxypropane-3,1-diyl) diacetate","CC(=O)OCCCOC(=O)CCCC(=O)OCCCOC(=O)C","bis[3-(acetyloxy)propyl] pentanedioate"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let mut source=NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
+        let a=analyze_name(&source,&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
+        assert!(name_to_structure(&source).unwrap().graph.is_isomorphic_to(&gold).unwrap());
+        source.kind=Some(NameKind::Preferred);assert!(name_to_structure(&source).is_err());
+        assert_eq!(structure_to_name(&gold,&NamingOptions{language:source.language,kind:NameKind::Preferred}).unwrap().name,pin);
+    }
+}
+
+#[test]
+fn dioyl_source_distinguishes_word_order_direction_and_true_attachment() {
+    for (word,sm) in [
+        ("butanedioylbis(oxyethane-2,1-diyl) propanoate acetate","CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC"),
+        ("propanedioylbis(oxyethane-1,2-diyl) diacetate","CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C"),
+        ("propanedioylbis(oxyethane-2,1-diyl) acetate acetate","CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C"),
+    ] {
+        let source=NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
+        let a=analyze_name(&source,&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        assert!(a.input_requirement.is_err(),"{word}");
+    }
+    for word in [
+        "propanedioylbis(oxypropane-2,1-diyl) diacetate",
+        "propanedioylbis(oxyethane-2,1-diyl) triacetate",
+        "butanedioylbis(oxyethane-2,1-diyl) 4-acetate 6-propanoate",
+    ] {
+        assert!(name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:None}).is_err(),"{word}");
+    }
+}
