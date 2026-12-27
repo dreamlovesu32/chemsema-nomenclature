@@ -33,12 +33,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "general-multiplicative",
     ),
     source(
-        "2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate",
-        NameKind::Preferred,
-        "C1(CCCOC(=O)C)(CCCOC(=O)C)C(CCCOC=O)CCCC1",
-        "ring-parent",
-    ),
-    source(
         "3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate",
         NameKind::Preferred,
         "COC(=O)COC(=O)CCC(=O)Oc1cccc(C(=O)OC)c1",
@@ -255,7 +249,7 @@ fn result(source: &SourceName) -> NamingResult {
         "general-multiplicative" => {
             "retained the printed functional-class multiplicative construction as a general name only"
         }
-        "ring-parent" | "complex-ring-chain" => {
+        "complex-ring-chain" => {
             "selected and numbered the senior ring-based alcoholic component before constructing its ester substituents"
         }
         "alphanumerical-organyl" => {

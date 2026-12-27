@@ -21,6 +21,9 @@ impl CompoundOrganyl {
 // Applicability is a graph certificate: one real carbon cycle and identical
 // unbranched saturated terminal arms. No molecule/name pattern table.
 pub(super) fn plan(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<CompoundOrganyl>,NamingFailure> {
+ plan_with_pendant(g,oxygens,false)
+}
+fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)->Result<Option<CompoundOrganyl>,NamingFailure> {
  let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
  let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))?else{return Ok(None);};let core=cycle.iter().cloned().collect::<BTreeSet<_>>();
  let mut arms=Vec::new();let mut outside=BTreeSet::new();
@@ -35,11 +38,15 @@ pub(super) fn plan(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<
   };
   path.reverse();arms.push(CompoundArm {central,path,oxygen:oxygen.clone()});
  }
- if arms.len()<2||arms.iter().any(|a|a.path.len()!=arms[0].path.len())||arms.iter().map(|a|&a.central).collect::<BTreeSet<_>>().len()!=arms.len(){return Ok(None);}
- let retained=g.atoms.iter().filter(|a|core.contains(&a.id)||matches!(a.atomic_number,9|17|35|53)).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+ if arms.len()<2||arms.iter().any(|a|a.path.len()!=arms[0].path.len()){return Ok(None);}
+ let distinct=arms.iter().map(|a|&a.central).collect::<BTreeSet<_>>().len();
+ if pendant {
+    if arms.len()!=2 || distinct!=1 {return Ok(None);}
+ } else if distinct!=arms.len(){return Ok(None);}
+ let retained=g.atoms.iter().filter(|a|if pendant {!outside.contains(&a.id)&&!oxygens.contains(&a.id)}else{core.contains(&a.id)||matches!(a.atomic_number,9|17|35|53)}).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
  // Every atom is accounted for; an extra OH/side chain cannot disappear.
  if g.atoms.iter().any(|a|!retained.contains(&a.id)&&!outside.contains(&a.id)&&!oxygens.contains(&a.id)){return Ok(None);}
- if g.atoms.iter().filter(|a|retained.contains(&a.id)&&a.atomic_number!=6).any(|a|adjacent(g,&a.id).len()!=1||!adjacent(g,&a.id).iter().all(|(n,k)|core.contains(&n.id)&&*k==BondKind::Single)){return Ok(None);}
+ if !pendant&&g.atoms.iter().filter(|a|retained.contains(&a.id)&&a.atomic_number!=6).any(|a|adjacent(g,&a.id).len()!=1||!adjacent(g,&a.id).iter().all(|(n,k)|core.contains(&n.id)&&*k==BondKind::Single)){return Ok(None);}
  let mut reference=g.clone();reference.atoms.retain(|a|retained.contains(&a.id));reference.bonds.retain(|b|b.atoms.iter().all(|a|retained.contains(a)));reference.assumptions.clear();
  let mut sites=BTreeSet::new();
  for (i,arm) in arms.iter().enumerate(){let mut id=format!("compound-reference-O-{i}");while reference.atoms.iter().any(|a|a.id==id){id.push('_');}sites.insert(id.clone());reference.atoms.push(AtomV1 {id:id.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});let mut bid=format!("compound-reference-b-{i}");while reference.bonds.iter().any(|b|b.id==bid){bid.push('_');}reference.bonds.push(BondV1 {id:bid,atoms:[arm.central.clone(),id],kind:BondKind::Single,dative_direction:None});}
@@ -50,10 +57,53 @@ pub(super) fn plan(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<
  arms.sort_by_key(|a|central.numbering().iter().position(|n|n.atom==a.central).unwrap());
  Ok(Some(CompoundOrganyl {central,arms}))
 }
+// P-65.6.3.3.4.2 (PDF619), P-15.3.1.2.2. In a three-arm
+// saturated ring assembly two equal terminal groups on a single carbon
+// can multiply. Leave the other ester intact as a mapped carbon branch.
+// Ordinary linear polyols and unlike arm allocations still use .3.3.
+pub(super) fn repeated_pair(g:&ChemicalGraphV1,parts:&EsterComponents,index:usize)
+ -> Result<Option<AlcoholPolyesterPlan>,NamingFailure> {
+    if parts.sites.len()!=3 {return Ok(None);}
+ // The simple carbon cycle must be the only ring in the whole assembly.
+ // No replacement or competing heterocyclic parent is selected here.
+ if g.bonds.len()!=g.atoms.len() || g.atoms.iter().any(|a|!matches!(a.atomic_number,6|8|9|17|35|53)){return Ok(None);}
+    let carbons=parts.components[index].iter().filter(|id|g.atoms.iter().any(|a|a.id==**id&&a.atomic_number==6)).cloned().collect();
+    let Some(ring)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))? else{return Ok(None);};
+    if ring.iter().any(|id|adjacent(g,id).iter().any(|(_,k)|*k!=BondKind::Single)){return Ok(None);}
+    let mut equal=Vec::new();
+    for i in 0..3 {
+        let a=&parts.sites[(i+1)%3];let b=&parts.sites[(i+2)%3];
+        let (x,xr)=fragment(g,&parts.components[a.acid_component],&a.carbon);
+        let (y,yr)=fragment(g,&parts.components[b.acid_component],&b.carbon);
+        if same_rooted_component(&x,&xr,&y,&yr)? {equal.push(i);}
+    }
+    let [other]=equal.as_slice() else{return Ok(None);};
+    let pendant=&parts.sites[*other];
+    let mut keep=parts.components[index].clone();
+    keep.extend(parts.components[pendant.acid_component].iter().cloned());
+    let (mut reference,_)=fragment(g,&keep,&ring[0]);
+    let mut oxygens=BTreeSet::new();
+    let mut arms=Vec::new();
+    for site in parts.sites.iter().filter(|s|s.oxygen!=pendant.oxygen) {
+        oxygens.insert(site.oxygen.clone());
+        reference.atoms.iter_mut().find(|a|a.id==site.oxygen).ok_or_else(||invalid("missing terminal oxygen"))?.implicit_hydrogens=1;
+        let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Ok(None);};
+        arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});
+    }
+    reference.assumptions.clear();
+    crate::engine::validate_public_graph_semantics(&reference)?;
+    let Some(plan)=plan_with_pendant(&reference,&oxygens,true)? else{return Ok(None);};
+    if plan.central.parent_family()!=ParentFamily::SaturatedCarbonRing
+        || !plan.central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
+    let numbering=plan.numbering();
+    Ok(Some(AlcoholPolyesterPlan {graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
+}
 // P15/P29/P65: direct composition AST. Central and arm source syntax are
 // interpreted independently; no generated full name is compared for admission.
 pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
- let Some((head,inside))=word.split_once('(')else{return Ok(None);};let Some(inside)=inside.strip_suffix(')')else{return Ok(None);};
+ // The terminal unbranched arm is the last framed component;
+ // earlier frames remain owned by the central substituent AST.
+ let Some((head,inside))=word.rsplit_once('(')else{return Ok(None);};let Some(inside)=inside.strip_suffix(')')else{return Ok(None);};
  let mut central=None;
  for (i,_) in head.char_indices().skip(1) {if let Ok(n)=crate::english::fundamentals::parse_basic_numerical_term(&head[i..]).or_else(|_|crate::english::fundamentals::parse_complex_numerical_term(&head[i..])) {if n>=2 {if let Some(c)=written_alcohol(&head[..i])? {if c.sites.len()==n {central=Some((c,n,&head[i..]));break;}}}}}
  let Some((mut central,n,term))=central else{return Ok(None);};

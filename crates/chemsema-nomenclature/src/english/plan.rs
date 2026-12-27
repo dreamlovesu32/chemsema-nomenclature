@@ -553,8 +553,7 @@ impl MappedNamePlan {
             return groups
                 .iter()
                 .map(|g| {
-                    let word = render_prefix_groups(std::slice::from_ref(g))
-                        .ok_or_else(|| unsupported("carbon-ion prefix realization"))?;
+                    let word = self.render_mapped_prefix_groups(std::slice::from_ref(g))?;
                     Ok(word
                         .split_once('-')
                         .expect("mapped prefix has locants")
@@ -564,7 +563,9 @@ impl MappedNamePlan {
                 .collect::<Result<Vec<_>, NamingFailure>>()
                 .map(|v| v.join(""));
         }
-        render_prefix_groups(&groups).ok_or_else(|| unsupported("carbon-ion prefix realization"))
+        // P-16.5.4: preserve typed nested branches even when a local
+        // locant precedes the first enclosure of a compound group.
+        self.render_mapped_prefix_groups(&groups)
     }
 
     pub fn graph(&self) -> &ChemicalGraphV1 {

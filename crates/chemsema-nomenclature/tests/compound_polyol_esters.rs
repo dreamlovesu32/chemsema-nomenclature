@@ -48,3 +48,43 @@ fn asymmetric_arms_and_unimplemented_acid_allocation_do_not_borrow_pin() {
 fn nonterminal_arm_source_does_not_silently_become_the_terminal_chain() {
  let e=name_to_structure(&NameInput {name:"1,2-phenylenedi(propane-2,1-diyl) diacetate".into(),language:NamingLanguage::English,kind:None}).unwrap_err();assert!(matches!(e,NamingFailure::Unresolved {..}));
 }
+
+#[test]
+fn geminal_equal_arms_keep_the_other_ester_in_a_ring_prefix() {
+    for (sm,name) in [
+        ("C1(CCCOC(=O)C)(CCCOC(=O)C)C(CCCOC=O)CCCC1","2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate"),
+        ("C1(CCOC(=O)CC)(CCOC(=O)CC)CC(CCOC(=O)C)CC1","3-[2-(acetyloxy)ethyl]cyclopentane-1,1-diyldi(ethane-2,1-diyl) dipropanoate"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let plan=english::ester_owner::plan_alcohol_polyester(&gold).unwrap().unwrap();
+        assert_eq!(plan.graph(),&gold);
+        assert_eq!(plan.arms.len(),2);
+        let mut shuffled=gold.clone();
+        shuffled.atoms.rotate_left(5);
+        shuffled.bonds.reverse();
+        for b in &mut shuffled.bonds {b.atoms.reverse();}
+        assert_eq!(english::ester_owner::plan_alcohol_polyester(&shuffled).unwrap().unwrap().render(NameKind::Preferred).unwrap().name,name);
+        let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+        assert_eq!(plan.render(opts.kind).unwrap().name,name);
+        assert_eq!(structure_to_name(&gold,&opts).unwrap().name,name);
+        let source=NameInput {name:name.into(),language:opts.language,kind:Some(opts.kind)};
+        let a=analyze_name(&source,&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_ok(),"{:?}",a.supplied);
+    }
+}
+
+#[test]
+fn central_prefix_marks_and_arm_direction_are_qualified_separately() {
+    let gold=smiles::parse_smiles("C1(CCCOC(=O)C)(CCCOC(=O)C)C(CCCOC=O)CCCC1").unwrap();
+    for name in [
+        "2-(3-(formyloxy)propyl)cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate",
+        "2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-1,3-diyl) diacetate",
+        "6-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate",
+    ] {
+        let source=NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+        let a=analyze_name(&source,&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err(),"{name}");
+    }
+}

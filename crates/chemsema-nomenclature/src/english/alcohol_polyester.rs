@@ -67,6 +67,9 @@ impl AlcoholPolyesterPlan {
         // marker can mask it. Components have now all been realized.
         if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let mut named=result(format!("{organyl} {}",words.join(" ")),if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},SECTION);
+        if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.1.2.2","multiplied two equivalent terminal arms on the same ring atom and preserved the other ester as a mapped acyloxyalkyl prefix"));
+        }
         named.decisions.push(self.mapping_decision());if self.alcohol.compound().is_none(){named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));}named.decisions.extend(self.alcohol.parent().parent_selection_steps().iter().map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
         if let Some(e)=issue {named.warnings.push(format!("General construction; complete Preferred qualification unavailable: {e:?}"));}
         Ok(named)
@@ -83,7 +86,9 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     // proves this single-alcohol and independent monoacid method applicable.
     if alcohols.len()!=1||acids.len()!=parts.sites.len()||!acids.is_disjoint(&alcohols)||parts.components.len()!=parts.sites.len()+1{return Ok(None);}
     super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
-    let index=*alcohols.first().unwrap();let reference=parts.alcohol_reference(g,index)?;
+    let index=*alcohols.first().unwrap();
+    if let Some(plan)=compound::repeated_pair(g,&parts,index)? {return Ok(Some(plan));}
+    let reference=parts.alcohol_reference(g,index)?;
     let recovered=parts.sites.iter().map(|s|s.oxygen.clone()).collect::<BTreeSet<_>>();
     let Some(alcohol)=plan_alcohol_organyl(&reference,&recovered)?else{return Err(pending("actual alcoholic component needs its complete compound/polyvalent parent operation"));};
     let reference_facts=crate::chemistry::functional_occurrences(&reference).map_err(|m|invalid(&m))?;
@@ -196,6 +201,9 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     let (graph,ambiguous)=allocate(&alcohol.graph,&sites,&pos,&fragments,&bindings)?;if ambiguous{return Err(NamingFailure::Ambiguous {message:"polyol ester source omits acid positions distinguishing different structures".into()});}
     let plan=plan_alcohol_polyester(&graph)?;
     if let Some(p)=&plan {
+        // Reconstructing the same molecule does not qualify a source
+        // that moved one of the selected arms into the prefix.
+        syntax &= p.arms.len()==alcohol.sites.len() && alcohol.sites.iter().all(|(_,o)|p.arms.iter().any(|a|a.oxygen==*o));
         syntax &= explicit==p.locants_required&&(!explicit||all_explicit);
         syntax &= if explicit {super::super::rooted_residue::numbered_graph_equivalent(&graph,&alcohol.numbering,&p.numbering)}else{super::super::rooted_residue::numbered_graph_equivalent(&alcohol.graph,&alcohol.numbering,&p.numbering)};
     }
