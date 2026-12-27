@@ -441,7 +441,6 @@ fn replacement_wrong_spelling_and_reversed_numbering_do_not_grant_pin(){
 fn replacement_scope_requires_real_internal_heterounits_and_distinct_sites(){
     for sm in [
         "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
-        "COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OCC",
         "COC(=O)CC(=O)OCCOC(=O)CC(=O)OC(C)COC(=O)CC(=O)OC",
         "COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)[13CH2]C(=O)OC",
     ]{
@@ -460,4 +459,46 @@ fn replacement_scope_requires_real_internal_heterounits_and_distinct_sites(){
     let a=analyze_name(&input(word),&Default::default()).unwrap();
     assert_eq!(a.supplied.designation,None);
     assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OC").unwrap()).unwrap());
+}
+
+#[test]
+fn replacement_unequal_alkyl_groups_bind_to_written_ports(){
+    for (name,sm) in [
+        ("ethyl methyl 3,8,10,15-tetraoxo-4,7,11,14-tetraoxaheptadecane-1,17-dioate","CCOC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OC"),
+        ("1-ethyl 23-methyl 3,7,9,13,16,21-hexaoxo-4,6,10,12,17,20-hexaoxatricosane-1,23-dioate","CCOC(=O)CC(=O)OCOC(=O)CC(=O)OCOC(=O)CCC(=O)OCCOC(=O)CC(=O)OC"),
+        ("23-ethyl 1-methyl 3,7,9,13,16,21-hexaoxo-4,6,10,12,17,20-hexaoxatricosane-1,23-dioate","COC(=O)CC(=O)OCOC(=O)CC(=O)OCOC(=O)CCC(=O)OCCOC(=O)CC(=O)OCC"),
+    ]{
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..3{
+            let p=english::ester_owner::plan_replacement_ester(&g).unwrap().unwrap();
+            assert_eq!(p.render(NameKind::Preferred).unwrap().name,name);
+            assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+            g.atoms.reverse();g.bonds.rotate_left(8);
+        }
+        let a=analyze_name(&input(name),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        a.input_requirement.unwrap();
+        let (first,rest)=name.split_once(' ').unwrap();
+        let (second,tail)=rest.split_once(' ').unwrap();
+        let reverse=analyze_name(&input(&format!("{second} {first} {tail}")),&Default::default()).unwrap();
+        assert!(reverse.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(reverse.input_requirement.is_err());
+    }
+    let symmetric=smiles::parse_smiles("COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OCC").unwrap();
+    for name in [
+        "1-ethyl 17-methyl 3,8,10,15-tetraoxo-4,7,11,14-tetraoxaheptadecane-1,17-dioate",
+        "17-ethyl 1-methyl 3,8,10,15-tetraoxo-4,7,11,14-tetraoxaheptadecane-1,17-dioate",
+    ]{
+        let a=analyze_name(&input(name),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&symmetric).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    let wrong="23-ethyl 1-methyl 3,8,11,15,17,21-hexaoxo-4,7,12,14,18,20-hexaoxatricosane-1,23-dioate";
+    let a=analyze_name(&input(wrong),&Default::default()).unwrap();
+    let gold=smiles::parse_smiles("CCOC(=O)CC(=O)OCOC(=O)CC(=O)OCOC(=O)CCC(=O)OCCOC(=O)CC(=O)OC").unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+    assert!(a.input_requirement.is_err());
+    let body="3,7,9,13,16,21-hexaoxo-4,6,10,12,17,20-hexaoxatricosane-1,23-dioate";
+    assert!(matches!(name_to_structure(&input(&format!("ethyl methyl {body}"))),Err(NamingFailure::Ambiguous{..})));
+    assert!(name_to_structure(&input(&format!("1-ethyl 1-methyl {body}"))).is_err());
 }
