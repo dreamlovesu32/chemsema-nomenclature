@@ -642,3 +642,38 @@ fn three_arm_partial_multiplication_must_retain_the_selected_pair() {
     assert!(b.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC").unwrap()).unwrap());
     assert!(name_to_structure(&NameInput{kind:Some(NameKind::Preferred),..lower}).is_err());
 }
+
+#[test]
+fn maximal_multiplication_preserves_the_complete_distinct_arm() {
+    let pin = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
+    let mut targets = Vec::new();
+    for (sm, word) in [
+        ("CCOC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)C(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC",
+         "trimethyl 4-[(4-ethoxy-4-oxobutanoyl)oxy]butane-1,2,3-triyl tributanedioate"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OCC)C(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC",
+         "trimethyl 3-[(4-ethoxy-4-oxobutanoyl)oxy]butane-1,2,4-triyl tributanedioate"),
+        ("CCOC(=O)CC(=O)OCC(OC(=O)CC(=O)OC)C(OC(=O)CC(=O)OC)C(OC(=O)CC(=O)OC)COC(=O)CC(=O)OC",
+         "tetramethyl 5-[(3-ethoxy-3-oxopropanoyl)oxy]pentane-1,2,3,4-tetrayl tetrapropanedioate"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(&g, &pin).unwrap_or_else(|e| panic!("{word}: {e:?}"));
+            assert_eq!(n.name, word);
+            assert!(n.decisions.iter().any(|d|d.source_section.contains("P-15.3.3.2.1")));
+            g.atoms.rotate_left(11);
+            g.bonds.reverse();
+        }
+        let input = NameInput { name: word.into(), kind: Some(pin.kind), language: pin.language };
+        let parsed = name_to_structure(&input).unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+        targets.push(g);
+    }
+    assert!(!targets[0].is_isomorphic_to(&targets[1]).unwrap());
+    for word in [
+        "ethyl trimethyl butane-1,2,3,4-tetrayl tetrabutanedioate",
+        "ethyl tetramethyl pentane-1,2,3,4,5-pentayl pentapropanedioate",
+    ] {
+        let input = NameInput { name: word.into(), kind: None, language: pin.language };
+        assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})), "{word}");
+    }
+}

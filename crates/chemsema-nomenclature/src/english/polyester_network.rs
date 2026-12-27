@@ -195,7 +195,7 @@ impl EsterNetworkPlan {
         }
         if let Some(oxygen) = &self.central_prefix {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
-                &format!("three-arm allocation is nonunique; retained two allocatable acids and the complete acyloxy arm at oxygen {oxygen}")));
+                &format!("full allocation is nonunique; retained {} allocatable acids and the complete acyloxy arm at oxygen {oxygen}", self.arms.len())));
         } else if self.compared_adjacent {
             n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "unlike phenylene link positions preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
@@ -586,7 +586,7 @@ fn mapped_star(
         return Ok(Some(plan));
     }
     if simple_star
-        && count == 3
+        && count >= 3
         && junior.is_none()
         && plan.terminal_locant.is_none()
         && plan.preferred_issue.is_none()
@@ -616,9 +616,9 @@ fn mapped_star(
     ))
 }
 
-// P15.3.3.2.1/P51.3.2.1. Only after the three-way assignment
-// fails uniqueness, test every pair. Keep the third complete ester
-// on the central reference rather than reducing it to a free OH.
+// P15.3.3.2.1/P51.3.2.1. Once all n arms fail uniqueness,
+// a unique allocation of n-1 arms is maximal. Keep the omitted
+// ester intact on the central parent. Never enumerate all subsets.
 fn partial_star(
     plan: EsterNetworkPlan,
     g: &ChemicalGraphV1,
@@ -626,8 +626,8 @@ fn partial_star(
     fragments: &[ArmFragment],
 ) -> Result<EsterNetworkPlan, NamingFailure> {
     let mut candidates: Vec<EsterNetworkPlan> = Vec::new();
-    for omit in 0..3 {
-        let keep = [(omit + 1) % 3, (omit + 2) % 3];
+    for omit in 0..sites.len() {
+        let keep = (0..sites.len()).filter(|&i| i != omit).collect::<Vec<_>>();
         let oxygen = &sites[omit].2;
         let mut duplicate = false;
         for previous in &candidates {
@@ -641,7 +641,7 @@ fn partial_star(
         let mut ids = plan.components.components[plan.central_index].clone();
         ids.extend(fragments[omit].0.atoms.iter().map(|a| a.id.clone()));
         let (mut base, _) = fragment(g, &ids, oxygen);
-        let ports = keep.map(|i| sites[i].clone());
+        let ports = keep.iter().map(|&i| sites[i].clone()).collect::<Vec<_>>();
         let free = ports.iter().map(|s| s.2.clone()).collect::<BTreeSet<_>>();
         for atom in &mut base.atoms {
             if free.contains(&atom.id) {
@@ -649,17 +649,17 @@ fn partial_star(
             }
         }
         base.validate().map_err(|m| invalid(&m))?;
-        let children = keep.map(|i| fragments[i].clone());
-        let groups = if same_rooted_component(
-            &children[0].0,
-            &children[0].1,
-            &children[1].0,
-            &children[1].1,
-        )? {
-            vec![(0, 2)]
-        } else {
-            vec![(0, 1), (1, 1)]
-        };
+        let mut children = Vec::new();
+        let mut groups = Vec::new();
+        for &i in &keep {
+            let arm = &fragments[i];
+            if let Some(index) = matching_group(&children, &groups, arm)? {
+                groups[index].1 += 1;
+            } else {
+                groups.push((children.len(), 1));
+            }
+            children.push(arm.clone());
+        }
         let (assembled, ambiguous) = allocate_arms(&base, &ports, &children, &groups)?;
         if ambiguous {
             continue;
@@ -684,7 +684,7 @@ fn partial_star(
             ));
         }
         let mut candidate = plan.clone();
-        candidate.arms = keep.map(|i| plan.arms[i].clone()).to_vec();
+        candidate.arms = keep.iter().map(|&i| plan.arms[i].clone()).collect();
         candidate.terminal_groups = groups;
         candidate.numbering = alcohol.numbering();
         candidate.alcohol = alcohol;
@@ -695,7 +695,7 @@ fn partial_star(
     let mut choices = candidates.into_iter();
     let first = choices
         .next()
-        .ok_or_else(|| unresolved("no pair uniquely allocates both alcohols"))?;
+        .ok_or_else(|| unresolved("no unique allocation after expressing one complete arm as a prefix"))?;
     choices.try_fold(first, |a, b| {
         super::ester_assembly::preferred_finalist(g, a, b, |p| p.render(NameKind::Preferred))
     })
