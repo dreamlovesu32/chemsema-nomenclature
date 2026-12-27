@@ -81,6 +81,9 @@ pub fn plan_n_parent_links(g:&ChemicalGraphV1)->Result<Option<NParentLinkPlan>,N
 // P-15.3/P-45.1/P-51.3: common actual acid-parent maps and full
 // multiplicative eligibility, independent of the number of central N atoms.
 fn acid_parent_ports(g:&ChemicalGraphV1,d:&super::preferred::P451RepeatedParentDecomposition)->Result<Option<Vec<AcidParentPort>>,NamingFailure> {
+    Ok(eligible_acid_ports(g,d)?.map(|(p,_)|p))
+}
+pub(super) fn eligible_acid_ports(g:&ChemicalGraphV1,d:&super::preferred::P451RepeatedParentDecomposition)->Result<Option<(Vec<AcidParentPort>,super::preferred::P513MultiplicativeUseProfile)>,NamingFailure> {
     let mut parents=Vec::new();
     for ids in &d.occurrence_atom_ids {
         let reference=capped_parent(g,ids,&ids[0])?;
@@ -94,7 +97,7 @@ fn acid_parent_ports(g:&ChemicalGraphV1,d:&super::preferred::P451RepeatedParentD
     }
     let locants=parents.iter().map(|p|NAcylParentLinkPlan::position(p).to_string()).collect::<Vec<_>>();
     let eligibility=super::preferred::p45_1_center_subgraph_eligibility(g,&d.center_atom_ids.iter().map(String::as_str).collect::<Vec<_>>(),&locants.iter().map(String::as_str).collect::<Vec<_>>()).map_err(invalid)?;
-    Ok(super::preferred::p51_3_1_multiplicative_criteria_met(eligibility.into()).then_some(parents))
+    Ok(super::preferred::p51_3_1_multiplicative_criteria_met(eligibility.into()).then_some((parents,eligibility.into())))
 }
 
 // P-15.3.1.1/.3: cap only the severed single junction in a private
@@ -210,7 +213,7 @@ fn parent_pin_issue(parents:&[AcidParentPort])->Option<NamingFailure> {
     }
 
 // P-15.3.2/P-16: shared rendering of original numbered acid ports.
-fn multiplied_acid_name(parents:&[AcidParentPort],link:&str,complex:bool)->Result<String,NamingFailure> {
+pub(super) fn multiplied_acid_name(parents:&[AcidParentPort],link:&str,complex:bool)->Result<String,NamingFailure> {
     let p=&parents[0];let parent=p.parent.render_multiplicative_acid_parent()?.name;
     let (a,b)=super::plan::derived_residue_marks(link);let link=if complex {format!("{a}{link}{b}")}else{link.to_owned()};
     let locants=parents.iter().enumerate().map(|(i,p)|Ok(format!("{}{}",NAcylParentLinkPlan::position(p),super::orthography::render_primes(i).map_err(invalid)?))).collect::<Result<Vec<_>,NamingFailure>>()?;

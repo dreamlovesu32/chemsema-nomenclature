@@ -1702,7 +1702,7 @@ impl Builder {
             dative_direction: None,
         });
     }
-    pub(super) fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
+    pub(in crate::english) fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
         if sites.iter().any(|i| !(1..=6).contains(i))
             || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
         {
@@ -1739,7 +1739,7 @@ impl Builder {
         [start, end]
     }
     // Cap this suffix as a carboxylic acid for the common source allocator.
-    pub(super) fn carboxyl_port(
+    pub(in crate::english) fn carboxyl_port(
         &mut self,
         c: usize,
     ) -> Result<(String, String, String), NamingFailure> {

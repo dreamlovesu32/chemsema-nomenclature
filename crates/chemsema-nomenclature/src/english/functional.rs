@@ -2810,7 +2810,7 @@ pub(super) fn name_oxygen_for_purpose(
         return Ok(result);
     }
 
-    if let Some(result) = name_p51_5_aryl_polyacetic_acid(graph)? {
+    if let Some(result) = super::acetic_parents::name(graph)? {
         return Ok(result);
     }
 
@@ -3579,63 +3579,6 @@ fn carboxylate_name_from_acid(acid_name: &str) -> Result<String, NamingFailure> 
     Ok(name)
 }
 
-fn name_p51_5_aryl_polyacetic_acid(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<NamingResult>, NamingFailure> {
-    // P-51.1.2/P-51.5, PDF pp. 428 and 437-438: these displayed
-    // conjunctive/substitutive pairs describe the same molecular graph.
-    // Construct both candidates and let the real P-51 selector choose the
-    // substitutive PIN instead of registering the preferred spelling alone.
-    for (preferred, conjunctive, candidate) in [
-        (
-            "2,2'-(naphthalene-2,3-diyl)diacetic acid",
-            "naphthalene-2,3-diacetic acid",
-            graph_p51_5_naphthalene_diacetic_acid(),
-        ),
-        (
-            "2,2',2''-(benzene-1,3,5-triyl)triacetic acid",
-            "benzene-1,3,5-triacetic acid",
-            graph_p51_5_benzene_triacetic_acid(),
-        ),
-    ] {
-        if !candidate
-            .is_isomorphic_to(graph)
-            .map_err(|message| NamingFailure::InvalidInput { message })?
-        {
-            continue;
-        }
-        let substitutive = p51_base_construction(preferred);
-        let mut conjunctive_profile = p51_base_construction(conjunctive);
-        conjunctive_profile.base = P51BaseNomenclature::Conjunctive;
-        let candidates = [conjunctive_profile, substitutive];
-        let selected = select_p51_preferred_construction(&candidates)
-            .map_err(|message| NamingFailure::InvalidInput { message })?;
-        if selected.name != preferred {
-            return Err(invalid("P-51.5 failed to select the substitutive PIN"));
-        }
-        return Ok(Some(NamingResult {
-            name: preferred.into(),
-            language: NamingLanguage::English,
-            kind: NameKind::Preferred,
-            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-            decisions: vec![
-                RuleDecision {
-                    rule_id: "en.iupac2013.p-51.1.2".into(),
-                    source_section: "P-51.1.2".into(),
-                    summary: "compared substitutive and conjunctive constructions for the same graph and selected substitutive nomenclature".into(),
-                },
-                RuleDecision {
-                    rule_id: "en.iupac2013.p-51.5".into(),
-                    source_section: "P-51.5".into(),
-                    summary: "expressed every acetic-acid parent occurrence through the source-prescribed substitutive multiplicative construction".into(),
-                },
-            ],
-            warnings: Vec::new(),
-        }));
-    }
-    Ok(None)
-}
-
 pub(crate) fn name_polyether_diacid(
     graph: &ChemicalGraphV1, kind: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
@@ -3856,148 +3799,6 @@ pub(crate) fn name_polyether_diacid(
     }))
 }
 
-fn graph_p51_5_benzene_triacetic_acid() -> ChemicalGraphV1 {
-    graph_p51_5_aryl_polyacetic_acid(
-        6,
-        &[
-            (0, 1, BondKind::Double),
-            (1, 2, BondKind::Single),
-            (2, 3, BondKind::Double),
-            (3, 4, BondKind::Single),
-            (4, 5, BondKind::Double),
-            (5, 0, BondKind::Single),
-        ],
-        &[0, 2, 4],
-    )
-}
-
-fn graph_p51_5_naphthalene_diacetic_acid() -> ChemicalGraphV1 {
-    graph_p51_5_aryl_polyacetic_acid(
-        10,
-        &[
-            (0, 1, BondKind::Double),
-            (1, 2, BondKind::Single),
-            (2, 3, BondKind::Double),
-            (3, 4, BondKind::Single),
-            (4, 5, BondKind::Double),
-            (5, 0, BondKind::Single),
-            (5, 6, BondKind::Single),
-            (6, 7, BondKind::Double),
-            (7, 8, BondKind::Single),
-            (8, 9, BondKind::Double),
-            (9, 4, BondKind::Single),
-        ],
-        &[1, 2],
-    )
-}
-
-fn graph_p51_5_aryl_polyacetic_acid(
-    ring_atoms: usize,
-    ring_bonds: &[(usize, usize, BondKind)],
-    attachment_atoms: &[usize],
-) -> ChemicalGraphV1 {
-    let mut atoms = (0..ring_atoms)
-        .map(|index| AtomV1 {
-            id: format!("a{}", index + 1),
-            atomic_number: 6,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        })
-        .collect::<Vec<_>>();
-    for (index, atom) in atoms.iter_mut().enumerate() {
-        let ring_valence = ring_bonds
-            .iter()
-            .filter_map(|(left, right, kind)| {
-                (*left == index || *right == index).then_some(match kind {
-                    BondKind::Double => 2usize,
-                    _ => 1,
-                })
-            })
-            .sum::<usize>();
-        let attachment_valence = usize::from(attachment_atoms.contains(&index));
-        atom.implicit_hydrogens = 4usize
-            .saturating_sub(ring_valence + attachment_valence)
-            .try_into()
-            .expect("aryl valence is at most four");
-    }
-    let mut bonds = ring_bonds
-        .iter()
-        .enumerate()
-        .map(|(index, (left, right, kind))| BondV1 {
-            id: format!("b{}", index + 1),
-            atoms: [format!("a{}", left + 1), format!("a{}", right + 1)],
-            kind: *kind,
-            dative_direction: None,
-        })
-        .collect::<Vec<_>>();
-    for &attachment in attachment_atoms {
-        let methylene = atoms.len();
-        atoms.push(AtomV1 {
-            id: format!("a{}", methylene + 1),
-            atomic_number: 6,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 2,
-        });
-        let carbonyl = atoms.len();
-        atoms.push(AtomV1 {
-            id: format!("a{}", carbonyl + 1),
-            atomic_number: 6,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        });
-        let oxo = atoms.len();
-        atoms.push(AtomV1 {
-            id: format!("a{}", oxo + 1),
-            atomic_number: 8,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        });
-        let hydroxy = atoms.len();
-        atoms.push(AtomV1 {
-            id: format!("a{}", hydroxy + 1),
-            atomic_number: 8,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 1,
-        });
-        for (left, right, kind) in [
-            (attachment, methylene, BondKind::Single),
-            (methylene, carbonyl, BondKind::Single),
-            (carbonyl, oxo, BondKind::Double),
-            (carbonyl, hydroxy, BondKind::Single),
-        ] {
-            bonds.push(BondV1 {
-                id: format!("b{}", bonds.len() + 1),
-                atoms: [format!("a{}", left + 1), format!("a{}", right + 1)],
-                kind,
-                dative_direction: None,
-            });
-        }
-    }
-    let component_atoms = atoms.iter().map(|atom| atom.id.clone()).collect();
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: component_atoms,
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
-}
-
 pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, NamingFailure> {
     if super::p65_1_8_rejected_source_name(name) {
         return Err(invalid("displaced formic construction under P-65.1.8"));
@@ -4011,6 +3812,13 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
     // directly; it no longer reaches candidate-graph/name enumeration below.
     // P-62.2.1/P-63/P-65: sharing an AST does not turn an amine suffix
     // into an oxygen-functional class. Keep this helper's ownership explicit.
+    if let Some((graph,_,named,n))=super::acetic_parents::read(name)? {
+        return Ok(EnglishOxygenNameParseResult {
+            class: OxygenFunctionClass::CarboxylicAcid,
+            carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
+            locants: vec![2;n], graph, canonical_name:named.name, decisions:named.decisions,
+        });
+    }
     if let Some((graph,_,named))=super::ester_owner::read_ether_benzoic_acid(name)? {
         return Ok(EnglishOxygenNameParseResult {
             class: OxygenFunctionClass::CarboxylicAcid,
@@ -4109,34 +3917,6 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             class: OxygenFunctionClass::CarboxylicAcid,
             carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
             locants: if name.ends_with("]diacetic acid") {vec![2,2]} else {vec![1,n]}, graph, canonical_name:named.name, decisions:named.decisions,
-        });
-    }
-    if let Some(graph) = match name {
-        "2,2'-(naphthalene-2,3-diyl)diacetic acid" => Some(graph_p51_5_naphthalene_diacetic_acid()),
-        "2,2',2''-(benzene-1,3,5-triyl)triacetic acid" => {
-            Some(graph_p51_5_benzene_triacetic_acid())
-        }
-        _ => None,
-    } {
-        let named = name_oxygen_compound(&graph)?;
-        if named.name != name {
-            return Err(invalid("P-51.5 substitutive name is not canonical"));
-        }
-        return Ok(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: graph
-                .atoms
-                .iter()
-                .filter(|atom| atom.atomic_number == 6)
-                .count(),
-            locants: if name.contains("triacetic") {
-                vec![2, 2, 2]
-            } else {
-                vec![2, 2]
-            },
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
         });
     }
     if let Some(parsed) = parse_p63_1_hydroxy_special_name(name)? {

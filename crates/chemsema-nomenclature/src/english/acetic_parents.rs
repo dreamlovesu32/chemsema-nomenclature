@@ -1,0 +1,461 @@
+//! P-45.1 and P-51.3/.5. Repeated acetic acid parents on a single
+//! aromatic or terminal dinitrilo centre. Only complete decompositions enter.
+use super::{
+    alkane,
+    ester_owner::{closed, ester_assembly::Builder},
+    general::NameDesignation as D,
+    n_parent_link as links,
+    preferred::*,
+};
+use crate::{
+    NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId, graph::*,
+};
+use BondKind::Single;
+use std::collections::BTreeSet;
+fn invalid(message: impl Into<String>) -> NamingFailure {
+    NamingFailure::InvalidInput {
+        message: message.into(),
+    }
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Center {
+    Ring { size: usize, sites: Vec<usize> },
+    Dinitrilo(usize),
+}
+impl Center {
+    fn count(&self) -> usize {
+        match self {
+            Self::Ring { sites, .. } => sites.len(),
+            Self::Dinitrilo(_) => 4,
+        }
+    }
+    fn words(&self) -> Result<(String, String), NamingFailure> {
+        match self {
+            Self::Ring { size, sites } => {
+                let r = if *size == 6 { "benzene" } else { "naphthalene" };
+                let l = sites
+                    .iter()
+                    .map(usize::to_string)
+                    .collect::<Vec<_>>()
+                    .join(",");
+                let m = super::fundamentals::basic_numerical_term(sites.len()).map_err(invalid)?;
+                let link = if *size == 6 && sites.len() == 2 {
+                    format!("{l}-phenylene")
+                } else {
+                    format!("{r}-{l}-{m}yl")
+                };
+                Ok((link, format!("{r}-{l}-{m}acetic acid")))
+            }
+            Self::Dinitrilo(n) => {
+                let alk = alkane::alkane_parent_name(*n)
+                    .ok_or_else(|| invalid("invalid alkane bridge"))?;
+                let chain = format!("{alk}-1,{n}-diyl");
+                Ok((
+                    format!("{chain}dinitrilo"),
+                    format!("N,N′-({chain})bis[N-(carboxymethyl)glycine]"),
+                ))
+            }
+        }
+    }
+    fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
+        let mut b = Builder::default();
+        let ends = match self {
+            Self::Ring { size, sites } => {
+                let ids = if *size == 6 {
+                    b.benzene(sites)?
+                } else {
+                    // 1–4, 4a, 5–8, 8a around the perimeter, plus the fusion bond.
+                    let mut perimeter = Vec::new();
+                    let mut ids = Vec::new();
+                    for i in 0..10 {
+                        let fused = i == 4 || i == 9;
+                        let c = b.add(6, u8::from(!fused && !sites.contains(&(ids.len() + 1))));
+                        if !fused {
+                            ids.push(c);
+                        }
+                        perimeter.push(c);
+                    }
+                    for i in 0..10 {
+                        b.join(perimeter[i], perimeter[(i + 1) % 10], BondKind::Aromatic);
+                    }
+                    b.join(perimeter[4], perimeter[9], BondKind::Aromatic);
+                    ids
+                };
+                sites.iter().map(|i| ids[i - 1]).collect()
+            }
+            Self::Dinitrilo(n) => {
+                let a = b.add(7, 0);
+                let mut tail = a;
+                for _ in 0..*n {
+                    let c = b.add(6, 2);
+                    b.join(tail, c, Single);
+                    tail = c;
+                }
+                let z = b.add(7, 0);
+                b.join(tail, z, Single);
+                vec![a, a, z, z]
+            }
+        };
+        for site in ends {
+            let c = b.add(6, 2);
+            let acid = b.carbonyl();
+            b.join(site, c, Single);
+            b.join(c, acid, Single);
+            b.carboxyl_port(acid)?;
+        }
+        b.finish()
+    }
+}
+fn identify(
+    g: &ChemicalGraphV1,
+    ids: &BTreeSet<String>,
+    ports: &[P451ParentBoundary],
+) -> Option<Center> {
+    let ends = ports
+        .iter()
+        .map(|p| p.central_atom.as_str())
+        .collect::<Vec<_>>();
+    let atoms = g
+        .atoms
+        .iter()
+        .filter(|a| ids.contains(&a.id))
+        .collect::<Vec<_>>();
+    if atoms.iter().all(|a| a.atomic_number == 6) {
+        let numbered = match ids.len() {
+            6 => {
+                let cycle = super::plan::benzene_cycle(g, ids, ids.first()?)?;
+                let mut out = Vec::new();
+                for i in 0..6 {
+                    let mut path = cycle.clone();
+                    path.rotate_left(i);
+                    out.push(path.clone());
+                    path.reverse();
+                    out.push(path);
+                }
+                out
+            }
+            10 => super::naphthalene::numberings(g, ids),
+            _ => return None,
+        };
+        if ends.iter().collect::<BTreeSet<_>>().len() != ends.len() {
+            return None;
+        }
+        let slots = numbered.first()?;
+        if atoms.iter().any(|a| {
+            a.implicit_hydrogens
+                != u8::from(slots.contains(&a.id) && !ends.contains(&a.id.as_str()))
+        }) {
+            return None;
+        }
+        let sites = numbered
+            .iter()
+            .filter_map(|p| {
+                let mut s = ends
+                    .iter()
+                    .map(|id| p.iter().position(|a| a == id).map(|i| i + 1))
+                    .collect::<Option<Vec<_>>>()?;
+                s.sort();
+                Some(s)
+            })
+            .min()?;
+        return Some(Center::Ring {
+            size: ids.len(),
+            sites,
+        });
+    }
+    // Two independent N(carboxymethyl)glycine fragments must exhaust
+    // the four arms, with only a saturated unbranched chain between N atoms.
+    if ends.len() != 4 || ids.len() < 4 {
+        return None;
+    }
+    let mut nitrogens = 0;
+    for a in atoms {
+        let edges = super::naphthalene::neighbors(g, &a.id).collect::<Vec<_>>();
+        if edges.iter().any(|(_, k)| *k != Single) {
+            return None;
+        }
+        let arms = ends.iter().filter(|&&s| s == a.id).count();
+        match (a.atomic_number, a.implicit_hydrogens, edges.len(), arms) {
+            (7, 0, 3, 2) => nitrogens += 1,
+            (6, 2, 2, 0) => {}
+            _ => return None,
+        }
+    }
+    (nitrogens == 2).then_some(Center::Dinitrilo(ids.len() - 2))
+}
+fn decision(id: &str, section: &str, summary: &str) -> RuleDecision {
+    RuleDecision {
+        rule_id: format!("en.iupac2013.{id}"),
+        source_section: section.into(),
+        summary: summary.into(),
+    }
+}
+fn select(
+    center: &Center,
+    parents: &[links::AcidParentPort],
+    facts: P513MultiplicativeUseProfile,
+) -> Result<NamingResult, NamingFailure> {
+    let (link, alternative) = center.words()?;
+    let rendered = links::multiplied_acid_name(parents, &link, true)?;
+    // Preserve the established public glyphs for these two families.
+    let name = match center {
+        Center::Ring { .. } => rendered.replace('′', "'"),
+        Center::Dinitrilo(_) => rendered.replace("′′′", "‴").replace("′′", "″"),
+    };
+    let count = parents.len();
+    let mut decisions = vec![decision(
+        "p-45.1.2",
+        "P-45.1.2",
+        "verified the complete repeated acid parents and their numbered attachment sites",
+    )];
+    use super::p51_conjunctive_examples::profile;
+    use P51BaseNomenclature::{Conjunctive, Substitutive};
+    let mut preferred = profile(&name, Substitutive, Some(facts), true);
+    let other = match center {
+        Center::Ring { .. } => {
+            decisions.push(decision(
+                "p-51.5",
+                "P-51.5",
+                "compared the conjunctive ring name with the eligible multiplied acid construction",
+            ));
+            profile(&alternative, Conjunctive, Some(facts), false)
+        }
+        Center::Dinitrilo(_) => {
+            decisions.push(decision(
+                "p-65.1.2.4",
+                "P-65.1.2.4/P-15.3.2.1",
+                "assigned two acetic acid parents to each terminal nitrogen",
+            ));
+            let choice = |word: &str, n| P5132MultiplicityChoiceProfile {
+                name: word.into(),
+                total_identical_parent_occurrences: count,
+                multiplied_parent_occurrences: n,
+                distances_to_central_unit: vec![],
+                all_occurrences_connected_to_one_multiplicative_group: true,
+                selected_parent_class_rank: 1,
+                competing_component_class_rank: None,
+            };
+            preferred.multiplicative_choice = Some(choice(&name, count));
+            // Applicability belongs to the whole graph. Only the number
+            // expressed by each construction varies (P-51.3.2.1).
+            let mut glycine = profile(&alternative, Substitutive, Some(facts), true);
+            glycine.multiplicative_choice = Some(choice(&alternative, 2));
+            glycine
+        }
+    };
+    let choices = [other, preferred];
+    let unresolved = |message: String| NamingFailure::Unresolved {
+        message,
+        rule_area: "P-51.3.2.1/P-51.5".into(),
+        causes: vec![],
+    };
+    let selected = select_p51_preferred_construction(&choices).map_err(unresolved)?;
+    if selected.name != name {
+        return Err(unresolved("inconsistent repeated acid selection".into()));
+    }
+    if count > 2 {
+        decisions.push(decision(
+            "p-51.3.2.1",
+            "P-51.3.2.1",
+            &format!("all {count} identical acid parents are expressed on one connecting group"),
+        ));
+    }
+    Ok(NamingResult {
+        name,
+        kind: NameKind::Preferred,
+        language: NamingLanguage::English,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: vec![],
+    })
+}
+pub(crate) fn name(g: &ChemicalGraphV1) -> Result<Option<NamingResult>, NamingFailure> {
+    if g.atoms.len() < 14 || g.atoms.iter().any(|a| !matches!(a.atomic_number, 6..=8)) || !closed(g)
+    {
+        return Ok(None);
+    }
+    let oxy = g.atoms.iter().filter(|a| a.atomic_number == 8).count();
+    if !matches!(oxy, 4 | 6 | 8) {
+        return Ok(None);
+    }
+    let mut ports = Vec::new();
+    let mut center_ids = g
+        .atoms
+        .iter()
+        .map(|a| a.id.clone())
+        .collect::<BTreeSet<_>>();
+    for f in crate::chemistry::functional_occurrences(g).map_err(invalid)? {
+        let crate::chemistry::FunctionalOccurrence::Carboxyl {
+            carbon,
+            oxo,
+            hydroxy,
+        } = f
+        else {
+            continue;
+        };
+        let Some((root, Single)) = super::naphthalene::neighbors(g, &carbon).find(|(id, _)| {
+            g.atoms
+                .iter()
+                .any(|a| a.id == *id && a.atomic_number == 6 && a.implicit_hydrogens == 2)
+        }) else {
+            return Ok(None);
+        };
+        let outside = super::naphthalene::neighbors(g, root)
+            .filter(|(id, _)| *id != carbon)
+            .collect::<Vec<_>>();
+        let [(central, Single)] = outside.as_slice() else {
+            return Ok(None);
+        };
+        for id in [carbon.as_str(), oxo.as_str(), hydroxy.as_str(), root] {
+            if !center_ids.remove(id) {
+                return Ok(None);
+            }
+        }
+        ports.push(P451ParentBoundary {
+            root: root.to_owned(),
+            central_atom: central.to_string(),
+        });
+    }
+    if ports.len() * 2 != oxy {
+        return Ok(None);
+    }
+    // Identify the entire residual centre first. Unrelated polyacids
+    // do not enter the bridge search or consume this plan's budget.
+    if !ports.iter().all(|p| center_ids.contains(&p.central_atom)) {
+        return Ok(None);
+    }
+    let Some(center) = identify(g, &center_ids, &ports) else {
+        return Ok(None);
+    };
+    super::plan::check_mapped_atom_budget(g.atoms.len())?;
+    let groups = std::slice::from_ref(&ports);
+    for d in p45_1_repeated_parents_at_port_groups(g, groups).map_err(invalid)? {
+        if d.occurrence_atom_ids.len() != ports.len()
+            || d.occurrence_atom_ids.iter().any(|o| o.len() != 4)
+        {
+            continue;
+        }
+        if d.center_atom_ids.iter().cloned().collect::<BTreeSet<_>>() != center_ids {
+            continue;
+        }
+        let Some((parents, facts)) = links::eligible_acid_ports(g, &d)? else {
+            continue;
+        };
+        if parents
+            .iter()
+            .any(|p| p.parent.numbering().len() != 2 || p.parent.numbering()[1].atom != p.root)
+        {
+            continue;
+        }
+        return select(&center, &parents, facts).map(Some);
+    }
+    Ok(None)
+}
+
+fn chain(word: &str) -> Option<Center> {
+    let stem = word.strip_suffix("-diyl")?;
+    let (alk, loc) = stem.split_once('-')?;
+    let n = alkane::parse_alkane_root(alk.strip_suffix("ane")?)?;
+    (n >= 2 && loc == format!("1,{n}")).then_some(Center::Dinitrilo(n))
+}
+fn ring(word: &str, count: usize, conjunctive: bool) -> Option<Center> {
+    let (size, list) = if let Some(l) = word.strip_suffix("-phenylene") {
+        if conjunctive || count != 2 {
+            return None;
+        }
+        (6, l)
+    } else {
+        let (r, tail) = word.split_once('-')?;
+        let size = match r {
+            "benzene" => 6,
+            "naphthalene" => 10,
+            _ => return None,
+        };
+        let l = if conjunctive {
+            tail
+        } else {
+            let (l, m) = tail.split_once('-')?;
+            if super::fundamentals::parse_basic_numerical_term(m.strip_suffix("yl")?).ok()? != count
+            {
+                return None;
+            }
+            l
+        };
+        (size, l)
+    };
+    let sites = list
+        .split(',')
+        .map(|l| l.parse::<usize>().ok())
+        .collect::<Option<Vec<_>>>()?;
+    let limit = if size == 6 { 6 } else { 8 };
+    if sites.len() != count
+        || sites.iter().any(|i| !(1..=limit).contains(i))
+        || sites.iter().collect::<BTreeSet<_>>().len() != count
+    {
+        return None;
+    }
+    Some(Center::Ring { size, sites })
+}
+fn syntax(word: &str) -> Option<Center> {
+    if let Some(link) = word
+        .strip_prefix("N,N′-(")
+        .and_then(|w| w.strip_suffix(")bis[N-(carboxymethyl)glycine]"))
+    {
+        return chain(link);
+    }
+    let body = word.strip_suffix("acetic acid")?;
+    if let Some((loc, rest)) = body.split_once("-(") {
+        let (link, m) = rest.split_once(')')?;
+        let count = super::fundamentals::parse_basic_numerical_term(m).ok()?;
+        if !(2..=4).contains(&count) || loc.split(',').count() != count {
+            return None;
+        }
+        for (i, l) in loc.split(',').enumerate() {
+            if super::orthography::parse_primes(l.strip_prefix('2')?).ok()? != i {
+                return None;
+            }
+        }
+        if let Some(bridge) = link.strip_suffix("dinitrilo") {
+            return if count == 4 { chain(bridge) } else { None };
+        }
+        ring(link, count, false)
+    } else {
+        let (base, m) = body.rsplit_once('-')?;
+        let count = super::fundamentals::parse_basic_numerical_term(m).ok()?;
+        if !(2..=4).contains(&count) {
+            return None;
+        }
+        ring(base, count, true)
+    }
+}
+fn primes(w: &str) -> String {
+    w.replace('\'', "′").replace('″', "′′").replace('‴', "′′′")
+}
+pub(crate) fn read(
+    word: &str,
+) -> Result<Option<(ChemicalGraphV1, Option<D>, NamingResult, usize)>, NamingFailure> {
+    if !word.ends_with("acetic acid") && !word.ends_with("glycine]") {
+        return Ok(None);
+    }
+    let normalized = primes(word);
+    let Some(center) = syntax(&normalized) else {
+        return Ok(None);
+    };
+    if let Center::Dinitrilo(n) = &center {
+        super::plan::check_mapped_atom_budget(n + 18)?;
+    }
+    let graph = center.build()?;
+    let selected = name(&graph)?.ok_or_else(|| invalid("missing repeated parent center"))?;
+    // Syntax fixes the graph first. Source qualification compares numbering
+    // against the chosen orientation; an alternate numbering cannot earn a PIN.
+    let designation = if normalized == primes(&selected.name) {
+        Some(D::Preferred)
+    } else if normalized == center.words()?.1 {
+        let canonical = syntax(&primes(&selected.name))
+            .ok_or_else(|| invalid("invalid selected acid sites"))?;
+        (canonical == center).then_some(D::GeneralSystematic)
+    } else {
+        None
+    };
+    Ok(Some((graph, designation, selected, center.count())))
+}

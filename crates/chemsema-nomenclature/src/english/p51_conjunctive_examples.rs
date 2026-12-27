@@ -26,6 +26,7 @@ struct P515SourceExample {
 
 const P515_SOURCE_EXAMPLES: &[P515SourceExample] = &[
     // P-51.5, PDF pp. 437-438.
+    #[cfg(test)]
     P515SourceExample {
         preferred_name: "2,2'-(naphthalene-2,3-diyl)diacetic acid",
         conjunctive_name: "naphthalene-2,3-diacetic acid",
@@ -33,6 +34,7 @@ const P515_SOURCE_EXAMPLES: &[P515SourceExample] = &[
         uses_multiplicative_pin: true,
         cross_section: None,
     },
+    #[cfg(test)]
     P515SourceExample {
         preferred_name: "2,2',2''-(benzene-1,3,5-triyl)triacetic acid",
         conjunctive_name: "benzene-1,3,5-triacetic acid",
@@ -67,7 +69,7 @@ fn multiplicative_facts(count: usize) -> P513MultiplicativeUseProfile {
     }
 }
 
-fn profile(
+pub(super) fn profile(
     name: &str,
     base: P51BaseNomenclature,
     multiplicative: Option<P513MultiplicativeUseProfile>,

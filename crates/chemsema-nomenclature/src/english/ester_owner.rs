@@ -301,7 +301,9 @@ fn ordinary_locant_spelling(written:&str,value:usize)->bool {
 pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<NameParseResult>,NamingFailure> {
     // The free acid and ester share the numbered skeleton and source
     // evidence contract. A free acid has no ester assembly or organyl ports.
-    let (graph,designation,selected,section,construction)=if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
+    let (graph,designation,selected,section,construction)=if let Some((graph,d,selected,_))=super::acetic_parents::read(&input.name)? {
+        (graph,d,Ok(selected),"P-45.1/P-51.3/P-51.5",None)
+    } else if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
         (graph,d,Ok(selected),"P-45.1.1/P-51.3",None)
     } else if let Some((graph,_,designation))=replacement::free_diacid(&input.name)? {
         let selected=super::name_polyether_diacid(&graph,NameKind::Preferred)

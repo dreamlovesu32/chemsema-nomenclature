@@ -2091,3 +2091,46 @@ fn aryl_ether_acids_compare_physical_substitution_before_multiplication() {
     assert!(a.input_requirement.is_err());
     assert!(a.parsed.graph.is_isomorphic_to(&parse_smiles("O=C(O)c1c(Cl)cc(Oc2ccc(C(=O)O)c(Cl)c2)cc1").unwrap()).unwrap());
 }
+
+#[test]
+fn repeated_acid_ports_keep_real_sites_and_general_sources() {
+    let options=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    let input=|name:&str,kind|NameInput{name:name.into(),language:options.language,kind};
+    for (sm,pin,general) in [
+        ("O=C(O)Cc1cc(CC(=O)O)cc(CC(=O)O)c1","2,2',2''-(benzene-1,3,5-triyl)triacetic acid","benzene-1,3,5-triacetic acid"),
+        ("O=C(O)Cc1c(CC(=O)O)cc(CC(=O)O)cc1","2,2',2''-(benzene-1,2,4-triyl)triacetic acid","benzene-1,2,4-triacetic acid"),
+        ("O=C(O)Cc1ccc(CC(=O)O)cc1","2,2'-(1,4-phenylene)diacetic acid","benzene-1,4-diacetic acid"),
+        ("O=C(O)Cc1cc2ccccc2cc1CC(=O)O","2,2'-(naphthalene-2,3-diyl)diacetic acid","naphthalene-2,3-diacetic acid"),
+        ("O=C(O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O","2,2′,2″,2‴-(ethane-1,2-diyldinitrilo)tetraacetic acid","N,N'-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]"),
+        ("O=C(O)CN(CC(=O)O)CCCN(CC(=O)O)CC(=O)O","2,2′,2″,2‴-(propane-1,3-diyldinitrilo)tetraacetic acid","N,N′-(propane-1,3-diyl)bis[N-(carboxymethyl)glycine]"),
+    ] {
+        let mut g=parse_smiles(sm).unwrap();
+        let original=g.clone();
+        g.atoms.sort_by_key(|a|a.id.bytes().fold(0u32,|v,b|(v*37+u32::from(b))%101));
+        g.bonds.reverse();
+        let named=structure_to_name(&g,&options).unwrap_or_else(|err|panic!("{sm} {err:?}"));
+        assert_eq!(named.name,pin);
+        chemsema_nomenclature::rules::validate_decision_trace(&named.decisions).unwrap();
+        for word in [pin,&pin.replace('\'',"′").replace('″',"′′").replace('‴',"′′′")]{
+            let p=name_to_structure(&input(word,Some(options.kind))).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert!(p.graph.is_isomorphic_to(&original).unwrap(),"{word}");
+        }
+        let a=chemsema_nomenclature::analyze_name(&input(general,Some(options.kind)),&Default::default()).unwrap();
+        assert!(a.input_requirement.is_err(),"{general}");
+        assert!(a.parsed.graph.is_isomorphic_to(&original).unwrap());
+        assert!(name_to_structure(&input(general,Some(NameKind::Systematic))).is_ok(),"{general}");
+    }
+    let long=format!("O=C(O)CN(CC(=O)O){}N(CC(=O)O)CC(=O)O","C".repeat(21));
+    let pin="2,2′,2″,2‴-(henicosane-1,21-diyldinitrilo)tetraacetic acid";
+    let target=parse_smiles(&long).unwrap();
+    assert_eq!(structure_to_name(&target,&options).unwrap().name,pin);
+    assert!(name_to_structure(&input(pin,Some(options.kind))).unwrap().graph.is_isomorphic_to(&target).unwrap());
+    let kekule=parse_smiles("C1=C(C(=CC2=CC=CC=C12)CC(=O)O)CC(=O)O").unwrap();
+    assert_eq!(structure_to_name(&kekule,&options).unwrap().name,"2,2'-(naphthalene-2,3-diyl)diacetic acid");
+    for word in ["2,2'-(naphthalene-2,2-diyl)diacetic acid","2,2'-(naphthalene-0,2-diyl)diacetic acid","2,2''-(naphthalene-2,3-diyl)diacetic acid","2,2'-(2,5-phenylene)diacetic acid","2,2',2'',2'''-(propane-1,2-diyldinitrilo)tetraacetic acid"]{
+        assert!(name_to_structure(&input(word,Some(options.kind))).is_err(),"{word}");
+    }
+    for sm in ["O=C(O)CCc1cc(CC(=O)O)cc(CC(=O)O)c1","O=C(O)CN(CC(=O)O)CCN(CC(=O)O)CCC(=O)O"]{
+        assert!(!structure_to_name(&parse_smiles(sm).unwrap(),&options).is_ok_and(|n|n.name.ends_with(")triacetic acid")||n.name.ends_with(")tetraacetic acid")));
+    }
+}

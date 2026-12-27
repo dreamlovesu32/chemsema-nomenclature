@@ -265,12 +265,14 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "P-65.1.2.4/P-15.6",
         "conjunctive-general-alternative",
     ),
+    #[cfg(test)]
     pin(
         "2,2′,2″,2‴-(ethane-1,2-diyldinitrilo)tetraacetic acid",
         "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
         "P-65.1.2.4/P-15.3.2.1",
         "multiplicative-tetraacid",
     ),
+    #[cfg(test)]
     general(
         "N,N′-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]",
         "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",

@@ -781,6 +781,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-51.2.1", "P-51.2.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-51.2.2", "P-51.2.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-51.3.1", "P-51.3.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-51.3.2.1", "P-51.3.2.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-51.3.2", "P-51.3.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-51.3.3", "P-51.3.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p-51.4.1", "P-51.4.1", RuleDirection::Both),

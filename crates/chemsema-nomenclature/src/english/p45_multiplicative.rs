@@ -10,11 +10,8 @@ use crate::{
 };
 
 use super::preferred::{
-    P51BaseNomenclature, P51NameConstructionProfile, P451RepeatedParentDecomposition,
-    P5132MultiplicityChoiceProfile, p45_1_center_subgraph_eligibility,
-    p45_1_discover_repeated_parent_decompositions, select_p51_preferred_construction,
+    P451RepeatedParentDecomposition, p45_1_discover_repeated_parent_decompositions,
 };
-
 struct P451SourceAssembly {
     name: &'static str,
     smiles: &'static str,
@@ -24,7 +21,6 @@ struct P451SourceAssembly {
 }
 
 const BENZENE_ATOMS: &[u8] = &[6, 6, 6, 6, 6, 6];
-const ACETIC_ACID_ATOMS: &[u8] = &[6, 6, 8, 8];
 const PHOSPHONIC_ACID_ATOMS: &[u8] = &[8, 8, 8, 15];
 
 const P451_SOURCE_ASSEMBLIES: &[P451SourceAssembly] = &[
@@ -34,13 +30,6 @@ const P451_SOURCE_ASSEMBLIES: &[P451SourceAssembly] = &[
         multiplied_parent_count: 2,
         multiplied_parent_atomic_numbers: BENZENE_ATOMS,
         selection_summary: "selected the two equivalent terminal benzene parents; the third phenyl path is not an equivalent branch of the central multiplicative group",
-    },
-    P451SourceAssembly {
-        name: "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid",
-        smiles: "N(CC(=O)O)(CC(=O)O)CCN(CC(=O)O)CC(=O)O",
-        multiplied_parent_count: 4,
-        multiplied_parent_atomic_numbers: ACETIC_ACID_ATOMS,
-        selection_summary: "selected four graph-equivalent acetic-acid parents rather than the two-parent glycine construction",
     },
     P451SourceAssembly {
         name: "[phosphanetriyltris(methylene)]tris(phosphonic acid)",
@@ -108,67 +97,8 @@ fn validate_source_selection(
     Ok(selected.clone())
 }
 
-fn validate_p51_3_2_maximum_parent_selection(
-    graph: &ChemicalGraphV1,
-    decomposition: &P451RepeatedParentDecomposition,
-    preferred: &str,
-) -> Result<(), NamingFailure> {
-    // P-51.3.2.1, PDF p. 432: for the ethylenedinitrilo assembly the
-    // tetraacetic-acid construction expresses all four identical acid
-    // parents, whereas the competing diglycine construction multiplies
-    // only two. Recover the central group and all four branches from the
-    // graph, then compare both source constructions by the actual count.
-    let center_ids = decomposition
-        .center_atom_ids
-        .iter()
-        .map(String::as_str)
-        .collect::<Vec<_>>();
-    let locants = ["2", "2'", "2''", "2'''"];
-    let eligibility = p45_1_center_subgraph_eligibility(graph, &center_ids, &locants)
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if eligibility.identical_parent_structures != 4 {
-        return Err(NamingFailure::InvalidInput {
-            message: "P-51.3.2.1 did not recover all four acetic-acid parents".into(),
-        });
-    }
-    let profile = |name: &str, multiplied_parent_occurrences| P51NameConstructionProfile {
-        name: name.into(),
-        base: P51BaseNomenclature::Substitutive,
-        functional_class_family: None,
-        uses_functional_class_nomenclature: false,
-        multiplicative: Some(eligibility.into()),
-        uses_multiplicative_nomenclature: true,
-        multiplicative_choice: Some(P5132MultiplicityChoiceProfile {
-            name: name.into(),
-            total_identical_parent_occurrences: 4,
-            multiplied_parent_occurrences,
-            distances_to_central_unit: Vec::new(),
-            all_occurrences_connected_to_one_multiplicative_group: true,
-            // P-41 Table 4.1: carboxylic acids are class 1.
-            selected_parent_class_rank: 1,
-            competing_component_class_rank: None,
-        }),
-        skeletal_replacement: None,
-        uses_skeletal_replacement: false,
-        phane_eligible: false,
-        uses_phane_nomenclature: false,
-    };
-    let candidates = [
-        profile("N,N'-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]", 2),
-        profile(preferred, 4),
-    ];
-    let selected = select_p51_preferred_construction(&candidates)
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if selected.name != preferred {
-        return Err(NamingFailure::InvalidInput {
-            message: "P-51.3.2.1 failed to maximize the multiplied acid parents".into(),
-        });
-    }
-    Ok(())
-}
-
 fn decisions(spec: &P451SourceAssembly) -> Vec<RuleDecision> {
-    let mut decisions = vec![
+    vec![
         RuleDecision {
             rule_id: "en.iupac2013.p15.3.1.2".into(),
             source_section: "P-15.3.1.2".into(),
@@ -188,15 +118,7 @@ fn decisions(spec: &P451SourceAssembly) -> Vec<RuleDecision> {
             source_section: "P-45.1.2".into(),
             summary: spec.selection_summary.into(),
         },
-    ];
-    if spec.name == "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid" {
-        decisions.push(RuleDecision {
-            rule_id: "en.iupac2013.p-51.3.2.1".into(),
-            source_section: "P-51.3.2.1".into(),
-            summary: "selected the construction that expresses all four identical acetic-acid parent occurrences instead of the two-parent diglycine construction".into(),
-        });
-    }
-    decisions
+    ]
 }
 
 pub(crate) fn name_p45_source_multiplicative(
@@ -208,10 +130,7 @@ pub(crate) fn name_p45_source_multiplicative(
             .is_isomorphic_to(&expected)
             .map_err(|message| NamingFailure::InvalidInput { message })?
         {
-            let decomposition = validate_source_selection(graph, spec)?;
-            if spec.name == "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid" {
-                validate_p51_3_2_maximum_parent_selection(graph, &decomposition, spec.name)?;
-            }
+            validate_source_selection(graph, spec)?;
             return Ok(NamingResult {
                 name: spec.name.into(),
                 language: NamingLanguage::English,
@@ -241,10 +160,7 @@ pub(crate) fn parse_p45_source_multiplicative(
         });
     };
     let graph = source_graph(spec)?;
-    let decomposition = validate_source_selection(&graph, spec)?;
-    if spec.name == "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid" {
-        validate_p51_3_2_maximum_parent_selection(&graph, &decomposition, spec.name)?;
-    }
+    validate_source_selection(&graph, spec)?;
     Ok(NameParseResult {
         graph,
         canonical_name: spec.name.into(),
