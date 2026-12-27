@@ -517,6 +517,10 @@ pub fn name_haloform_retained(graph: &ChemicalGraphV1) -> Result<NamingResult, N
     })
 }
 
+pub(super) fn carbon_halogen_prefixes() -> impl Iterator<Item = (u8, &'static str)> {
+    HALOGENS.iter().map(|atom| (atom.atomic_number, atom.prefix))
+}
+
 fn halogen(atomic_number: u8) -> Result<Halogen, NamingFailure> {
     HALOGENS
         .iter()

@@ -965,3 +965,53 @@ fn mixed_junctions_preserve_acyl_and_alcohol_leaf_directions() {
         "2-(acetyloxy)ethyl 2-methoxy-2-oxoethyl 2-chlorobutanedioate"
     )),Err(NamingFailure::Ambiguous {..})));
 }
+
+#[test]
+fn oxybenzoates_compare_the_complete_ring_before_multiplication() {
+    for (word,sm) in [
+        ("dimethyl 4,4′-oxybis(2-bromobenzoate)","COC(=O)c1c(Br)cc(Oc2ccc(C(=O)OC)c(Br)c2)cc1"),
+        ("ethyl methyl 3,3′-oxybis(6-chlorobenzoate)","CCOC(=O)c1c(Cl)ccc(Oc2ccc(Cl)c(C(=O)OC)c2)c1"),
+        ("dimethyl 2,2′-oxybis(5-fluorobenzoate)","COC(=O)c1cc(F)ccc1Oc1ccc(F)cc1C(=O)OC"),
+        ("ethyl methyl 4,4′-oxybis(3-iodobenzoate)","CCOC(=O)c1cc(I)c(Oc2c(I)cc(C(=O)OC)cc2)cc1"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        for offset in [0,7] {
+            graph.atoms.rotate_left(offset);
+            graph.bonds.reverse();
+            let pin=structure_to_name(&graph,&opts()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(pin.name,word);
+            assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        }
+    }
+}
+
+#[test]
+fn oxybenzoates_assign_terminals_by_whole_substituted_arm() {
+    for word in [
+        "ethyl methyl 3,5′-oxybis(2-chlorobenzoate)",
+        "ethyl methyl 6-bromo-3,3′-oxydibenzoate",
+        "ethyl methyl 3,4′-oxydibenzoate",
+    ] {
+        assert!(matches!(name_to_structure(&NameInput{kind:None,..input(word)}),Err(NamingFailure::Ambiguous{..})),"{word}");
+    }
+    for (word,sm) in [
+        ("1′-ethyl 1-methyl 3,4′-oxydibenzoate","COC(=O)c1cccc(Oc2ccc(C(=O)OCC)cc2)c1"),
+        ("1-ethyl 1′-methyl 3,4′-oxydibenzoate","CCOC(=O)c1cccc(Oc2ccc(C(=O)OC)cc2)c1"),
+        ("1′-ethyl 1-methyl 6-bromo-3,3′-oxydibenzoate","COC(=O)c1c(Br)ccc(Oc2cccc(C(=O)OCC)c2)c1"),
+        ("dimethyl 6-fluoro-3,3′-oxydibenzoate","COC(=O)c1c(F)ccc(Oc2cccc(C(=O)OC)c2)c1"),
+    ] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic),"{word}");
+        assert!(a.input_requirement.is_err());
+    }
+    for word in ["dimethyl 4,4′-oxybis(4-chlorobenzoate)","1-ethyl 1-methyl 3,4′-oxydibenzoate","dimethyl 4,4′-oxybis(6-bromobenzoate)"] {
+        assert!(name_to_structure(&input(word)).is_err(),"{word}");
+    }
+}
+
+#[test]
+fn oxybenzoates_unlike_halos_or_positions_require_substitutive_comparison() {
+    pair("COC(=O)c1cc(F)ccc1Oc1ccc(Br)cc1C(=O)OC","methyl 2-[4-bromo-2-(methoxycarbonyl)phenoxy]-5-fluorobenzoate",1,false);
+    pair("COC(=O)c1c(Br)cc(Oc2c(Br)cc(C(=O)OC)cc2)cc1","methyl 2-bromo-4-[2-bromo-4-(methoxycarbonyl)phenoxy]benzoate",1,false);
+}

@@ -4,7 +4,7 @@ use super::ester_assembly::{
     alcohol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
 };
 use super::*;
-use crate::english::{alkane, plan, preferred};
+use crate::english::{alkane, halogen::carbon_halogen_prefixes, plan, preferred};
 const SECTION: &str = "P-65.6.3.3.2.2/P-15.3.2/P-51.3.1/P-14.5";
 #[derive(Clone, Debug)]
 struct Arm {
@@ -26,7 +26,7 @@ pub struct MultipliedBenzoatePlan {
 }
 impl Bridge {
     pub(super) fn symmetric(&self) -> bool {
-        self.arms[0].link == self.arms[1].link && self.arms.iter().all(|a| a.halo.is_none())
+        self.arms[0].link == self.arms[1].link && self.arms[0].halo == self.arms[1].halo
     }
 }
 fn arm(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut, bridge: &str) -> Option<Arm> {
@@ -52,7 +52,7 @@ fn arm(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut, bridge: &str)
         .into_iter()
         .find(|(a, k)| ids.contains(&a.id) && *k == BondKind::Single)?
         .0;
-    let (ring, loc) = map_ring(&cycle, root, Some(&link.id))?;
+    let (mut ring, loc) = map_ring(&cycle, root, Some(&link.id))?;
     let mut halo = None;
     for (i, id) in ring.iter().enumerate() {
         for (a, k) in adjacent(g, id) {
@@ -66,6 +66,14 @@ fn arm(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut, bridge: &str)
                 return None;
             }
             halo = Some((i + 1, a.atomic_number));
+        }
+    }
+    // P15.3.1.3: the linking group has the lower locant.
+    // A para link leaves reflection free for the other prefix.
+    if let Some((pos, z)) = halo {
+        if loc == 4 && pos > 4 {
+            ring[1..].reverse();
+            halo = Some((8 - pos, z));
         }
     }
     Some(Arm {
@@ -98,8 +106,7 @@ pub(super) fn classify(g: &ChemicalGraphV1, parts: &EsterComponents) -> Option<B
     }
     let left = arm(g, parts, a, o)?;
     let right = arm(g, parts, b, o)?;
-    if (left.halo.is_some() && right.halo.is_some())
-        || left.ring.iter().any(|id| right.ring.contains(id))
+    if left.ring.iter().any(|id| right.ring.contains(id))
         || ids.len() != 17 + usize::from(left.halo.is_some()) + usize::from(right.halo.is_some())
     {
         return None;
@@ -126,11 +133,25 @@ impl MultipliedBenzoatePlan {
         let [a, b] = &self.bridge.arms;
         let head = alcohol_words(a.alkyl.len(), b.alkyl.len())?;
         let k = a.link;
+        let parent = if let Some((pos, z)) = a.halo {
+            let (_, prefix) = carbon_halogen_prefixes()
+                .find(|&(atom, _)| atom == z)
+                .ok_or_else(|| invalid("unknown benzoate halogen"))?;
+            format!("oxybis({pos}-{prefix}benzoate)")
+        } else {
+            "oxydibenzoate".to_owned()
+        };
         let mut n = result(
-            format!("{head} {k},{k}′-oxydibenzoate"),
+            format!("{head} {k},{k}′-{parent}"),
             NameKind::Preferred,
             SECTION,
         );
+        if a.halo.is_some() {
+            n.decisions.push(trace(
+                "P-15.3.2.4.1/P-61.3.1",
+                "identical halogen and positions on both mapped benzoate rings",
+            ));
+        }
         n.decisions.push(self.mapping_decision());
         Ok(n)
     }
@@ -177,25 +198,25 @@ fn position(word: &str) -> Result<usize, NamingFailure> {
 struct Written {
     links: [usize; 2],
     alcohols: [usize; 2],
-    chlorine: Option<usize>,
+    halos: [Option<(usize, u8)>; 2],
 }
 impl Written {
     fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
         plan::check_mapped_atom_budget(
-            19 + self.alcohols[0] + self.alcohols[1] + usize::from(self.chlorine.is_some()),
+            19 + self.alcohols[0] + self.alcohols[1] + self.halos.iter().flatten().count(),
         )?;
         let mut b = ester_assembly::Builder::default();
         let bridge = b.add(8, 0);
         for (i, k) in self.links.into_iter().enumerate() {
             let mut sites = vec![1, k];
-            if i == 0 {
-                sites.extend(self.chlorine);
+            if let Some((pos, _)) = self.halos[i] {
+                sites.push(pos);
             }
             let ring = b.benzene(&sites)?;
             b.join(bridge, ring[k - 1], BondKind::Single);
-            if let (0, Some(pos)) = (i, self.chlorine) {
-                let cl = b.add(17, 0);
-                b.join(cl, ring[pos - 1], BondKind::Single);
+            if let Some((pos, z)) = self.halos[i] {
+                let atom = b.add(z, 0);
+                b.join(atom, ring[pos - 1], BondKind::Single);
             }
             let c = b.carbonyl();
             b.join(c, ring[0], BondKind::Single);
@@ -205,21 +226,34 @@ impl Written {
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    let (before, group) = if let Some(s) = name.strip_suffix("-oxydibenzoate") {
-        (s, None)
-    } else if let Some((s, x)) = name
-        .strip_suffix(" benzoate)")
+    let (before, group, repeated) = if let Some(s) = name.strip_suffix("-oxydibenzoate") {
+        (s, None, None)
+    } else if let Some((s, body)) = name
+        .strip_suffix("benzoate)")
         .and_then(|v| v.split_once("-oxybis("))
     {
-        (s, Some(x))
+        if let Some(w) = body.strip_suffix(' ') {
+            (s, Some(w), None)
+        } else {
+            let Some((pos, prefix)) = body.split_once('-') else {
+                return Ok(None);
+            };
+            let Some((z, _)) = carbon_halogen_prefixes().find(|&(_, w)| w == prefix) else {
+                return Ok(None);
+            };
+            (s, None, Some((pos, z)))
+        }
     } else {
         return Ok(None);
     };
     let (head, locants) = before.rsplit_once(' ').unwrap_or(("", before));
-    let (chloro, locants) = match locants.split_once("-chloro-") {
-        Some((pos, rest)) => (Some(pos), rest),
-        None => (None, locants),
-    };
+    let (outer, locants) = carbon_halogen_prefixes()
+        .find_map(|(z, prefix)| {
+            locants
+                .split_once(&format!("-{prefix}-"))
+                .map(|(pos, rest)| (Some((pos, z)), rest))
+        })
+        .unwrap_or((None, locants));
     let (a, b) = locants
         .split_once(',')
         .ok_or_else(|| invalid("two bridge locants required"))?;
@@ -229,25 +263,46 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let links = [position(a)?, position(b)?];
     let mut syntax = ordinary_locant_spelling(a, links[0])
         && ordinary_locant_spelling(b, links[1])
-        && links[0] == links[1]
-        && links[0] <= 4;
-    let mut chlorine = None;
+        && links.iter().all(|&k| k <= 4);
+    if outer.is_some() && repeated.is_some() {
+        return Err(invalid("overlapping substituted benzoate scopes"));
+    }
+    let mut halos = [None; 2];
+    if let Some((pos, z)) = repeated.or(outer) {
+        let n = position(pos)?;
+        syntax &= ordinary_locant_spelling(pos, n);
+        halos[0] = Some((n, z));
+        if repeated.is_some() {
+            halos[1] = halos[0];
+        }
+    }
+    // P15.3.2.4, P65.6.3.3.2.2. Reflect the complete ring about
+    // position 1, never the bridge and halogen independently.
+    for (k, halo) in links.into_iter().zip(halos) {
+        if let Some((pos, _)) = halo {
+            if k == pos {
+                return Err(invalid("bridge and halogen occupy the same position"));
+            }
+            syntax &= k != 4 || pos < 4;
+        }
+    }
+    let equivalent = (links[0] == links[1] && halos[0] == halos[1])
+        || (links[0] == 8 - links[1] && halos[0] == halos[1].map(|(n, z)| (8 - n, z)));
+    syntax &= if equivalent {
+        links[0] == links[1] && halos[0] == halos[1]
+    } else {
+        repeated.is_none() && (outer.is_some() || links[0] < links[1])
+    };
     let (alcohols, d) = if let Some(w) = group {
-        if !head.is_empty() || chloro.is_some() {
+        if !head.is_empty() || outer.is_some() {
             return Err(invalid("duplicate alcohol groups"));
         }
+        syntax &= equivalent;
         ([length(w)?; 2], D::GeneralSystematic)
-    } else if let Some(pos) = chloro {
+    } else if head.starts_with("1-") || head.starts_with("1′-") {
         let [one, two] = head.split(' ').collect::<Vec<_>>()[..] else {
-            return Err(failure(
-                "need two numbered alcohol groups on the substituted acid",
-            ));
+            return Err(invalid("two numbered alcohol groups required"));
         };
-        let n = position(pos)?;
-        if !ordinary_locant_spelling(pos, n) {
-            syntax = false;
-        }
-        chlorine = Some(n);
         let parse = |word: &str| -> Result<(usize, usize), NamingFailure> {
             let (l, w) = word
                 .split_once('-')
@@ -267,23 +322,31 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         let mut ns = [0; 2];
         ns[i] = x;
         ns[j] = y;
-        syntax &= preferred::compare_iupac_alphanumerical_names(&alkyl(x)?, &alkyl(y)?).is_lt()
-            && (links[0] != 4 || n < 4);
+        syntax &= !equivalent
+            && x != y
+            && preferred::compare_iupac_alphanumerical_names(&alkyl(x)?, &alkyl(y)?).is_lt();
         (ns, D::GeneralSystematic)
     } else {
         let ns = parse_alcohols(head)?;
-        if ns[0] != ns[1] && links[0].min(8 - links[0]) != links[1].min(8 - links[1]) {
+        if ns[0] != ns[1] && !equivalent {
             return Err(NamingFailure::Ambiguous {
                 message: "unequal benzoate positions need alcohol locants".into(),
             });
         }
         syntax &= head == alcohol_words(ns[0], ns[1])?;
-        (ns, D::Preferred)
+        (
+            ns,
+            if equivalent {
+                D::Preferred
+            } else {
+                D::GeneralSystematic
+            },
+        )
     };
     let graph = Written {
         links,
         alcohols,
-        chlorine,
+        halos,
     }
     .build()?;
     let construction = match select_carboxylic(&graph) {
