@@ -173,6 +173,8 @@ impl CarboxylicPolyesterPlan {
                 "P-65.6.3.3.4.2/P-44.1.2.2/P-52.2.8",
                 "two mapped carboxyl sites per carbon parent; ring preferred over chain",
             ));
+        } else if self.selection == Selection::CompetingDiacid("P-51.3.2.1/P-45.5") {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-51.3.2.1/P-45.5","no unique multiplication of two or more equivalent acids; compared all distinct single-acid constructions with intact acyloxy groups"));
         } else if self.selection == Selection::CompetingDiacid("P-45.5") {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-51.3.1/P-51.3.3/P-45.5","inequivalent linking arms or acid attachments preclude multiplication; compared both complete names after tied parent and prefix criteria"));
         } else if let Selection::CompetingDiacid(rule) = self.selection {
@@ -967,7 +969,13 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     } = allocation;
     syntax &= allocation.syntax;
     general |= allocation.general;
-    let construction = select_carboxylic(&graph)?;
+    // A single written anion can encode every other acid in its organyl.
+    // Require the same maximal-multiplicity comparison as the graph API.
+    let construction = match super::polyester_network::plan_network(&graph) {
+        Ok(Some(p))=>Some(p),
+        Ok(None)=>select_carboxylic(&graph)?,
+        Err(issue)=>return Ok(Some(OwnerSource{family:EsterOwnerFamily::CarboxylicPolyester,graph,construction:None,designation:None,selected:Err(issue),section:SECTION})),
+    };
     // A central-acid spelling can reconstruct the same graph but does
     // not express both multiplied outer acids.
     if matches!(

@@ -221,7 +221,7 @@ pub(super) fn select(
     if seniors.next().is_some() {
         // The same adjacent-pair owner must also select the result
         // when the source used a subordinate carboxylate spelling.
-        return Ok(super::polyester_network::plan_network(g)?.map(EsterOwnerConstruction::Network));
+        return super::polyester_network::plan_network(g);
     }
     Ok(
         carboxylic_polyester::map_polyacid(g, parts, facts, principal, Some("P-44.3.2"))?

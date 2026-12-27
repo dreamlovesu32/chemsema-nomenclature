@@ -724,5 +724,26 @@ fn multiple_prefix_arms_preserve_maximum_unique_multiplicity() {
     for word in ["diethyl dimethyl butane-1,2,3,4-tetrayl tetrabutanedioate","diethyl methyl 4-[(4-methoxy-4-oxobutanoyl)oxy]butane-1,2,3-triyl tributanedioate"]{
         assert!(matches!(name_to_structure(&NameInput{name:word.into(),kind:None,language:options.language}),Err(NamingFailure::Ambiguous{..})));
     }
-    assert!(matches!(structure_to_name(&target(&[1,2,3,4]),&options),Err(NamingFailure::Unresolved{..})));
+    for (order,pin) in [
+        (&[1,2,3,4][..],"1-[(4-butoxy-4-oxobutanoyl)oxy]-3-[(4-ethoxy-4-oxobutanoyl)oxy]-4-[(4-methoxy-4-oxobutanoyl)oxy]butan-2-yl propyl butanedioate"),
+        (&[2,1,3,4],"1-[(4-butoxy-4-oxobutanoyl)oxy]-4-[(4-ethoxy-4-oxobutanoyl)oxy]-3-[(4-methoxy-4-oxobutanoyl)oxy]butan-2-yl propyl butanedioate"),
+        (&[1,3,2,4],"4-[(4-butoxy-4-oxobutanoyl)oxy]-3-[(4-ethoxy-4-oxobutanoyl)oxy]-1-[(4-methoxy-4-oxobutanoyl)oxy]butan-2-yl propyl butanedioate"),
+        (&[1,2,3,4,5],"2-[(4-butoxy-4-oxobutanoyl)oxy]-4-[(4-ethoxy-4-oxobutanoyl)oxy]-5-[(4-methoxy-4-oxobutanoyl)oxy]-1-{[4-oxo-4-(pentyloxy)butanoyl]oxy}pentan-3-yl propyl butanedioate"),
+    ]{
+        let mut g=target(order);
+        assert!(targets.iter().all(|t|!t.is_isomorphic_to(&g).unwrap()));
+        targets.push(g.clone());
+        for _ in 0..2{
+            let n=structure_to_name(&g,&options).unwrap();
+            assert_eq!(n.name,pin);
+            assert!(n.decisions.iter().any(|d|d.source_section.contains("P-51.3.2.1/P-45.5")));
+            g.atoms.rotate_left(13);g.bonds.reverse();
+        }
+        let p=name_to_structure(&NameInput{name:pin.into(),kind:Some(options.kind),language:options.language}).unwrap_or_else(|e|panic!("{order:?} {e:?}"));
+        assert!(p.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let lower="butyl 2-[(4-ethoxy-4-oxobutanoyl)oxy]-3-[(4-methoxy-4-oxobutanoyl)oxy]-4-[(4-oxo-4-propoxybutanoyl)oxy]butyl butanedioate";
+    let a=analyze_name(&NameInput{name:lower.into(),language:options.language,kind:Some(options.kind)},&Default::default()).unwrap();
+    assert!(a.input_requirement.is_err());
+    assert!(a.parsed.graph.is_isomorphic_to(&target(&[4,2,1,3])).unwrap());
 }

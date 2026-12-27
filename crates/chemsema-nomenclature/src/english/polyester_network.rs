@@ -1,5 +1,5 @@
 //! P65.6.3.3.4.1/P15/P29: actual polyol-centred acid/alcohol networks.
-use super::ester_assembly::{allocate, attach, fragment, same_rooted_component, EsterComponents};
+use super::ester_assembly::{EsterComponents, allocate, attach, fragment, same_rooted_component};
 use super::*;
 use crate::english::{
     organic_parser as parser,
@@ -46,14 +46,31 @@ fn grouped_multiplier(count: usize, organyl: &str, anion: &str) -> Result<String
         crate::english::fundamentals::basic_numerical_term(count)
     } else {
         crate::english::fundamentals::complex_numerical_term(count)
-    }.map_err(|m| invalid(&m))
+    }
+    .map_err(|m| invalid(&m))
 }
 impl EsterNetworkPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
         &self.graph
     }
     pub(crate) fn mapping_decision(&self) -> RuleDecision {
-        let mut d=trace(SECTION,&format!("retained {} real components, central component {}, complete alcohol maps and acid/terminal ports {:?}",self.components.components.len(),self.central_index,self.arms.iter().map(|a|(&a.central_carbon,&a.central_oxygen,&a.acid_carbon,&a.terminal_carbon)).collect::<Vec<_>>()));
+        let mut d = trace(
+            SECTION,
+            &format!(
+                "retained {} real components, central component {}, complete alcohol maps and acid/terminal ports {:?}",
+                self.components.components.len(),
+                self.central_index,
+                self.arms
+                    .iter()
+                    .map(|a| (
+                        &a.central_carbon,
+                        &a.central_oxygen,
+                        &a.acid_carbon,
+                        &a.terminal_carbon
+                    ))
+                    .collect::<Vec<_>>()
+            ),
+        );
         d.rule_id = "en.iupac2013.p65.ester-network-component-map".into();
         d
     }
@@ -225,7 +242,9 @@ impl EsterNetworkPlan {
         Ok(n)
     }
 }
-pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPlan>, NamingFailure> {
+pub(crate) fn plan_network(
+    g: &ChemicalGraphV1,
+) -> Result<Option<EsterOwnerConstruction>, NamingFailure> {
     if !closed(g) {
         return Ok(None);
     }
@@ -264,7 +283,12 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             candidate(*right)?,
             |p| p.render(NameKind::Preferred),
         )?;
-        selected.compared_adjacent = true;
+        let EsterOwnerConstruction::Network(ref mut pair) = selected else {
+            return Err(unresolved(
+                "adjacent acid pair lacks a network construction",
+            ));
+        };
+        pair.compared_adjacent = true;
         return Ok(Some(selected));
     }
     mapped_star(original, g, parts, choices.first().copied())
@@ -275,7 +299,7 @@ fn mapped_star(
     g: &ChemicalGraphV1,
     parts: EsterComponents,
     junior: Option<(usize, usize)>,
-) -> Result<Option<EsterNetworkPlan>, NamingFailure> {
+) -> Result<Option<EsterOwnerConstruction>, NamingFailure> {
     let mut ports = parts.polyacid_ports();
     if let Some((index, _)) = junior {
         ports.remove(&index);
@@ -360,7 +384,9 @@ fn mapped_star(
     // Two ether oxygens plus two internal ester oxygens may require
     // a replacement parent. Leave the PIN to the physical path plan.
     if alcohol.compound().is_some_and(|c| c.dioxy_chain()) {
-        method_issues.push(unresolved("P-51.4.1: two ether bridges require full replacement comparison"));
+        method_issues.push(unresolved(
+            "P-51.4.1: two ether bridges require full replacement comparison",
+        ));
     }
     let mut terminal_locant = None;
     let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
@@ -454,7 +480,9 @@ fn mapped_star(
         }
         if let Some((other, root)) = &acid_reference {
             if !same_rooted_component(&acid_graph, &inner.carbon, other, root)? {
-                return Err(unresolved("different network acid components require parent/method and attachment comparison"));
+                return Err(unresolved(
+                    "different network acid components require parent/method and attachment comparison",
+                ));
             }
         } else {
             acid_reference = Some((acid_graph.clone(), inner.carbon.clone()));
@@ -583,7 +611,7 @@ fn mapped_star(
         preferred_issue,
     };
     if !ambiguous {
-        return Ok(Some(plan));
+        return Ok(Some(EsterOwnerConstruction::Network(plan)));
     }
     if simple_star
         && count >= 3
@@ -625,7 +653,7 @@ fn partial_star(
     g: &ChemicalGraphV1,
     sites: &[(String, String, String)],
     fragments: &[ArmFragment],
-) -> Result<EsterNetworkPlan, NamingFailure> {
+) -> Result<EsterOwnerConstruction, NamingFailure> {
     use std::collections::HashMap;
     // A set automorphism can only permute sites in the same orbit.
     // Classify individual oxygens once, then compare entire sets only
@@ -701,17 +729,49 @@ fn partial_star(
         }
         let mut choices = candidates.into_iter();
         if let Some(first) = choices.next() {
-            return choices.try_fold(first, |a, b| {
-                super::ester_assembly::preferred_finalist(g, a, b, |p| {
-                    p.render(NameKind::Preferred)
+            return choices
+                .try_fold(first, |a, b| {
+                    super::ester_assembly::preferred_finalist(g, a, b, |p| {
+                        p.render(NameKind::Preferred)
+                    })
                 })
-            });
+                .map(EsterOwnerConstruction::Network);
         }
         frontier = next;
     }
-    Err(unresolved(
-        "no unique allocation of at least two complete acid parents",
-    ))
+    // P-65.6.3.3.4.2: every multiplied subset has now been
+    // excluded. Each acid is the same capped, direction-equivalent
+    // skeleton. Its suffix and prefix criteria tie before P-45.5.
+    // Compare all complete functional-class names, never just the
+    // terminal alkyl words. Missing candidates remain blocking.
+    let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
+    let mut best = None;
+    for oxygen in representatives {
+        let acid = plan
+            .components
+            .sites
+            .iter()
+            .find(|s| s.oxygen == oxygen)
+            .ok_or_else(|| invalid("missing complete arm boundary"))?
+            .acid_component;
+        let candidate = carboxylic_polyester::map_polyacid(
+            g,
+            &plan.components,
+            &facts,
+            acid,
+            Some("P-51.3.2.1/P-45.5"),
+        )?
+        .ok_or_else(|| unresolved("one possible acid lacks a complete organyl map"))?;
+        candidate.render(NameKind::Preferred)?;
+        best = Some(match best {
+            None => candidate,
+            Some(other) => super::ester_assembly::preferred_finalist(g, other, candidate, |p| {
+                p.render(NameKind::Preferred)
+            })?,
+        });
+    }
+    best.map(EsterOwnerConstruction::CarboxylicPolyester)
+        .ok_or_else(|| unresolved("missing single-acid alternative"))
 }
 
 fn partial_allocation(
@@ -919,7 +979,7 @@ pub(super) fn organyl(
         {
             return Err(invalid(
                 "ester terminal organyl requires one single free valence",
-            ))
+            ));
         }
         parser::MononuclearSubstituentAst::Hydrocarbyl { .. }
         | parser::MononuclearSubstituentAst::Phenyl
@@ -927,7 +987,7 @@ pub(super) fn organyl(
         _ => {
             return Err(invalid(
                 "ester alcoholic component requires a carbon attachment",
-            ))
+            ));
         }
     }
     let graph = parser::carbon_child_ast_graph(&unit)?;
@@ -1153,7 +1213,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     // Use its original-ID map once and preserve its typed planning failure.
     let planned = plan_network(&graph);
     let (construction, selected) = match planned {
-        Ok(Some(p)) => {
+        Ok(Some(EsterOwnerConstruction::Network(p))) => {
             // A lower multiplicity or a different pair can describe
             // exactly this graph. Verify the ester ports as well as
             // their carbon numbering on one common isomorphism.
@@ -1198,6 +1258,11 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             };
             (Some(EsterOwnerConstruction::Network(p)), selected)
         }
+        Ok(Some(other)) => {
+            syntax = false;
+            let result = other.render(NameKind::Preferred);
+            (Some(other), result)
+        }
         Ok(None) => (
             None,
             Err(unresolved(
@@ -1211,11 +1276,12 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         .is_some_and(|p| p.render(NameKind::Systematic).is_ok());
     let replacement_competes = matches!(&construction, Some(EsterOwnerConstruction::Network(p))
         if p.alcohol.compound().is_some_and(|c| c.dioxy_chain()));
-    let designation = (syntax && available).then_some(if general || replacement_competes || selected.is_err() {
-        D::GeneralSystematic
-    } else {
-        D::Preferred
-    });
+    let designation =
+        (syntax && available).then_some(if general || replacement_competes || selected.is_err() {
+            D::GeneralSystematic
+        } else {
+            D::Preferred
+        });
     Ok(Some(OwnerSource {
         family: EsterOwnerFamily::Network,
         graph,
