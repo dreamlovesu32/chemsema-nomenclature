@@ -398,7 +398,9 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     // compound synonym share one real acid AST. The prohibited formyl
     // spelling may still be interpreted, but receives no qualification.
     let oxalo_alias=matches!(word,"oxalo"|"carboxycarbonyl"|"carboxyformyl");
-    let acid = if oxalo_alias {"formic acid".into()} else if let Some((prefix, base)) = [
+    let amino=super::plan::amido_prefix::retained_acyl_parent(word);
+    let amino_source=amino.is_some();
+    let acid = if let Some(parent)=amino {general=true;parent} else if oxalo_alias {"formic acid".into()} else if let Some((prefix, base)) = [
         ("formyl", "formic acid"),
         ("acetyl", "acetic acid"),
         ("benzoyl", "benzoic acid"),
@@ -466,7 +468,7 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     // do not turn the original bare vocabulary word into a compound prefix.
     let bare_retained=super::functional::p65_1_7_acyl_group_rule(word).is_ok_and(|r|
         matches!(r.kind,super::functional::P6517AcylGroupKind::RetainedPreferred|super::functional::P6517AcylGroupKind::RetainedGeneralOnly));
-    let compound = !matches!(word,"oxalo"|"oxamoyl") && !bare_retained && !ast.prefixes.is_empty();
+    let compound = !amino_source && !matches!(word,"oxalo"|"oxamoyl") && !bare_retained && !ast.prefixes.is_empty();
     let general = general || ast.general_form;
     let partial_acyl=word.ends_with("oxamoyl")||ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
     // P-65.1.2.2.3/P-65.1.7.1: a partial-acyl source must not

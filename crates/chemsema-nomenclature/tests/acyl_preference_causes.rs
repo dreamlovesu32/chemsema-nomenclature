@@ -23,7 +23,7 @@ fn all_acyl_consumers_keep_the_actual_parent_cause_and_general_identity() {
 
 #[test]
 fn review_sibling_actual_gap_is_not_hidden_by_an_earlier_known_scope() {
-    let g=smiles::parse_smiles("O=C(Cl)CN(OC(=O)CN)OC(=O)C(N)CO").unwrap();
+    let g=smiles::parse_smiles("O=C(Cl)CN(OC(=O)CN)OC(=O)C(N)CF").unwrap();
     let result=structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
     assert!(matches!(result,Err(NamingFailure::Unresolved {..})),"{result:?}");
 }
@@ -40,4 +40,32 @@ fn review_nested_long_acyl_source_keeps_its_actual_issue() {
     assert!(a.requested_output.unwrap().as_ref().is_err_and(scope));
     let bad=analyze_name(&NameInput {name:"{4-{[(aminoacetyl)oxy]amino}benzoyl}azanide".into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&NameAnalysisOptions {context:NameInterpretationContext::Molecular,output_request:None}).unwrap();
     assert!(chemistry::same_benzene_core_representation(&bad.parsed.graph,&g).unwrap());assert!(bad.input_requirement.is_err());assert_ne!(bad.supplied.general_use,Some(true));
+}
+
+#[test]
+fn retained_amino_acyls_keep_the_attachment_at_the_carbonyl_carbon(){
+    use NameInterpretationContext::{Molecular,Substituent};
+    for (sm,word) in [("NCC(=O)O","glycyl"),("NC(C)C(=O)O","alanyl"),("NCCC(=O)O","β-alanyl"),("OCC(N)C(=O)O","seryl")]{
+        let mut target=smiles::parse_smiles(sm).unwrap();
+        let oh=target.atoms.pop().unwrap();
+        let c=target.atoms[target.atoms.len()-2].id.clone();
+        target.components[0].atoms.retain(|id|id!=&oh.id);
+        target.bonds.retain(|b|!b.atoms.contains(&oh.id));
+        for context in [Substituent,Molecular]{
+            let mut g=target.clone();
+            if context==Substituent{
+                g.set_free_valence_topology(FreeValenceTopologyV1{sites:vec![FreeValenceSiteV1{atom:c.clone(),order:FreeValenceOrderV1::Single}]}).unwrap();
+            }else{g.atoms.iter_mut().find(|a|a.id==c).unwrap().radical=RadicalState::Doublet;}
+            g.atoms.rotate_left(2);g.bonds.reverse();
+            let n=structure_to_name_with_context(&g,&NamingOptions{kind:NameKind::Retained,language:NamingLanguage::English},context).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert_eq!(n.name,word);
+            assert_eq!(n.iupac_designation(),Some(D::RetainedGeneral));
+            assert!(n.decisions.iter().any(|d|d.source_section=="P-103.2.5"));
+            let a=analyze_name(&NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Retained)},&NameAnalysisOptions{context,output_request:Some(NameKind::Preferred)}).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert_eq!(a.supplied.designation,Some(D::RetainedGeneral));
+            assert!(a.input_requirement.is_ok(),"{word} {:?}",a.input_requirement);
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+            assert!(a.requested_output.unwrap().as_ref().is_err_and(scope));
+        }
+    }
 }

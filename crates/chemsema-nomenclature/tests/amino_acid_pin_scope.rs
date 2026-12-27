@@ -114,6 +114,46 @@ fn recursive_oxygen_acyl_keeps_the_original_typed_parent_issue() {
 
 #[test]
 fn unassigned_parent_scope_cannot_hide_a_real_subordinate_gap() {
-    let target=smiles::parse_smiles("O=C(O)CNOC(=O)C(N)CO").unwrap();
+    // 3-fluoroalanine still needs C-substitution analysis.
+    let target=smiles::parse_smiles("O=C(O)CNOC(=O)C(N)CF").unwrap();
     assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+}
+
+#[test]
+fn serine_acid_ester_and_acyl_operations_share_the_actual_c3_oxygen() {
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (sm,retained,systematic) in [
+        ("OCC(N)C(=O)O","serine","2-amino-3-hydroxypropanoic acid"),
+        ("COC(=O)C(N)CO","methyl serinate","methyl 2-amino-3-hydroxypropanoate"),
+        ("CC(=O)NC(CO)C(=O)O","N-acetylserine","2-acetamido-3-hydroxypropanoic acid"),
+        ("CCOC(=O)C(CO)NC(C)=O","ethyl N-acetylserinate","ethyl 2-acetamido-3-hydroxypropanoate"),
+    ]{
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.swap(1,4);g.bonds.reverse();
+        let pin=structure_to_name(&g,&opts);
+        assert!(pin.as_ref().is_err_and(is_scope_issue),"{sm} {pin:?}");
+        let n=structure_to_name(&g,&NamingOptions{kind:NameKind::Retained,..opts.clone()}).unwrap_or_else(|e|panic!("{sm} {e:?}"));
+        assert_eq!(n.name,retained);
+        for (word,d) in [(retained,D::RetainedGeneral),(systematic,D::GeneralSystematic)]{
+            let a=analyze_name(&NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert!(a.input_requirement.is_ok(),"{word} {:?}",a.input_requirement);
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+            assert_eq!(a.supplied.designation,Some(d),"{word}");
+            assert!(a.supplied.qualification_issue.as_ref().is_some_and(is_scope_issue),"{word} {:?}",a.supplied);
+        }
+    }
+    for (sm,word) in [
+        ("O=C(O)CNOC(=O)C(N)CO","N-[(2-amino-3-hydroxypropanoyl)oxy]glycine"),
+        ("O=C(Cl)CN(OC(=O)CN)OC(=O)C(N)CO","{[(aminoacetyl)oxy][(2-amino-3-hydroxypropanoyl)oxy]amino}acetyl chloride"),
+    ]{
+        let target=smiles::parse_smiles(sm).unwrap();
+        let pin=structure_to_name(&target,&opts);
+        assert!(pin.as_ref().is_err_and(is_scope_issue),"{sm} {pin:?}");
+        let n=structure_to_name(&target,&NamingOptions{kind:NameKind::Systematic,..opts.clone()}).unwrap();
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
+        let got=name_to_structure(&input).unwrap();
+        assert!(got.graph.is_isomorphic_to(&target).unwrap());
+        assert!(name_to_structure(&NameInput{kind:Some(NameKind::Preferred),..input}).is_err());
+    }
 }

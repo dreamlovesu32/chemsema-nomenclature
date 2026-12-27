@@ -196,9 +196,9 @@ fn unselected_amino_acid_arms_keep_their_retained_parent_obligation() {
     ].into_iter().enumerate() {
         let target=smiles::parse_smiles(structure).unwrap();
         let preferred=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred});
-        // P-100: the complete glycine/alanine/beta parents have a known
+        // P-100: the complete glycine/alanine/beta/serine parents have a known
         // edition-scope issue here; other C-substituted rules stay unresolved.
-        let expected_issue=|e:&NamingFailure|if i<3 {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}else{matches!(e,NamingFailure::Unresolved {..})};
+        let expected_issue=|e:&NamingFailure|if i<4 {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}else{matches!(e,NamingFailure::Unresolved {..})};
         assert!(preferred.as_ref().is_err_and(expected_issue),"selected aromatic mother erased an amino-acid arm: {source}: {preferred:?}");
         let general=structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap();
         assert_eq!(general.name,source);
@@ -221,6 +221,7 @@ fn retained_amino_sources_do_not_have_to_choose_the_systematic_ring_parent() {
         ("CC(=O)N(CC(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)glycine"),
         ("CC(=O)N(C(C)C(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)alanine"),
         ("CC(=O)N(CCC(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)-β-alanine"),
+        ("CC(=O)N(C(CO)C(=O)O)c1ccc(C(=O)O)cc1","N-acetyl-N-(4-carboxyphenyl)serine"),
     ] {
         let target=smiles::parse_smiles(structure).unwrap();
         let a=analyze_name(&NameInput {name:source.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},&Default::default()).unwrap();

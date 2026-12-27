@@ -86,7 +86,17 @@ fn missing_separator_before_next_locant_keeps_graph_without_preferred_status() {
 fn oxygen_interface_caps_do_not_remove_intrinsic_amino_parent_obligations() {
     let target=smiles::parse_smiles("O=C(O)CCC(=O)N(OCC(N)C(=O)O)C(=O)CCC(=O)O").unwrap();
     let name="4,4′-[(2-amino-2-carboxyethoxy)azanediyl]bis(4-oxobutanoic acid)";
-    assert!(matches!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+    // P-103.2.3: the O port belongs to the terminal hydroxyl of serine.
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    let scope=|e:&NamingFailure|matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"));
+    let pin=structure_to_name(&target,&opts);
+    assert!(pin.as_ref().is_err_and(scope),"{pin:?}");
+    let a=analyze_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+    assert!(a.input_requirement.as_ref().is_err_and(scope),"{:?}",a.supplied);
+    assert_eq!(a.supplied.general_use,Some(true));
+    assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+    let other=smiles::parse_smiles("O=C(O)CCC(=O)N(OC(CN)C(=O)O)C(=O)CCC(=O)O").unwrap();
+    assert!(matches!(structure_to_name(&other,&opts),Err(NamingFailure::Unresolved {..})));
     assert_eq!(structure_to_name(&target,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap().name,name);
     let parsed=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
     assert!(parsed.graph.is_isomorphic_to(&target).unwrap());

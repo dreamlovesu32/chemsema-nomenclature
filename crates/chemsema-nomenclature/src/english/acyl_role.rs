@@ -57,7 +57,10 @@ impl AcylRolePlan {
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
         // P-65.1.7.2.1/.3.1: retained bare-root vocabulary is selected
         // from this actual parent, never a whole graph/answer lookup.
-        let word = if kind == NameKind::Retained {
+        let amino=if kind==NameKind::Retained && self.acyl.all_oxo() && self.sites().len()==1 {
+            super::plan::amido_prefix::retained_acyl_word(self.acid_reference())
+        }else{None};
+        let word = if let Some(root)=&amino {root.clone()}else if kind == NameKind::Retained {
             if !self.acyl.all_oxo() {
                 return Err(unsupported(
                     "retained root identity after functional replacement is not established",
@@ -101,7 +104,7 @@ impl AcylRolePlan {
         };
         // P-65.1.7.2.1/.3.1/.4: the acid-derived root operation is
         // independent of the molecular versus attachment role.
-        let root_clause = if !self.acyl.all_oxo() {
+        let root_clause = if amino.is_some() {"P-103.2.5"}else if !self.acyl.all_oxo() {
             self.acyl.functional_source_clause()
         } else {
             match (
@@ -131,6 +134,7 @@ impl AcylRolePlan {
         // The frozen rule register groups these subclauses under P-65.1.7.2-.4.
         // Keep its actual rule identity and the precise reviewed clause together.
         let root_rule = match root_clause {
+            "P-103.2.5" => "P-103.2.5",
             "P-65.1.7.2.1" | "P-65.1.7.2.2" | "P-65.1.7.2.3" => "P-65.1.7.2",
             "P-65.1.7.3.1" => "P-65.1.7.3",
             "P-65.1.7.5" => "P-65.1.7.5",
@@ -426,6 +430,7 @@ pub(crate) fn supplied_designation(name: &str) -> Option<Option<super::general::
 // This vocabulary grants no retained identity to a whole substituted name.
 fn retained_root_designation(name: &str) -> Option<super::general::NameDesignation> {
     use super::general::NameDesignation as D;
+    if super::plan::amido_prefix::retained_acyl_parent(name).is_some(){return Some(D::RetainedGeneral);}
     match name {
         "formyl" | "acetyl" | "benzoyl" | "oxalyl" => Some(D::RetainedPreferred),
         "propionyl" | "butyryl" | "malonyl" | "succinyl" | "glutaryl" => Some(D::RetainedGeneral),

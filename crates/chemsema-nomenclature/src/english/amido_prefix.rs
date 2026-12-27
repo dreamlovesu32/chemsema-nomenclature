@@ -152,7 +152,8 @@ pub(crate) fn parse_token(text:&str,unlocanted:bool)->Result<Option<ParsedAminoP
 
 // P-103.1.1.1 Table10.4/P-103.2: recognize a complete ordinary
 // amino-acid parent, not an arbitrary amino-acid fragment of a larger parent.
-fn amino_parent_parts(p:&MappedNamePlan,carbons:usize,position:usize)->Option<(&[SubstituentAttachment],Option<&str>)> {
+fn amino_parent_parts(p:&MappedNamePlan,parent:RetainedAminoParent)->Option<(&[SubstituentAttachment],Option<&str>)> {
+    let (carbons,position)=parent.skeleton();
     if p.family!=ParentFamily::SaturatedCarbonChain||p.numbering.len()!=carbons||!p.parent_multiple_bonds().is_empty(){return None;}
     let principals=p.groups.iter().filter(|g|g.role.is_principal()).collect::<Vec<_>>();
     let [principal]=principals.as_slice() else{return None;};
@@ -163,7 +164,12 @@ fn amino_parent_parts(p:&MappedNamePlan,carbons:usize,position:usize)->Option<(&
     };
     let amino=p.substituents.iter().find(|s|s.parent_atom==p.numbering[position-1].atom)?;
     let children=match &amino.structure {SubstituentStructure::Amino {..}=>&[][..],SubstituentStructure::SubstitutedAmino {children,..}=>children.as_slice(),_=>return None};
-    if p.substituents.len()!=1+usize::from(ester.is_some()){return None;}
+    // Table 10.4: a free terminal C3–OH distinguishes serine from
+    // alanine. The ester oxygen, N children and ethers cannot supply it.
+    let serine=parent==RetainedAminoParent::Serine;
+    if p.substituents.len()!=1+usize::from(ester.is_some())+usize::from(serine){return None;}
+    if serine&&!p.substituents.iter().any(|s|s.parent_atom==p.numbering[2].atom
+        &&matches!(&s.structure,SubstituentStructure::Hydroxy {..})){return None;}
     Some((children,ester))
 }
 
@@ -190,15 +196,30 @@ pub(super) fn amino_reference_rule(p:&MappedNamePlan,nitrogen:&str)->Option<&'st
 // P-103.1.1 Tables10.4/10.5: identity of an actually recognized
 // functional parent, shared by mapping, direct grammar and qualification.
 #[derive(Clone,Copy,PartialEq,Eq)]
-pub(in crate::english) enum RetainedAminoParent {Glycine,Alanine,BetaAlanine}
+pub(in crate::english) enum RetainedAminoParent {Glycine,Alanine,BetaAlanine,Serine}
 impl RetainedAminoParent {
-    fn skeleton(self)->(usize,usize) {match self {Self::Glycine=>(2,2),Self::Alanine=>(3,2),Self::BetaAlanine=>(3,3)}}
-    fn stem(self)->&'static str {match self {Self::Glycine=>"glycin",Self::Alanine=>"alanin",Self::BetaAlanine=>"β-alanin"}}
+    fn skeleton(self)->(usize,usize) {match self {Self::Glycine=>(2,2),Self::Alanine|Self::Serine=>(3,2),Self::BetaAlanine=>(3,3)}}
+    fn stem(self)->&'static str {match self {Self::Glycine=>"glycin",Self::Alanine=>"alanin",Self::Serine=>"serin",Self::BetaAlanine=>"β-alanin"}}
     pub(in crate::english) fn from_skeleton(carbons:usize,position:usize)->Option<Self> {match (carbons,position) {(2,2)=>Some(Self::Glycine),(3,2)=>Some(Self::Alanine),(3,3)=>Some(Self::BetaAlanine),_=>None}}
 }
+// P-103.2.5: -ine -> -yl for these unmodified functional parents.
+// Cysteinyl and dicarboxylic amino acids have separate rules.
+// Match β-alanine before its shorter suffix alanine.
+const SIMPLE_AMINO_PARENTS:[RetainedAminoParent;4]=[RetainedAminoParent::BetaAlanine,RetainedAminoParent::Glycine,RetainedAminoParent::Alanine,RetainedAminoParent::Serine];
+impl RetainedAminoParent {
+    fn acyl(self)->String {format!("{}yl",self.stem().strip_suffix("in").unwrap())}
+}
+pub(crate) fn retained_acyl_parent(word:&str)->Option<String>{
+    let stem=word.strip_suffix("yl")?;
+    SIMPLE_AMINO_PARENTS.into_iter().find(|p|p.stem().strip_suffix("in")==Some(stem)).map(|p|format!("{}e",p.stem()))
+}
+pub(crate) fn retained_acyl_word(p:&MappedNamePlan)->Option<String>{
+    let (parent,[],None)=retained_parent_parts(p)? else{return None};
+    Some(parent.acyl())
+}
 fn retained_parent_parts(p:&MappedNamePlan)->Option<(RetainedAminoParent,&[SubstituentAttachment],Option<&str>)> {
-    [RetainedAminoParent::Glycine,RetainedAminoParent::Alanine,RetainedAminoParent::BetaAlanine].into_iter().find_map(|parent| {
-        let (carbons,position)=parent.skeleton();amino_parent_parts(p,carbons,position).map(|(children,ester)|(parent,children,ester))
+    SIMPLE_AMINO_PARENTS.into_iter().find_map(|parent| {
+        amino_parent_parts(p,parent).map(|(children,ester)|(parent,children,ester))
     })
 }
 // P-100/P-103.1.1.1/.2.3/.2.6: preserve existing general spelling
@@ -251,6 +272,11 @@ fn source_parent(ast:&OrganicNameAst)->Option<RetainedAminoParent> {
     use super::super::organic_parser::OrganicPrefixAst as Prefix;
     if ast.family!=ParentFamily::SaturatedCarbonChain||!ast.parent_multiple_bonds.is_empty()
         ||!matches!(ast.principal,Principal::Acid|Principal::Ester {double_chalcogen:8,carrier:8,..}) {return None;}
+    if ast.carbons==3 && ast.prefixes.len()==2
+        &&ast.prefixes.iter().any(|p|matches!(p,Prefix::Hydroxy{locant:3}))
+        &&ast.prefixes.iter().any(|p|matches!(p,Prefix::Amino{locant:2}|Prefix::SubstitutedAmino{locant:2,..})){
+        return Some(RetainedAminoParent::Serine);
+    }
     let position=match ast.prefixes.as_slice() {[Prefix::Amino {locant}|Prefix::SubstitutedAmino {locant,..}]=>*locant,_=>return None};
     RetainedAminoParent::from_skeleton(ast.carbons,position)
 }
@@ -268,9 +294,13 @@ pub(crate) fn amino_source_designation(name:&str)->Option<Option<super::super::g
 // attachment directly. This vocabulary stores parents, never compound answers.
 pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,NamingFailure> {
     use super::super::organic_parser::*;
-    for (acid,ester,carbons,position) in [("β-alanine","β-alaninate",3,3),("glycine","glycinate",2,2),("alanine","alaninate",3,2)] {
-        let (n_word,principal,mut qualified,_general)=if let Some(head)=name.strip_suffix(acid) {(head,Principal::Acid,true,false)}
-            else if let Some(head)=name.strip_suffix(ester) {
+    if !name.ends_with("ine")&&!name.ends_with("inate"){return Ok(None);}
+    for parent in SIMPLE_AMINO_PARENTS {
+        let (carbons,position)=parent.skeleton();
+        let acid=format!("{}e",parent.stem());
+        let ester=format!("{}ate",parent.stem());
+        let (n_word,principal,mut qualified,_general)=if let Some(head)=name.strip_suffix(&acid) {(head,Principal::Acid,true,false)}
+            else if let Some(head)=name.strip_suffix(&ester) {
                 let Some((organyl,nword))=head.split_once(' ')else{return Ok(None);};
                 let Some((tail,count,unit,_,q,g))=carbon_branch_token(organyl,false,false)?else{return Ok(None);};
                 if count!=1||!tail.is_empty(){return Err(NamingFailure::InvalidInput {message:"one amino-acid ester requires one monovalent organyl".into()});}
@@ -285,7 +315,9 @@ pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,Na
         if !units.tail.is_empty()||!units.carbon_prefixes.is_empty()||units.nodes.len()>2{return Ok(None);}
         qualified &=units.syntax_qualified&&units.citation_words.windows(2).all(|p|super::super::preferred::compare_iupac_alphanumerical_names(&p[0],&p[1]).is_lt());
         let amino=if units.nodes.is_empty(){OrganicPrefixAst::Amino {locant:position}}else{OrganicPrefixAst::SubstitutedAmino {locant:position,children:units.nodes,citation_word:"amino".into()}};
-        return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::RetainedAminoAcid,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes:vec![amino],nitrogen_children:vec![],general_form:true,unqualified_syntax:!qualified}));
+        let mut prefixes=vec![amino];
+        if parent==RetainedAminoParent::Serine{prefixes.push(OrganicPrefixAst::Hydroxy{locant:3});}
+        return Ok(Some(OrganicNameAst {carbonyl_spelling:None,source_method:OrganicSourceMethod::RetainedAminoAcid,family:ParentFamily::SaturatedCarbonChain,carbons,parent_multiple_bonds:vec![],principal,prefixes,nitrogen_children:vec![],general_form:true,unqualified_syntax:!qualified}));
     }
     Ok(None)
 }
