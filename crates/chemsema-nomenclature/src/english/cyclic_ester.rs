@@ -9,6 +9,8 @@ pub struct CyclicPseudoketonePlan {
     pub ring_element: u8,
     pub double_atom: String,
     pub double_element: u8,
+    /// P-41/P-65.1: (ring site, acid carbon, oxo, OH).
+    pub external_acids: Vec<(String, String, String, String)>,
     pub ring_double_bond: Option<[String; 2]>,
     pub carbonyls: Vec<(String, String)>,
     pub substituents: Vec<SubstituentAttachment>,
@@ -124,7 +126,28 @@ impl CyclicPseudoketonePlan {
     pub(crate) fn is_imide(&self) -> bool {
         self.ring_element == 7 && self.carbonyls.len() == 2
     }
+    pub(crate) fn has_acid(&self) -> bool {
+        !self.external_acids.is_empty()
+    }
+    fn acid_scope(&self) -> Option<NamingFailure> {
+        // P-100/P-103.1.1.2: proline and its oxo derivatives.
+        if self.ring_element == 7 && self.ring.len() == 5 && self.suffix_locants().contains(&2) {
+            return crate::english::general::preferred_name_domain_issue(
+                crate::english::general::PreferredNameDomain::NaturalProductWithoutSelectedPin,
+            );
+        }
+        None
+    }
     fn suffix_locants(&self) -> Vec<usize> {
+        if self.has_acid() {
+            let mut locants = self
+                .external_acids
+                .iter()
+                .map(|(site, ..)| self.ring.iter().position(|a| a == site).unwrap() + 1)
+                .collect::<Vec<_>>();
+            locants.sort_unstable();
+            return locants;
+        }
         let mut locants = self
             .carbonyls
             .iter()
@@ -178,10 +201,27 @@ impl CyclicPseudoketonePlan {
             decision.rule_id = "en.iupac2013.p66.1.5.1.mapped-lactam".into();
             decision.source_section = "P-66.1.5.1/P-22/P-14.4/P-64.5.2.1/P-16".into();
         }
-        if self.ring_element==7&&self.graph.bonds.iter().any(|b|b.kind==BondKind::Double &&
-            b.atoms.iter().any(|id|self.graph.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8))
-            &&!self.carbonyls.iter().any(|(_,o)|b.atoms.contains(o))) {
+        if self.ring_element == 7
+            && self.graph.bonds.iter().any(|b| {
+                b.kind == BondKind::Double
+                    && b.atoms.iter().any(|id| {
+                        self.graph
+                            .atoms
+                            .iter()
+                            .any(|a| &a.id == id && a.atomic_number == 8)
+                    })
+                    && !self.carbonyls.iter().any(|(_, o)| b.atoms.contains(o))
+            })
+        {
             decision.source_section.push_str("/P-64.5.2.1/P-52.2.8");
+        }
+        if self.has_acid() {
+            decision.rule_id = "en.iupac2013.p64.5.2.1.external-acid".into();
+            decision.source_section = "P-64.5.2.1/P-41/P-65.1/P-22/P-14.4".into();
+            decision.summary = format!(
+                "ranked external acid sites {:?} before ring oxo prefixes {:?} on {:?}",
+                self.external_acids, self.carbonyls, self.ring
+            );
         }
         if let Some(edge) = &self.ring_double_bond {
             decision
@@ -197,6 +237,9 @@ impl CyclicPseudoketonePlan {
     // selected complete structural unit also requires its suffix locant.
     fn omit_prefix_locants(&self) -> Result<bool, NamingFailure> {
         // P-14.3.4.6: only a divalent heteroatom leaves one position.
+        if self.has_acid() {
+            return Ok(false);
+        }
         if self.ring_element != 7 && self.ring.len() == 3 {
             return Ok(true);
         }
@@ -306,7 +349,20 @@ impl CyclicPseudoketonePlan {
             plan::render_derived_residue_groups(&groups, &derived, &simple_locanted)
         }
         .ok_or_else(|| failure("cyclic child multiplier outside current lexical vocabulary"))?;
-        let parent = if self.ring_double_bond.is_some() {
+        let parent = if self.has_acid() {
+            let locants = self.suffix_locants();
+            let multiplier = crate::english::alkane::prefix_multiplier(locants.len(), false)
+                .ok_or_else(|| failure("acid multiplicity"))?;
+            format!(
+                "{}e-{}-{multiplier}carboxylic acid",
+                cyclic_stem(self.ring.len(), self.ring_element),
+                locants
+                    .iter()
+                    .map(usize::to_string)
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        } else if self.ring_double_bond.is_some() {
             // P-22.2.1/P-14.7.1/P-58.2.4: indicated hydrogen belongs
             // to the parent before N-substitution. Both carbonyls remain.
             let root = if self.is_imide() {
@@ -342,6 +398,24 @@ impl CyclicPseudoketonePlan {
                 }
             )
         };
+        if self.has_acid() {
+            let mut result = NamingResult {
+                name,
+                kind: NameKind::Preferred,
+                language: NamingLanguage::English,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: vec![self.mapping_decision()],
+                warnings: vec![],
+            };
+            if let Some(issue) = self.acid_scope() {
+                if kind != NameKind::Systematic {
+                    return Err(issue);
+                }
+                result.kind = NameKind::Systematic;
+                result.warnings.push(format!("{issue:?}"));
+            }
+            return Ok(result);
+        }
         if self.ring_element == 7 {
             return Ok(self.nitrogen_result(name, NameKind::Preferred));
         }
@@ -444,12 +518,12 @@ fn physical_cycle(g: &ChemicalGraphV1) -> Option<BTreeSet<String>> {
 }
 pub type CyclicEsterPlan = CyclicPseudoketonePlan;
 pub fn plan_cyclic(g: &ChemicalGraphV1) -> Result<Option<CyclicEsterPlan>, NamingFailure> {
-    Ok(plan_pseudoketone(g)?.filter(|p| p.ring_element != 7))
+    Ok(plan_pseudoketone(g)?.filter(|p| !p.has_acid() && p.ring_element != 7))
 }
 pub(crate) fn plan_lactam(
     g: &ChemicalGraphV1,
 ) -> Result<Option<CyclicPseudoketonePlan>, NamingFailure> {
-    Ok(plan_pseudoketone(g)?.filter(|p| p.ring_element == 7 && !p.is_imide()))
+    Ok(plan_pseudoketone(g)?.filter(|p| !p.has_acid() && p.ring_element == 7 && !p.is_imide()))
 }
 pub(crate) fn plan_pseudoketone(
     g: &ChemicalGraphV1,
@@ -532,23 +606,77 @@ pub(crate) fn plan_pseudoketone(
     // P-41/P-64.5.2.1/P-65.6.3.5.1: an acid/ester/nitrile/amide or
     // competing carbonyl needs an actual class/parent comparison first.
     let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
+    let mut external_acids = Vec::new();
+    let mut acid_atoms = BTreeSet::new();
+    for f in &facts {
+        if let crate::chemistry::FunctionalOccurrence::Carboxyl {
+            carbon,
+            oxo,
+            hydroxy,
+        } = f
+        {
+            if ring_double_bond.is_some()
+                || !matches!(hetero.atomic_number, 7 | 8)
+                || double.atomic_number != 8
+                || core.len() > 10
+            {
+                return Ok(None);
+            }
+            let sites = adjacent(g, carbon)
+                .into_iter()
+                .filter(|(a, k)| {
+                    core.contains(&a.id) && a.atomic_number == 6 && *k == BondKind::Single
+                })
+                .collect::<Vec<_>>();
+            let [(site, _)] = sites.as_slice() else {
+                return Ok(None);
+            };
+            external_acids.push((
+                site.id.clone(),
+                carbon.clone(),
+                oxo.clone(),
+                hydroxy.clone(),
+            ));
+            acid_atoms.extend([carbon.clone(), oxo.clone(), hydroxy.clone()]);
+        }
+    }
+    let acid = !external_acids.is_empty();
+    if external_acids.len() > 20 {
+        return Ok(None);
+    }
     // P-64.5.2.1/P-52.2.8: one external ketone can compete
     // for one suffix. The actual ring wins that tie. More suffixes,
     // terminal aldehydes and bonds to heteroatoms require other programs.
-    let outside=facts.iter().filter_map(|f|match f {
-        crate::chemistry::FunctionalOccurrence::Carbonyl {carbon,..} if !owned.contains(carbon)=>Some(carbon),
-        _=>None,
-    }).collect::<Vec<_>>();
+    let outside = facts
+        .iter()
+        .filter_map(|f| match f {
+            crate::chemistry::FunctionalOccurrence::Carbonyl { carbon, .. }
+                if !owned.contains(carbon) && !acid_atoms.contains(carbon) =>
+            {
+                Some(carbon)
+            }
+            _ => None,
+        })
+        .collect::<Vec<_>>();
     if !outside.is_empty() {
-        let [site]=outside.as_slice() else{return Ok(None);};
-        if core.contains(*site)||hetero.atomic_number!=7||paired
-            || adjacent(g,site).iter().filter(|(a,k)|a.atomic_number==6&&*k==BondKind::Single).count()!=2 {
+        let [site] = outside.as_slice() else {
+            return Ok(None);
+        };
+        if acid
+            || core.contains(*site)
+            || hetero.atomic_number != 7
+            || paired
+            || adjacent(g, site)
+                .iter()
+                .filter(|(a, k)| a.atomic_number == 6 && *k == BondKind::Single)
+                .count()
+                != 2
+        {
             return Ok(None);
         }
     }
     if facts.iter().any(|f| match f {
-        crate::chemistry::FunctionalOccurrence::Carboxyl { .. }
-        | crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide { .. }
+        crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide { .. }
         | crate::chemistry::FunctionalOccurrence::Nitrile { .. } => true,
         crate::chemistry::FunctionalOccurrence::Ester { carbon: c, .. }
         | crate::chemistry::FunctionalOccurrence::ChalcogenEster { carbon: c, .. } => {
@@ -589,16 +717,31 @@ pub(crate) fn plan_pseudoketone(
         .collect::<BTreeSet<_>>();
     let mut covered = core.clone();
     covered.extend(suffix_atoms.iter().cloned());
+    covered.extend(acid_atoms.iter().cloned());
     let mut substituents = vec![];
+    if acid {
+        for (c, o) in &candidates {
+            substituents.push(SubstituentAttachment {
+                parent_atom: c.id.clone(),
+                attachment_atom: o.id.clone(),
+                structure: SubstituentStructure::Oxo {
+                    oxygen: o.id.clone(),
+                },
+            });
+        }
+    }
     let allowed = g
         .atoms
         .iter()
-        .filter(|a| !core.contains(&a.id) && !suffix_atoms.contains(&a.id))
+        .filter(|a| !covered.contains(&a.id))
         .map(|a| a.id.clone())
         .collect::<BTreeSet<_>>();
     for parent in &ring {
         for (atom, kind) in adjacent(g, parent) {
-            if core.contains(&atom.id) || suffix_atoms.contains(&atom.id) {
+            if core.contains(&atom.id)
+                || suffix_atoms.contains(&atom.id)
+                || acid_atoms.contains(&atom.id)
+            {
                 continue;
             }
             if parent == &hetero.id
@@ -714,6 +857,7 @@ pub(crate) fn plan_pseudoketone(
         graph: g.clone(),
         ring,
         ring_element: hetero.atomic_number,
+        external_acids,
         ring_double_bond,
         double_atom: double.id.clone(),
         double_element: double.atomic_number,
@@ -723,7 +867,7 @@ pub(crate) fn plan_pseudoketone(
             .collect(),
         substituents,
     };
-    if paired {
+    if paired || acid {
         let mut reversed = plan.clone();
         reversed.ring = std::iter::once(plan.ring[0].clone())
             .chain(plan.ring[1..].iter().rev().cloned())
@@ -747,15 +891,21 @@ pub(crate) fn plan_pseudoketone(
             }
             _ => (),
         }
-        plan.double_atom = plan
-            .carbonyls
-            .iter()
-            .find(|(c, _)| c == &plan.ring[1])
-            .unwrap()
-            .1
-            .clone();
+        if paired {
+            plan.double_atom = plan
+                .carbonyls
+                .iter()
+                .find(|(c, _)| c == &plan.ring[1])
+                .unwrap()
+                .1
+                .clone();
+        }
     }
-    plan.render(NameKind::Preferred)?;
+    plan.render(if acid {
+        NameKind::Systematic
+    } else {
+        NameKind::Preferred
+    })?;
     Ok(Some(plan))
 }
 
@@ -776,7 +926,83 @@ fn numbered_equivalent(
         .map_err(|m| invalid(&m))
 }
 
+fn acid_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
+    let Some(body) = name.strip_suffix("carboxylic acid") else {
+        return Ok(None);
+    };
+    if !body.contains("oxo") {
+        return Ok(None);
+    }
+    let Some((stem, multiplier)) = body.rsplit_once('-') else {
+        return Ok(None);
+    };
+    let Some((parent, numbers)) = stem.rsplit_once('-') else {
+        return Ok(None);
+    };
+    let Ok(locants) = numbers
+        .split(',')
+        .map(str::parse::<usize>)
+        .collect::<Result<Vec<_>, _>>()
+    else {
+        return Ok(None);
+    };
+    if crate::english::alkane::prefix_multiplier(locants.len(), false).as_deref()
+        != Some(multiplier)
+    {
+        return Ok(None);
+    }
+    for size in 3..=10 {
+        for z in [7, 8] {
+            let Some(prefix) = parent.strip_suffix(&format!("{}e", cyclic_stem(size, z))) else {
+                continue;
+            };
+            if locants.iter().any(|&l| l < 2 || l > size) {
+                return Err(invalid("external acid locant must designate a ring carbon"));
+            }
+            let syntax = locants.windows(2).all(|w| w[0] <= w[1])
+                && numbers
+                    .split(',')
+                    .zip(&locants)
+                    .all(|(s, &l)| ordinary_locant_spelling(s, l));
+            let Some(ast) = parser::cyclic_acid_ast(prefix, size, z, locants)? else {
+                return Ok(None);
+            };
+            let graph = parser::graph_from_organic_ast(&ast)?;
+            let Some(plan) = plan_pseudoketone(&graph)?.filter(|p| p.has_acid()) else {
+                return Ok(None);
+            };
+            let written = graph
+                .atoms
+                .iter()
+                .take(size)
+                .map(|a| a.id.clone())
+                .collect::<Vec<_>>();
+            let designation = (syntax
+                && !ast.unqualified_syntax
+                && numbered_equivalent(&graph, &written, &plan.ring)?)
+            .then_some(if ast.general_form || plan.acid_scope().is_some() {
+                D::GeneralSystematic
+            } else {
+                D::Preferred
+            });
+            let selected = plan.render(NameKind::Preferred);
+            return Ok(Some(OwnerSource {
+                family: EsterOwnerFamily::Cyclic,
+                graph,
+                construction: Some(EsterOwnerConstruction::Cyclic(plan)),
+                designation,
+                selected,
+                section: "P-64.5.2.1/P-41/P-65.1/P-22/P-14.4",
+            }));
+        }
+    }
+    Ok(None)
+}
+
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
+    if let Some(acid) = acid_source(name)? {
+        return Ok(Some(acid));
+    }
     let Some(parsed) = parse_cycle(name, false)? else {
         return Ok(None);
     };

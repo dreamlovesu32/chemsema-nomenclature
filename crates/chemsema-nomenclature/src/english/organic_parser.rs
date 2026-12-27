@@ -1943,6 +1943,15 @@ fn finish_selected_organic_ast(
     Ok(Some(ast))
 }
 
+// P-41/P-64.5.2.1: external suffixes occupy real ring carbon
+// positions; oxo units stay in the independently parsed prefix stream.
+pub(crate) fn cyclic_acid_ast(prefix:&str,size:usize,z:u8,locants:Vec<usize>)
+    ->Result<Option<OrganicNameAst>,NamingFailure> {
+    let family=if z==7 {ParentFamily::SaturatedNitrogenRing}else{ParentFamily::SaturatedChalcogenRing {atomic_number:z}};
+    finish_selected_organic_ast(Some((prefix.into(),family,size,OrganicPrincipalAst::Polyacid {locants,external:true},false)),
+        "",None,vec![],true,None,false,None,0,0)
+}
+
 // P-22/P-64.5/.6/P-65.6.3.5: reuse the detachable-prefix grammar on
 // an actual typed cyclic parent, never a fictitious chain/name projection.
 pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8,mancude:bool)

@@ -2635,7 +2635,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::ester_owner::plan_pseudoketone(graph)? {
             // P-12.4/P-66.1.5.1: a Systematic request admits this PIN.
             // Acid-class lactam names remain independent General sources.
-            let kind=if plan.ring_element==7&&options.kind==NameKind::Systematic {
+            let kind=if !plan.has_acid()&&plan.ring_element==7&&options.kind==NameKind::Systematic {
                 NameKind::Preferred
             } else {options.kind};
             return finish_verified_name_result(plan.render(kind)?);

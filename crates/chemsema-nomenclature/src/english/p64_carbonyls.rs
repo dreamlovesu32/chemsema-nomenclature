@@ -765,12 +765,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "retained-acyl-prefix-general",
     ),
     pin(
-        "5-oxooxolane-2-carboxylic acid",
-        "O=C1CCC(O1)C(=O)O",
-        "P-64.5.2.1/P-41",
-        "senior-acid-with-oxo-prefix",
-    ),
-    pin(
         "1-phosphanylbutan-1-one",
         "CCCC(=O)P",
         "P-64.5.2.2",

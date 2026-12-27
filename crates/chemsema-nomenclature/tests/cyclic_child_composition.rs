@@ -80,3 +80,107 @@ fn senior_groups_and_multicycles_are_not_swallowed_by_a_local_lactone() {
         let target=smiles::parse_smiles(smiles).unwrap();assert!(owner::plan_cyclic(&target).unwrap().is_none(),"{smiles}");
     }
 }
+
+#[test]
+fn external_acid_outranks_both_carbonyl_and_prefix_numbering() {
+    for (sm, word, kind) in [
+        (
+            "O=C(O)C1CCC(=O)O1",
+            "5-oxooxolane-2-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1COC(=O)C1",
+            "5-oxooxolane-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1CCOC1=O",
+            "2-oxooxolane-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1CCC(=O)N1",
+            "5-oxopyrrolidine-2-carboxylic acid",
+            NameKind::Systematic,
+        ),
+        (
+            "O=C(O)C1CCNC1=O",
+            "2-oxopyrrolidine-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1CCN(C)C1=O",
+            "1-methyl-2-oxopyrrolidine-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1COC(=O)CC1",
+            "6-oxooxane-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1CC(=O)OC(=O)C1",
+            "2,6-dioxooxane-4-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1C(=O)NC(=O)C1",
+            "2,5-dioxopyrrolidine-3-carboxylic acid",
+            NameKind::Preferred,
+        ),
+        (
+            "O=C(O)C1CC(C(=O)O)OC1=O",
+            "5-oxooxolane-2,4-dicarboxylic acid",
+            NameKind::Preferred,
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(3);
+        g.bonds.reverse();
+        let result = structure_to_name(&g, &NamingOptions { kind, ..options() })
+            .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert_eq!(result.name, word);
+        assert_eq!(result.kind, kind);
+        let report = analyze_name(&input(word, NameKind::Preferred), &Default::default())
+            .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert!(report.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+        assert_eq!(
+            report.input_requirement.is_ok(),
+            kind == NameKind::Preferred,
+            "{word}"
+        );
+        assert!(
+            name_to_structure(&input(word, kind))
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&g)
+                .unwrap()
+        );
+    }
+}
+
+#[test]
+fn acid_numbering_is_checked_separately_from_structure() {
+    for (sm, name) in [
+        (
+            "O=C(O)C1CC(C(=O)O)OC1=O",
+            "2-oxooxolane-3,5-dicarboxylic acid",
+        ),
+        ("O=C(O)C1CCC(=O)O1", "2-oxooxolane-5-carboxylic acid"),
+        (
+            "O=C(O)C1CC(=O)OC(=O)C1",
+            "2,6-dioxooxane-04-carboxylic acid",
+        ),
+    ] {
+        let g = smiles::parse_smiles(sm).unwrap();
+        let a = analyze_name(&input(name, NameKind::Preferred), &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.supplied.designation.is_none());
+        assert!(a.input_requirement.is_err());
+    }
+    let g = smiles::parse_smiles("O=C(O)C1CCC(=O)N1").unwrap();
+    assert!(
+        matches!(structure_to_name(&g,&options()),Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100"))
+    );
+}

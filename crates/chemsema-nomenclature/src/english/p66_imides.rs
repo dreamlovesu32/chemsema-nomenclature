@@ -103,7 +103,7 @@ pub(crate) fn name_p66_2_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
-    if let Some(plan) = super::ester_owner::plan_pseudoketone(graph)?.filter(|p| p.is_imide()) {
+    if let Some(plan) = super::ester_owner::plan_pseudoketone(graph)?.filter(|p| !p.has_acid() && p.is_imide()) {
         return plan.render(kind);
     }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
