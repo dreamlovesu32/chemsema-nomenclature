@@ -336,7 +336,14 @@ pub(crate) fn plan_functional_acyl(
 /// and the complete original open fragment (no fictitious completed molecule).
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub struct AcylSubstituentPlan { acyl: MappedFunctionalAcyl, preferred_issue:Option<NamingFailure> }
+// P-66.6.3 Table 6.4: a single H-C(=Ch)- port, not a
+// general permission to substitute arbitrary chalcogen acyl groups.
+fn external_chalcogen(g:&ChemicalGraphV1,kinds:&[FunctionalAcylKind])->bool {
+    matches!(kinds,[FunctionalAcylKind::Thio|FunctionalAcylKind::Seleno|FunctionalAcylKind::Telluro])
+        &&g.atoms.len()==2&&g.atoms.iter().any(|a|a.atomic_number==6&&a.implicit_hydrogens==1)
+}
 impl AcylSubstituentPlan {
+    pub(crate) fn methanechalcogenoyl(&self)->bool {external_chalcogen(self.fragment(),&self.acyl.kinds)}
     pub fn fragment(&self)->&ChemicalGraphV1 {&self.acyl.fragment}
     pub fn carbon(&self)->&str {&self.acyl.sites[0].0}
     pub fn oxygen(&self)->&str {&self.acyl.sites[0].1}
@@ -345,6 +352,7 @@ impl AcylSubstituentPlan {
     pub(crate) fn preferred_issue(&self)->Option<&NamingFailure> {self.preferred_issue.as_ref()}
     pub(crate) fn is_oxalo(&self)->bool {super::p65_acyl_classes::is_oxalo_fragment(self.fragment(),self.carbon())}
     pub(crate) fn complex(&self)->bool {
+        if self.methanechalcogenoyl(){return true;}
         if self.is_oxalo(){return false;}
         // P-66.1.1.4.5.1: intrinsic NH2/oxo does not make bare
         // oxamoyl compound; actual N children do require their enclosure.
@@ -375,7 +383,14 @@ pub(crate) fn plan_acyl_substituent_with_status(g:&ChemicalGraphV1,root:&str,all
     };
     fragment.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:root.into(),order:FreeValenceOrderV1::Single}]}).map_err(invalid)?;
     let Some(acyl)=plan_functional_acyl(&fragment)? else {return Ok(None);};
-    if !acyl.all_oxo() || acyl.sites.len()!=1 {return Ok(None);}
+    if acyl.sites.len()!=1 {return Ok(None);}
+    if !acyl.all_oxo() {
+        // This operation attaches through a C-C bond. It cannot extend
+        // an ester or amide consumer's oxygen-only fragment contract.
+        if !external_chalcogen(&fragment,&acyl.kinds) || !g.bonds.iter().any(|b|
+            b.kind==BondKind::Single&&b.atoms.iter().any(|id|id==root)&&b.atoms.iter().any(|id|
+                !allowed.contains(id)&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))) {return Ok(None);}
+    }
     let preferred_issue=acyl.preferred_issue();
     Ok(Some(AcylSubstituentPlan {acyl,preferred_issue}))
 }
@@ -401,6 +416,7 @@ pub(crate) fn oxo_source_from_acid_ast(ast:&super::organic_parser::OrganicNameAs
         source_issue:None,kinds:vec![FunctionalAcylKind::Oxo]})
 }
 impl ParsedFunctionalAcyl {
+    pub(crate) fn methanechalcogenoyl(&self)->bool {external_chalcogen(self.graph(),&self.kinds)}
     pub fn kinds(&self) -> &[FunctionalAcylKind] {
         &self.kinds
     }

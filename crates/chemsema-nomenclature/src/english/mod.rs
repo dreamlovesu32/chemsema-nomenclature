@@ -537,10 +537,7 @@ pub(crate) use p65_halide_substituents::{
 pub(crate) use p65_imidic_acids_source::{
     name_p65_1_3_source_preferred, name_p65_1_3_source_systematic, parse_p65_1_3_source,
 };
-pub(crate) use p65_mixed_acids_source::{
-    name_p65_1_6_source_preferred, name_p65_1_6_source_systematic, p65_1_6_rejected_source_name,
-    parse_p65_1_6_source,
-};
+pub(crate) use p65_mixed_acids_source::p65_1_6_rejected_source_name;
 pub(crate) use p65_partial_esters::{
     name_p65_6_3_3_5_preferred, name_p65_6_3_3_5_retained, name_p65_6_3_3_5_systematic,
     parse_p65_6_3_3_5,
@@ -572,6 +569,7 @@ pub(crate) use p65_salts::{
     parse_p65_6_2_salt,
 };
 pub(crate) use p66_aldehydes::{
+    substituted_benzaldehyde_source,
     name_p66_6_preferred, name_p66_6_systematic, p66_6_rejected_name, parse_p66_6, parse_mapped_ring_chalcogen_source,
 };
 pub(crate) use p66_amide_prefixes_part1::{
@@ -582,7 +580,7 @@ pub(crate) use p66_amide_prefixes_part2::{
     parse_p66_1_1_4_3_5,
 };
 pub(crate) use p66_amide_substitution::{
-    name_p66_1_1_3_3_5_preferred, name_p66_1_1_3_3_5_systematic, p66_1_1_3_3_5_rejected_name,
+    name_p66_1_1_3_3_5_preferred, p66_1_1_3_3_5_rejected_name,
     parse_p66_1_1_3_3_5,
 };
 pub(crate) use p66_amidines::{

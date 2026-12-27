@@ -217,6 +217,14 @@ pub(crate) fn retained_vocabulary_evidence(
     parsed: &NameParseResult,
 ) -> Option<NameEvidence> {
     fn properties(name: &str, graph: &ChemicalGraphV1) -> Option<NameProperties> {
+        // P-66.6.4/P-14.4: check the written ring numbering,
+        // citation and multiplicity against an independently assembled graph.
+        if let Ok(Some((target,qualified)))=crate::english::substituted_benzaldehyde_source(name) {
+            if !crate::chemistry::same_benzene_core_representation(&target,graph).ok()? {return None;}
+            return Some(if qualified {
+                NameProperties::known(name,NameDesignation::Preferred,Some(false),"P-66.6.4/P-14.4")
+            }else{NameProperties::unknown(name,"unqualified benzaldehyde prefix syntax or ring numbering")});
+        }
         // P-66.5.4.1/P-12: direct base grammar plus the actual charged
         // terminal operation proves the source graph before inheriting status.
         if let Some((target, designation))=crate::english::complete_chalcogenide_source(name) {

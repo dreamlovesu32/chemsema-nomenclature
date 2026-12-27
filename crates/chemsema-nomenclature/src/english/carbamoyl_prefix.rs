@@ -9,6 +9,16 @@ pub(crate) struct Site {pub carbon:String,pub oxygen:String,pub nitrogen:String,
 pub(super) fn word(children:&[SubstituentAttachment])->Result<String,NamingFailure> {
     Ok(format!("{}carbamoyl",MappedNamePlan::ordinary_n_prefix_stem(children)?))
 }
+// P-65.1.6.2: N-aryl sources use the anilic operation only for
+// a directly attached phenyl ring; benzyl has a carbon spacer.
+pub(super) fn anilic_attachments(children:&[SubstituentAttachment])->bool {
+    children.iter().any(|c|matches!(&c.structure,SubstituentStructure::Phenyl {..})||
+        matches!(&c.structure,SubstituentStructure::CarbonRing {aromatic:true,atoms,..} if atoms.len()==6))
+}
+pub(crate) fn anilic_children(children:&[super::super::amine_parser::AmineNSubstituentAst])->bool {
+    use super::super::amine_parser::AmineNSubstituentAst as C;
+    children.iter().any(|c|matches!(c,C::Phenyl|C::CarbonRing {aromatic:true,carbons:6,..}))
+}
 // P-65.1.1.1/P-66.1.1.3.5: retained oxamic acid is a real C2
 // functional parent permitting N substitution and ester functionalization.
 pub(crate) fn oxamic_parts(p:&MappedNamePlan)->Option<(&[SubstituentAttachment],Option<&str>)> {
@@ -28,6 +38,11 @@ pub(crate) fn oxamic_parts(p:&MappedNamePlan)->Option<(&[SubstituentAttachment],
 }
 pub(super) fn oxamic_parent(p:&MappedNamePlan)->Result<Option<NamingResult>,NamingFailure> {
     let Some((children,oxygen))=oxamic_parts(p) else{return Ok(None);};
+    // P-65.1.6.2 (V3 p.587): on a free anilic acid, prefer
+    // the incorporated anilino + oxo construction even at C2.
+    if oxygen.is_none()&&anilic_attachments(children) {
+        return Ok(None);
+    }
     let units=MappedNamePlan::n_prefix_units(children)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-");
     let base=format!("{units}oxam{}",if oxygen.is_some(){"ate"}else{"ic acid"});
     let name=if let Some(o)=oxygen {
@@ -78,6 +93,7 @@ pub(crate) fn parse_oxamic_ast(name:&str)->Result<Option<super::super::organic_p
         }else{return Ok(None);};
     let children=super::super::amine_parser::n_units(n_word)?;
     if !children.tail.is_empty()||!children.carbon_prefixes.is_empty()||children.nodes.len()>2 {return Ok(None);}
+    if principal==OrganicPrincipalAst::Acid && anilic_children(&children.nodes) {general=true;}
     qualified &= children.syntax_qualified&&n_stream_qualified(&children.citation_words);general |= children.general_form;
     let amino=if children.nodes.is_empty() {OrganicPrefixAst::Amino {locant:2}}
         else{OrganicPrefixAst::SubstitutedAmino {locant:2,children:children.nodes,citation_word:"amino".into()}};

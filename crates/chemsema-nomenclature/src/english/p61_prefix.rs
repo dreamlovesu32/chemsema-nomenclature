@@ -257,6 +257,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
 }
 
 // P61.5: downstream parent plans own only the marked local nitro group.
+// P-61.5.1: the internal +1/-1 pair belongs to a complete
+// carbon-bound nitro group. Never admit any other ionic site by net charge.
+pub(super) fn neutral_or_nitro(g:&ChemicalGraphV1, region:Option<&std::collections::BTreeSet<String>>)->bool {
+    let inside=|id:&String|region.is_none_or(|set|set.contains(id));
+    let mut charged=g.atoms.iter().filter(|a|inside(&a.id)&&a.formal_charge!=0).peekable();
+    if charged.peek().is_none(){return true;}
+    let Ok(sites)=carbon_nitro_sites(g) else{return false;};
+    charged.all(|a|sites.iter().any(|(c,ids)|inside(c)&&ids.contains(&a.id)&&ids.iter().all(inside)))
+}
+
 pub(super) fn carbon_nitro_sites(graph:&ChemicalGraphV1)->Result<Vec<(String,Vec<String>)>,NamingFailure>{
     let indexed=IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
     Ok(find_p61_prefix_groups(graph,&indexed)?.into_iter().filter(|a|a.group==P61PrefixGroup::Nitro)

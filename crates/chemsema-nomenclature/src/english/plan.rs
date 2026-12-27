@@ -203,6 +203,7 @@ pub enum SubstituentStructure {
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
     Chalcogenylidene {atom:String,kind:super::functional_acyl::FunctionalAcylKind},
     Cyano {carbon:String,nitrogen:String},
+    Nitro {nitrogen:String,oxo:String,anion:String},
     Nitroso {nitrogen:String,oxygen:String},
     /// P-63.2.2/P-68.3.1.1.1.5: real divalent carrier and rooted
     /// component; an aminooxy interface retains N and its complete children.
@@ -984,6 +985,7 @@ impl MappedNamePlan {
                     SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
+                    SubstituentStructure::Nitro {..} => "nitro".into(),
                     SubstituentStructure::Nitroso {..} => "nitroso".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
                     SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
@@ -1060,7 +1062,8 @@ impl MappedNamePlan {
                             SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
-                            SubstituentStructure::Nitroso {..} => "nitroso".into(),
+                            SubstituentStructure::Nitro {..} => "nitro".into(),
+                    SubstituentStructure::Nitroso {..} => "nitroso".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
                             SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
                                 chalcogen_residue::render(*atomic_number,child).expect("validated rooted chalcogen residue"),
@@ -1775,11 +1778,45 @@ impl MappedNamePlan {
                 result.decisions.push(decision("P-31.1.1","retained all actual parent multiple bonds below amide suffix numbering"));
             }
         }
+        if principal_role==Some(GroupRole::PrincipalAcid) {
+            if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::Acyl {plan} if plan.methanechalcogenoyl())) {
+                result.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p66.6.3.subordinate-methanechalcogenoyl.mapped".into(),source_section:"P-66.6.3/Table 6.4/P-41".into(),summary:"kept the complete external H-C(=Ch) attachment under the senior acid".into()});
+            }
+            for g in self.groups.iter().filter(|g|matches!(g.role,GroupRole::OxoPrefix|GroupRole::AcylPrefix)
+                &&classical_carbonyl_class(&self.graph,&g.occurrence)==Some("aldehydes")) {
+                let (method,summary)=match (g.role,self.family) {
+                    (GroupRole::OxoPrefix,ParentFamily::SaturatedCarbonChain)=>("terminal-oxo-alkanoic-acid","kept CHO at the end of the numbered acid chain as oxo"),
+                    (GroupRole::AcylPrefix,ParentFamily::SaturatedCarbonRing)=>("formyl-cycloalkane-carboxylic-acid","cited the external aldehyde carbon as formyl on the numbered cycloalkane"),
+                    _=>("aldehydic-acid","distinguished an incorporated terminal aldehyde from an external formyl group under the senior acid suffix"),
+                };
+                result.decisions.push(decision("P-65.1.6.3",summary));
+                result.decisions.push(crate::RuleDecision {rule_id:format!("en.iupac2013.p66.6.1.3.{method}.mapped"),source_section:"P-66.6.1.3".into(),summary:summary.into()});
+            }
+        }
         // P-66.1.1.4.1.1/P-41: a complete senior acid/ester plan
         // accounts for actual carbonyl-bound N through mapped prefixes.
         if matches!(principal_role,Some(GroupRole::PrincipalAcid|GroupRole::PrincipalEster))
             &&functional_occurrences(&self.graph).map_err(|message|NamingFailure::InvalidInput {message})?.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {carbon,..} if neighbors(&self.graph,carbon).iter().any(|(id,k)|*k==BondKind::Single&&self.graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==7)))) {
             result.decisions.push(decision("P-66.1.1.4.1.1","kept actual subordinate amide atoms and every original N child, using incorporated amino/oxo or complete exterior carbamoyl according to the selected parent map"));
+            if principal_role==Some(GroupRole::PrincipalAcid)&&self.family==ParentFamily::BenzoicParent {
+                for s in &self.substituents {
+                    if let SubstituentStructure::Carbamoyl {children,..}=&s.structure {
+                        result.decisions.push(decision(if carbamoyl_prefix::anilic_attachments(children) {"P-65.1.6.2"}else{"P-65.1.6.1"},
+                            "kept the exterior carbamoyl carbon and its N children outside the benzoic acid ring"));
+                    }
+                }
+            }
+            if principal_role==Some(GroupRole::PrincipalAcid)&&self.family==ParentFamily::SaturatedCarbonChain
+                &&let Some(end)=self.numbering.last()
+                &&self.substituents.iter().any(|s|s.parent_atom==end.atom&&matches!(s.structure,SubstituentStructure::Oxo {..}))
+                &&let Some(children)=self.substituents.iter().filter(|s|s.parent_atom==end.atom).find_map(|s|match &s.structure{
+                    SubstituentStructure::Amino {..}=>Some(&[][..]),
+                    SubstituentStructure::SubstitutedAmino {children,..}=>Some(children.as_slice()),_=>None})
+            {
+                let anilic=carbamoyl_prefix::anilic_attachments(children);
+                result.decisions.push(decision(if anilic {"P-65.1.6.2"}else{"P-65.1.6.1"},
+                    "kept the terminal amide carbon in the free acid chain with its nitrogen and oxo prefixes"));
+            }
         }
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
@@ -2209,6 +2246,17 @@ pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[Function
         })
 }
 
+// P-66.6.3/Table 6.4: only an external, singly carbon-bound
+// H-C(=Ch) group is in this competing aldehyde domain.
+pub(crate) fn has_chalcogen_aldehyde(g:&ChemicalGraphV1)->bool {
+    g.atoms.iter().filter(|a|matches!(a.atomic_number,16|34|52)&&a.formal_charge==0&&a.implicit_hydrogens==0).any(|a|{
+        let links=neighbors(g,&a.id);
+        let [(c,BondKind::Double)]=links.as_slice() else{return false;};
+        g.atoms.iter().any(|atom|atom.id==*c&&atom.atomic_number==6&&atom.implicit_hydrogens==1)
+            &&neighbors(g,c).iter().any(|(id,k)|*k==BondKind::Single&&g.atoms.iter().any(|b|b.id==*id&&b.atomic_number==6))
+    })
+}
+
 // P-44/P-45: a candidate supplies its actual path; chemical roles and
 // complete accounting remain in the same public organic plan constructor.
 #[derive(Clone,Copy)]
@@ -2316,14 +2364,30 @@ fn plan_organic_graph_on_path(
     if graph.components.len() != 1
         || graph.components[0].count != 1
         || !graph.stereo.is_empty()
+        || !super::p61_prefix::neutral_or_nitro(graph,None)
         || graph.atoms.iter().any(|a| {
             a.isotope.is_some()
-                || a.formal_charge != 0
                 || a.radical != RadicalState::None
                 || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
         })
     {
         return Ok(None);
+    }
+    // P-61.5.1: charged groups are implemented here only on a
+    // carbon residue beyond a heteroatom bridge. A nitro group on
+    // the principal skeleton still belongs to its own provider.
+    if graph.atoms.iter().any(|a|a.formal_charge!=0) {
+        let facts=functional_occurrences(graph).map_err(|message|NamingFailure::InvalidInput {message})?;
+        let Some(acid)=facts.iter().find_map(|f|match f {FunctionalOccurrence::Carboxyl {carbon,..}=>Some(carbon),_=>None})
+            else{return Ok(None);};
+        let mut skeleton=BTreeSet::new();
+        let mut pending=vec![acid.as_str()];
+        while let Some(atom)=pending.pop(){
+            if !skeleton.insert(atom){continue;}
+            pending.extend(neighbors(graph,atom).into_iter().filter_map(|(id,_)|
+                graph.atoms.iter().any(|a|a.id==id&&a.atomic_number==6).then_some(id)));
+        }
+        if super::p61_prefix::carbon_nitro_sites(graph)?.iter().any(|(c,_)|skeleton.contains(c.as_str())){return Ok(None);}
     }
     if graph.atoms.len()>MAPPED_ATOM_BUDGET {
         let functional=graph.atoms.iter().any(|a|matches!(a.atomic_number,7|8));
@@ -2343,6 +2407,10 @@ fn plan_organic_graph_on_path(
     }
     let facts =
         functional_occurrences(graph).map_err(|message| NamingFailure::InvalidInput { message })?;
+    // P-41/P-66.6.3: an ordinary lower suffix cannot displace a
+    // chalcogen aldehyde. Let its suffix provider own the complete graph.
+    if has_chalcogen_aldehyde(graph)&&!matches!(principal_functional_class(graph,&facts),
+        Some("acids"|"esters"|"amides"|"nitriles"|"aldehydes")) {return Ok(None);}
     let acids = facts
         .iter()
         // P-41/P-44: only suffix roles are scoped by a proved actual
@@ -2961,7 +3029,7 @@ fn plan_organic_graph_on_path(
                 let set=super::rooted_residue::component(graph,root,carbon,&allowed);
                 if !accounted.is_disjoint(&set) {return Ok(None);}
                 let Some(child)=super::rooted_residue::carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};
-                if let SubstituentStructure::Acyl {plan}=&child.structure {
+                if let SubstituentStructure::Acyl {plan}=&child.structure && !plan.methanechalcogenoyl() {
                     groups.push(GroupAssignment {occurrence:FunctionalOccurrence::Carbonyl {carbon:plan.carbon().into(),oxygen:plan.oxygen().into()},role:GroupRole::AcylPrefix,parent_atom:carbon.clone()});
                 }
                 accounted.extend(set);substituents.push(child);
@@ -3111,6 +3179,10 @@ fn plan_organic_graph_on_path(
             + 2 * usize::from(atom.implicit_hydrogens);
         let expected = match atom.atomic_number {
             6 => 8,
+            // P-61.5.1: neutral_or_nitro already proved the complete
+            // C-N(+)(=O)-O(-) group, including the charged sites.
+            7 if atom.formal_charge==1 => 8,
+            8 if atom.formal_charge== -1 => 2,
             7 => 6,
             8 | 16 | 34 | 52 => 4,
             9 | 17 | 35 | 53 => substituents
@@ -4294,6 +4366,7 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::CarbonRing {atoms,aromatic,branches}=>super::rooted_residue::ring_word(atoms,*aromatic,branches)?,
         SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Carboxy {..}=>"carboxy".into(),
+        SubstituentStructure::Nitro {..}=>"nitro".into(),
         SubstituentStructure::Nitroso {..}=>"nitroso".into(),
         SubstituentStructure::Cyano {..}=>"cyano".into(),
         SubstituentStructure::Chalcogenylidene {kind,..}=>kind.prefix().into(),

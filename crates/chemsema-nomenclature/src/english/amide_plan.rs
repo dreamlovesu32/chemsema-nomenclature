@@ -48,6 +48,11 @@ impl MappedAmidePlan {
         // P-65.1.3.4/P-68.3.1.1.1: retain the actual oxygen-specific
         // operation in the public trace, independently of amide numbering.
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..})
+                &&self.graph.atoms.iter().any(|a|a.id==c.parent_atom&&a.atomic_number==7&&a.implicit_hydrogens==1)) {
+                named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-66.1.1.3.2.n-hydroxy-amide".into(),
+                    source_section:"P-66.1.1.3.2".into(),summary:"named the actual carbonyl-bound NH-OH group as an N-hydroxy amide".into()});
+            }
             let oxy=self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
             let acyl=self.children.iter().any(super::plan::is_o_acyl_child);
             named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if acyl {"P-68.3.1.1.1.2/.3"}else if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"preserved actual N-OH, N-O-organyl or distinct O-acyl substitution on the senior amide, including complete oxygen-bound children".into()});

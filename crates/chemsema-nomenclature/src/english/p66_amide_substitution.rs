@@ -13,8 +13,6 @@ pub(crate) struct P661135ParseResult {
 
 #[derive(Clone, Copy)]
 enum Method {
-    AmicPreferredAminoOxo,
-    AmicGeneralPrefix,
     GeneralSubstitution,
 }
 
@@ -27,49 +25,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    // P-66.1.1.3.3: method (1), amino + oxo, supplies PINs.
-    pin(
-        "10-amino-10-oxodecanoic acid",
-        "NC(=O)CCCCCCCCC(=O)O",
-        Method::AmicPreferredAminoOxo,
-    ),
-    general(
-        "9-carbamoylnonanoic acid",
-        "NC(=O)CCCCCCCCC(=O)O",
-        Method::AmicGeneralPrefix,
-    ),
-    general(
-        "9-(aminocarbonyl)nonanoic acid",
-        "NC(=O)CCCCCCCCC(=O)O",
-        Method::AmicGeneralPrefix,
-    ),
-    pin(
-        "3-amino-3-oxopropanoic acid",
-        "NC(=O)CC(=O)O",
-        Method::AmicPreferredAminoOxo,
-    ),
-    general(
-        "2-carbamoylacetic acid",
-        "NC(=O)CC(=O)O",
-        Method::AmicGeneralPrefix,
-    ),
-    general(
-        "(aminocarbonyl)acetic acid",
-        "NC(=O)CC(=O)O",
-        Method::AmicGeneralPrefix,
-    ),
-    general("malonamic acid", "NC(=O)CC(=O)O", Method::AmicGeneralPrefix),
-    // P-66.1.1.3.5: normal parent and N substitution rules apply.
-    pin(
-        "3-chloropropanamide",
-        "ClCCC(=O)N",
-        Method::GeneralSubstitution,
-    ),
-    pin(
-        "4-chloro-N,N-dimethylbutanamide",
-        "ClCCCC(=O)N(C)C",
-        Method::GeneralSubstitution,
-    ),
     pin(
         "4-(pyridin-4-yl)benzamide",
         "n1ccc(cc1)c1ccc(C(=O)N)cc1",
@@ -119,15 +74,6 @@ const fn pin(name: &'static str, smiles: &'static str, method: Method) -> Source
     }
 }
 
-const fn general(name: &'static str, smiles: &'static str, method: Method) -> SourceName {
-    SourceName {
-        name,
-        kind: NameKind::Systematic,
-        smiles,
-        method,
-    }
-}
-
 pub(crate) fn p66_1_1_3_3_5_rejected_name(name: &str) -> bool {
     REJECTED.contains(&name)
 }
@@ -136,12 +82,6 @@ pub(crate) fn name_p66_1_1_3_3_5_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     name_with_kind(graph, NameKind::Preferred)
-}
-
-pub(crate) fn name_p66_1_1_3_3_5_systematic(
-    graph: &ChemicalGraphV1,
-) -> Result<NamingResult, NamingFailure> {
-    name_with_kind(graph, NameKind::Systematic)
 }
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
@@ -188,16 +128,6 @@ fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
 
 fn result(source: &SourceName) -> NamingResult {
     let (section, method, summary) = match source.method {
-        Method::AmicPreferredAminoOxo => (
-            "P-66.1.1.3.3/P-66.1.1.4.1.1",
-            "amic-amino-oxo",
-            "preferred the amino and oxo prefix method for an amic acid while retaining the senior carboxylic acid suffix",
-        ),
-        Method::AmicGeneralPrefix => (
-            "P-66.1.1.3.3",
-            "amic-general-prefix",
-            "recognized carbamoyl, aminocarbonyl, or retained amic-acid wording as a general alternative",
-        ),
         Method::GeneralSubstitution => (
             "P-66.1.1.3.5/P-65.1.2.4",
             "general-substitution",

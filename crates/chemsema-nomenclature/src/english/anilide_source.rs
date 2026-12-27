@@ -83,6 +83,14 @@ pub(super) fn parse(stem: &str) -> Result<Option<OrganicNameAst>, NamingFailure>
     if !ast.nitrogen_children.is_empty() {
         return Ok(None);
     }
+    apply_sites(head, &mut ast, false)?;
+    Ok(Some(ast))
+}
+
+// P-65.1.6.2: the same primed phenyl ring and N substitution
+// apply to the amide end of a retained diacid. No unprimed
+// modifications are admitted by this bounded source operation.
+fn apply_sites(head: &str, ast: &mut OrganicNameAst, acid: bool) -> Result<(), NamingFailure> {
     let mut child = vec![];
     let mut qualified = true;
     let mut previous = None;
@@ -93,7 +101,7 @@ pub(super) fn parse(stem: &str) -> Result<Option<OrganicNameAst>, NamingFailure>
             break;
         }
         let Some(component) = tokens.next() else {
-            return Ok(None);
+            return Err(unsupported("unsupported anilide modifier"));
         };
         let sites = labels
             .split(',')
@@ -113,13 +121,17 @@ pub(super) fn parse(stem: &str) -> Result<Option<OrganicNameAst>, NamingFailure>
             match site {
                 Site::Nitrogen => {
                     let Some(carbons) = word.strip_suffix("yl").and_then(parse_alkane_root) else {
-                        return Ok(None);
+                        return Err(unsupported("unsupported anilide modifier"));
                     };
                     ast.nitrogen_children.push(Child::Alkyl { carbons });
                 }
                 Site::Carbon(i, primed) => {
-                    let Some(prefix) = substitution(word, i) else {
-                        return Ok(None);
+                    let Some(prefix) = (if primed && word == "nitro" {
+                        Some(OrganicPrefixAst::Nitro { locant: i })
+                    } else {
+                        substitution(word, i)
+                    }) else {
+                        return Err(unsupported("unsupported anilide modifier"));
                     };
                     if primed {
                         if !(2..=6).contains(&i) {
@@ -130,7 +142,7 @@ pub(super) fn parse(stem: &str) -> Result<Option<OrganicNameAst>, NamingFailure>
                         child.push(prefix);
                         ring_order.push((word, i));
                     } else {
-                        if i > ast.carbons || i == 1 {
+                        if acid || i > ast.carbons || i == 1 {
                             return Err(invalid("anilide amide parent position is unavailable"));
                         }
                         ast.prefixes.push(prefix);
@@ -165,5 +177,116 @@ pub(super) fn parse(stem: &str) -> Result<Option<OrganicNameAst>, NamingFailure>
     });
     ast.general_form = true;
     ast.unqualified_syntax |= !qualified;
+    Ok(())
+}
+
+// P-65.1.6.1-.2/P-66.1.1.3.3: use only the retained diacid
+// lexicon. The terminal amide carbon remains in the acid chain.
+pub(super) fn modified_diacid(name: &str) -> Result<Option<OrganicNameAst>, NamingFailure> {
+    let aldehyde = name.strip_suffix("aldehydic acid");
+    let (stem, anilic) = if let Some(s) = aldehyde {
+        (s, false)
+    } else if let Some(s) = name.strip_suffix("anilic acid") {
+        (s, true)
+    } else if let Some(s) = name.strip_suffix("amic acid") {
+        (s, false)
+    } else {
+        return Ok(None);
+    };
+    let Some((head, carbons, ring_site)) = RETAINED_DIACID_PARENTS
+        .iter()
+        .find_map(|(parent, n, _)| {
+            let root = parent.strip_suffix("ic acid")?;
+            Some((stem.strip_suffix(root)?, *n, None))
+        })
+        .or_else(|| {
+            [("terephthal", 4), ("isophthal", 3), ("phthal", 2)]
+                .into_iter()
+                .find_map(|(root, site)| Some((stem.strip_suffix(root)?, 6, Some(site))))
+        })
+    else {
+        return Ok(None);
+    };
+    // oxamic acid has a separate contracted retained parent.
+    if carbons == 2 && !anilic && aldehyde.is_none() {
+        return Err(invalid(
+            "oxalamic acid requires the contracted oxamic parent",
+        ));
+    }
+    let mut ast = OrganicNameAst {
+        carbonyl_spelling: None,
+        source_method: OrganicSourceMethod::Substitutive,
+        family: ParentFamily::SaturatedCarbonChain,
+        carbons,
+        parent_multiple_bonds: vec![],
+        principal: OrganicPrincipalAst::Acid,
+        prefixes: vec![],
+        nitrogen_children: vec![],
+        general_form: true,
+        unqualified_syntax: false,
+    };
+    // P-65.1.6.3: only the retained diacid root licenses this
+    // suffix. The formyl carbon is external to a benzene ring, but
+    // part of the numbered chain when it replaces the terminal COOH.
+    if aldehyde.is_some() {
+        if !head.is_empty() {
+            return Ok(None);
+        }
+        if let Some(locant) = ring_site {
+            ast.family = ParentFamily::BenzoicParent;
+            let Some(source) =
+                super::super::functional_acyl::parse_functional_acyl_structure("formyl")?
+            else {
+                return Ok(None);
+            };
+            ast.prefixes.push(OrganicPrefixAst::Acyl {
+                locant,
+                source: Box::new(source),
+                citation_word: "formyl".into(),
+            });
+        } else {
+            ast.prefixes.push(OrganicPrefixAst::Oxo { locant: carbons });
+        }
+        return Ok(Some(ast));
+    }
+    let children = if anilic {
+        apply_sites(head, &mut ast, true)?;
+        std::mem::take(&mut ast.nitrogen_children)
+    } else {
+        let units = super::super::amine_parser::n_units(head)?;
+        if !units.tail.is_empty() || !units.carbon_prefixes.is_empty() {
+            return Ok(None);
+        }
+        ast.unqualified_syntax |= !units.syntax_qualified
+            || !units
+                .citation_words
+                .windows(2)
+                .all(|w| preferred::compare_iupac_alphanumerical_names(&w[0], &w[1]).is_lt());
+        units.nodes
+    };
+    if children.len() > 2 {
+        return Err(invalid(
+            "terminal amide nitrogen has at most two substituents",
+        ));
+    }
+    if let Some(locant) = ring_site {
+        ast.family = ParentFamily::BenzoicParent;
+        ast.prefixes.push(OrganicPrefixAst::Carbamoyl {
+            locant,
+            children,
+            citation_word: "carbamoyl".into(),
+        });
+        return Ok(Some(ast));
+    }
+    ast.prefixes.push(if children.is_empty() {
+        OrganicPrefixAst::Amino { locant: carbons }
+    } else {
+        OrganicPrefixAst::SubstitutedAmino {
+            locant: carbons,
+            children,
+            citation_word: if anilic { "anilino" } else { "amino" }.into(),
+        }
+    });
+    ast.prefixes.push(OrganicPrefixAst::Oxo { locant: carbons });
     Ok(Some(ast))
 }

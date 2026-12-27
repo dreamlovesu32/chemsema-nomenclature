@@ -99,11 +99,12 @@ fn carbon_child_with_order(
     order: FreeValenceOrderV1,
 ) -> Result<Option<Attachment>, NamingFailure> {
     if allowed.is_empty()
+        || !super::p61_prefix::neutral_or_nitro(g,Some(allowed))
         || !g.stereo.is_empty()
         || g.atoms
             .iter()
             .filter(|a| allowed.contains(&a.id))
-            .any(|a| a.isotope.is_some() || a.formal_charge != 0 || a.radical != RadicalState::None)
+            .any(|a| a.isotope.is_some() || a.radical != RadicalState::None)
     {
         return Ok(None);
     }
@@ -141,7 +142,8 @@ fn carbon_child_with_order(
     // Noncarbon carrier families retain their separately owned acyl operations.
     if neighbors(g, root)
         .iter()
-        .any(|(id, k)| *k == BondKind::Double && atom(id).atomic_number == 8)
+        .any(|(id, k)| *k == BondKind::Double && (atom(id).atomic_number == 8 ||
+            allowed.len()==2&&atom(root).implicit_hydrogens==1&&matches!(atom(id).atomic_number,16|34|52)))
     {
         // P-64.5.1: an acyl attachment is Single; a multiply attached
         // carbonyl root is outside this reviewed acyl-child operation.
@@ -421,6 +423,15 @@ fn carbon_child_on_path(
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
+    if cycle==Some(true)&&g.atoms.iter().any(|a|a.formal_charge!=0) {
+        for (carbon,ids) in super::p61_prefix::carbon_nitro_sites(g)? {
+            if !carbons.contains(&carbon) {continue;}
+            let [n,o,a]=ids.as_slice() else{return Ok(None);};
+            if ids.iter().any(|id|!allowed.contains(id)||!covered.insert(id.clone())) {return Ok(None);}
+            branches.push(Attachment {parent_atom:carbon,attachment_atom:n.clone(),
+                structure:Structure::Nitro {nitrogen:n.clone(),oxo:o.clone(),anion:a.clone()}});
+        }
+    }
     // P-46/P-65.6.3.2.3: the rooted hydride parent retains an
     // incorporated ester carbon and both complete original oxygen roles.
     if path.len()>1 {

@@ -300,3 +300,288 @@ fn mixed_halo_order_uses_the_whole_child_prefix() {
         assert_eq!(name_to_structure(&source).unwrap().canonical_name, pin);
     }
 }
+
+#[test]
+fn amic_sources_keep_the_amide_carbon_on_the_correct_side_of_the_parent_boundary() {
+    use chemsema_nomenclature::{
+        chemistry, english::organic_parser, name_to_structure, smiles, structure_to_name,
+    };
+    let mut failures = vec![];
+    for (sm, pin, source) in [
+        (
+            "O=C(O)c1ccc(C(=O)N(C)C)cc1",
+            "4-(dimethylcarbamoyl)benzoic acid",
+            "N,N-dimethylterephthalamic acid",
+        ),
+        (
+            "O=C(O)c1ccc(C(=O)N(C)C)cc1",
+            "4-(dimethylcarbamoyl)benzoic acid",
+            "4-[(dimethylamino)carbonyl]benzoic acid",
+        ),
+        (
+            "O=C(O)c1c(C(=O)N)c(Br)ccc1",
+            "3-bromo-2-carbamoylbenzoic acid",
+            "2-(aminocarbonyl)-3-bromobenzoic acid",
+        ),
+        (
+            "O=C(O)c1cccc(C(=O)N)c1",
+            "3-carbamoylbenzoic acid",
+            "isophthalamic acid",
+        ),
+        (
+            "O=C(O)c1ccccc1C(=O)N",
+            "2-carbamoylbenzoic acid",
+            "phthalamic acid",
+        ),
+        (
+            "O=C(O)c1ccc(C(=O)Nc2ccccc2)cc1",
+            "4-(phenylcarbamoyl)benzoic acid",
+            "terephthalanilic acid",
+        ),
+        (
+            "NC(=O)CC(=O)O",
+            "3-amino-3-oxopropanoic acid",
+            "malonamic acid",
+        ),
+        (
+            "NC(=O)CCC(=O)O",
+            "4-amino-4-oxobutanoic acid",
+            "succinamic acid",
+        ),
+        (
+            "NC(=O)CCCC(=O)O",
+            "5-amino-5-oxopentanoic acid",
+            "glutaramic acid",
+        ),
+        (
+            "O=C(O)CCCC(=O)Nc1ccccc1",
+            "5-anilino-5-oxopentanoic acid",
+            "glutaranilic acid",
+        ),
+        (
+            "O=C(O)CCC(=O)Nc1ccccc1",
+            "4-anilino-4-oxobutanoic acid",
+            "succinanilic acid",
+        ),
+        (
+            "O=C(O)CC(=O)Nc1ccccc1",
+            "3-anilino-3-oxopropanoic acid",
+            "malonanilic acid",
+        ),
+        (
+            "O=C(O)CCCC(=O)Nc1ccc(Cl)cc1",
+            "5-(4-chloroanilino)-5-oxopentanoic acid",
+            "4′-chloroglutaranilic acid",
+        ),
+        (
+            "CN(C)C(=O)CCC(=O)O",
+            "4-(dimethylamino)-4-oxobutanoic acid",
+            "N,N-dimethylsuccinamic acid",
+        ),
+        (
+            "O=C(O)CCCC(=O)Nc1ccccc1",
+            "5-anilino-5-oxopentanoic acid",
+            "N-phenylglutaramic acid",
+        ),
+        (
+            "O=C(O)CCCC(=O)Nc1ccccc1",
+            "5-anilino-5-oxopentanoic acid",
+            "4-(phenylcarbamoyl)butanoic acid",
+        ),
+        (
+            "O=C(O)CCCC(=O)Nc1ccccc1",
+            "5-anilino-5-oxopentanoic acid",
+            "5-oxo-5-(phenylamino)pentanoic acid",
+        ),
+        (
+            "NC(=O)CCC(=O)O",
+            "4-amino-4-oxobutanoic acid",
+            "3-carbamoylpropanoic acid",
+        ),
+        (
+            "NC(=O)CCC(=O)O",
+            "4-amino-4-oxobutanoic acid",
+            "3-(aminocarbonyl)propanoic acid",
+        ),
+        (
+            "NC(=O)CC(=O)O",
+            "3-amino-3-oxopropanoic acid",
+            "carbamoylacetic acid",
+        ),
+        (
+            "NC(=O)CC(=O)O",
+            "3-amino-3-oxopropanoic acid",
+            "(aminocarbonyl)acetic acid",
+        ),
+        (
+            "NC(=O)CCCCCCCCC(=O)O",
+            "10-amino-10-oxodecanoic acid",
+            "9-carbamoylnonanoic acid",
+        ),
+        (
+            "NC(=O)CCCCCCCCC(=O)O",
+            "10-amino-10-oxodecanoic acid",
+            "9-(aminocarbonyl)nonanoic acid",
+        ),
+    ] {
+        let target = smiles::parse_smiles(sm).unwrap();
+        let parsed = organic_parser::parse_organic_name(source);
+        match parsed {
+            Ok(Some(p))
+                if p.ast.general_form
+                    && !p.ast.unqualified_syntax
+                    && chemistry::same_benzene_core_representation(&p.graph, &target).unwrap() => {}
+            v => {
+                failures.push(format!("{source} AST {v:?}"));
+                continue;
+            }
+        }
+        let mut input = NameInput {
+            name: source.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        };
+        match name_to_structure(&input) {
+            Ok(p)
+                if p.canonical_name == pin
+                    && chemistry::same_benzene_core_representation(&p.graph, &target).unwrap() => {}
+            v => {
+                failures.push(format!("{source} public {v:?}"));
+                continue;
+            }
+        }
+        input.kind = Some(NameKind::Preferred);
+        assert!(name_to_structure(&input).is_err(), "{source}");
+        let named = structure_to_name(
+            &target,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named.name, pin);
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn anilic_acid_at_the_oxalic_boundary() {
+    use chemsema_nomenclature::{chemistry, name_to_structure, smiles, structure_to_name};
+    let target = smiles::parse_smiles("O=C(O)C(=O)Nc1ccccc1").unwrap();
+    let pin = "anilino(oxo)acetic acid";
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&target, &options).unwrap();
+    assert_eq!(named.name, pin);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|d| d.source_section == "P-65.1.6.2")
+    );
+    for (word, kind) in [
+        (pin, NameKind::Preferred),
+        ("oxalanilic acid", NameKind::Systematic),
+        ("N-phenyloxamic acid", NameKind::Systematic),
+    ] {
+        let mut input = NameInput {
+            name: word.into(),
+            language: NamingLanguage::English,
+            kind: Some(kind),
+        };
+        let parsed = name_to_structure(&input).unwrap_or_else(|err| panic!("{word} {err:?}"));
+        assert_eq!(parsed.canonical_name, pin);
+        assert!(chemistry::same_benzene_core_representation(&target, &parsed.graph).unwrap());
+        if kind == NameKind::Systematic {
+            input.kind = Some(NameKind::Preferred);
+            assert!(name_to_structure(&input).is_err(), "{word}");
+        }
+    }
+}
+
+#[test]
+fn amic_grammar_requires_a_retained_parent_and_valid_n_and_ring_sites() {
+    use chemsema_nomenclature::name_to_structure;
+    for name in [
+        "oxalamic acid",
+        "butanedioamic acid",
+        "1′-chloroglutaranilic acid",
+        "2-chloroglutaranilic acid",
+        "N,N-dimethylglutaranilic acid",
+        "N,N,N-trimethylsuccinamic acid",
+        "5′-chloroglutaranilic acid",
+    ] {
+        assert!(
+            name_to_structure(&NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Systematic)
+            })
+            .is_err(),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn nitro_phenyl_amide_keeps_both_oxygens_and_charge_roles() {
+    use chemsema_nomenclature::{
+        chemistry, english::organic_parser, name_to_structure, smiles, structure_to_name,
+    };
+    for (sm, pin, source) in [
+        (
+            "O=C(O)c1ccccc1C(=O)Nc1ccc([N+](=O)[O-])cc1",
+            "2-[(4-nitrophenyl)carbamoyl]benzoic acid",
+            "N-(4-nitrophenyl)phthalamic acid",
+        ),
+        (
+            "O=C(O)c1ccccc1C(=O)Nc1ccc([N+](=O)[O-])cc1",
+            "2-[(4-nitrophenyl)carbamoyl]benzoic acid",
+            "4′-nitrophthalanilic acid",
+        ),
+        (
+            "O=C(O)c1ccc(C(=O)Nc2cc([N+]([O-])=O)ccc2)cc1",
+            "4-[(3-nitrophenyl)carbamoyl]benzoic acid",
+            "3′-nitroterephthalanilic acid",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        let opts = NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        };
+        for seed in [1, 5, 11] {
+            g.atoms.swap(seed, seed + 2);
+            g.bonds.rotate_right(seed);
+            let named = structure_to_name(&g, &opts).unwrap_or_else(|err| panic!("{sm} {err:?}"));
+            assert_eq!(named.name, pin);
+            assert!(
+                named
+                    .decisions
+                    .iter()
+                    .any(|d| d.source_section == "P-65.1.6.2")
+            );
+        }
+        for (word, kind) in [(source, NameKind::Systematic), (pin, NameKind::Preferred)] {
+            let direct = organic_parser::parse_organic_name(word)
+                .unwrap_or_else(|err| panic!("{word} {err:?}"))
+                .expect(word);
+            assert!(chemistry::same_benzene_core_representation(&g, &direct.graph).unwrap());
+            let input = NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(kind),
+            };
+            let parsed = name_to_structure(&input).unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert_eq!(parsed.canonical_name, pin);
+            assert!(chemistry::same_benzene_core_representation(&g, &parsed.graph).unwrap());
+        }
+        let anion = g.atoms.iter_mut().find(|a| a.formal_charge == -1).unwrap();
+        anion.formal_charge = 0;
+        anion.implicit_hydrogens = 1;
+        assert!(!structure_to_name(&g, &opts).is_ok_and(|r| r.name == pin));
+    }
+}

@@ -80,8 +80,8 @@ use crate::english::{
     name_p64_systematic, name_p65_1_1_retained_general, name_p65_1_2_2_3_prefix,
     name_p65_1_2_source_preferred, name_p65_1_2_source_systematic, name_p65_1_3_source_preferred,
     name_p65_1_3_source_systematic, name_p65_1_4_source_preferred, name_p65_1_4_source_systematic,
-    name_p65_1_5_source_preferred, name_p65_1_5_source_systematic, name_p65_1_6_source_preferred,
-    name_p65_1_6_source_systematic, name_p65_1_7_source_preferred, name_p65_1_7_source_systematic,
+    name_p65_1_5_source_preferred, name_p65_1_5_source_systematic,
+    name_p65_1_7_source_preferred, name_p65_1_7_source_systematic,
     name_p65_1_8_source, name_p65_2_1_carbonic_acid, name_p65_2_1_carbonic_group_preferred,
     name_p65_2_1_carbonic_group_systematic, name_p65_2_2_cyanic_acid_preferred,
     name_p65_2_2_cyanic_acid_systematic, name_p65_2_2_cyanic_prefix_preferred,
@@ -107,7 +107,7 @@ use crate::english::{
     name_p65_7_0_2_systematic, name_p65_7_3_5_preferred, name_p65_7_3_5_systematic,
     name_p65_7_6_preferred, name_p65_7_6_systematic, name_p65_7_7_preferred,
     name_p65_7_7_systematic, name_p66_1_1_1_2_preferred, name_p66_1_1_1_2_systematic,
-    name_p66_1_1_3_3_5_preferred, name_p66_1_1_3_3_5_systematic, name_p66_1_1_3_preferred,
+    name_p66_1_1_3_3_5_preferred, name_p66_1_1_3_preferred,
     name_p66_1_1_4_1_2_preferred, name_p66_1_1_4_1_2_systematic, name_p66_1_1_4_3_5_preferred,
     name_p66_1_1_4_3_5_systematic, name_p66_1_2_3_preferred, name_p66_1_2_3_systematic,
     name_p66_1_4_preferred, name_p66_1_4_systematic, name_p66_1_5_preferred,
@@ -181,7 +181,7 @@ use crate::english::{
     parse_p63_7_source, parse_p63_8_2_cyclic_salt_heterocycle_name,
     parse_p63_8_chalcogen_salt_name, parse_p63_8_source, parse_p64, parse_p65_1_1_retained_general,
     parse_p65_1_2_2_3_prefix, parse_p65_1_2_source, parse_p65_1_3_source, parse_p65_1_4_source,
-    parse_p65_1_5_source, parse_p65_1_6_source, parse_p65_1_7_source, parse_p65_1_8_source,
+    parse_p65_1_5_source, parse_p65_1_7_source, parse_p65_1_8_source,
     parse_p65_2_1_carbonic_acid, parse_p65_2_1_carbonic_group, parse_p65_2_2_cyanic_acid,
     parse_p65_2_2_cyanic_prefix, parse_p65_2_2_source_molecule, parse_p65_2_3_derived_group,
     parse_p65_2_3_derived_group_compound, parse_p65_2_3_derived_group_systematic,
@@ -720,13 +720,8 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
     ),
     route(
         "p66-amide-substitution-preferred",
-        "P-66.1.1.3.3-.5 preferred amic acids, anilides, and substituted amides",
+        "P-66.1.1.3.5 remaining substituted amides",
         name_p66_1_1_3_3_5_preferred,
-    ),
-    route(
-        "p66-amide-substitution-systematic",
-        "P-66.1.1.3.3-.4 general amic-acid and anilide alternatives",
-        name_p66_1_1_3_3_5_systematic,
     ),
     route(
         "p66-substituted-primary-amide-preferred",
@@ -2840,22 +2835,6 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Ok(result) = p6515_early {
             return finish_public_name_result(result, options.kind);
         }
-        // P-65.1.6/P-66: amic, anilic, and aldehydic acid structures are
-        // selected as an acid parent plus systematic amide/anilide/formyl
-        // prefixes. Resolve these complete graphs before the broader amide
-        // and aldehyde families so the P-65 preferred/general boundary is
-        // retained in the public trace.
-        let p6516_early = match options.kind {
-            NameKind::Preferred => name_p65_1_6_source_preferred(graph),
-            NameKind::Systematic => name_p65_1_6_source_systematic(graph),
-            NameKind::Retained => Err(NamingFailure::Unsupported {
-                feature: "P-65.1.6 source names have no retained-kind route".into(),
-                rule_area: "P-65.1.6 amic, anilic, and aldehydic acids".into(),
-            }),
-        };
-        if let Ok(result) = p6516_early {
-            return finish_public_name_result(result, options.kind);
-        }
         // P-65.1.7.1-.5, PDF pp. 587-593: an acyl prefix is a fragment
         // obtained by removing acid hydroxy, so every attachment atom remains
         // an explicit typed free valence. Resolve retained-PIN,
@@ -3870,27 +3849,8 @@ impl EnglishIupac2013Engine {
             Err(_) => {}
         }
 
-        // P-65.1.6, PDF pp. 586-587: old amic/anilic/aldehydic suffixes
-        // are general names, except for the retained PIN oxamic acid.
-        // Resolve this source set before generic amide and aldehyde parsing.
-        match parse_p65_1_6_source(&input.name, input.kind) {
-            Ok(result) => {
-                return Ok(NameParseResult {
-                    graph: result.graph,
-                    canonical_name: result.canonical_name,
-                    language: NamingLanguage::English,
-                    kind: result.kind,
-                    rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-                    decisions: result.decisions,
-                    warnings: Vec::new(),
-                });
-            }
-            Err(error @ NamingFailure::InvalidInput { .. })
-                if p65_1_6_rejected_source_name(&input.name) =>
-            {
-                return Err(error);
-            }
-            Err(_) => {}
+        if p65_1_6_rejected_source_name(&input.name) {
+            return Err(NamingFailure::InvalidInput {message:format!("{} is explicitly displaced by P-65.1.6",input.name)});
         }
 
         // P-65.1.7.2-.5, PDF pp. 588-593: parse acyl groups as fragments

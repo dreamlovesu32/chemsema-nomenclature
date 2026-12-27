@@ -54,6 +54,7 @@ pub enum OrganicPrefixAst {
     Alkoxycarbonyl {locant:usize,unit:Box<MononuclearSubstituentAst>,citation_word:String},
     Acyloxy {locant:usize,source:Box<super::functional_acyl::ParsedFunctionalAcyl>,citation_word:String},
     /// P-66.1.1.4.1.1: actual exterior C/O/N with independent N units.
+    Nitro {locant:usize},
     Carbamoyl {locant:usize,children:Vec<super::amine_parser::AmineNSubstituentAst>,citation_word:String},
     /// P-46/P-29: recursive carbon branch with its own actual free-valence site.
     CarbonChild {locant:usize,unit:Box<MononuclearSubstituentAst>,citation_word:String},
@@ -411,6 +412,11 @@ fn interpret_mapped_organic_ast_in_context(
             ast.general_form=true;
         }else {ast.unqualified_syntax |= !parent_qualified;}
     }
+    // P-66.6.3: interpretation preserves an external H-C(=Ch)
+    // but a lower functional suffix has no source qualification.
+    if super::plan::has_chalcogen_aldehyde(&graph)&&matches!(ast.principal,
+        OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Ketone {..}|
+        OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..}) {ast.unqualified_syntax=true;}
     // P-103.2.2/.3: retained functional-parent permission changes the
     // parent-choice method, never the complete input's P-41 senior class.
     if ast.source_method==OrganicSourceMethod::RetainedAminoAcid {
@@ -456,6 +462,7 @@ pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, Na
     if let Some(stem)=name.strip_suffix("anilide") {
         return anilide_source::parse(stem);
     }
+    if let Some(ast)=anilide_source::modified_diacid(name)? {return Ok(Some(ast));}
     // P-65.1.3.4: the General hydroxamic suffix specifies an actual
     // N-OH amide operation. Expand source grammar into the same AST, never
     // ask a graph-to-name generator to admit the supplied name.
@@ -1412,6 +1419,13 @@ fn finish_selected_organic_ast(
         } else {
             (None, rest)
         };
+        if family==ParentFamily::BenzeneParent && removed_h_sites.is_some() && word=="nitro" {
+            let Some([locant])=locants.as_deref() else{return Err(invalid("one nitro ring site required"));};
+            prefixes.push(OrganicPrefixAst::Nitro {locant:*locant});
+            citation_words.push("nitro".into());
+            rest="";
+            continue;
+        }
         // P-16.5.1.3.2: the source grouping depends on the selected
         // parent's actual substitutable positions, not its generated spelling.
         let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons,family).is_some();
@@ -1938,8 +1952,11 @@ fn finish_selected_organic_ast(
         if single&&words.len()==1&&prefixes.len()==if family==ParentFamily::BenzeneParent {carbons}else{2*carbons} {syntax_qualified=false;}
     }
     // P-65.1.1.1: systematic amino/oxo expansions of this actual C2
-    // parent are General; the retained source grammar above is separate.
-    if carbons==2&&matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..})
+    // parent are General. P-65.1.6.2 instead selects the actual
+    // anilino + oxo operation on free acids, including the C2 case.
+    let anilic=principal==OrganicPrincipalAst::Acid&&prefixes.iter().any(|p|
+        matches!(p,OrganicPrefixAst::SubstitutedAmino {locant:2,children,..} if super::plan::carbamoyl_prefix::anilic_children(children)));
+    if !anilic&&carbons==2&&matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..})
         &&prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Oxo {locant:2}))
         &&prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:2}|OrganicPrefixAst::SubstitutedAmino {locant:2,..})) {general_form=true;}
     let ast = OrganicNameAst {
@@ -2424,6 +2441,13 @@ fn interpret_organic_ast_with_group(
         }
     }
     for prefix in &ast.prefixes {
+        if let OrganicPrefixAst::Nitro {locant}=*prefix {
+            if !(1..=ast.carbons).contains(&locant)||ast.family!=ParentFamily::BenzeneParent {return Err(invalid("nitro site outside a phenyl residue"));}
+            let n=add(&mut g,7);let oxo=add(&mut g,8);let anion=add(&mut g,8);
+            g.atoms[n].formal_charge=1;g.atoms[anion].formal_charge=-1;
+            bond(&mut g,locant-1,n,BondKind::Single);bond(&mut g,n,oxo,BondKind::Double);bond(&mut g,n,anion,BondKind::Single);
+            continue;
+        }
         if let OrganicPrefixAst::Carbamoyl {locant,children,..}=prefix {
             // P-66.1.1.4.1.1 method2/3: identical complete real
             // connectivity, separate source choice/qualification above.
@@ -2436,7 +2460,7 @@ fn interpret_organic_ast_with_group(
             // P-65.1.7.1/P-64.5.1: bind the actual carbonyl free valence.
             if *locant==0 || *locant>ast.carbons {return Err(invalid("acyl parent locant outside skeleton"));}
             let fragment=source.graph();let sites=source.sites();
-            if sites.len()!=1 || !source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo)
+            if sites.len()!=1 || !(matches!(prefix,OrganicPrefixAst::Acyl {..})&&source.methanechalcogenoyl())&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo)
                 || !fragment.stereo.is_empty() || fragment.atoms.iter().any(|a|a.isotope.is_some()||a.formal_charge!=0||a.radical!=RadicalState::None) {return Err(unsupported("nonordinary acyl child requires its own composition"));}
             let mut ids=std::collections::HashMap::new();
             for a in &fragment.atoms {let i=add(&mut g,a.atomic_number);let id=g.atoms[i].id.clone();g.atoms[i]=a.clone();g.atoms[i].id=id;ids.insert(a.id.clone(),i);}
@@ -2612,6 +2636,8 @@ fn interpret_organic_ast_with_group(
             })
             .sum::<usize>();
         let expected = match atom.atomic_number {
+            7 if atom.formal_charge==1 => 8,
+            8 if atom.formal_charge== -1 => 2,
             6 => 8,
             7 => 6,
             8 | 16 | 34 | 52 => 4,
@@ -2673,6 +2699,7 @@ pub(crate) fn organic_prefix_word_locant(p:&OrganicPrefixAst)->(String,usize){
 match p {
                     OrganicPrefixAst::Carbamoyl {locant,citation_word,..}|OrganicPrefixAst::Acyl {locant,citation_word,..}|OrganicPrefixAst::Acyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyl {locant,citation_word,..}=>(citation_word.clone(),*locant),
                     OrganicPrefixAst::CarbonChild {locant,citation_word,..}=>(citation_word.clone(),*locant),
+                    OrganicPrefixAst::Nitro {locant} => ("nitro".into(),*locant),
                     OrganicPrefixAst::Oxo {locant} => ("oxo".into(),*locant),
                     OrganicPrefixAst::Chalcogenylidene {locant,atomic_number} => (match atomic_number {16=>"sulfanylidene",34=>"selanylidene",52=>"tellanylidene",_=>unreachable!()}.into(),*locant),
                     OrganicPrefixAst::Hydroxy { locant } => ("hydroxy".to_string(), *locant),
@@ -2951,6 +2978,21 @@ fn general_chain_alternative_qualified(graph:&ChemicalGraphV1,ast:&OrganicNameAs
         (OrganicPrincipalAst::Hydride,None)=>(None,std::collections::BTreeSet::new()),
         _=>return false,
     };
+    // P-65.1.6.3: a terminal formyl on an unbranched acid may
+    // describe the same chain with one fewer numbered carbon. Require
+    // the exact suffix atom, the complete written path and a final CHO.
+    if role==Some(R::PrincipalAcid)&&ast.family==ParentFamily::SaturatedCarbonChain
+        &&ast.carbons>=2&&matches!(ast.prefixes.as_slice(),[OrganicPrefixAst::Acyl {locant,source,..}]
+            if *locant==ast.carbons&&source.graph().atoms.len()==2)
+        &&let Ok(Some(plan))=plan_organic_graph(graph)&&let Some(p)=plan.structure
+        &&p.parent_family()==ParentFamily::SaturatedCarbonChain&&p.numbering().len()==ast.carbons+1
+        &&p.numbering().iter().take(ast.carbons).zip(&graph.atoms).all(|(n,a)|n.atom==a.id)
+        &&sites.len()==1&&sites.contains(&p.numbering()[0].atom)
+        &&let Some(end)=p.numbering().last()
+        &&graph.atoms.iter().any(|a|a.id==end.atom&&a.implicit_hydrogens==1)
+        &&p.groups().iter().any(|g|g.role==R::OxoPrefix&&g.parent_atom==end.atom) {
+        return true;
+    }
     // P-66.1.1.4.1.1: a terminal carbamoyl source is explicitly
     // General beside amino/oxo. Its acid/ester suffix set must be unchanged.
     if contains_amide_prefix(&ast.prefixes)&&ast.carbons>=2&&matches!(role,Some(R::PrincipalAcid)) {
@@ -3159,11 +3201,17 @@ fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option
             (&text[..i],&text[i..])
         };
         if !tail.is_empty()&&!tail.starts_with('-')&&!unlocanted {continue;}
-        let Some(source)=super::functional_acyl::parse_functional_acyl_structure(inner)? else {continue;};
-        if source.sites().len()!=1 || !source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
+        // Table 6.4: contracted chalcogen formyl prefixes are
+        // general alternatives, with the same actual chalcogen site.
+        let expanded=match inner {
+            "thioformyl"=>"methanethioyl","selenoformyl"=>"methaneselenoyl","telluroformyl"=>"methanetelluroyl",_=>inner
+        };
+        let Some(mut source)=super::functional_acyl::parse_functional_acyl_structure(expanded)? else {continue;};
+        if expanded!=inner {source.reference.general=true;}
+        if source.sites().len()!=1 || !source.methanechalcogenoyl()&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
         // P-16.5.1.1/.2: retained acryloyl has no internal locant;
         // a systematic prop-2-enoyl does, even for the same actual fragment.
-        let complex=source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
+        let complex=source.methanechalcogenoyl()||source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple)&&b.atoms.iter().all(|id|source.graph().atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)));
         let marks=super::plan::derived_residue_marks(inner);
         let qualified=source.source_qualified() && framed==(complex||later_simple) && (!framed||text.starts_with(marks.0))

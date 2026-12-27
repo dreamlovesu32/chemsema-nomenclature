@@ -193,24 +193,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-66.6.1.3 oxo/formyl prefixes.
     pin(
-        "4-oxobutanoic acid",
-        "O=CCCC(=O)O",
-        "P-66.6.1.3",
-        "terminal-oxo-prefix",
-    ),
-    general(
-        "3-formylpropanoic acid",
-        "O=CCCC(=O)O",
-        "P-66.6.1.3",
-        "formyl-general",
-    ),
-    pin(
-        "4-formylcyclohexane-1-carboxylic acid",
-        "O=C(O)C1CCC(C=O)CC1",
-        "P-66.6.1.3",
-        "formyl-prefix",
-    ),
-    pin(
         "2-(7-oxoheptyl)cyclopentane-1-carbaldehyde",
         // P-66.6.1.3, PDF p. 686: the ring is attached to carbon 7 of a
         // seven-carbon aldehyde chain, while the adjacent ring carbon bears
@@ -276,24 +258,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "S=CCCCC=S",
         "P-66.6.3/Table 6.4",
         "dithial-suffix",
-    ),
-    pin(
-        "4-(methanethioyl)benzoic acid",
-        "S=Cc1ccc(C(=O)O)cc1",
-        "P-66.6.3/Table 6.4",
-        "methanethioyl-prefix",
-    ),
-    general(
-        "4-(thioformyl)benzoic acid",
-        "S=Cc1ccc(C(=O)O)cc1",
-        "P-66.6.3/Table 6.4",
-        "thioformyl-general",
-    ),
-    pin(
-        "4-(methaneselenoyl)cyclohexane-1-carboxylic acid",
-        "[Se]=CC1CCC(C(=O)O)CC1",
-        "P-66.6.3/Table 6.4",
-        "methaneselenoyl-prefix",
     ),
     pin(
         "4-sulfanylidenecyclohexane-1-carboselenaldehyde",
@@ -661,18 +625,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 units,
                 NameKind::Preferred,
             ));
-        }
-        // P-66.6.1.3/P-65.1.2.3: carboxylic acid is senior to aldehyde. If
-        // both carbon atoms belong to the same unbranched parent, the
-        // terminal CHO carbon is cited as a terminal oxo prefix on the acid.
-        if let Some(name) = generated_terminal_oxo_alkanoic_acid_name(graph)? {
-            return Ok(generated_terminal_oxo_acid_result(&name));
-        }
-        // P-66.6.1.3: if the aldehyde carbon cannot belong to the senior
-        // cycloalkanecarboxylic-acid parent, cite CHO as `formyl` on the ring
-        // and number from the ring carbon bearing the carboxylic acid group.
-        if let Some(name) = generated_formyl_cycloalkane_carboxylic_acid_name(graph)? {
-            return Ok(generated_formyl_ring_acid_result(&name));
         }
         // P-66.6.4/P-14/P-65.1.2.4: benzaldehyde remains the retained PIN
         // parent and its ring substituents are numbered and cited as
@@ -1175,24 +1127,6 @@ pub(crate) fn parse_p66_6(name: &str, kind: NameKind) -> Result<P666ParseResult,
         });
     }
     if kind == NameKind::Preferred {
-        if let Some(graph) = parse_generated_terminal_oxo_alkanoic_acid_name(name)? {
-            let named = name_with_kind(&graph, kind)?;
-            return Ok(P666ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
-        if let Some(graph) = parse_generated_formyl_cycloalkane_carboxylic_acid_name(name)? {
-            let named = name_with_kind(&graph, kind)?;
-            return Ok(P666ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
         if let Some(graph) = parse_generated_substituted_benzaldehyde_name(name)? {
             let named = name_with_kind(&graph, kind)?;
             return Ok(P666ParseResult {
@@ -1751,160 +1685,6 @@ fn generated_polycarbonic_aldehyde_result(
             } else {
                 format!("counted {units} retained carbonic/polycarbonic units and applied the permitted multiplicative bis(oxomethyl) formaldehyde construction")
             },
-        }],
-        warnings: Vec::new(),
-    }
-}
-
-fn terminal_oxo_alkanoic_acid_name(parent_carbons: usize) -> String {
-    // P-66.6.1.3/P-65.1.2.3: number from the carboxylic acid carbon and
-    // express the terminal aldehyde at the opposite end as an oxo prefix.
-    format!(
-        "{parent_carbons}-oxo{}anoic acid",
-        ALKANE_ROOTS[parent_carbons]
-    )
-}
-
-fn terminal_oxo_alkanoic_acid_graph(
-    parent_carbons: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-66.6.1.3: both the COOH and CHO carbons belong to one C3-C20
-    // unbranched parent chain; carboxylic acid supplies the suffix.
-    if !(3..ALKANE_ROOTS.len()).contains(&parent_carbons) {
-        return Err(invalid("P-66.6.1.3 terminal oxo acid chain length"));
-    }
-    crate::smiles::parse_smiles(&format!("O=C(O){}C=O", "C".repeat(parent_carbons - 2)))
-        .map_err(invalid)
-}
-
-fn generated_terminal_oxo_alkanoic_acid_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<String>, NamingFailure> {
-    // P-66.6.1.3/P-65.1.2.3: recognize the directly generalized chain
-    // topology and do not substitute the nonpreferred formyl-shorter-parent route.
-    for parent_carbons in 3..ALKANE_ROOTS.len() {
-        if graph
-            .is_isomorphic_to(&terminal_oxo_alkanoic_acid_graph(parent_carbons)?)
-            .map_err(invalid)?
-        {
-            return Ok(Some(terminal_oxo_alkanoic_acid_name(parent_carbons)));
-        }
-    }
-    Ok(None)
-}
-
-fn parse_generated_terminal_oxo_alkanoic_acid_name(
-    name: &str,
-) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    // P-66.6.1.3: accept only the preferred same-chain terminal oxo form.
-    for parent_carbons in 3..ALKANE_ROOTS.len() {
-        if name == terminal_oxo_alkanoic_acid_name(parent_carbons) {
-            return terminal_oxo_alkanoic_acid_graph(parent_carbons).map(Some);
-        }
-    }
-    Ok(None)
-}
-
-fn generated_terminal_oxo_acid_result(name: &str) -> NamingResult {
-    // P-66.6.1.3/P-65.1.2.3: carboxylic acid controls the suffix and
-    // numbering; the included terminal aldehyde becomes the oxo prefix.
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p66.6.1.3.terminal-oxo-alkanoic-acid.generated".into(),
-            source_section: "P-66.6.1.3/P-65.1.2.3".into(),
-            summary: "selected the carboxylic acid suffix and its carbon as position 1, retained the terminal aldehyde carbon in the same parent chain, and cited it by a terminal oxo prefix".into(),
-        }],
-        warnings: Vec::new(),
-    }
-}
-
-fn formyl_cycloalkane_carboxylic_acid_name(ring_size: usize, formyl_locant: usize) -> String {
-    // P-66.6.1.3: the ring carbon attached to COOH is position 1 and the
-    // off-parent CHO group is cited by the preferred prefix `formyl`.
-    format!(
-        "{formyl_locant}-formylcyclo{}ane-1-carboxylic acid",
-        ALKANE_ROOTS[ring_size]
-    )
-}
-
-fn formyl_cycloalkane_carboxylic_acid_graph(
-    ring_size: usize,
-    formyl_locant: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-66.6.1.3: construct a simple carbon ring bearing COOH at position 1
-    // and an external H-C(=O) group at its lowest equivalent ring locant.
-    if !(3..ALKANE_ROOTS.len()).contains(&ring_size)
-        || !(2..=(ring_size / 2 + 1)).contains(&formyl_locant)
-    {
-        return Err(invalid("P-66.6.1.3 formyl ring acid locant"));
-    }
-    let mut smiles = String::from("C1(C(=O)O)");
-    for position in 2..=ring_size {
-        if position == formyl_locant {
-            smiles.push_str("C(C=O)");
-        } else {
-            smiles.push('C');
-        }
-    }
-    smiles.push('1');
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn generated_formyl_cycloalkane_carboxylic_acid_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<String>, NamingFailure> {
-    // P-66.6.1.3/P-44: recognize simple C3-C20 ring parents and select the
-    // shortest ring direction from carboxy-bearing carbon 1 to the formyl site.
-    for ring_size in 3..ALKANE_ROOTS.len() {
-        for formyl_locant in 2..=ring_size / 2 + 1 {
-            if graph
-                .is_isomorphic_to(&formyl_cycloalkane_carboxylic_acid_graph(
-                    ring_size,
-                    formyl_locant,
-                )?)
-                .map_err(invalid)?
-            {
-                return Ok(Some(formyl_cycloalkane_carboxylic_acid_name(
-                    ring_size,
-                    formyl_locant,
-                )));
-            }
-        }
-    }
-    Ok(None)
-}
-
-fn parse_generated_formyl_cycloalkane_carboxylic_acid_name(
-    name: &str,
-) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    // P-66.6.1.3: accept only the canonical lowest-locant simple-ring family.
-    for ring_size in 3..ALKANE_ROOTS.len() {
-        for formyl_locant in 2..=ring_size / 2 + 1 {
-            if name == formyl_cycloalkane_carboxylic_acid_name(ring_size, formyl_locant) {
-                return formyl_cycloalkane_carboxylic_acid_graph(ring_size, formyl_locant)
-                    .map(Some);
-            }
-        }
-    }
-    Ok(None)
-}
-
-fn generated_formyl_ring_acid_result(name: &str) -> NamingResult {
-    // P-66.6.1.3/P-44: the cycloalkanecarboxylic acid is the senior parent;
-    // the external aldehyde is therefore the preferred formyl prefix.
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p66.6.1.3.formyl-cycloalkane-carboxylic-acid.generated".into(),
-            source_section: "P-66.6.1.3/P-44".into(),
-            summary: "selected the cycloalkanecarboxylic acid parent, numbered its attachment carbon as 1, chose the shortest ring direction, and cited the external aldehyde as formyl".into(),
         }],
         warnings: Vec::new(),
     }
@@ -4348,20 +4128,20 @@ fn generated_substituted_benzaldehyde_name(
     Ok(candidates.first().map(|candidate| candidate.1.clone()))
 }
 
-fn parse_generated_substituted_benzaldehyde_name(
+pub(crate) fn substituted_benzaldehyde_source(
     name: &str,
-) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
+) -> Result<Option<(ChemicalGraphV1,bool)>, NamingFailure> {
     let Some(prefix_text) = name.strip_suffix("benzaldehyde") else {
         return Ok(None);
     };
     let parts = prefix_text
-        .trim_end_matches('-')
         .split('-')
         .collect::<Vec<_>>();
     if parts.len() < 2 || parts.len() % 2 != 0 {
         return Ok(None);
     }
     let mut placements = Vec::new();
+    let mut previous=None;let mut qualified=true;
     for pair in parts.chunks_exact(2) {
         let locants = pair[0]
             .split(',')
@@ -4378,11 +4158,17 @@ fn parse_generated_substituted_benzaldehyde_name(
         if locants.iter().any(|locant| !(2..=6).contains(locant)) {
             return Ok(None);
         }
+        qualified &= locants.windows(2).all(|w|w[0]<w[1])
+            && pair[0].split(',').zip(&locants).all(|(word,n)|word==n.to_string())
+            && previous.is_none_or(|p:&str|p<prefix.name());
+        previous=Some(prefix.name());
         placements.extend(locants.into_iter().map(|locant| (locant, prefix)));
     }
-    if render_substituted_benzaldehyde_name(&placements).as_deref() != Some(name) {
-        return Ok(None);
-    }
+    // P-14.4/P-66.6.4: the aldehyde fixes site 1. Compare
+    // both directions on supplied positions before building any graph.
+    let reversed=placements.iter().map(|(n,p)|(8-*n,*p)).collect::<Vec<_>>();
+    qualified &= substituted_benzaldehyde_numbering_key(&placements)
+        <= substituted_benzaldehyde_numbering_key(&reversed);
     let mut by_locant = HashMap::new();
     for (locant, prefix) in placements {
         if by_locant.insert(locant, prefix).is_some() {
@@ -4400,15 +4186,15 @@ fn parse_generated_substituted_benzaldehyde_name(
     }
     smiles.push('1');
     let graph = crate::smiles::parse_smiles(&smiles).map_err(invalid)?;
-    let Some(canonical) = generated_substituted_benzaldehyde_name(&graph)? else {
-        return Ok(None);
-    };
-    (canonical == name)
-        .then_some(graph)
-        .map(Some)
-        .ok_or_else(|| NamingFailure::InvalidInput {
-            message: format!("noncanonical P-66.6.4 substituted benzaldehyde; use {canonical}"),
-        })
+    Ok(Some((graph,qualified)))
+}
+
+fn parse_generated_substituted_benzaldehyde_name(name:&str)->Result<Option<ChemicalGraphV1>,NamingFailure>{
+    match substituted_benzaldehyde_source(name)? {
+        Some((g,true))=>Ok(Some(g)),
+        Some((_,false))=>Err(invalid("noncanonical P-66.6.4 benzaldehyde prefix order or numbering")),
+        None=>Ok(None),
+    }
 }
 
 fn generated_substituted_benzaldehyde_result(name: &str) -> NamingResult {
