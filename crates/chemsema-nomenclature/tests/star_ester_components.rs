@@ -145,3 +145,58 @@ fn terminal_monoacids_are_retained_on_organyl_children_of_repeated_diacids() {
         assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
     }
 }
+
+#[test]
+fn grouped_monoester_locant_selects_the_actual_terminal_acid_site() {
+    let mut targets = Vec::new();
+    for (loc, sm) in [
+        (1, "COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"),
+        (4, "COC(=O)CC(C)C(=O)OCCOC(=O)C(C)CC(=O)OC"),
+    ] {
+        let mut gold = smiles::parse_smiles(sm).unwrap();
+        gold.atoms.rotate_left(7);
+        gold.bonds.reverse();
+        let word = format!("ethane-1,2-diyl bis({loc}-methyl 2-methylbutanedioate)");
+        let named = structure_to_name_with_context(&gold, &NamingOptions {
+            language: NamingLanguage::English, kind: NameKind::Systematic,
+        }, NameInterpretationContext::Molecular).unwrap();
+        assert_eq!(named.name, word);
+        assert_eq!(named.iupac_designation(), Some(english::general::NameDesignation::GeneralSystematic));
+        let input = NameInput { name: word, language: NamingLanguage::English, kind: Some(NameKind::Systematic) };
+        let a = analyze_name(&input, &NameAnalysisOptions {
+            context: NameInterpretationContext::Molecular, output_request: Some(NameKind::Preferred),
+        }).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_ok());
+        assert!(matches!(a.requested_output.unwrap(), Err(NamingFailure::Unresolved { .. })));
+        assert!(name_to_structure(&NameInput {kind: Some(NameKind::Preferred), ..input}).is_err());
+        targets.push(gold);
+    }
+    assert!(!targets[0].is_isomorphic_to(&targets[1]).unwrap());
+    for token in ["methyl", "2-methyl", "5-methyl", "01-methyl"] {
+        assert!(name_to_structure(&NameInput {
+            name: format!("ethane-1,2-diyl bis({token} 2-methylbutanedioate)"),
+            language: NamingLanguage::English, kind: Some(NameKind::Systematic),
+        }).is_err());
+    }
+}
+
+#[test]
+fn grouped_child_locants_do_not_select_acid_ports() {
+    for (sm, word) in [
+        ("CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)C",
+         "ethane-1,2-diyl bis[2-(acetyloxy)ethyl butanedioate]"),
+        ("CC(=O)OCCOC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OCCOC(=O)C",
+         "ethane-1,2-diyl bis{1-[2-(acetyloxy)ethyl] 2-methylbutanedioate}"),
+    ] {
+        let gold = smiles::parse_smiles(sm).unwrap();
+        let named = structure_to_name_with_context(&gold, &NamingOptions {
+            language: NamingLanguage::English, kind: NameKind::Systematic,
+        }, NameInterpretationContext::Molecular).unwrap();
+        assert_eq!(named.name, word);
+        let parsed = name_to_structure(&NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Systematic),
+        }).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}

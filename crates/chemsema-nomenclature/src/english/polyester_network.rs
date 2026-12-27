@@ -31,6 +31,7 @@ pub struct EsterNetworkPlan {
     numbering: Vec<String>,
     arms: Vec<NetworkArm>,
     terminal_groups: Vec<(usize, usize)>,
+    terminal_locant: Option<usize>,
     preferred_issue: Option<NamingFailure>,
 }
 impl EsterNetworkPlan {
@@ -75,9 +76,21 @@ impl EsterNetworkPlan {
                 first.acid.parent_family(),
                 ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
             );
+        if self.terminal_locant.is_some() && !grouped {
+            return Err(unresolved(
+                "oriented acid arms need a proved multiplied parent locant scheme for PIN",
+            ));
+        }
         let name = if grouped {
             let word = crate::english::plan::residue_branch_word(&first.terminal)?;
             let unit = multiplied_organyl_word(&word, &first.terminal, 1)?;
+            let unit = match self.terminal_locant {
+                Some(loc) if carboxylic_polyester::has_acyloxy(&first.terminal) => {
+                    format!("{loc}-{}", enclose(&unit))
+                }
+                Some(loc) => format!("{loc}-{unit}"),
+                None => unit,
+            };
             let term = crate::english::fundamentals::complex_numerical_term(count)
                 .map_err(|m| invalid(&m))?;
             let group = enclose(&format!("{unit} {anion}"));
@@ -142,6 +155,12 @@ impl EsterNetworkPlan {
             .any(|arm| carboxylic_polyester::has_acyloxy(&arm.terminal))
         {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","terminal monoacids expressed on complete organyl groups attached to repeated diacid parents"));
+        }
+        if let Some(loc) = self.terminal_locant {
+            n.decisions.push(trace(
+                "P-65.6.3.3.2.1/P-65.6.3.3.4.1",
+                &format!("each repeated monoester bears its terminal organyl at acid locant {loc}"),
+            ));
         }
         n.decisions.extend(acid.decisions);
         n.decisions.push(self.mapping_decision());
@@ -240,6 +259,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
     let mut preferred_issue = None;
+    let mut terminal_locant = None;
     let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
     let mut fragments = Vec::new();
     let mut terminal_groups: Vec<(usize, usize)> = Vec::new();
@@ -308,8 +328,28 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             ));
         }
         if !same_rooted_component(&acid_graph, &inner.carbon, &acid_graph, &outer.carbon)? {
-            return Err(unresolved(
-                "nonequivalent acid ports require explicit component attachment locants",
+            // P65.6.3.3.2.1: inside a repeated monoester the locant
+            // belongs to the acid parent, never the central alcohol.
+            let loc = acid
+                .numbering()
+                .iter()
+                .find(|a| a.atom == outer.carbon)
+                .and_then(|a| match a.locant {
+                    crate::english::fundamentals::Locant::Arabic(n)
+                        if n == 1 || n == acid.numbering().len() =>
+                    {
+                        Some(n)
+                    }
+                    _ => None,
+                })
+                .ok_or_else(|| unresolved("acid terminal needs an incorporated chain endpoint"))?;
+            if terminal_locant.replace(loc).is_some_and(|old| old != loc) {
+                return Err(unresolved(
+                    "different orientations require separate arm assignments",
+                ));
+            }
+            preferred_issue = Some(unresolved(
+                "grouped oriented monoesters establish only a General name",
             ));
         }
         if let Some((other, root)) = &acid_reference {
@@ -398,6 +438,11 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             terminal,
         });
     }
+    if terminal_groups.len() > 1 && terminal_locant.is_some() {
+        return Err(unresolved(
+            "unlike oriented monoesters cannot share a local locant",
+        ));
+    }
     if terminal_groups.len() > 1 {
         let (_, ambiguous) =
             allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?;
@@ -415,6 +460,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         numbering,
         arms,
         terminal_groups,
+        terminal_locant,
         preferred_issue,
     }))
 }
@@ -449,6 +495,7 @@ fn allocate_arms(
 pub(super) struct WrittenAcid {
     pub(super) graph: ChemicalGraphV1,
     pub(super) sites: Vec<(String, String, String)>,
+    incorporated_length: Option<usize>,
     pub(super) qualified: bool,
     general: bool,
     pub(super) substituted: bool,
@@ -482,6 +529,14 @@ pub(super) fn written_acid(word: &str) -> Result<Option<WrittenAcid>, NamingFail
         graph,
         sites,
         qualified,
+        incorporated_length: matches!(
+            ast.principal,
+            parser::OrganicPrincipalAst::Polyacid {
+                external: false,
+                ..
+            }
+        )
+        .then_some(ast.carbons),
         general: ast.general_form,
         substituted: !ast.prefixes.is_empty(),
     }))
@@ -565,6 +620,7 @@ fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, bool, bool)
 }
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let words = top_words(name)?;
+    let mut explicit = false;
     let (central, acid, terminals, mut syntax, general) = if words.len() >= 3 {
         let end = words.len() - 2;
         let Some(central) = written_alcohol(words[end])? else {
@@ -630,7 +686,37 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         if inner.len() != 2 {
             return Ok(None);
         }
-        let Some((terminal, n, _, tq, _)) = organyl(inner[0])? else {
+        let Some(mut acid) = written_acid(inner[1])? else {
+            return Ok(None);
+        };
+        let mut spelling = true;
+        let mut token = inner[0];
+        if let Some((digits, rest)) = token.split_once('-') {
+            if !digits.is_empty()
+                && digits.bytes().all(|c| c.is_ascii_digit())
+                && carboxylic_polyester::written_ester_organyl(token)?.is_none()
+            {
+                let loc = digits
+                    .parse::<usize>()
+                    .map_err(|_| invalid("invalid monoester locant"))?;
+                let Some(last) = acid.incorporated_length else {
+                    return Err(unresolved(
+                        "external acid locants require a separate attachment map",
+                    ));
+                };
+                // The suffix interpreter binds incorporated sites in
+                // written [1,n] order. attach() consumes the second as outer.
+                if loc == 1 {
+                    acid.sites.swap(0, 1);
+                } else if loc != last {
+                    return Err(invalid("monoester locant is not an acid endpoint"));
+                }
+                spelling = ordinary_locant_spelling(digits, loc);
+                explicit = true;
+                token = rest;
+            }
+        }
+        let Some((terminal, n, _, tq, _)) = organyl(token)? else {
             return Ok(None);
         };
         if n != 1 {
@@ -638,10 +724,8 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                 "each repeated acid arm has exactly one terminal organyl",
             ));
         }
-        let Some(acid) = written_acid(inner[1])? else {
-            return Ok(None);
-        };
-        let syntax = central.qualified
+        let syntax = spelling
+            && central.qualified
             && acid.qualified
             && tq
             && term
@@ -654,7 +738,10 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     };
     // Omitted acid attachment positions can be used only when both ports are
     // chemically equivalent; no arbitrary first site chooses a constitution.
-    if !same_rooted_component(&acid.graph, &acid.sites[0].0, &acid.graph, &acid.sites[1].0)? {
+    let equivalent =
+        same_rooted_component(&acid.graph, &acid.sites[0].0, &acid.graph, &acid.sites[1].0)?;
+    syntax &= !(explicit && equivalent);
+    if !explicit && !equivalent {
         return Err(NamingFailure::Ambiguous {
             message: "network acid source omits nonequivalent attachment positions".into(),
         });
@@ -695,7 +782,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         });
     }
     // P41/P65/P29: General permission is proved from original class,
-    // complete source components, equivalent acid ports and a valid central
+    // complete source components, equivalent or explicitly oriented ports and a valid central
     // source map. An optional Preferred-method failure cannot erase it.
     let source_facts = crate::chemistry::functional_occurrences(&graph).map_err(|m| invalid(&m))?;
     syntax &= crate::english::plan::principal_functional_class(&graph, &source_facts)
