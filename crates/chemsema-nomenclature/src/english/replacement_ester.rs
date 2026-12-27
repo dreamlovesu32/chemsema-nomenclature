@@ -62,6 +62,9 @@ impl ReplacementEsterPlan {
             SECTION,
         );
         named.decisions.push(trace("P-51.4.1.2/P-65.1.2/P-65.6.3.3.2.1", "numbered the skeletal oxygens before the oxo groups and retained both terminal ester positions"));
+        if self.terminals.children.iter().any(polyether) {
+            named.decisions.push(trace("P-51.4.1/P-29.3.2", "numbered the terminal polyether independently of the replacement acid"));
+        }
         named.decisions.push(self.mapping_decision());
         Ok(named)
     }
@@ -221,8 +224,8 @@ pub fn plan_replacement_ester(
     let flip = reverse == positions
         && !identical
         && pref::compare_iupac_alphanumerical_names(
-            &plan::residue_branch_word(&terminals.children[1])?,
-            &plan::residue_branch_word(&terminals.children[0])?,
+            &terminal_word(&terminals.children[1])?,
+            &terminal_word(&terminals.children[0])?,
         )
         .is_lt();
     if reverse < positions || flip {
@@ -244,4 +247,90 @@ pub fn plan_replacement_ester(
 
 #[path = "replacement_ester_source.rs"]
 mod source;
-pub(super) use source::analyze_source;
+pub(super) use source::{analyze_source, written_polyether};
+
+// P29.3.2/P51.4.1.2. Walk the already mapped alcohol from its
+// ester-facing free valence. Number oxygen sites before that valence.
+fn polyether_path(mut arm: &SubstituentAttachment) -> Option<(usize, Vec<usize>)> {
+    let mut n = 0;
+    let mut oxygens = Vec::new();
+    loop {
+        let SubstituentStructure::Hydrocarbyl {
+            atoms,
+            parent_multiple_bonds,
+            order: FreeValenceOrderV1::Single,
+            branches,
+        } = &arm.structure
+        else {
+            return None;
+        };
+        if !parent_multiple_bonds.is_empty() {
+            return None;
+        }
+        let end = if atoms.first()? == &arm.attachment_atom {
+            atoms.last()?
+        } else if atoms.last()? == &arm.attachment_atom {
+            atoms.first()?
+        } else {
+            return None;
+        };
+        n += atoms.len();
+        let [bridge] = branches.as_slice() else {
+            return (branches.is_empty() && oxygens.len() >= 4).then_some((n, oxygens));
+        };
+        let SubstituentStructure::ChalcogenEther {
+            atomic_number: 8,
+            child,
+            ..
+        } = &bridge.structure
+        else {
+            return None;
+        };
+        if &bridge.parent_atom != end {
+            return None;
+        }
+        n += 1;
+        oxygens.push(n);
+        arm = child;
+    }
+}
+pub(super) fn polyether(arm: &SubstituentAttachment) -> bool {
+    polyether_path(arm).is_some()
+}
+pub(super) fn terminal_word(arm: &SubstituentAttachment) -> Result<String, NamingFailure> {
+    let Some((n, forward)) = polyether_path(arm) else {
+        return plan::residue_branch_word(arm);
+    };
+    let reverse = forward.iter().rev().map(|i| n + 1 - i).collect::<Vec<_>>();
+    let (positions, root) = if reverse < forward {
+        (reverse, n)
+    } else {
+        (forward, 1)
+    };
+    Ok(format!(
+        "{}-{}oxa{}an-{root}-yl",
+        locants(&positions),
+        multiplier(positions.len())?,
+        plan::carbon_root(n)?
+    ))
+}
+
+// A nested substitutive spelling still gives the original graph.
+// P51.4.1 disallows Preferred status for the linear four-ether case.
+pub(super) fn nested_polyether(g: &ChemicalGraphV1) -> bool {
+    g.atoms
+        .iter()
+        .filter(|a| a.atomic_number == 8 && a.implicit_hydrogens == 0)
+        .count()
+        >= 4
+        && g.bonds.len() + 1 == g.atoms.len()
+        && g.bonds.iter().all(|b| b.kind == BondKind::Single)
+        && g.atoms.iter().all(|a| match a.atomic_number {
+            6 => adjacent(g, &a.id).len() <= 2,
+            8 => {
+                adjacent(g, &a.id).len() == 2
+                    && adjacent(g, &a.id).iter().all(|(n, _)| n.atomic_number == 6)
+            }
+            _ => false,
+        })
+}

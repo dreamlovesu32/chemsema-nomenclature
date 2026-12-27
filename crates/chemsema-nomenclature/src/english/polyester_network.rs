@@ -79,7 +79,7 @@ impl EsterNetworkPlan {
                     ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
                 ));
         let name = if grouped {
-            let word = crate::english::plan::residue_branch_word(&first.terminal)?;
+            let word = super::replacement::terminal_word(&first.terminal)?;
             let unit = multiplied_organyl_word(&word, &first.terminal, 1)?;
             let unit = match self.terminal_locant {
                 Some(loc) if carboxylic_polyester::has_acyloxy(&first.terminal) => {
@@ -97,7 +97,7 @@ impl EsterNetworkPlan {
             let mut groups = Vec::new();
             for &(index, n) in &self.terminal_groups {
                 let child = &self.arms[index].terminal;
-                let word = crate::english::plan::residue_branch_word(child)?;
+                let word = super::replacement::terminal_word(child)?;
                 groups.push((word, child, n));
             }
             groups.sort_by(|a, b| {
@@ -672,6 +672,9 @@ fn counted_acid(word: &str, count: usize) -> Result<Option<(WrittenAcid, bool)>,
     Ok(None)
 }
 pub(super) fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, bool, bool)>, NamingFailure> {
+    if let Some(parsed) = super::replacement::written_polyether(word)? {
+        return Ok(Some(parsed));
+    }
     if let Some(parsed) = carboxylic_polyester::written_ester_organyl(word)? {
         return Ok(Some((
             parser::carbon_child_ast_graph(&parsed.unit)?,
@@ -706,8 +709,10 @@ pub(super) fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, 
             ))
         }
     }
+    let graph = parser::carbon_child_ast_graph(&unit)?;
+    let qualified = qualified && !super::replacement::nested_polyether(&graph.0);
     Ok(Some((
-        parser::carbon_child_ast_graph(&unit)?,
+        graph,
         count,
         word,
         qualified,

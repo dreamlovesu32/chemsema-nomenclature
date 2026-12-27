@@ -111,7 +111,7 @@ impl CarboxylicPolyesterPlan {
         let mut groups = BTreeMap::<String, Vec<&EsterSite>>::new();
         for site in &self.sites {
             groups
-                .entry(super::super::plan::residue_branch_word(&site.organyl)?)
+                .entry(super::replacement::terminal_word(&site.organyl)?)
                 .or_default()
                 .push(site);
         }
@@ -177,6 +177,9 @@ impl CarboxylicPolyesterPlan {
         }
         if self.selection == Selection::BenzoateFinalist {
             named.decisions.push(trace("P-45.5","compared both complete ester names after tied prefix numbers and locants in a standard-valence domain"));
+        }
+        if self.sites.iter().any(|s| super::replacement::polyether(&s.organyl)) {
+            named.decisions.push(trace("P-51.4.1/P-29.3.2", "numbered the terminal polyether independently of the acid suffix and before its free valence"));
         }
         named.decisions.extend(acid.decisions);
         named.decisions.push(self.mapping_decision());
@@ -264,7 +267,7 @@ pub(super) fn organyl_word(
         word,
         "tert-butyl" | "benzyl" | "vinyl" | "allyl" | "isopropyl" | "isopropenyl"
     );
-    let compound = !retained
+    let compound = !retained && !super::replacement::polyether(child)
         && matches!(&child.structure,SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..} if !branches.is_empty());
     let multiplier = super::super::alkane::prefix_multiplier(count, compound).ok_or_else(|| {
         failure("organyl multiplicative word exceeds the reviewed numerical grammar")
@@ -574,7 +577,7 @@ pub(super) fn map_polyacid(
     });
     let mut citation = mapped
         .iter()
-        .map(|s| super::super::plan::residue_branch_word(&s.organyl))
+        .map(|s| super::replacement::terminal_word(&s.organyl))
         .collect::<Result<Vec<_>, _>>()?;
     citation.sort_by(|a, b| super::super::preferred::compare_iupac_alphanumerical_names(a, b));
     citation.dedup();
@@ -584,7 +587,7 @@ pub(super) fn map_polyacid(
             .map(|w| {
                 let mut ls = Vec::new();
                 for s in &mapped {
-                    if super::super::plan::residue_branch_word(&s.organyl)? == *w {
+                    if super::replacement::terminal_word(&s.organyl)? == *w {
                         ls.push(site_locant(&acid_graph, n, &s.carbon)?);
                     }
                 }
@@ -1038,6 +1041,20 @@ pub(super) fn allocate_organyls(
             all_explicit = false;
             (None, part)
         };
+        if let Some((fragment, count, stem, qualified, _)) =
+            super::replacement::written_polyether(word)?
+        {
+            if count > sites.len() || labels.as_ref().is_some_and(|l| l.len() != count) {
+                return Err(invalid("polyether multiplicity and locants disagree"));
+            }
+            for i in 0..count {
+                bindings.push((fragments.len(), labels.as_ref().map(|ls| ls[i])));
+            }
+            fragments.push(fragment);
+            words.push(stem);
+            syntax &= qualified;
+            continue;
+        }
         let Some((tail, count, unit, word, qualified, child_general)) =
             parser::carbon_branch_token(word, false, false)?
         else {
@@ -1059,6 +1076,7 @@ pub(super) fn allocate_organyls(
         }
         let (g, root) = parser::carbon_child_ast_graph(&unit)?;
         let id = fragments.len();
+        syntax &= !super::replacement::nested_polyether(&g);
         fragments.push((g, root));
         for i in 0..count {
             bindings.push((id, labels.as_ref().map(|ls| ls[i])));

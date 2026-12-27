@@ -15,8 +15,8 @@ pub(crate) struct EsterCut {
 pub(crate) struct EsterComponents {
     pub sites: Vec<EsterCut>,
     pub components: Vec<BTreeSet<String>>,
-    // P41, P62.2.3, P63.1.4. Only monovalent, carbon-bound
-    // groups can be prefixes without extending the ester skeleton.
+    // Carbon-bound prefixes, including P63.2.2 bridges proved
+    // internal to one independently rooted terminal alcohol.
     pub(super) prefix_atoms: BTreeMap<String, &'static str>,
 }
 // P-15.3.1.2.2/P-44.3.2. Trace from the alcohol oxygen to
@@ -279,10 +279,10 @@ impl EsterComponents {
             })
             .collect();
         let mut prefix_atoms = BTreeMap::new();
-        let mut alcohol_sites = vec![false; components.len()];
+        let mut alcohol_sites = vec![0usize; components.len()];
         let mut acid_ports = vec![0usize; components.len()];
         for site in &sites {
-            alcohol_sites[site.alcohol_component] = true;
+            alcohol_sites[site.alcohol_component] += 1;
             acid_ports[site.acid_component] += 1;
         }
         let carbons = g
@@ -291,6 +291,70 @@ impl EsterComponents {
             .filter(|a| a.atomic_number == 6)
             .map(|a| a.id.as_str())
             .collect::<BTreeSet<_>>();
+        // P51.4.1.1/.3: the ester oxygen is part of the principal
+        // group. Check each terminal residue independently. A bridge
+        // between ester sites belongs to the skeleton, never this set.
+        let mut ethers = vec![Vec::new(); components.len()];
+        for fact in facts {
+            if let crate::chemistry::FunctionalOccurrence::DivalentChalcogenBridge {
+                chalcogen,
+                carbons: pair,
+            } = fact
+            {
+                let i = owner[chalcogen];
+                if alcohol_sites[i] == 1
+                    && acid_ports[i] == 0
+                    && pair.iter().all(|id| owner[id] == i)
+                    && g.atoms
+                        .iter()
+                        .any(|a| a.id == *chalcogen && a.atomic_number == 8)
+                {
+                    ethers[i].push(chalcogen.clone());
+                }
+            }
+        }
+        for (i, bridges) in ethers.into_iter().enumerate() {
+            if bridges.is_empty() {
+                continue;
+            }
+            // Every C-O-C contributes a separate heterounit. Below
+            // four even the longest path cannot require replacement.
+            // Longer chains must be unbranched for the replacement plan.
+            // Keep mixed heteroatom and cyclic cases for their own plans.
+            let ids = &components[i];
+            if (bridges.len() < 4
+                || (ids.iter().all(|id| neighbours[id].len() <= 2)
+                    && g.atoms.iter().filter(|a| ids.contains(&a.id)).all(|a| {
+                        a.atomic_number == 6
+                            || (a.atomic_number == 8
+                                && (bridges.contains(&a.id)
+                                    || sites.iter().any(|s| s.oxygen == a.id)))
+                    })
+                    && g.bonds
+                        .iter()
+                        .filter(|b| b.atoms.iter().all(|id| ids.contains(id)))
+                        .all(|b| b.kind == BondKind::Single)))
+                && g.atoms
+                    .iter()
+                    .filter(|a| ids.contains(&a.id))
+                    .all(|a| matches!(a.atomic_number, 6 | 8 | 9 | 17 | 35 | 53))
+                && neighbours
+                    .iter()
+                    .filter(|(id, _)| ids.contains(*id))
+                    .map(|(_, ns)| ns.len())
+                    .sum::<usize>()
+                    == 2 * (ids.len() - 1)
+            {
+                let rule = if bridges.len() < 4 {
+                    "P-63.2.2"
+                } else {
+                    "P-51.4.1/P-29.3.2"
+                };
+                for oxygen in bridges {
+                    prefix_atoms.insert(oxygen, rule);
+                }
+            }
+        }
         for fact in facts {
             use crate::chemistry::FunctionalOccurrence as F;
             let (carbon, atom, rule) = match fact {
@@ -306,7 +370,7 @@ impl EsterComponents {
             // Polyacids and hydroxy-acid junctions may retain free prefixes.
             // A monoacid embedded in a terminal acyloxy child retains
             // its own qualification. Amino acids need the P103 comparison.
-            let eligible = match (alcohol_sites[index], acid_ports[index]) {
+            let eligible = match (alcohol_sites[index] > 0, acid_ports[index]) {
                 (true, 0) => true,
                 (false, 2..) | (true, 1) => !matches!(fact, F::Amino { .. }),
                 _ => false,
@@ -1089,7 +1153,7 @@ impl TerminalPair {
             if let Some(issue) = plan::substituent_preferred_issue(child) {
                 return Err(issue);
             }
-            entries.push((plan::residue_branch_word(child)?, child, locant));
+            entries.push((super::replacement::terminal_word(child)?, child, locant));
         }
         entries.sort_by(|a, b| pref::compare_iupac_alphanumerical_names(&a.0, &b.0));
         Ok(if self.identical {

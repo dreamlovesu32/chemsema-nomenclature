@@ -331,7 +331,7 @@ fn terminal_alcohol_prefixes_preserve_assignment_and_method_boundaries() {
     assert!(name_to_structure(&wrong).is_err());
     for sm in [
         "NCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OCCO",
-        "COCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC",
+        "COCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OC",
         "NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC[15NH2]",
     ] {
         let g=smiles::parse_smiles(sm).unwrap();
@@ -522,5 +522,65 @@ fn oriented_ports_keep_each_acid_copy_and_the_terminal_alcohol() {
     for token in ["1,1-dimethyl","1,4′-dimethyl","2,2′-dimethyl","1,1′′-dimethyl","1-ethyl 1-methyl","1-ethyl methyl","1,1′-ethyl methyl","01,01′-dimethyl"] {
         let input=NameInput{name:format!("{token} ethane-1,2-diyl bis(2-methylbutanedioate)"),language:opt.language,kind:Some(opt.kind)};
         assert!(name_to_structure(&input).is_err(),"{token}");
+    }
+}
+
+#[test]
+fn terminal_ether_oxygen_is_local_to_its_alcohol() {
+    let opt=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("bis(2-methoxyethyl) ethane-1,2-diyl dibutanedioate","COCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC"),
+        ("(2-ethoxyethyl) methyl ethane-1,2-diyl dibutanedioate","CCOCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC"),
+        ("(2-ethoxyethyl) (2-methoxyethyl) ethane-1,2-diyl dibutanedioate","CCOCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC"),
+        ("1-(2-methoxyethyl) 1′-methyl ethane-1,2-diyl bis(2-methylbutanedioate)","COCCOC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"),
+        ("(2-methoxyethyl) methyl 3,6,9,12-tetraoxatetradecane-1,14-dioate","COCCOC(=O)COCCOCCOCCOCC(=O)OC"),
+        ("(2-methoxyethyl) methyl 3,3′-oxydibenzoate","COCCOC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1"),
+        ("(2-methoxyethyl) methyl butanedioate","COCCOC(=O)CCC(=O)OC"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        gold.atoms.rotate_left(3);
+        gold.bonds.reverse();
+        let n=structure_to_name(&gold,&opt).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:opt.language,kind:Some(opt.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}
+
+#[test]
+fn terminal_ether_replacement_competition_is_not_flattened() {
+    let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("methyl (2,5,8,11-tetraoxatridecan-13-yl) butanedioate","COCCOCCOCCOCCOC(=O)CCC(=O)OC"),
+        ("(2-methoxyethyl) (2,5,8,11-tetraoxatridecan-13-yl) ethane-1,2-diyl dibutanedioate","COCCOCCOCCOCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC"),
+        ("methyl (2,5,8,11-tetraoxatridecan-13-yl) 3,6,9,12-tetraoxatetradecane-1,14-dioate","COCCOCCOCCOCCOC(=O)COCCOCCOCCOCC(=O)OC"),
+        ("di(2,5,8,11-tetraoxatridecan-13-yl) butanedioate","COCCOCCOCCOCCOC(=O)CCC(=O)OCCOCCOCCOCCOC"),
+        ("methyl (2,5,8,11-tetraoxatetradecan-14-yl) butanedioate","COCCOCCOCCOCCCOC(=O)CCC(=O)OC"),
+        ("methyl (3,6,9,12-tetraoxatetradecan-1-yl) butanedioate","CCOCCOCCOCCOCCOC(=O)CCC(=O)OC"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_right(5);
+        g.bonds.reverse();
+        let n=structure_to_name(&g,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}"));
+        assert!(n.decisions.iter().any(|d|d.source_section.contains("P-29.3.2")));
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&g).unwrap());
+    }
+    for token in ["2,5,8,11-tetraoxatridecan-2-yl", "2,5,8,11-trioxatridecan-13-yl",
+                  "2,5,5,11-tetraoxatridecan-13-yl", "2,5,8,13-tetraoxatridecan-13-yl"] {
+        assert!(name_to_structure(&NameInput{name:format!("methyl ({token}) butanedioate"),
+            language:pin.language,kind:Some(pin.kind)}).is_err(),"{token}");
+    }
+    for word in [
+        "methyl (3,6,9,12-tetraoxatridecan-1-yl) butanedioate",
+        "(2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}ethyl) methyl butanedioate",
+    ] {
+        let input=NameInput{name:word.into(),language:pin.language,kind:None};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&smiles::parse_smiles("COCCOCCOCCOCCOC(=O)CCC(=O)OC").unwrap()).unwrap());
+        assert!(name_to_structure(&NameInput{kind:Some(pin.kind),..input}).is_err());
     }
 }

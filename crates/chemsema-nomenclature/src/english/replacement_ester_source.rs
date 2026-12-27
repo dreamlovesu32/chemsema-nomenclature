@@ -33,6 +33,7 @@ impl ChainSource {
         let (carbonyls, oxa, stem, ends) = match tokens.as_slice() {
             [x, m, a, s, e] if !residue => (Some((*x, *m)), *a, *s, Some(*e)),
             [a, s, e] if !residue => (None, *a, *s, Some(*e)),
+            [a, s] if residue => (None, *a, *s, None),
             [x, m, a, s] if residue => (Some((*x, *m)), *a, *s, None),
             _ => return Ok(None),
         };
@@ -160,6 +161,63 @@ impl ChainSource {
         };
         Ok((reference, ports))
     }
+}
+// A saturated replacement parent is simple even with multiple oxa
+// positions. Bind its actual written free valence before ester assembly.
+pub(in super::super) fn written_polyether(
+    token: &str,
+) -> Result<Option<((ChemicalGraphV1, String), usize, String, bool, bool)>, NamingFailure> {
+    if !token.contains("oxa") || !token.ends_with("-yl)") {
+        return Ok(None);
+    }
+    for (count, prefix) in crate::english::orthography::source_multipliers(token) {
+        let Some(word) = token[prefix.len()..]
+            .strip_prefix('(')
+            .and_then(|s| s.strip_suffix(')'))
+        else {
+            continue;
+        };
+        let Some((body, free)) = word.strip_suffix("-yl").and_then(|s| s.rsplit_once('-')) else {
+            continue;
+        };
+        if body.split('-').count() != 2 {
+            continue;
+        }
+        let Some(chain) = ChainSource::numbered(body, true, true)? else {
+            continue;
+        };
+        let oxa = &chain.positions.oxa;
+        if oxa.len() < 4 || oxa.windows(2).any(|p| p[0] + 1 == p[1]) {
+            return Err(failure(
+                "requires four or more separated skeletal ether oxygens",
+            ));
+        }
+        let mut syntax = chain.qualified && (count == 1 || multiplier(count)? == prefix);
+        let labels = read_positions(free, chain.n, &mut syntax)?;
+        let [root] = labels.as_slice() else {
+            return Err(invalid("one free valence required"));
+        };
+        if *root != 1 && *root != chain.n {
+            return Err(failure(
+                "nonterminal polyether attachment needs its branched plan",
+            ));
+        }
+        let reverse = oxa
+            .iter()
+            .rev()
+            .map(|i| chain.n + 1 - i)
+            .collect::<Vec<_>>();
+        syntax &= (oxa, *root) <= (&reverse, chain.n + 1 - *root);
+        let (graph, _) = chain.skeleton(Some(*root))?;
+        return Ok(Some((
+            (graph, format!("owner{root}")),
+            count,
+            word.into(),
+            syntax,
+            false,
+        )));
+    }
+    Ok(None)
 }
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     if !name.contains("oxa") && !name.contains("bis(") {
@@ -386,6 +444,9 @@ fn mixed_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let Some(s) = ChainSource::numbered(body, true, true)? else {
         return Ok(None);
     };
+    if s.positions.oxo.is_empty() {
+        return Ok(None);
+    }
     let mut syntax = s.qualified;
     let labels = read_positions(free, s.n, &mut syntax)?;
     if labels.len() != 1 || !(labels[0] == 1 || labels[0] == s.n) {
