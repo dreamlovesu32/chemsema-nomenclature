@@ -86,15 +86,16 @@ pub fn qualified_public_name_designation(
     if let Some(designation)=super::plan::amido_prefix::amino_source_designation(name) {return designation;}
     if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
-    if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}
-    if let Some(designation)=super::organic_parser::ester_prefix_name_designation(name) {return designation;}
-    if let Some(designation)=super::organic_parser::carbamoyl_name_designation(name) {return designation;}
-    // P-65/P-12: actual owner source evidence precedes compatibility tags.
+    // P-65/P-12: complete ester ownership decides before a subordinate
+    // ester prefix or external suffix can mask the selected parent.
     match super::ester_owner::analyze_source(name) {
         Ok(Some(source))=>return source.designation,
         Err(_)=>return None, // P-12.4: recognized malformed owner source cannot borrow a legacy hint.
         Ok(None)=>(),
     }
+    if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}
+    if let Some(designation)=super::organic_parser::ester_prefix_name_designation(name) {return designation;}
+    if let Some(designation)=super::organic_parser::carbamoyl_name_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::carbon_ring_hydride_designation(name) {return designation;}
     // P-12.4/P-21-P-24/P-31: a compatibility General tag is not
     // source qualification after optional hydrocarbon selection failed.

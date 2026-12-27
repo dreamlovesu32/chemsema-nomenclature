@@ -553,7 +553,7 @@ pub(crate) use p65_polycarbonic::{
     parse_p65_2_3_derived_group_systematic, parse_p65_2_3_polycarbonic_acid,
 };
 pub(crate) use p65_polyesters_multiple::{
-    name_p65_6_3_3_4_preferred, name_p65_6_3_3_4_systematic, p65_6_3_3_4_rejected_name,
+    name_p65_6_3_3_4_preferred, name_p65_6_3_3_4_systematic,
     parse_p65_6_3_3_4,
 };
 pub(crate) use p65_polyesters_single_acid::{

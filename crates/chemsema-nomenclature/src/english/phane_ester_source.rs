@@ -1,44 +1,6 @@
 //! P26 phane locants bind expanded atoms, not string examples.
+use super::super::ester_assembly::Builder;
 use super::*;
-struct Builder {
-    atoms: Vec<AtomV1>,
-    bonds: Vec<BondV1>,
-}
-impl Builder {
-    fn add(&mut self, z: u8, h: u8) -> usize {
-        let i = self.atoms.len();
-        self.atoms.push(atom(i, z, h));
-        i
-    }
-    fn join(&mut self, a: usize, b: usize, kind: BondKind) {
-        self.bonds.push(BondV1 {
-            id: format!("b{}", self.bonds.len()),
-            atoms: [self.atoms[a].id.clone(), self.atoms[b].id.clone()],
-            kind,
-            dative_direction: None,
-        });
-    }
-    fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
-        if sites.iter().any(|i| !(1..=6).contains(i))
-            || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
-        {
-            return Err(invalid("invalid or repeated benzene attachment"));
-        }
-        let ids = (1..=6)
-            .map(|n| self.add(6, u8::from(!sites.contains(&n))))
-            .collect::<Vec<_>>();
-        for i in 0..6 {
-            self.join(ids[i], ids[(i + 1) % 6], BondKind::Aromatic);
-        }
-        Ok(ids)
-    }
-    fn carbonyl(&mut self) -> usize {
-        let c = self.add(6, 0);
-        let o = self.add(8, 0);
-        self.join(c, o, BondKind::Double);
-        c
-    }
-}
 impl Parent {
     fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
         plan::check_mapped_atom_budget(

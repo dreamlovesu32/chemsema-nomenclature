@@ -11,12 +11,6 @@ pub(crate) struct P656334ParseResult {
     pub kind: NameKind,
 }
 
-const REJECTED: &[&str] = &["ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate"];
-
-pub(crate) fn p65_6_3_3_4_rejected_name(name: &str) -> bool {
-    REJECTED.contains(&name)
-}
-
 pub(crate) fn name_p65_6_3_3_4_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -47,11 +41,6 @@ pub(crate) fn parse_p65_6_3_3_4(
     name: &str,
     kind: NameKind,
 ) -> Result<P656334ParseResult, NamingFailure> {
-    if p65_6_3_3_4_rejected_name(name) {
-        return Err(NamingFailure::InvalidInput {
-            message: format!("{name} is rejected by P-65.6.3.3.4.2 parent or seniority selection"),
-        });
-    }
     // P65.6.3.3.4.1/P12: the migrated domain uses the same direct
     // component AST and source qualification as the public owner.
     if let Some(source) = super::ester_owner::analyze_network_source(name)? {
@@ -137,12 +126,6 @@ mod tests {
             let named=name_with_kind(&gold,NameKind::Preferred).unwrap();
             assert_eq!(named.name,word);
             assert!(named.decisions.iter().any(|d|d.source_section.starts_with("P-65.6.3.3.4.4")));
-        }
-        for rejected in REJECTED {
-            assert!(matches!(
-                parse_p65_6_3_3_4(rejected, NameKind::Preferred),
-                Err(NamingFailure::InvalidInput { .. })
-            ));
         }
     }
 

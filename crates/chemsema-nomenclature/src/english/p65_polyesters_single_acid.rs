@@ -27,30 +27,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "fully-esterified",
     ),
     source(
-        "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl methyl butanedioate",
-        NameKind::Preferred,
-        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)CCC(=O)OC)cc1",
-        "parent-selection",
-    ),
-    source(
-        "dimethyl 3,3′-oxydibenzoate",
-        NameKind::Preferred,
-        "COC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1",
-        "multiplicative-1",
-    ),
-    source(
-        "3,3′-oxybis(methyl benzoate)",
-        NameKind::Systematic,
-        "COC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1",
-        "multiplicative-2",
-    ),
-    source(
-        "ethyl methyl 3,3′-oxydibenzoate",
-        NameKind::Preferred,
-        "CCOC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1",
-        "multiplicative-1",
-    ),
-    source(
         "dimethyl butanedioylbis(oxy-2,1-phenylene)dibutanedioate",
         NameKind::Preferred,
         "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
@@ -62,24 +38,10 @@ const SOURCE_NAMES: &[SourceName] = &[
         "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
         "multiplicative-2",
     ),
-    source(
-        "methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate",
-        NameKind::Preferred,
-        "COC(=O)c1c(Cl)cc(Oc2cccc(C(=O)OCC)c2)c1",
-        "substitutive-parent",
-    ),
-    source(
-        "1′-ethyl 1-methyl 6-chloro-3,3′-oxydibenzoate",
-        NameKind::Systematic,
-        "COC(=O)c1c(Cl)cc(Oc2cccc(C(=O)OCC)c2)c1",
-        "general-multiplicative",
-    ),
 ];
 
 const REJECTED: &[&str] = &[
-    "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
     "bis{2-[(4-methoxy-4-oxobutanoyl)oxy]phenyl} butanedioate",
-    "ethyl 3-[4-chloro-3-(methoxycarbonyl)phenoxy]benzoate",
 ];
 
 const fn source(
@@ -179,20 +141,11 @@ fn result(source: &SourceName) -> NamingResult {
         "retained-acid" => {
             "retained an authorized acid-derived anion name as a nonpreferred retained alternative"
         }
-        "parent-selection" => {
-            "selected the source parent with more substituents and respected the preference of butanedioic over propanedioic acid"
-        }
         "multiplicative-1" => {
             "used preferred method (1), citing every hydroxylic organyl component before the multiplied acid-component name"
         }
         "multiplicative-2" => {
             "retained method (2) as a general alternative because the two hydroxylic organyl components are identical"
-        }
-        "substitutive-parent" => {
-            "named the nonqualifying polyester as a monoester with the remaining ester component expressed substitutively on the parent having more substituents"
-        }
-        "general-multiplicative" => {
-            "retained the printed multiplicative construction only as a general name"
         }
         _ => unreachable!(),
     };

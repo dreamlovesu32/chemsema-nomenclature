@@ -551,3 +551,99 @@ fn phane_ester_positions_retain_original_structure_and_threshold(){
         "CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1C",
     ]{assert!(english::ester_owner::plan_phane_ester(&smiles::parse_smiles(sm).unwrap()).unwrap().is_none());}
 }
+
+#[test]
+fn unequal_diacids_preserve_the_losing_acid_and_its_terminal_alcohol(){
+    for (sm,name,wrong) in [
+        ("CCOC(=O)CC(=O)Oc1ccc(OC(=O)CCC(=O)OC)cc1","4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl methyl butanedioate","ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate"),
+        ("COC(=O)CCC(=O)Oc1cccc(OC(=O)CCCC(=O)OCC)c1","ethyl 3-[(4-methoxy-4-oxobutanoyl)oxy]phenyl pentanedioate","3-[(5-ethoxy-5-oxopentanoyl)oxy]phenyl methyl butanedioate"),
+    ]{
+        pair(sm,name,2,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.reverse();g.bonds.rotate_left(6);
+        let n=structure_to_name(&g,&opts()).unwrap();assert_eq!(n.name,name);
+        assert!(n.decisions.iter().any(|d|d.source_section.contains("P-44.3.2")));
+        let a=analyze_name(&input(wrong),&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+        assert_eq!(a.supplied.designation,None);
+        assert!(a.input_requirement.is_err());
+    }
+}
+
+#[test]
+fn unequal_diacids_do_not_apply_chain_length_outside_the_saturated_linear_domain() {
+    for sm in [
+        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1",
+        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)C=CC(=O)OC)cc1",
+        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)CCC(=O)OC(C)C)cc1",
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        assert!(!matches!(english::ester_owner::plan_carboxylic_polyester(&g),Ok(Some(_))),"{sm}");
+        assert!(structure_to_name(&g,&opts()).is_err(),"{sm}");
+    }
+}
+
+#[test]
+fn unlike_oxybenzoates_select_the_ring_with_more_prefixes(){
+    pair("COC(=O)c1c(Cl)ccc(Oc2cccc(C(=O)OCC)c2)c1","methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate",1,false);
+}
+#[test]
+fn oxybenzoates_multiply_equivalent_acid_sites_before_comparing_alcohols(){
+ for (sm,pin,general) in [
+ ("COC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1","dimethyl 3,3′-oxydibenzoate","3,3′-oxybis(methyl benzoate)"),
+ ("CCOC(=O)c1ccc(Oc2ccc(C(=O)OCC)cc2)cc1","diethyl 4,4′-oxydibenzoate","4,4′-oxybis(ethyl benzoate)"),
+ ("COC(=O)c1ccccc1Oc1ccccc1C(=O)OCCC","methyl propyl 2,2′-oxydibenzoate",""),
+ ("COC(=O)c1c(Cl)ccc(Oc2cccc(C(=O)OCC)c2)c1","methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate","1′-ethyl 1-methyl 6-chloro-3,3′-oxydibenzoate"),
+ ]{
+ let mut g=smiles::parse_smiles(sm).unwrap();g.atoms.rotate_left(4);g.bonds.reverse();
+ assert_eq!(structure_to_name(&g,&opts()).unwrap().name,pin);
+ for word in [pin,general].into_iter().filter(|w|!w.is_empty()){
+ let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap(),"{word}");
+ assert_eq!(a.input_requirement.is_ok(),word==pin);
+ assert_eq!(a.supplied.designation,Some(if word==pin{NameDesignation::Preferred}else{NameDesignation::GeneralSystematic}));
+ }
+ }
+ let sm="COC(=O)c1c(Cl)ccc(Oc2cccc(C(=O)OCC)c2)c1";
+ let g=smiles::parse_smiles(sm).unwrap();
+ let a=analyze_name(&input("ethyl 3-[4-chloro-3-(methoxycarbonyl)phenoxy]benzoate"),&Default::default()).unwrap();
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+ assert!(a.input_requirement.is_err());
+ for bad in ["ethyl methyl 2,4′-oxydibenzoate","dimethyl 1,1′-oxydibenzoate","1-ethyl 1-methyl 6-chloro-3,3′-oxydibenzoate"]{assert!(name_to_structure(&input(bad)).is_err(),"{bad}");}
+}
+
+#[test]
+fn numbered_alcohols_on_oxybenzoates_do_not_follow_citation_order(){
+ let word="1-ethyl 1′-methyl 6-chloro-3,3′-oxydibenzoate";
+ let g=smiles::parse_smiles("CCOC(=O)c1c(Cl)ccc(Oc2cccc(C(=O)OC)c2)c1").unwrap();
+ let a=analyze_name(&input(word),&Default::default()).unwrap();
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+ assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
+ assert_eq!(structure_to_name(&g,&opts()).unwrap().name,"ethyl 2-chloro-5-[3-(methoxycarbonyl)phenoxy]benzoate");
+}
+
+#[test]
+fn oxybenzoates_distinguish_unequal_links_and_noncanonical_locants() {
+ let sm="COC(=O)c1cccc(Oc2ccc(C(=O)OC)cc2)c1";
+ pair(sm,"methyl 3-[4-(methoxycarbonyl)phenoxy]benzoate",1,false);
+ for word in ["dimethyl 5,5′-oxydibenzoate","dimethyl 03,3′-oxydibenzoate","methyl methyl 3,3′-oxydibenzoate"] {
+    let a=analyze_name(&input(word),&Default::default()).unwrap();
+    let g=smiles::parse_smiles("COC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1").unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+    assert!(a.input_requirement.is_err(),"{word}");
+ }
+}
+
+#[test]
+fn complete_ester_owner_designation_precedes_subordinate_prefix_hints(){
+    for word in ["phenyl 3-(benzoyloxy)benzoate","methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate","methyl 3-[4-(methoxycarbonyl)phenoxy]benzoate"] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap();
+        let n=structure_to_name(&a.parsed.graph,&opts()).unwrap();
+        assert_eq!(n.name,word);
+        assert_eq!(n.iupac_designation(),Some(NameDesignation::Preferred),"{word}");
+        assert_eq!(a.parsed.iupac_designation(),Some(NameDesignation::Preferred));
+    }
+    for wrong in ["phenyl 5-(benzoyloxy)benzoate","ethyl 3-[4-chloro-3-(methoxycarbonyl)phenoxy]benzoate"] {
+        assert_eq!(english::general::qualified_public_name_designation(wrong,NameKind::Preferred),None);
+    }
+}

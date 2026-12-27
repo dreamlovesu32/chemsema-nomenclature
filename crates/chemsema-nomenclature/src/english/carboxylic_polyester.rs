@@ -17,6 +17,14 @@ pub struct EsterSite {
     pub organyl: SubstituentAttachment,
     pub organyl_atoms: BTreeSet<String>,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Selection {
+    SingleAcid,
+    LongerDiacid,
+    AlcoholParent,
+    BenzoatePrefixes,
+    BenzoateFinalist,
+}
 #[derive(Debug, Clone)]
 pub struct CarboxylicPolyesterPlan {
     graph: ChemicalGraphV1,
@@ -24,8 +32,7 @@ pub struct CarboxylicPolyesterPlan {
     sites: Vec<EsterSite>,
     numbering: Vec<String>,
     locants_required: bool,
-    alcohol_competition: bool,
-    compared_complete_names: bool,
+    selection: Selection,
 }
 impl CarboxylicPolyesterPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -151,14 +158,16 @@ impl CarboxylicPolyesterPlan {
             },
             SECTION,
         );
-        if self.alcohol_competition {
+        if self.selection == Selection::AlcoholParent {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.sites.len() == 1 {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
+        } else if self.selection == Selection::LongerDiacid {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.1/P-44.3.2","same number of suffix sites on two saturated linear diacids; longer chain is senior; retained the complete other acid on the phenyl group"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }
-        if self.compared_complete_names {
+        if self.selection == Selection::BenzoateFinalist {
             named.decisions.push(trace("P-45.5","compared both complete ester names after tied prefix numbers and locants in a standard-valence domain"));
         }
         named.decisions.extend(acid.decisions);
@@ -182,21 +191,22 @@ fn ester_bearing_organyl(child: &SubstituentAttachment) -> bool {
     else {
         return false;
     };
-    has_acyloxy(child)
-        || branches.iter().any(|b| {
-            matches!(b.structure, S::Alkoxycarbonyl { .. })
-                || matches!(b.structure, S::Oxo { .. })
-                    && branches.iter().any(|a| {
-                        a.parent_atom == b.parent_atom
-                            && matches!(
-                                a.structure,
-                                S::ChalcogenEther {
-                                    atomic_number: 8,
-                                    ..
-                                } | S::Alkoxy { .. }
-                            )
-                    })
-        })
+    branches.iter().any(|b| {
+        matches!(&b.structure, S::ChalcogenEther { atomic_number: 8, child, .. }
+                if matches!(child.structure, S::Acyl { .. }))
+            || matches!(b.structure, S::Alkoxycarbonyl { .. })
+            || matches!(b.structure, S::Oxo { .. })
+                && branches.iter().any(|a| {
+                    a.parent_atom == b.parent_atom
+                        && matches!(
+                            a.structure,
+                            S::ChalcogenEther {
+                                atomic_number: 8,
+                                ..
+                            } | S::Alkoxy { .. }
+                        )
+                })
+    })
 }
 fn written_ester_unit(unit: &parser::MononuclearSubstituentAst) -> bool {
     use parser::{MononuclearSubstituentAst as Unit, OrganicPrefixAst as P};
@@ -285,6 +295,14 @@ fn site_locant(
 pub fn plan_carboxylic_polyester(
     g: &ChemicalGraphV1,
 ) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
+    Ok(match select_carboxylic(g)? {
+        Some(EsterOwnerConstruction::CarboxylicPolyester(p)) => Some(p),
+        _ => None,
+    })
+}
+pub(crate) fn select_carboxylic(
+    g: &ChemicalGraphV1,
+) -> Result<Option<EsterOwnerConstruction>, NamingFailure> {
     if !closed(g) {
         return Ok(None);
     }
@@ -292,6 +310,29 @@ pub fn plan_carboxylic_polyester(
     let Some(partition) = super::ester_assembly::EsterComponents::from_facts(g, &facts)? else {
         return Ok(None);
     };
+    if let [a, b] = partition.sites.as_slice() {
+        if a.acid_component == b.acid_component && g.bonds.len() == g.atoms.len() + 1 {
+            let normalized =
+                crate::chemistry::normalized_benzene_representation(g).map_err(|m| invalid(&m))?;
+            if let Some(bridge) = super::multiplied_benzoate::classify(&normalized, &partition) {
+                super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+                if bridge.symmetric() {
+                    return Ok(Some(EsterOwnerConstruction::MultipliedBenzoate(
+                        super::multiplied_benzoate::multiplied(g, bridge),
+                    )));
+                }
+                return Ok(competing_acids(g, &partition, &facts)?
+                    .map(EsterOwnerConstruction::CarboxylicPolyester));
+            }
+        }
+    }
+    Ok(simple_carboxylic(g, partition, &facts)?.map(EsterOwnerConstruction::CarboxylicPolyester))
+}
+fn simple_carboxylic(
+    g: &ChemicalGraphV1,
+    partition: super::ester_assembly::EsterComponents,
+    facts: &[crate::chemistry::FunctionalOccurrence],
+) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
     // P44.1.1/P65.6.3.3.4.2: a unique polyacid can express more
     // principal ester groups than any of the independently attached monoacids.
     // Competing polyacids require their own multiplicative/method comparison.
@@ -303,11 +344,11 @@ pub fn plan_carboxylic_polyester(
             && a.alcohol_component != b.alcohol_component
             && (a.acid_component == b.alcohol_component || b.acid_component == a.alcohol_component)
         {
-            return competing_acids(g, &partition, &facts);
+            return competing_acids(g, &partition, facts);
         }
     }
     if let Some(site) = partition.senior_alcohol_site(g)? {
-        if super::super::plan::principal_functional_class(g, &facts) != Some("esters")
+        if super::super::plan::principal_functional_class(g, facts) != Some("esters")
             || !super::super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty()
         {
             return Ok(None);
@@ -325,13 +366,18 @@ pub fn plan_carboxylic_polyester(
         if ids.len() + acid_graph.atoms.len() != g.atoms.len() {
             return Ok(None);
         }
-        return single_site(g, g, acid, site, ids, true);
+        return single_site(g, g, acid, site, ids, Selection::AlcoholParent);
     }
     let ports = partition.polyacid_ports();
-    if ports.len() != 1 {
+    let competing = partition.senior_linear_diacid(g)?;
+    let principal = if let Some(index) = competing {
+        index
+    } else if ports.len() == 1 {
+        *ports.first_key_value().unwrap().0
+    } else {
         return Ok(None);
-    }
-    let (&principal, main) = ports.first_key_value().unwrap();
+    };
+    let main = &ports[&principal];
     let alcohols = main
         .iter()
         .map(|s| s.alcohol_component)
@@ -344,7 +390,7 @@ pub fn plan_carboxylic_polyester(
             .sites
             .iter()
             .all(|s| alcohols.contains(&s.alcohol_component));
-    if !direct {
+    if !direct && competing.is_none() {
         if !partition.terminal_hydroxy_acids(principal, &alcohols) {
             return Ok(None);
         }
@@ -367,8 +413,7 @@ pub fn plan_carboxylic_polyester(
         .iter()
         .map(|s| (&s.carbon, &s.oxo, &s.oxygen, &s.organyl))
         .collect::<Vec<_>>();
-    if sites.len() < 2
-        || super::super::plan::principal_functional_class(g, &facts) != Some("esters")
+    if sites.len() < 2 || super::super::plan::principal_functional_class(g, facts) != Some("esters")
     {
         return Ok(None);
     }
@@ -540,8 +585,11 @@ pub fn plan_carboxylic_polyester(
         sites: mapped,
         numbering,
         locants_required: ambiguous,
-        alcohol_competition: false,
-        compared_complete_names: false,
+        selection: if competing.is_some() {
+            Selection::LongerDiacid
+        } else {
+            Selection::SingleAcid
+        },
     }))
 }
 
@@ -633,14 +681,16 @@ fn competing_acids(
     if candidates[0].0 == candidates[1].0 {
         let mut plans = Vec::new();
         for (_, acid, site, ids) in candidates {
-            let Some(mut p) = single_site(original, g, acid, site, ids, false)? else {
+            let Some(mut p) =
+                single_site(original, g, acid, site, ids, Selection::BenzoatePrefixes)?
+            else {
                 return Err(NamingFailure::Unresolved {
                     message: "a tied ester candidate lacks a complete organyl map".into(),
                     rule_area: "P-45.5".into(),
                     causes: vec![],
                 });
             };
-            p.compared_complete_names = true;
+            p.selection = Selection::BenzoateFinalist;
             plans.push(p);
         }
         let [left, right]: [CarboxylicPolyesterPlan; 2] = plans
@@ -653,7 +703,7 @@ fn competing_acids(
     }
     let index = usize::from(candidates[1].0 < candidates[0].0);
     let (_, acid, site, ids) = candidates.swap_remove(index);
-    single_site(original, g, acid, site, ids, false)
+    single_site(original, g, acid, site, ids, Selection::BenzoatePrefixes)
 }
 fn single_site(
     original: &ChemicalGraphV1,
@@ -661,7 +711,7 @@ fn single_site(
     acid: MappedNamePlan,
     site: &super::ester_assembly::EsterCut,
     ids: BTreeSet<String>,
-    alcohol_competition: bool,
+    selection: Selection,
 ) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
     let Some(organyl) =
         super::super::rooted_residue::carbon_child(g, &site.oxygen, &site.organyl, &ids, 0)?
@@ -692,8 +742,7 @@ fn single_site(
         sites: vec![mapped],
         numbering,
         locants_required: false,
-        alcohol_competition,
-        compared_complete_names: false,
+        selection,
     }))
 }
 

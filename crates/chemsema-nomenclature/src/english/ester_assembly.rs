@@ -554,3 +554,235 @@ pub(super) fn allocate(
         search.ambiguous,
     ))
 }
+
+// P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different straight
+// diacids share a benzene diol. Each remaining end bears one alkyl
+// group. Multiplication cannot represent both nonidentical parents.
+impl EsterComponents {
+    pub(super) fn senior_linear_diacid(
+        &self,
+        g: &ChemicalGraphV1,
+    ) -> Result<Option<usize>, NamingFailure> {
+        if self.sites.len() != 4
+            || self.components.len() != 5
+            || g.bonds.len() != g.atoms.len()
+            || !self.independent_acid_alcohol_tree()
+            || !crate::english::plan::p45_5_simple_domain(g)
+        {
+            return Ok(None);
+        }
+        let acids = self.polyacid_ports();
+        if acids.len() != 2 || acids.values().any(|p| p.len() != 2) {
+            return Ok(None);
+        }
+        let mut roles = BTreeMap::<usize, usize>::new();
+        for s in &self.sites {
+            *roles.entry(s.alcohol_component).or_default() += 1;
+        }
+        let centers = roles
+            .iter()
+            .filter(|(_, n)| **n == 2)
+            .map(|(i, _)| *i)
+            .collect::<Vec<_>>();
+        let [center] = centers.as_slice() else {
+            return Ok(None);
+        };
+        let ids = &self.components[*center];
+        let ring = crate::chemistry::benzene_core_atoms(g).map_err(|m| invalid(&m))?;
+        let Some(ring) = ring else {
+            return Ok(None);
+        };
+        if ids.len() != 8 || !ring.is_subset(ids) || ring.len() != 6 {
+            return Ok(None);
+        }
+        for (index, ids) in self.components.iter().enumerate() {
+            if index == *center {
+                continue;
+            }
+            for a in g.atoms.iter().filter(|a| ids.contains(&a.id)) {
+                if self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id) {
+                    continue;
+                }
+                if a.atomic_number != 6
+                    || adjacent(g, &a.id)
+                        .iter()
+                        .filter(|(n, _)| n.atomic_number == 6)
+                        .count()
+                        > 2
+                    || adjacent(g, &a.id)
+                        .iter()
+                        .any(|(n, k)| n.atomic_number == 6 && *k != BondKind::Single)
+                {
+                    return Ok(None);
+                }
+            }
+        }
+        for site in self.sites.iter().filter(|s| s.alcohol_component != *center) {
+            if adjacent(g, &site.organyl)
+                .iter()
+                .filter(|(n, _)| n.atomic_number == 6)
+                .count()
+                > 1
+            {
+                return Ok(None);
+            }
+        }
+        let mut lens = Vec::new();
+        for (&i, sites) in &acids {
+            if sites
+                .iter()
+                .filter(|s| s.alcohol_component == *center)
+                .count()
+                != 1
+            {
+                return Ok(None);
+            }
+            let size = self.components[i].len() - 2;
+            if size < 3 {
+                return Ok(None);
+            }
+            lens.push((size, i));
+        }
+        Ok(match lens[0].0.cmp(&lens[1].0) {
+            std::cmp::Ordering::Greater => Some(lens[0].1),
+            std::cmp::Ordering::Less => Some(lens[1].1),
+            std::cmp::Ordering::Equal => None,
+        })
+    }
+}
+
+// Physical ring and alcohol maps shared by phanes and multiplied acids.
+pub(super) fn map_ring(
+    cycle: &[String],
+    from: &str,
+    to: Option<&str>,
+) -> Option<(Vec<String>, usize)> {
+    let mut ids = cycle.to_vec();
+    let start = ids.iter().position(|id| id == from)?;
+    ids.rotate_left(start);
+    let Some(to) = to else {
+        return Some((ids, 1));
+    };
+    let distance = ids.iter().position(|id| id == to)?;
+    if distance == 0 {
+        return None;
+    }
+    if distance > 3 {
+        ids[1..].reverse();
+    }
+    Some((ids, distance.min(6 - distance) + 1))
+}
+pub(super) fn physical_ring(g: &ChemicalGraphV1, ids: &BTreeSet<String>) -> Option<Vec<String>> {
+    if ids.len() != 6 {
+        return None;
+    }
+    let ring = crate::chemistry::simple_carbon_cycle(g, ids).ok()??;
+    if ring.len() != 6
+        || g.bonds
+            .iter()
+            .any(|b| b.atoms.iter().all(|a| ids.contains(a)) && b.kind != BondKind::Aromatic)
+    {
+        return None;
+    }
+    Some(ring)
+}
+pub(super) fn neighbours<'a>(
+    g: &'a ChemicalGraphV1,
+    id: &str,
+    exclude: &str,
+) -> Option<&'a AtomV1> {
+    let mut iter = adjacent(g, id)
+        .into_iter()
+        .filter(|(n, _)| n.id != exclude && n.atomic_number == 6);
+    let (n, BondKind::Single) = iter.next()? else {
+        return None;
+    };
+    iter.next().is_none().then_some(n)
+}
+
+pub(super) fn alcohol_path(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+    s: &EsterCut,
+) -> Option<Vec<String>> {
+    let ids = &parts.components[s.alcohol_component];
+    let mut previous = &s.oxygen;
+    let mut current = &s.organyl;
+    let mut path = Vec::new();
+    while path.len() < ids.len() {
+        let a = g.atoms.iter().find(|a| &a.id == current)?;
+        if a.atomic_number == 8 {
+            break;
+        }
+        if a.atomic_number != 6 || !ids.contains(current) {
+            return None;
+        }
+        path.push(current.clone());
+        let mut next = adjacent(g, current)
+            .into_iter()
+            .filter(|(n, _)| &n.id != previous);
+        let Some((n, kind)) = next.next() else {
+            break;
+        };
+        if kind != BondKind::Single {
+            return None;
+        }
+        if next.next().is_some() {
+            return None;
+        }
+        previous = current;
+        current = &n.id;
+    }
+    if path.is_empty()
+        || path.len()
+            + parts
+                .sites
+                .iter()
+                .filter(|t| t.alcohol_component == s.alcohol_component)
+                .count()
+            != ids.len()
+    {
+        return None;
+    }
+    Some(path)
+}
+#[derive(Default)]
+pub(super) struct Builder {
+    pub(super) atoms: Vec<AtomV1>,
+    pub(super) bonds: Vec<BondV1>,
+}
+impl Builder {
+    pub(super) fn add(&mut self, z: u8, h: u8) -> usize {
+        let i = self.atoms.len();
+        self.atoms.push(atom(i, z, h));
+        i
+    }
+    pub(super) fn join(&mut self, a: usize, b: usize, kind: BondKind) {
+        self.bonds.push(BondV1 {
+            id: format!("b{}", self.bonds.len()),
+            atoms: [self.atoms[a].id.clone(), self.atoms[b].id.clone()],
+            kind,
+            dative_direction: None,
+        });
+    }
+    pub(super) fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
+        if sites.iter().any(|i| !(1..=6).contains(i))
+            || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
+        {
+            return Err(invalid("invalid or repeated benzene attachment"));
+        }
+        let ids = (1..=6)
+            .map(|n| self.add(6, u8::from(!sites.contains(&n))))
+            .collect::<Vec<_>>();
+        for i in 0..6 {
+            self.join(ids[i], ids[(i + 1) % 6], BondKind::Aromatic);
+        }
+        Ok(ids)
+    }
+    pub(super) fn carbonyl(&mut self) -> usize {
+        let c = self.add(6, 0);
+        let o = self.add(8, 0);
+        self.join(c, o, BondKind::Double);
+        c
+    }
+}

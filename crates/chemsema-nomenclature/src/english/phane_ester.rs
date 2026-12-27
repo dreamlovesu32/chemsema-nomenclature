@@ -1,6 +1,8 @@
 //! P-26, P-52.2.5.1, P-65.6.3.3.4.4. Linear benzena phanes.
 //! Each physical six-cycle is a node. Bridges retain their atom IDs.
-use super::ester_assembly::{EsterComponents, EsterCut};
+use super::ester_assembly::{
+    alcohol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
+};
 use super::*;
 use crate::english::{
     advanced::{
@@ -155,46 +157,6 @@ impl PhaneEsterPlan {
 
 // P26.4.1.2: the nearest direction fixes the second locant.
 // The para case has equivalent directions, with no third substitution.
-fn map_ring(cycle: &[String], from: &str, to: Option<&str>) -> Option<(Vec<String>, usize)> {
-    let mut ids = cycle.to_vec();
-    let start = ids.iter().position(|id| id == from)?;
-    ids.rotate_left(start);
-    let Some(to) = to else {
-        return Some((ids, 1));
-    };
-    let distance = ids.iter().position(|id| id == to)?;
-    if distance == 0 {
-        return None;
-    }
-    if distance > 3 {
-        ids[1..].reverse();
-    }
-    Some((ids, distance.min(6 - distance) + 1))
-}
-fn physical_ring(g: &ChemicalGraphV1, ids: &BTreeSet<String>) -> Option<Vec<String>> {
-    if ids.len() != 6 {
-        return None;
-    }
-    let ring = crate::chemistry::simple_carbon_cycle(g, ids).ok()??;
-    if ring.len() != 6
-        || g.bonds
-            .iter()
-            .any(|b| b.atoms.iter().all(|a| ids.contains(a)) && b.kind != BondKind::Aromatic)
-    {
-        return None;
-    }
-    Some(ring)
-}
-fn neighbours<'a>(g: &'a ChemicalGraphV1, id: &str, exclude: &str) -> Option<&'a AtomV1> {
-    let mut iter = adjacent(g, id)
-        .into_iter()
-        .filter(|(n, _)| n.id != exclude && n.atomic_number == 6);
-    let (n, BondKind::Single) = iter.next()? else {
-        return None;
-    };
-    iter.next().is_none().then_some(n)
-}
-
 // Distinguish two repeating bridge families by actual ester cuts.
 // Direct O-C(=O) bridges lead from a free phenoxy end to the suffix.
 // Dicarbonyl bridges surround an alkylene dioxy segment.
@@ -210,48 +172,6 @@ fn acid_ring(g: &ChemicalGraphV1, parts: &EsterComponents, index: usize) -> Opti
         }
     }
     physical_ring(g, &ids)
-}
-fn alcohol_path(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut) -> Option<Vec<String>> {
-    let ids = &parts.components[s.alcohol_component];
-    let mut previous = &s.oxygen;
-    let mut current = &s.organyl;
-    let mut path = Vec::new();
-    while path.len() < ids.len() {
-        let a = g.atoms.iter().find(|a| &a.id == current)?;
-        if a.atomic_number == 8 {
-            break;
-        }
-        if a.atomic_number != 6 || !ids.contains(current) {
-            return None;
-        }
-        path.push(current.clone());
-        let mut next = adjacent(g, current)
-            .into_iter()
-            .filter(|(n, _)| &n.id != previous);
-        let Some((n, kind)) = next.next() else {
-            break;
-        };
-        if kind != BondKind::Single {
-            return None;
-        }
-        if next.next().is_some() {
-            return None;
-        }
-        previous = current;
-        current = &n.id;
-    }
-    if path.is_empty()
-        || path.len()
-            + parts
-                .sites
-                .iter()
-                .filter(|t| t.alcohol_component == s.alcohol_component)
-                .count()
-            != ids.len()
-    {
-        return None;
-    }
-    Some(path)
 }
 fn order_key(
     p: &Parent,

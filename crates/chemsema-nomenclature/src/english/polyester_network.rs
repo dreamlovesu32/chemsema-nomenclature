@@ -164,6 +164,11 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     if !parts.independent_acid_alcohol_tree() {
         return Ok(None);
     }
+    // Different linear diacid lengths on one benzenediol cannot
+    // multiply. The P44.3.2 carboxylate owner keeps the other arm.
+    if parts.senior_linear_diacid(g)?.is_some() {
+        return Ok(None);
+    }
     let ports = parts.polyacid_ports();
     let acids = ports.keys().copied().collect::<BTreeSet<_>>();
     let alcohols = parts
