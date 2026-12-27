@@ -1,5 +1,6 @@
 pub mod advanced;
 pub mod acyl_nitrogen;
+pub(crate) mod acyl_carrier;
 pub mod acyl_role;
 pub mod functional_acyl;
 pub(crate) mod imidic_site;

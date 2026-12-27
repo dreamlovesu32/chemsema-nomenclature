@@ -358,20 +358,30 @@ fn partial_oxalyl_sites_preserve_halogen_and_one_open_carbonyl() {
                     atom.implicit_hydrogens = 0;
                 }
             }
-            g.bonds.iter_mut().find(|b| b.atoms[1] == "a5").unwrap().kind = BondKind::Double;
+            g.bonds
+                .iter_mut()
+                .find(|b| b.atoms[1] == "a5")
+                .unwrap()
+                .kind = BondKind::Double;
             g.atoms.rotate_left(2);
             g.bonds.reverse();
             g.validate().unwrap();
             let named = structure_to_name_with_context(&g, &opts(NameKind::Preferred), context)
                 .unwrap_or_else(|e| panic!("{prefix}/{context:?}: {e:?}"));
             assert_eq!(named.name, pin);
-            let parsed = name_to_structure_with_context(&input(&pin, Some(NameKind::Preferred)), context).unwrap();
+            let parsed =
+                name_to_structure_with_context(&input(&pin, Some(NameKind::Preferred)), context)
+                    .unwrap();
             assert!(parsed.graph.is_isomorphic_to(&g).unwrap(), "{pin}");
             let alias = format!("{prefix}oxalyl");
             let a = analyze_name(
                 &input(&alias, Some(NameKind::Preferred)),
-                &NameAnalysisOptions { context, output_request: Some(NameKind::Preferred) },
-            ).unwrap_or_else(|e| panic!("{alias}: {e:?}"));
+                &NameAnalysisOptions {
+                    context,
+                    output_request: Some(NameKind::Preferred),
+                },
+            )
+            .unwrap_or_else(|e| panic!("{alias}: {e:?}"));
             assert!(a.input_requirement.is_err());
             assert_eq!(a.supplied.general_use, Some(true));
             assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{alias}");
@@ -382,15 +392,70 @@ fn partial_oxalyl_sites_preserve_halogen_and_one_open_carbonyl() {
 
 #[test]
 fn incorporated_acid_halides_keep_both_oxo_and_halogen() {
-    for (sm,pin) in [
-        ("ClC(=O)C(=O)O","chloro(oxo)acetic acid"),
-        ("ClC(=O)CC(=O)O","3-chloro-3-oxopropanoic acid"),
-        ("BrC(=O)CCC(=O)O","4-bromo-4-oxobutanoic acid"),
+    for (sm, pin) in [
+        ("ClC(=O)C(=O)O", "chloro(oxo)acetic acid"),
+        ("ClC(=O)CC(=O)O", "3-chloro-3-oxopropanoic acid"),
+        ("BrC(=O)CCC(=O)O", "4-bromo-4-oxobutanoic acid"),
     ] {
-        let g=smiles::parse_smiles(sm).unwrap();
-        let n=structure_to_name(&g,&opts(NameKind::Preferred)).unwrap_or_else(|e|panic!("{pin}: {e:?}"));
-        assert_eq!(n.name,pin);
-        let a=name_to_structure(&input(pin,Some(NameKind::Preferred))).unwrap_or_else(|e|panic!("{pin}: {e:?}"));
-        assert!(a.graph.is_isomorphic_to(&g).unwrap(),"{pin}");
+        let g = smiles::parse_smiles(sm).unwrap();
+        let n = structure_to_name(&g, &opts(NameKind::Preferred))
+            .unwrap_or_else(|e| panic!("{pin}: {e:?}"));
+        assert_eq!(n.name, pin);
+        let a = name_to_structure(&input(pin, Some(NameKind::Preferred)))
+            .unwrap_or_else(|e| panic!("{pin}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&g).unwrap(), "{pin}");
+    }
+}
+
+#[test]
+fn heteroatom_ports_keep_the_site_and_distinguish_an_open_valence_from_spin() {
+    use NameInterpretationContext::{Molecular, Substituent};
+    for (sm, pin, alias) in [
+        ("O=C(O)C(=O)O", "oxalooxy", "(carboxycarbonyl)oxy"),
+        ("O=C(O)C(=O)N", "oxaloamino", "(carboxycarbonyl)amino"),
+        ("O=CO", "formyloxy", ""),
+        ("CC(=O)O", "acetyloxy", "acetoxy"),
+        ("CCC(=O)O", "propanoyloxy", ""),
+        ("ClCCC(=O)O", "(3-chloropropanoyl)oxy", ""),
+        ("c1ccccc1C(=O)O", "benzoyloxy", ""),
+        ("CC(=O)N", "acetamido", "acetylamino"),
+        ("CCC(=O)N", "propanamido", "propanoylamino"),
+        ("ClCCC(=O)N", "3-chloropropanamido", ""),
+        ("c1ccccc1C(=O)N", "benzamido", "benzoylamino"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        let a = g.atoms.last_mut().unwrap();
+        a.implicit_hydrogens -= 1;
+        g.set_free_valence_topology(FreeValenceTopologyV1 {
+            sites: vec![FreeValenceSiteV1 {
+                atom: g.atoms.last().unwrap().id.clone(),
+                order: FreeValenceOrderV1::Single,
+            }],
+        })
+        .unwrap();
+        g.atoms.rotate_left(1);
+        g.bonds.reverse();
+        let n = structure_to_name_with_context(&g, &opts(NameKind::Preferred), Substituent)
+            .unwrap_or_else(|e| panic!("{pin}: {e:?}"));
+        assert_eq!(n.name, pin);
+        for word in [pin, alias].into_iter().filter(|s| !s.is_empty()) {
+            let a = analyze_name(
+                &input(word, Some(NameKind::Preferred)),
+                &NameAnalysisOptions {
+                    context: Substituent,
+                    output_request: Some(NameKind::Preferred),
+                },
+            )
+            .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+            assert_eq!(a.input_requirement.is_ok(), word == pin, "{word}");
+            assert_eq!(a.supplied.general_use, Some(true), "{word}");
+            assert_eq!(a.parsed.canonical_name, pin);
+            assert!(
+                name_to_structure_with_context(&input(word, Some(NameKind::Preferred)), Molecular)
+                    .is_err(),
+                "{word}"
+            );
+        }
     }
 }

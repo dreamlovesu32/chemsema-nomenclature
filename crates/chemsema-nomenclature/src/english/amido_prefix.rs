@@ -15,7 +15,7 @@ pub(crate) fn is_oxalo_acid_ast(ast:&OrganicNameAst)->bool {
 // P-66.1.1.4.3 method1: select the actual primary amide precursor,
 // retain every other N child, then perform the prescribed final e -> o.
 // The precursor is private; it never replaces the original molecular graph.
-pub(super) fn word(children:&[SubstituentAttachment])->Result<Option<String>,NamingFailure> {
+pub(crate) fn word(children:&[SubstituentAttachment])->Result<Option<String>,NamingFailure> {
     let acyls=children.iter().filter_map(|c|match &c.structure {SubstituentStructure::Acyl {plan}=>Some((c,plan)),_=>None}).collect::<Vec<_>>();
     // P-66.1.2: the two acyl children may themselves form a secondary
     // amide-derived prefix. Restore only the severed N-H in a private graph,

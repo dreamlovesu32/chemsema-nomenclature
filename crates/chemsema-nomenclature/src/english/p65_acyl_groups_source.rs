@@ -407,6 +407,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "traditional-alternative",
     ),
+    #[cfg(test)]
     pref(
         "oxalooxy",
         "O=C(O)C(=O)O",
@@ -414,6 +415,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "retained-oxalo-concatenation",
     ),
+    #[cfg(test)]
     general(
         "(carboxycarbonyl)oxy",
         "O=C(O)C(=O)O",
@@ -421,6 +423,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "systematic-concatenation",
     ),
+    #[cfg(test)]
     pref(
         "oxaloamino",
         "O=C(O)C(=O)N",
@@ -428,6 +431,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "retained-oxalo-concatenation",
     ),
+    #[cfg(test)]
     general(
         "(carboxycarbonyl)amino",
         "O=C(O)C(=O)N",

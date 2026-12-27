@@ -35,6 +35,7 @@ const SOURCES: &[FormicSource] = &[
     // P-65.1.8.3, PDF pp. 593-594: formyl keeps its carbon-bound hydrogen
     // and may itself be substituted under the .2 conditions. Concatenation
     // through O or S forms the preferred prefixes below.
+    #[cfg(test)]
     source(
         "formyloxy",
         "O=CO",

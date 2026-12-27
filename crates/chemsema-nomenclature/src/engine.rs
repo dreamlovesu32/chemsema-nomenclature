@@ -2673,6 +2673,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         }
         // P-65.1.7/P-71.3.1: real acyl radicals and typed attachments
         // share a mapped parent, preceding legacy source-answer lookup.
+        if let Some(named)=crate::english::acyl_carrier::name(graph,options.kind)? {
+            return finish_verified_name_result(named);
+        }
         if let Some(plan)=crate::english::acyl_role::plan_acyl_role(graph,true)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
@@ -3346,6 +3349,7 @@ impl EnglishIupac2013Engine {
         if let Some(parsed)=crate::english::acyl_class_plan::parse_public(input,context,evidence)? {return Ok(parsed);}
         // P-65.1.7/P-71.3.1: retain explicit molecular/attachment roles
         // and independently interpreted acyl graphs before legacy rows.
+        if let Some(parsed)=crate::english::acyl_carrier::parse(input,context,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::acyl_role::parse_public(input,context,evidence)? {return Ok(parsed);}
         // P-72.2.2.2.4/P-75.3.2: compose the actual acyl child and N
         // operation before any legacy whole-name inventory.

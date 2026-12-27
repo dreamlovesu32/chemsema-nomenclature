@@ -232,7 +232,7 @@ pub(super) fn remove_terminal(g: &mut ChemicalGraphV1, id: &str) {
     g.bonds.retain(|b| !b.atoms.iter().any(|x| x == id));
     g.components[0].atoms.retain(|x| x != id);
 }
-pub(super) fn attach(g: &mut ChemicalGraphV1, root: &str, z: u8) {
+pub(super) fn attach(g: &mut ChemicalGraphV1, root: &str, z: u8) -> String {
     let id = (0..)
         .map(|i| format!("replacement-child-{i}"))
         .find(|id| g.atoms.iter().all(|a| a.id != *id))
@@ -255,5 +255,6 @@ pub(super) fn attach(g: &mut ChemicalGraphV1, root: &str, z: u8) {
         kind: BondKind::Single,
         dative_direction: None,
     });
-    g.components[0].atoms.push(id);
+    g.components[0].atoms.push(id.clone());
+    id
 }

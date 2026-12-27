@@ -14,7 +14,7 @@ fn contracted_stem(child:&SubstituentAttachment)->Option<&'static str> {
     match atoms.len() {1=>Some("meth"),2=>Some("eth"),3=>Some("prop"),4=>Some("but"),_=>None}
 }
 
-pub(super) fn render(z:u8,child:&SubstituentAttachment)->Result<String,NamingFailure> {
+pub(crate) fn render(z:u8,child:&SubstituentAttachment)->Result<String,NamingFailure> {
     let word=residue_branch_word(child)?;
     let suffix=match z {8=>"oxy",16=>"sulfanyl",34=>"selanyl",52=>"tellanyl",_=>return Err(unsupported("chalcogen carrier element"))};
     if z==8 {

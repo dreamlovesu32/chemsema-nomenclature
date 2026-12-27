@@ -156,9 +156,8 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let mut acid = parsed.fragment;
     acid.set_free_valence_topology(FreeValenceTopologyV1 { sites: Vec::new() })
         .map_err(|m| invalid(&m))?;
-    crate::english::acid_replacement::attach(&mut acid, c, 8);
-    let o = &acid.atoms.last().unwrap().id;
-    let graph = attach_fragments(&acid, &[o], &[arm], &[0])?;
+    let o = crate::english::acid_replacement::attach(&mut acid, c, 8);
+    let graph = attach_fragments(&acid, &[&o], &[arm], &[0])?;
     let construction = plan_imidate(&graph)?.map(EsterOwnerConstruction::Imidate);
     let selected = construction
         .as_ref()
