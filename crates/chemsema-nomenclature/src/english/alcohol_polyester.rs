@@ -210,7 +210,7 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
 // that the supplied substitutive method is General rather than PIN.
 pub(super) fn analyze_substitutive_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     let Some((organyl,anion_word))=name.rsplit_once(' ')else{return Ok(None);};
-    if !anion_word.ends_with("ate")||!organyl.contains("oxy"){return Ok(None);}
+    if !anion_word.ends_with("ate")||!organyl.contains("oxy")||top_words(organyl)?.len()!=1{return Ok(None);}
     let ast=match parser::parse_organic_ast(name) {Ok(Some(a))=>a,Ok(None)|Err(NamingFailure::InvalidInput {..})=>return Ok(None),Err(e)=>return Err(e)};
     if !matches!(ast.principal,parser::OrganicPrincipalAst::Ester {double_chalcogen:8,carrier:8,..}){return Ok(None);}
     let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;

@@ -21,52 +21,10 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     source(
-        "dimethyl ethane-1,2-diyl dibutanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
-        "symmetric-multiplicative",
-    ),
-    source(
-        "ethane-1,2-diyl bis(methyl butanedioate)",
-        NameKind::Systematic,
-        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
-        "symmetric-general",
-    ),
-    source(
-        "2-(acetyloxy)ethyl methyl butanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OCCOC(=O)C",
-        "substitutive-parent",
-    ),
-    source(
-        "2-acetoxyethyl methyl butanedioate",
-        NameKind::Systematic,
-        "COC(=O)CCC(=O)OCCOC(=O)C",
-        "contracted-prefix",
-    ),
-    source(
-        "2-(acetyloxy)ethyl methyl ethane-1,2-diyl dibutanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)C",
-        "substitutive-multiplicative",
-    ),
-    source(
-        "bis[2-(acetyloxy)ethyl] propanedioate",
-        NameKind::Preferred,
-        "CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C",
-        "substitutive-parent",
-    ),
-    source(
         "propanedioylbis(oxyethane-2,1-diyl) diacetate",
         NameKind::Systematic,
         "CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C",
         "general-multiplicative",
-    ),
-    source(
-        "2-(acetyloxy)ethyl 2-(propanoyloxy)ethyl butanedioate",
-        NameKind::Preferred,
-        "CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC",
-        "substitutive-parent",
     ),
     source(
         "butanedioylbis(oxyethane-2,1-diyl) acetate propanoate",
@@ -237,6 +195,10 @@ pub(crate) fn name_p65_6_3_3_4_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P65.6.3.3.4.1: both methods belong to the mapped network owner.
+    if let Some(plan) = super::ester_owner::plan_network(graph)? {
+        return plan.render(kind);
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -244,9 +206,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         {
             return Ok(result(source));
         }
-    }
-    if kind == NameKind::Preferred {
-        if let Some(plan) = super::ester_owner::plan_network(graph)? {return plan.render(kind);}
     }
     Err(unsupported(
         "graph is not a reviewed P-65.6.3.3.4 polyester",
@@ -267,7 +226,13 @@ pub(crate) fn parse_p65_6_3_3_4(
     if let Some(source)=super::ester_owner::analyze_network_source(name)? {
         let permitted=match source.designation {Some(super::general::NameDesignation::Preferred)=>kind!=NameKind::Retained,Some(super::general::NameDesignation::GeneralSystematic)=>kind==NameKind::Systematic,_=>false};
         if !permitted{return Err(unsupported("source network spelling does not satisfy its requested designation"));}
-        let named=source.selected?;return Ok(P656334ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind});
+        // A qualified General source need not have a resolved PIN.
+        let named = match source.selected {
+            Err(_) if kind == NameKind::Systematic => source.construction
+                .ok_or_else(||unsupported("missing qualified network construction"))?.render(kind)?,
+            selected => selected?,
+        };
+        return Ok(P656334ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind});
     }
     let source = SOURCE_NAMES
         .iter()
@@ -289,27 +254,11 @@ fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
 
 fn result(source: &SourceName) -> NamingResult {
     let subsection = match source.method {
-        "symmetric-multiplicative" | "symmetric-general" => "P-65.6.3.3.4.1",
         "skeletal-pin" | "skeletal-functional" | "skeletal-multiplicative" => "P-65.6.3.3.4.3",
         "phane-pin" => "P-65.6.3.3.4.4",
         _ => "P-65.6.3.3.4.2",
     };
     let summary = match source.method {
-        "symmetric-multiplicative" => {
-            "for the symmetric ester, included the terminal organyl constituent in the multiplied anion component and formed the preferred functional-class multiplicative name"
-        }
-        "symmetric-general" => {
-            "retained the alternative in which the repeated complete monoester component is enclosed by bis as a general name"
-        }
-        "substitutive-parent" => {
-            "used substitutive nomenclature to form the organyl and anion components because the unsymmetrical polyester does not qualify for the symmetric functional-class multiplicative construction"
-        }
-        "contracted-prefix" => {
-            "retained contracted acetoxy only as a general alternative to preferred acetyloxy"
-        }
-        "substitutive-multiplicative" => {
-            "combined substitutive and multiplicative construction for the repeated linked acid/alcohol components"
-        }
         "general-multiplicative" => {
             "retained the printed functional-class multiplicative construction as a general name only"
         }
@@ -382,7 +331,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn symmetric_source_pair_is_bidirectional() {
+    fn mapped_network_general_survives_pending_preferred_method() {
+        let name = "dimethyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)";
+        let parsed = parse_p65_6_3_3_4(name, NameKind::Systematic).unwrap();
+        let gold=crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)c1").unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert_eq!(parsed.canonical_name,name);
+        assert!(parse_p65_6_3_3_4(name, NameKind::Preferred).is_err());
+    }
+
+    #[test]
+    fn remaining_source_pairs_are_bidirectional() {
         for source in SOURCE_NAMES {
             let parsed = parse_p65_6_3_3_4(source.name, source.kind).unwrap();
             let named = name_with_kind(&parsed.graph, source.kind).unwrap();

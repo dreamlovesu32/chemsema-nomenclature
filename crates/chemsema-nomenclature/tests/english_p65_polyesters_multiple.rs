@@ -4,13 +4,24 @@ use chemsema_nomenclature::{
 
 #[test]
 fn p6563341_symmetric_pair_is_publicly_bidirectional() {
+    // P16.3.4(c): a numerical initial requires enclosure. Keep the
+    // obsolete test spellings as independent graph and qualification controls.
+    for (word,sm) in [
+        ("diethyl propane-1,3-diyl dipentanedioate","CCOC(=O)CCCC(=O)OCCCOC(=O)CCCC(=O)OCC"),
+        ("dipropyl butane-1,4-diyl dihexanedioate","CCCOC(=O)CCCCC(=O)OCCCCOC(=O)CCCCC(=O)OCCC"),
+    ] {
+        let input=NameInput{name:word.into(),language:NamingLanguage::English,kind:None};
+        let parsed=EnglishIupac2013Engine.parse_name(&input).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&chemsema_nomenclature::smiles::parse_smiles(sm).unwrap()).unwrap());
+        assert!(EnglishIupac2013Engine.parse_name(&NameInput{kind:Some(NameKind::Preferred),..input}).is_err());
+    }
     for (name, kind) in [
         (
-            "diethyl propane-1,3-diyl dipentanedioate",
+            "diethyl propane-1,3-diyl di(pentanedioate)",
             NameKind::Preferred,
         ),
         (
-            "dipropyl butane-1,4-diyl dihexanedioate",
+            "dipropyl butane-1,4-diyl di(hexanedioate)",
             NameKind::Preferred,
         ),
         (
@@ -111,7 +122,24 @@ fn p6563342_unsymmetrical_source_names_are_publicly_bidirectional() {
                 },
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
-        assert_eq!(named.name, name);
+        // Systematic accepts a PIN. The supplied contracted form is
+        // independently checked as General against a full structural target.
+        let expected=match name {
+            "2-acetoxyethyl methyl butanedioate"=>"2-(acetyloxy)ethyl methyl butanedioate",
+            "propanedioylbis(oxyethane-2,1-diyl) diacetate"=>"bis[2-(acetyloxy)ethyl] propanedioate",
+            "butanedioylbis(oxyethane-2,1-diyl) acetate propanoate"=>"2-(acetyloxy)ethyl 2-(propanoyloxy)ethyl butanedioate",
+            _=>name,
+        };
+        assert_eq!(named.name, expected);
+        if expected != name {
+            let sm=match expected {
+                "bis[2-(acetyloxy)ethyl] propanedioate"=>"CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C",
+                "2-(acetyloxy)ethyl 2-(propanoyloxy)ethyl butanedioate"=>"CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC",
+                _=>"COC(=O)CCC(=O)OCCOC(=O)C",
+            };
+            assert!(parsed.graph.is_isomorphic_to(&chemsema_nomenclature::smiles::parse_smiles(sm).unwrap()).unwrap());
+            assert_eq!(named.kind,NameKind::Preferred);
+        }
         assert!(
             named
                 .decisions

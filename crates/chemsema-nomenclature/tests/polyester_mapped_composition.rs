@@ -105,3 +105,49 @@ fn temporary_construction_bond_ids_do_not_restrict_valid_input_ids() {
     g.validate().unwrap();
     assert_eq!(structure_to_name(&g,&opts()).unwrap().name,"dimethyl butanedioate");
 }
+
+#[test]
+fn unique_polyacid_keeps_terminal_monoacids_as_mapped_organyl_prefixes() {
+    for (sm,name) in [
+        ("COC(=O)CCC(=O)OCCOC(=O)C","2-(acetyloxy)ethyl methyl butanedioate"),
+        ("CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)C","bis[2-(acetyloxy)ethyl] propanedioate"),
+        ("CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CC","2-(acetyloxy)ethyl 2-(propanoyloxy)ethyl butanedioate"),
+        ("CCOC(=O)CCCC(=O)OCCCOC(=O)CC","ethyl 3-(propanoyloxy)propyl pentanedioate"),
+    ] {pair(sm,name,2,false);}
+}
+#[test]
+fn contracted_organyl_locant_is_local_and_general() {
+    let sm="COC(=O)CCC(=O)OCCOC(=O)C";
+    let mut source=input("2-acetoxyethyl methyl butanedioate");
+    source.kind=Some(NameKind::Systematic);
+    let analysis=analyze_name(&source,&Default::default()).unwrap();
+    assert!(analysis.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+    assert_eq!(analysis.supplied.designation,Some(NameDesignation::GeneralSystematic));
+    assert!(analysis.input_requirement.is_ok());
+    assert!(name_to_structure(&input(&source.name)).is_err());
+}
+
+#[test]
+fn acyloxy_aliases_cannot_split_a_real_multiplier() {
+    let gold=smiles::parse_smiles("CC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)C").unwrap();
+    for word in ["2-acetoxyethyl 2-(acetyloxy)ethyl butanedioate","2-(acetyloxy)ethyl 2-acetoxyethyl butanedioate"] {
+        let mut source=input(word);
+        source.kind=None;
+        let parsed=name_to_structure(&source).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+        source.kind=Some(NameKind::Systematic);
+        assert!(name_to_structure(&source).is_err(),"{word}");
+    }
+    let named=structure_to_name(&gold,&opts()).unwrap();
+    assert_eq!(named.name,"bis[2-(acetyloxy)ethyl] butanedioate");
+}
+
+#[test]
+fn acyl_local_positions_are_independent_of_ester_suffix_positions() {
+    for (sm,name,locants) in [
+        ("COC(=O)C(Cl)CC(=O)OCCOC(=O)C","4-[2-(acetyloxy)ethyl] 1-methyl 2-chlorobutanedioate",true),
+        ("COC(=O)CCC(=O)OCCOC(=O)C(Cl)C","2-[(2-chloropropanoyl)oxy]ethyl methyl butanedioate",false),
+        ("COC(=O)CCC(=O)OCCOC(=O)c1ccccc1","2-(benzoyloxy)ethyl methyl butanedioate",false),
+    ] {pair(sm,name,2,locants);}
+    assert!(matches!(name_to_structure(&input("2-(acetyloxy)ethyl methyl 2-chlorobutanedioate")),Err(NamingFailure::Ambiguous{..})));
+}

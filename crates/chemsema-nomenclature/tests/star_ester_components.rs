@@ -18,7 +18,10 @@ fn central_and_arm_maps_ignore_arbitrary_identifiers_storage_and_labels() {
 #[test]
 fn general_grouped_arms_have_their_own_source_designation() {
  let data:serde_json::Value=serde_json::from_str(include_str!("data/star_ester_targets.json")).unwrap();for (index,word) in [(0,"2-methylpropane-1,3-diyl bis(methyl butanedioate)"),(3,"propane-1,2,3-triyl tris(methyl butanedioate)"),(5,"ethane-1,2-diyl bis[(propan-2-yl) butanedioate]")] {
- let gold:ChemicalGraphV1=serde_json::from_value(data["cases"][index]["graph"].clone()).unwrap();let input=NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};let a=analyze_name(&input,&NameAnalysisOptions {context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));assert!(a.input_requirement.is_ok());assert_eq!(a.requested_output.unwrap().unwrap().name,data["cases"][index]["name"].as_str().unwrap());assert!(name_to_structure(&NameInput {kind:Some(NameKind::Preferred),..input}).is_err());
+ let gold:ChemicalGraphV1=serde_json::from_value(data["cases"][index]["graph"].clone()).unwrap();let general=structure_to_name_with_context(&gold,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Systematic},NameInterpretationContext::Molecular).unwrap();
+ assert_eq!(general.name,word);
+ assert_eq!(general.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
+ let input=NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};let a=analyze_name(&input,&NameAnalysisOptions {context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));assert!(a.input_requirement.is_ok());assert_eq!(a.requested_output.unwrap().unwrap().name,data["cases"][index]["name"].as_str().unwrap());assert!(name_to_structure(&NameInput {kind:Some(NameKind::Preferred),..input}).is_err());
  }
 }
 #[test]
@@ -118,4 +121,21 @@ fn terminal_count_and_resource_errors_are_preserved() {
     let name=format!("{}yl methyl ethane-1,2-diyl dibutanedioate","a".repeat(4097));
     let result=name_to_structure(&NameInput{name,language:NamingLanguage::English,kind:None});
     assert!(matches!(result,Err(NamingFailure::ResourceLimit{..})),"{result:?}");
+}
+
+#[test]
+fn terminal_monoacids_are_retained_on_organyl_children_of_repeated_diacids() {
+    for (name,sm) in [
+        ("2-(acetyloxy)ethyl methyl ethane-1,2-diyl dibutanedioate","COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)C"),
+        ("ethyl 3-(propanoyloxy)propyl propane-1,3-diyl dibutanedioate","CCOC(=O)CCC(=O)OCCCOC(=O)CCC(=O)OCCCOC(=O)CC"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        graph.atoms.rotate_left(5);
+        graph.bonds.reverse();
+        let named=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+        assert_eq!(named.name,name);
+        assert!(named.decisions.iter().any(|d|d.source_section.starts_with("P-65.6.3.3.4.2")));
+        let parsed=name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+    }
 }

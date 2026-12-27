@@ -49,42 +49,13 @@ impl EsterNetworkPlan {
             ));
         }
         let count = self.arms.len();
-        let first = &self.arms[0]; // P65.6.3.3.4.1: order unmultiplied organyl names, then realize counts.
-        let mut groups = Vec::new();
-        for &(index, n) in &self.terminal_groups {
-            let child = &self.arms[index].terminal;
-            let word = crate::english::plan::residue_branch_word(child)?;
-            groups.push((word, child, n));
-        }
-        groups.sort_by(|a, b| {
-            crate::english::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0)
-        });
-        let terminal = groups
-            .into_iter()
-            .map(|(word, child, n)| multiplied_organyl_word(&word, child, n))
-            .collect::<Result<Vec<_>, _>>()?
-            .join(" ");
+        let first = &self.arms[0];
         let acid = first.acid.render()?;
         let stem = acid
             .name
             .strip_suffix("ic acid")
             .ok_or_else(|| unresolved("actual network acid lacks its carboxylate operation"))?;
         let anion = format!("{stem}ate");
-        let substituted = !first.acid.suffix_operation_prefix_records().is_empty();
-        let multiplier = if substituted {
-            crate::english::fundamentals::complex_numerical_term(count)
-        } else {
-            crate::english::fundamentals::basic_numerical_term(count)
-        }
-        .map_err(|m| invalid(&m))?;
-        let anion = if substituted
-            || anion.chars().any(|c| c.is_ascii_digit())
-            || multiplied_simple_enclosure(&anion)
-        {
-            enclose(&anion)
-        } else {
-            anion
-        };
         let central = self.alcohol.word(
             &self.numbering,
             &self
@@ -93,6 +64,57 @@ impl EsterNetworkPlan {
                 .map(|a| a.central_carbon.clone())
                 .collect::<Vec<_>>(),
         )?;
+        // P65.6.3.3.4.1 (erratum 28 May 2024), P16.3.5. Group a
+        // complete identical monoester unit, not the already multiplied
+        // terminal and anion words. The acyclic acid domain has a single
+        // incorporated suffix pair. External ring suffixes keep their
+        // explicit leading construction pending their method comparison.
+        let grouped = kind == NameKind::Systematic
+            && self.terminal_groups.len() == 1
+            && matches!(
+                first.acid.parent_family(),
+                ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
+            );
+        let name = if grouped {
+            let word = crate::english::plan::residue_branch_word(&first.terminal)?;
+            let unit = multiplied_organyl_word(&word, &first.terminal, 1)?;
+            let term = crate::english::fundamentals::complex_numerical_term(count)
+                .map_err(|m| invalid(&m))?;
+            let group = enclose(&format!("{unit} {anion}"));
+            format!("{central} {term}{group}")
+        } else {
+            // P65.6.3.3.4.1: sort before multiplication.
+            let mut groups = Vec::new();
+            for &(index, n) in &self.terminal_groups {
+                let child = &self.arms[index].terminal;
+                let word = crate::english::plan::residue_branch_word(child)?;
+                groups.push((word, child, n));
+            }
+            groups.sort_by(|a, b| {
+                crate::english::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0)
+            });
+            let terminal = groups
+                .into_iter()
+                .map(|(word, child, n)| multiplied_organyl_word(&word, child, n))
+                .collect::<Result<Vec<_>, _>>()?
+                .join(" ");
+            let substituted = !first.acid.suffix_operation_prefix_records().is_empty();
+            let multiplier = if substituted {
+                crate::english::fundamentals::complex_numerical_term(count)
+            } else {
+                crate::english::fundamentals::basic_numerical_term(count)
+            }
+            .map_err(|m| invalid(&m))?;
+            let anion = if substituted
+                || anion.chars().any(|c| c.is_ascii_digit())
+                || multiplied_simple_enclosure(&anion)
+            {
+                enclose(&anion)
+            } else {
+                anion
+            };
+            format!("{terminal} {central} {multiplier}{anion}")
+        };
         // Complete realization precedes the optional Preferred choice. A
         // proved General functional-class name survives a pending higher method.
         if kind == NameKind::Preferred {
@@ -101,8 +123,8 @@ impl EsterNetworkPlan {
             }
         }
         let mut n = result(
-            format!("{terminal} {central} {multiplier}{anion}"),
-            if self.preferred_issue.is_some() {
+            name,
+            if grouped || self.preferred_issue.is_some() {
                 NameKind::Systematic
             } else {
                 NameKind::Preferred
@@ -113,6 +135,13 @@ impl EsterNetworkPlan {
             n.warnings.push(format!(
                 "General network construction; Preferred method unresolved: {e:?}"
             ));
+        }
+        if self
+            .arms
+            .iter()
+            .any(|arm| carboxylic_polyester::has_acyloxy(&arm.terminal))
+        {
+            n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","terminal monoacids expressed on complete organyl groups attached to repeated diacid parents"));
         }
         n.decisions.extend(acid.decisions);
         n.decisions.push(self.mapping_decision());
@@ -132,11 +161,11 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     let Some(parts) = EsterComponents::from_facts(g, &facts)? else {
         return Ok(None);
     };
-    let acids = parts
-        .sites
-        .iter()
-        .map(|s| s.acid_component)
-        .collect::<BTreeSet<_>>();
+    if !parts.independent_acid_alcohol_tree() {
+        return Ok(None);
+    }
+    let ports = parts.polyacid_ports();
+    let acids = ports.keys().copied().collect::<BTreeSet<_>>();
     let alcohols = parts
         .sites
         .iter()
@@ -145,12 +174,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     let count = acids.len();
     // A physical star has one polyvalent alcoholic centre, one independent
     // terminal alcohol per two-port acid, and no hidden or cyclic component.
-    if count < 2
-        || parts.sites.len() != 2 * count
-        || parts.components.len() != 2 * count + 1
-        || alcohols.len() != count + 1
-        || !acids.is_disjoint(&alcohols)
-    {
+    if count < 2 || alcohols.len() != count + 1 || ports.values().any(|v| v.len() != 2) {
         return Ok(None);
     }
     let centres = alcohols
@@ -159,7 +183,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             parts
                 .sites
                 .iter()
-                .filter(|s| s.alcohol_component == **i)
+                .filter(|s| s.alcohol_component == **i && acids.contains(&s.acid_component))
                 .count()
                 > 1
         })
@@ -290,13 +314,20 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         } else {
             acid_reference = Some((acid_graph.clone(), inner.carbon.clone()));
         }
+        // P65.6.3.3.4.2: peripheral monoacids are part of the actual
+        // terminal organyl. A multiply attached centre was excluded above.
         let mut allowed = parts.components[outer.alcohol_component].clone();
+        let mut ester_oxygens = BTreeSet::new();
+        for side in parts.sites.iter().filter(|s| {
+            s.alcohol_component == outer.alcohol_component && !ports.contains_key(&s.acid_component)
+        }) {
+            allowed.extend(parts.components[side.acid_component].iter().cloned());
+            ester_oxygens.extend([side.oxygen.clone(), side.oxo.clone()]);
+        }
         allowed.remove(&outer.oxygen);
-        if g.atoms
-            .iter()
-            .filter(|a| allowed.contains(&a.id))
-            .any(|a| !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53))
-        {
+        if g.atoms.iter().filter(|a| allowed.contains(&a.id)).any(|a| {
+            !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53) && !ester_oxygens.contains(&a.id)
+        }) {
             return Err(unresolved(
                 "terminal network alcohol needs its further functional/replacement operation",
             ));
@@ -313,6 +344,11 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 "terminal network organyl has no complete rooted plan",
             ));
         };
+        if !ester_oxygens.is_empty() && !carboxylic_polyester::has_acyloxy(&terminal) {
+            return Err(unresolved(
+                "network peripheral acid needs a complete acyloxy organyl map",
+            ));
+        }
         if !matches!(
             terminal.structure,
             SubstituentStructure::Hydrocarbyl { .. }
@@ -358,7 +394,8 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         });
     }
     if terminal_groups.len() > 1 {
-        let (_, ambiguous) = allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?;
+        let (_, ambiguous) =
+            allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?;
         if ambiguous {
             return Err(unresolved(
                 "network terminal allocations require component locants",
@@ -479,6 +516,15 @@ fn counted_acid(word: &str, count: usize) -> Result<Option<(WrittenAcid, bool)>,
     Ok(None)
 }
 fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, bool, bool)>, NamingFailure> {
+    if let Some(parsed) = carboxylic_polyester::written_acyloxyalkyl(word)? {
+        return Ok(Some((
+            parser::carbon_child_ast_graph(&parsed.unit)?,
+            1,
+            word.into(),
+            parsed.syntax_qualified,
+            parsed.general_form,
+        )));
+    }
     let Some((tail, count, unit, word, qualified, general)) =
         parser::carbon_branch_token(word, false, false)?
     else {
@@ -628,8 +674,6 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         arm.bonds.retain(|b| !b.atoms.contains(removed));
         arm.components[0].atoms.retain(|a| a != removed);
         let fragment = (arm, acid.sites[0].0.clone());
-        // P16: synonyms for the same group cannot split a multiplier.
-        syntax &= matching_group(&fragments, &groups, &fragment)?.is_none();
         groups.push((fragments.len(), n));
         fragments.push(fragment);
     }
@@ -638,6 +682,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         .iter()
         .map(|(c, o)| (c.clone(), c.clone(), o.clone()))
         .collect::<Vec<_>>();
+    syntax &= super::ester_assembly::distinct_written_groups(&fragments)?;
     let (graph, ambiguous) = allocate_arms(&central.graph, &sites, &fragments, &groups)?;
     if ambiguous {
         return Err(NamingFailure::Ambiguous {
