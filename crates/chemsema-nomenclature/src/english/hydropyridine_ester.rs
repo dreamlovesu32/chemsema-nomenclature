@@ -1,12 +1,11 @@
 //! P-31.2.3.1, P-61.5 and P-65.6.3.3.2.1. Number a partially
 //! hydrogenated pyridine from N, retaining two external ester sites.
-use super::ester_assembly::{alcohol_path, map_ring, Builder, EsterComponents};
+use super::ester_assembly::{map_ring, Builder, EsterComponents, TerminalPair};
 use super::*;
 use crate::english::{p61_prefix, plan};
 const SECTION: &str = "P-65.6.3.3.2.1/P-31.2.3.1/P-61.5.1/P-61.5.2/P-14.5";
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Pattern {
-    alkyl: usize,
     methyl: bool,
     phenyl: Option<Option<usize>>,
 }
@@ -17,6 +16,7 @@ pub struct HydropyridinePlan {
     sites: Vec<String>,
     aryl: Vec<String>,
     pattern: Pattern,
+    terminals: TerminalPair,
 }
 impl HydropyridinePlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -29,7 +29,7 @@ impl HydropyridinePlan {
         if kind == NameKind::Retained {
             return Err(failure("no retained complete hydropyridine diester"));
         }
-        let h = super::multiplied_benzoate::alcohol_words(self.pattern.alkyl, self.pattern.alkyl)?;
+        let h = self.terminals.words(None)?;
         let mut prefixes = Vec::new();
         if self.pattern.methyl {
             prefixes.push("2,6-dimethyl".to_owned());
@@ -111,7 +111,7 @@ pub(super) fn select(g: &ChemicalGraphV1) -> Result<Option<HydropyridinePlan>, N
         || g.atoms.iter().any(|a| {
             a.isotope.is_some()
                 || a.radical != RadicalState::None
-                || !matches!(a.atomic_number, 6 | 7 | 8)
+                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 17 | 35 | 53)
         })
         || !g.free_valence_topology().is_ok_and(|f| f.sites.is_empty())
     {
@@ -141,12 +141,6 @@ pub(super) fn select(g: &ChemicalGraphV1) -> Result<Option<HydropyridinePlan>, N
         return Ok(None);
     }
     plan::check_mapped_atom_budget(g.atoms.len())?;
-    let (Some(x), Some(y)) = (alcohol_path(g, &parts, a), alcohol_path(g, &parts, b)) else {
-        return Ok(None);
-    };
-    if x.len() != y.len() {
-        return Ok(None);
-    }
     let Some(ring) = ring_path(g, n) else {
         return Ok(None);
     };
@@ -237,26 +231,28 @@ pub(super) fn select(g: &ChemicalGraphV1) -> Result<Option<HydropyridinePlan>, N
     {
         return Ok(None);
     }
+    // The two equal alpha substituents and the single para site
+    // leave 3 and 5 equivalent on the acid before esterification.
+    let Some(terminals) = TerminalPair::map(g, &parts, &[a, b])? else {
+        return Ok(None);
+    };
     Ok(Some(HydropyridinePlan {
+        terminals,
         graph: g.clone(),
         ring,
         sites: vec![c3.id.clone(), c5.id.clone()],
         aryl,
-        pattern: Pattern {
-            alkyl: x.len(),
-            methyl,
-            phenyl,
-        },
+        pattern: Pattern { methyl, phenyl },
     }))
 }
 impl Pattern {
-    fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
+    fn build(&self) -> Result<(ChemicalGraphV1, Vec<(String, String, String)>), NamingFailure> {
         plan::check_mapped_atom_budget(
-            12 + 2 * self.alkyl
-                + 2 * usize::from(self.methyl)
+            12 + 2 * usize::from(self.methyl)
                 + self.phenyl.map_or(0, |v| 6 + 3 * usize::from(v.is_some())),
         )?;
         let mut b = Builder::default();
+        let mut ports = Vec::new();
         let mut r = vec![b.add(7, 1)];
         for h in [
             u8::from(!self.methyl),
@@ -281,7 +277,7 @@ impl Pattern {
         for pos in [2, 4] {
             let c = b.carbonyl();
             b.join(r[pos], c, BondKind::Single);
-            b.ester_alkyl(c, self.alkyl);
+            ports.push(b.carboxyl_port(c)?);
         }
         if self.methyl {
             for pos in [1, 5] {
@@ -297,25 +293,19 @@ impl Pattern {
         }
         let g = b.finish()?;
         if let Some(i) = nitro {
-            return p61_prefix::append_nitro(g, i);
+            return Ok((p61_prefix::append_nitro(g, i)?, ports));
         }
-        Ok(g)
+        Ok((g, ports))
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let Some(base) = name.strip_suffix("1,4-dihydropyridine-3,5-dicarboxylate") else {
         return Ok(None);
     };
-    let Some((head, rest)) = base.split_once(' ') else {
+    let Some((head, rest)) = base.rsplit_once(' ') else {
         return Ok(None);
     };
-    let [a, b] = super::multiplied_benzoate::parse_alcohols(head)?;
-    if a != b {
-        return Err(failure(
-            "unlike hydroxylic groups on a hydrogenated pyridine require further comparison",
-        ));
-    }
-    let mut syntax = head == super::multiplied_benzoate::alcohol_words(a, b)?;
+    let mut syntax = true;
     let (rest, methyl) = rest
         .strip_prefix("2,6-dimethyl-")
         .map_or((rest, false), |s| (s, true));
@@ -338,12 +328,14 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             Some(Some(i))
         }
     };
-    let written = Pattern {
-        alkyl: a,
-        methyl,
-        phenyl,
+    let written = Pattern { methyl, phenyl };
+    let (reference, ports) = written.build()?;
+    let Some(w) = carboxylic_polyester::allocate_organyls(head, &reference, &ports, &[3, 5])?
+    else {
+        return Ok(None);
     };
-    let graph = written.build()?;
+    syntax &= w.syntax && !w.explicit;
+    let graph = w.graph;
     let plan = select(&graph)?
         .ok_or_else(|| failure("hydropyridine ring does not match written roles"))?;
     syntax &= plan.pattern == written;
@@ -352,7 +344,11 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         family: EsterOwnerFamily::Hydropyridine,
         graph,
         construction: Some(EsterOwnerConstruction::Hydropyridine(plan)),
-        designation: (syntax && selected.is_ok()).then_some(D::Preferred),
+        designation: (syntax && selected.is_ok()).then_some(if w.general {
+            D::GeneralSystematic
+        } else {
+            D::Preferred
+        }),
         selected,
         section: SECTION,
     }))

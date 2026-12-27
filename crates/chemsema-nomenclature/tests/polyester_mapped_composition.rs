@@ -1198,3 +1198,48 @@ fn phane_organyls_preserve_attachment_roots_and_composite_positions() {
         assert!(name_to_structure(&input(&format!("{head} {acid}"))).is_err(),"{head}");
     }
 }
+
+#[test]
+fn multiplied_ester_organyls_retain_branches_and_prefixes() {
+    for (word,sm) in [
+        ("di(propan-2-yl) 3,3′-oxydibenzoate","CC(C)OC(=O)c1cccc(Oc2cccc(C(=O)OC(C)C)c2)c1"),
+        ("(propan-2-yl) propyl 3,3′-oxydibenzoate","CC(C)OC(=O)c1cccc(Oc2cccc(C(=O)OCCC)c2)c1"),
+        ("bis(2-chloroethyl) 4,4′-oxybis(2-bromobenzoate)","ClCCOC(=O)c1c(Br)cc(Oc2ccc(C(=O)OCCCl)c(Br)c2)cc1"),
+        ("(2-hydroxyethyl) methyl 3,3′-oxydibenzoate","OCCOC(=O)c1cccc(Oc2cccc(C(=O)OC)c2)c1"),
+        ("di(propan-2-yl) butanedioylbis(oxy-2,1-phenylene)dibutanedioate","CC(C)OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC(C)C"),
+        ("(propan-2-yl) propyl propanedioylbis(oxy-4,1-phenylene)dipropanedioate","CC(C)OC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)Oc2ccc(OC(=O)CC(=O)OCCC)cc2)cc1"),
+        ("bis(2-hydroxyethyl) propanedioylbis(oxy-3,1-phenylene)dibutanedioate","OCCOC(=O)CCC(=O)Oc1cccc(OC(=O)CC(=O)Oc2cccc(OC(=O)CCC(=O)OCCO)c2)c1"),
+        ("ethyl methyl 1,4-dihydropyridine-3,5-dicarboxylate","CCOC(=O)C1=CNC=C(C(=O)OC)C1"),
+        ("(propan-2-yl) propyl 2,6-dimethyl-4-(2-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate","CC(C)OC(=O)C1=C(C)NC(C)=C(C(=O)OCCC)C1c1ccccc1[N+](=O)[O-]"),
+        ("bis(2-chloroethyl) 2,6-dimethyl-4-phenyl-1,4-dihydropyridine-3,5-dicarboxylate","ClCCOC(=O)C1=C(C)NC(C)=C(C(=O)OCCCl)C1c1ccccc1"),
+        ("(2-aminoethyl) methyl 1,4-dihydropyridine-3,5-dicarboxylate","NCCOC(=O)C1=CNC=C(C(=O)OC)C1"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for n in [0,7] {
+            g.atoms.rotate_left(n);
+            g.bonds.reverse();
+            let pin=structure_to_name(&g,&opts()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert_eq!(pin.name,word);
+        }
+        let parsed=name_to_structure(&input(word)).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+    assert!(matches!(name_to_structure(&input("(propan-2-yl) propyl 3,4′-oxydibenzoate")),Err(NamingFailure::Ambiguous{..})));
+    for word in ["1-propyl 1′-(propan-2-yl) 3,3′-oxydibenzoate","bis(propan-2-yl) 3,3′-oxydibenzoate","1-(propan-2-yl) 1-propyl 3,4′-oxydibenzoate"] {
+        assert!(name_to_structure(&input(word)).is_err(),"{word}");
+    }
+    for (word,sm) in [
+        ("1′-(propan-2-yl) 1-propyl 3,4′-oxydibenzoate","CCCOC(=O)c1cccc(Oc2ccc(C(=O)OC(C)C)cc2)c1"),
+        ("1-(propan-2-yl) 1′-propyl 3,4′-oxydibenzoate","CC(C)OC(=O)c1cccc(Oc2ccc(C(=O)OCCC)cc2)c1"),
+        ("butanedioylbis(oxy-2,1-phenylene) bis[(propan-2-yl) butanedioate]","CC(C)OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC(C)C"),
+        ("3,3′-oxybis[(propan-2-yl) benzoate]","CC(C)OC(=O)c1cccc(Oc2cccc(C(=O)OC(C)C)c2)c1"),
+    ] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic),"{word}");
+        assert!(a.input_requirement.is_err());
+    }
+    for word in ["1′-methyl 1-methyl 3,4′-oxydibenzoate","3-ethyl 5-methyl 1,4-dihydropyridine-3,5-dicarboxylate","3,3′-oxybis((propan-2-yl) benzoate)"] {
+        assert!(name_to_structure(&NameInput{kind:Some(NameKind::Systematic),..input(word)}).is_err(),"{word}");
+    }
+}

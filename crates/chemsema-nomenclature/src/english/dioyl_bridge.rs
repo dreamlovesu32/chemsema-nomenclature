@@ -2,7 +2,7 @@
 //! joins two outer diacids via phenylene units. Select the senior paths
 //! before choosing the multiplicative or substitutive construction.
 use super::ester_assembly::{
-    alcohol_path, map_ring, physical_ring, Builder, EsterComponents, EsterCut,
+    map_ring, physical_ring, Builder, EsterComponents, EsterCut, TerminalPair,
 };
 use super::*;
 use crate::english::{alkane, plan};
@@ -12,11 +12,11 @@ struct Side {
     ring: Vec<String>,
     link: usize,
     acid: Vec<String>,
-    alkyl: Vec<String>,
     terminal: EsterCut,
 }
 #[derive(Debug, Clone)]
 pub struct DioylBridgePlan {
+    terminals: TerminalPair,
     graph: ChemicalGraphV1,
     center: Vec<String>,
     sides: [Side; 2],
@@ -68,12 +68,10 @@ fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Opti
     let cycle = physical_ring(g, &ids)?;
     let (ring, link) = map_ring(&cycle, &inner.organyl, Some(&center.organyl))?;
     let acid = acid_path(g, parts, inner, terminal)?;
-    let alkyl = alcohol_path(g, parts, terminal)?;
     Some(Side {
         ring,
         link,
         acid,
-        alkyl,
         terminal: terminal.clone(),
     })
 }
@@ -186,7 +184,11 @@ pub(super) fn select(
     let lengths = [center.len(), a.acid.len(), b.acid.len()];
     let longest = lengths[0].max(lengths[1]).max(lengths[2]);
     if a.link == b.link && lengths[1] == longest && lengths[2] == longest {
+        let Some(terminals) = TerminalPair::map(g, parts, &[&a.terminal, &b.terminal])? else {
+            return Err(failure("additional terminal group operation required"));
+        };
         return Ok(Some(EsterOwnerConstruction::DioylBridge(DioylBridgePlan {
+            terminals,
             graph: g.clone(),
             center,
             sides: [a, b],
@@ -245,8 +247,8 @@ impl DioylBridgePlan {
         if kind == NameKind::Retained {
             return Err(failure("no retained dioyl bridge name"));
         }
-        let [a, b] = &self.sides;
-        let head = super::multiplied_benzoate::alcohol_words(a.alkyl.len(), b.alkyl.len())?;
+        let a = &self.sides[0];
+        let head = self.terminals.words(None)?;
         let center = plan::carbon_root(self.center.len())?;
         let acid = format!("{}anedioate", plan::carbon_root(a.acid.len())?);
         let acid = if multiplied_simple_enclosure(&acid) {
@@ -273,7 +275,6 @@ struct Written {
     center: usize,
     acid: usize,
     link: usize,
-    ends: [usize; 2],
 }
 fn diacid(base: &str) -> Result<usize, NamingFailure> {
     base.strip_suffix("ane")
@@ -282,13 +283,12 @@ fn diacid(base: &str) -> Result<usize, NamingFailure> {
         .ok_or_else(|| failure("straight-chain dioyl or diacid required"))
 }
 impl Written {
-    fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
-        plan::check_mapped_atom_budget(
-            self.center + 2 * self.acid + 12 + 12 + self.ends.iter().sum::<usize>(),
-        )?;
+    fn build(&self) -> Result<(ChemicalGraphV1, Vec<(String, String, String)>), NamingFailure> {
+        plan::check_mapped_atom_budget(self.center + 2 * self.acid + 24)?;
         let mut g = Builder::default();
+        let mut ports = Vec::new();
         let core = g.diacid_chain(self.center);
-        for (end, n) in core.into_iter().zip(self.ends) {
+        for end in core {
             let ring = g.benzene(&[1, self.link])?;
             let [near, far] = g.diacid_chain(self.acid);
             for (a, b) in [(end, ring[self.link - 1]), (near, ring[0])] {
@@ -296,9 +296,9 @@ impl Written {
                 g.join(a, o, BondKind::Single);
                 g.join(o, b, BondKind::Single);
             }
-            g.ester_alkyl(far, n);
+            ports.push(g.carboxyl_port(far)?);
         }
-        g.finish()
+        Ok((g.finish()?, ports))
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
@@ -327,17 +327,24 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let mut syntax = ordinary_locant_spelling(left, link)
         && right == "1"
         && base == format!("{}ane", plan::carbon_root(center)?);
-    let (ends, acid, d) = if groups.is_empty() {
-        let (alcohol, acid) = tail
-            .strip_prefix(" bis(")
-            .and_then(|s| s.strip_suffix("dioate)"))
+    let (repeated, acid) = if groups.is_empty() {
+        let Some((inside, rest, mark)) = crate::english::orthography::split_source_enclosure(
+            tail.strip_prefix(" bis")
+                .ok_or_else(|| invalid("missing multiplier"))?,
+        )
+        .map_err(|m| invalid(&m))?
+        else {
+            return Ok(None);
+        };
+        if !rest.is_empty() {
+            return Err(invalid("trailing multiplied acid input"));
+        }
+        syntax &= mark == plan::derived_residue_marks(inside).0;
+        let (alcohol, acid) = inside
+            .strip_suffix("dioate")
             .and_then(|s| s.split_once(' '))
             .ok_or_else(|| invalid("missing multiplied ester"))?;
-        (
-            [super::multiplied_benzoate::length(alcohol)?; 2],
-            acid,
-            D::GeneralSystematic,
-        )
+        (Some(alcohol), acid)
     } else {
         let raw = tail
             .strip_prefix("di")
@@ -350,19 +357,43 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         let acid = unit
             .strip_suffix("dioate")
             .ok_or_else(|| invalid("missing acid suffix"))?;
-        let ns = super::multiplied_benzoate::parse_alcohols(groups)?;
-        syntax &= groups == super::multiplied_benzoate::alcohol_words(ns[0], ns[1])?;
-        (ns, acid, D::Preferred)
+        (None, acid)
     };
     let n = diacid(acid)?;
     syntax &= acid == format!("{}ane", plan::carbon_root(n)?);
-    let graph = Written {
+    let (reference, ports) = Written {
         center,
         acid: n,
         link,
-        ends,
     }
     .build()?;
+    let (graph, d) = if let Some(word) = repeated {
+        let Some((unit, count, _, q, _)) = super::polyester_network::organyl(word)? else {
+            return Ok(None);
+        };
+        if count != 1 {
+            return Err(invalid("one organyl per repeated diacid required"));
+        }
+        syntax &= q;
+        (
+            super::ester_assembly::attach(&reference, &ports, &[unit], &[0, 0])?,
+            D::GeneralSystematic,
+        )
+    } else {
+        let Some(w) = carboxylic_polyester::allocate_organyls(groups, &reference, &ports, &[1, 2])?
+        else {
+            return Ok(None);
+        };
+        syntax &= w.syntax && !w.explicit;
+        (
+            w.graph,
+            if w.general {
+                D::GeneralSystematic
+            } else {
+                D::Preferred
+            },
+        )
+    };
     // A shorter pair can form a multiplicative source, but the
     // senior central diacid owns the substitutive preferred name.
     let d = if center > n { D::GeneralSystematic } else { d };

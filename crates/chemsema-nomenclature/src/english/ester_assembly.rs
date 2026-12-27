@@ -1226,15 +1226,24 @@ impl Builder {
         self.join(last, end, BondKind::Single);
         [start, end]
     }
-    pub(super) fn ester_alkyl(&mut self, c: usize, n: usize) {
-        let mut last = self.add(8, 0);
-        self.join(c, last, BondKind::Single);
-        for j in 1..=n {
-            let next = self.add(6, if j == n { 3 } else { 2 });
-            self.join(last, next, BondKind::Single);
-            last = next;
-        }
+    // Cap this suffix as a carboxylic acid for the common source allocator.
+    pub(super) fn carboxyl_port(
+        &mut self,
+        c: usize,
+    ) -> Result<(String, String, String), NamingFailure> {
+        let carbon = self.atoms[c].id.clone();
+        let oxo = self
+            .bonds
+            .iter()
+            .find(|b| b.kind == BondKind::Double && b.atoms.contains(&carbon))
+            .and_then(|b| b.atoms.iter().find(|id| **id != carbon))
+            .cloned()
+            .ok_or_else(|| invalid("missing carboxyl carbonyl"))?;
+        let o = self.add(8, 1);
+        self.join(c, o, BondKind::Single);
+        Ok((carbon, oxo, self.atoms[o].id.clone()))
     }
+
     pub(super) fn finish(self) -> Result<ChemicalGraphV1, NamingFailure> {
         let components = vec![ComponentV1 {
             id: "acid".into(),

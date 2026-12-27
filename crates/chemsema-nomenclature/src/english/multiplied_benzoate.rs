@@ -1,23 +1,23 @@
 //! P-51.3.1 and P-65.6.3.3.2.2. Distinguish the acid symmetry
 //! from the alcohol identity. Keep the bridge and both physical rings.
 use super::ester_assembly::{
-    alcohol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
+    map_ring, neighbours, physical_ring, EsterComponents, EsterCut, TerminalPair,
 };
 use super::*;
-use crate::english::{alkane, halogen::carbon_halogen_prefixes, plan, preferred};
+use crate::english::halogen::carbon_halogen_prefixes;
 const SECTION: &str = "P-65.6.3.3.2.2/P-15.3.2/P-51.3.1/P-14.5";
 #[derive(Clone, Debug)]
 struct Arm {
     ring: Vec<String>,
     link: usize,
     halo: Option<(usize, u8)>,
-    alkyl: Vec<String>,
     site: EsterCut,
 }
 #[derive(Clone, Debug)]
 pub(super) struct Bridge {
     oxygen: String,
     arms: [Arm; 2],
+    terminals: TerminalPair,
 }
 #[derive(Clone, Debug)]
 pub struct MultipliedBenzoatePlan {
@@ -29,7 +29,7 @@ impl Bridge {
         self.arms[0].link == self.arms[1].link && self.arms[0].halo == self.arms[1].halo
     }
 }
-fn arm(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut, bridge: &str) -> Option<Arm> {
+fn arm(g: &ChemicalGraphV1, s: &EsterCut, bridge: &str) -> Option<Arm> {
     let root = &neighbours(g, &s.carbon, &s.oxygen)?.id;
     let mut ids = BTreeSet::new();
     let mut stack = vec![root];
@@ -80,58 +80,64 @@ fn arm(g: &ChemicalGraphV1, parts: &EsterComponents, s: &EsterCut, bridge: &str)
         ring,
         link: loc,
         halo,
-        alkyl: alcohol_path(g, parts, s)?,
         site: s.clone(),
     })
 }
-pub(super) fn classify(g: &ChemicalGraphV1, parts: &EsterComponents) -> Option<Bridge> {
+pub(super) fn classify(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+) -> Result<Option<Bridge>, NamingFailure> {
     let [a, b] = parts.sites.as_slice() else {
-        return None;
+        return Ok(None);
     };
     if a.acid_component != b.acid_component
         || parts.components.len() != 3
         || !parts.independent_acid_alcohol_tree()
         || g.bonds.len() != g.atoms.len() + 1
     {
-        return None;
+        return Ok(None);
     }
     let ids = &parts.components[a.acid_component];
     let mut links = g
         .atoms
         .iter()
         .filter(|x| x.atomic_number == 8 && ids.contains(&x.id) && x.id != a.oxo && x.id != b.oxo);
-    let o = &links.next()?.id;
+    let Some(o) = links.next().map(|s| &s.id) else {
+        return Ok(None);
+    };
     if links.next().is_some() {
-        return None;
+        return Ok(None);
     }
-    let left = arm(g, parts, a, o)?;
-    let right = arm(g, parts, b, o)?;
+    let (Some(left), Some(right)) = (arm(g, a, o), arm(g, b, o)) else {
+        return Ok(None);
+    };
     if left.ring.iter().any(|id| right.ring.contains(id))
         || ids.len() != 17 + usize::from(left.halo.is_some()) + usize::from(right.halo.is_some())
     {
-        return None;
+        return Ok(None);
     }
-    Some(Bridge {
+    let Some(terminals) = TerminalPair::map(g, parts, &[a, b])? else {
+        return Ok(None);
+    };
+    Ok(Some(Bridge {
+        terminals,
         oxygen: o.clone(),
         arms: [left, right],
-    })
-}
-fn alkyl(n: usize) -> Result<String, NamingFailure> {
-    Ok(format!("{}yl", plan::carbon_root(n)?))
+    }))
 }
 impl MultipliedBenzoatePlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
         &self.graph
     }
     pub(super) fn mapping_decision(&self) -> RuleDecision {
-        trace(SECTION,&format!("bridging O {} joins equivalent benzoate positions {:?}; each ester retains its original alcohol path",self.bridge.oxygen,self.bridge.arms.each_ref().map(|a|(&a.site.carbon,&a.ring[a.link-1],&a.alkyl))))
+        trace(SECTION,&format!("bridging O {} joins equivalent benzoate positions {:?}; each ester retains its original alcohol path",self.bridge.oxygen,self.bridge.arms.each_ref().map(|a|(&a.site.carbon,&a.ring[a.link-1],&a.site.organyl))))
     }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
         if kind == NameKind::Retained {
             return Err(failure("no retained complete multiplied ester"));
         }
-        let [a, b] = &self.bridge.arms;
-        let head = alcohol_words(a.alkyl.len(), b.alkyl.len())?;
+        let a = &self.bridge.arms[0];
+        let head = self.bridge.terminals.words(None)?;
         let k = a.link;
         let parent = if let Some((pos, z)) = a.halo {
             let (_, prefix) = carbon_halogen_prefixes()
@@ -156,38 +162,11 @@ impl MultipliedBenzoatePlan {
         Ok(n)
     }
 }
-pub(super) fn alcohol_words(a: usize, b: usize) -> Result<String, NamingFailure> {
-    let x = alkyl(a)?;
-    if a == b {
-        return Ok(format!(
-            "di{}",
-            if multiplied_simple_enclosure(&x) {
-                enclose(&x)
-            } else {
-                x
-            }
-        ));
-    }
-    let mut names = [x, alkyl(b)?];
-    names.sort_by(|a, b| preferred::compare_iupac_alphanumerical_names(a, b));
-    Ok(names.join(" "))
-}
 pub(super) fn multiplied(original: &ChemicalGraphV1, bridge: Bridge) -> MultipliedBenzoatePlan {
     MultipliedBenzoatePlan {
         graph: original.clone(),
         bridge,
     }
-}
-pub(super) fn length(word: &str) -> Result<usize, NamingFailure> {
-    let n = word
-        .strip_suffix("yl")
-        .and_then(alkane::parse_alkane_root)
-        .filter(|n| *n > 0)
-        .ok_or_else(|| failure("unreviewed terminal alcohol on a multiplied acid"))?;
-    if alkyl(n)? != word {
-        return Err(failure("noncanonical alkyl root"));
-    }
-    Ok(n)
 }
 fn position(word: &str) -> Result<usize, NamingFailure> {
     word.parse::<usize>()
@@ -197,15 +176,12 @@ fn position(word: &str) -> Result<usize, NamingFailure> {
 }
 struct Written {
     links: [usize; 2],
-    alcohols: [usize; 2],
     halos: [Option<(usize, u8)>; 2],
 }
 impl Written {
-    fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
-        plan::check_mapped_atom_budget(
-            19 + self.alcohols[0] + self.alcohols[1] + self.halos.iter().flatten().count(),
-        )?;
+    fn build(&self) -> Result<(ChemicalGraphV1, Vec<(String, String, String)>), NamingFailure> {
         let mut b = ester_assembly::Builder::default();
+        let mut ports = Vec::new();
         let bridge = b.add(8, 0);
         for (i, k) in self.links.into_iter().enumerate() {
             let mut sites = vec![1, k];
@@ -220,18 +196,28 @@ impl Written {
             }
             let c = b.carbonyl();
             b.join(c, ring[0], BondKind::Single);
-            b.ester_alkyl(c, self.alcohols[i]);
+            ports.push(b.carboxyl_port(c)?);
         }
-        b.finish()
+        Ok((b.finish()?, ports))
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
+    let mut enclosure_ok = true;
     let (before, group, repeated) = if let Some(s) = name.strip_suffix("-oxydibenzoate") {
         (s, None, None)
-    } else if let Some((s, body)) = name
-        .strip_suffix("benzoate)")
-        .and_then(|v| v.split_once("-oxybis("))
-    {
+    } else if let Some((s, raw)) = name.split_once("-oxybis") {
+        let Some((inner, tail, mark)) =
+            crate::english::orthography::split_source_enclosure(raw).map_err(|m| invalid(&m))?
+        else {
+            return Ok(None);
+        };
+        if !tail.is_empty() {
+            return Ok(None);
+        }
+        let Some(body) = inner.strip_suffix("benzoate") else {
+            return Ok(None);
+        };
+        enclosure_ok = mark == crate::english::plan::derived_residue_marks(inner).0;
         if let Some(w) = body.strip_suffix(' ') {
             (s, Some(w), None)
         } else {
@@ -261,7 +247,8 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         .strip_suffix('′')
         .ok_or_else(|| invalid("second benzoate requires a prime"))?;
     let links = [position(a)?, position(b)?];
-    let mut syntax = ordinary_locant_spelling(a, links[0])
+    let mut syntax = enclosure_ok
+        && ordinary_locant_spelling(a, links[0])
         && ordinary_locant_spelling(b, links[1])
         && links.iter().all(|&k| k <= 4);
     if outer.is_some() && repeated.is_some() {
@@ -293,62 +280,55 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     } else {
         repeated.is_none() && (outer.is_some() || links[0] < links[1])
     };
-    let (alcohols, d) = if let Some(w) = group {
+    let (reference, ports) = Written { links, halos }.build()?;
+    // P15.3.2.1. Prime marks identify repeated parents. Convert
+    // the two external positions to port indices only after checking
+    // the entire label. Internal locants stay inside their organyl.
+    let (graph, d) = if let Some(w) = group {
         if !head.is_empty() || outer.is_some() {
             return Err(invalid("duplicate alcohol groups"));
         }
-        syntax &= equivalent;
-        ([length(w)?; 2], D::GeneralSystematic)
-    } else if head.starts_with("1-") || head.starts_with("1′-") {
-        let [one, two] = head.split(' ').collect::<Vec<_>>()[..] else {
-            return Err(invalid("two numbered alcohol groups required"));
+        let Some((unit, count, _, q, _)) = super::polyester_network::organyl(w)? else {
+            return Ok(None);
         };
-        let parse = |word: &str| -> Result<(usize, usize), NamingFailure> {
-            let (l, w) = word
-                .split_once('-')
-                .ok_or_else(|| invalid("missing ester position"))?;
-            let i = match l {
-                "1" => 0,
-                "1′" => 1,
-                _ => return Err(invalid("invalid ester locant")),
-            };
-            Ok((i, length(w)?))
-        };
-        let (i, x) = parse(one)?;
-        let (j, y) = parse(two)?;
-        if i == j {
-            return Err(invalid("both alcohols assigned to one site"));
+        if count != 1 {
+            return Err(invalid("one organyl per repeated unit required"));
         }
-        let mut ns = [0; 2];
-        ns[i] = x;
-        ns[j] = y;
-        syntax &= !equivalent
-            && x != y
-            && preferred::compare_iupac_alphanumerical_names(&alkyl(x)?, &alkyl(y)?).is_lt();
-        (ns, D::GeneralSystematic)
-    } else {
-        let ns = parse_alcohols(head)?;
-        if ns[0] != ns[1] && !equivalent {
-            return Err(NamingFailure::Ambiguous {
-                message: "unequal benzoate positions need alcohol locants".into(),
-            });
-        }
-        syntax &= head == alcohol_words(ns[0], ns[1])?;
+        syntax &= equivalent && q;
         (
-            ns,
-            if equivalent {
+            ester_assembly::attach(&reference, &ports, &[unit], &[0, 0])?,
+            D::GeneralSystematic,
+        )
+    } else {
+        let mut mapped = Vec::new();
+        for token in head.split(' ') {
+            if let Some(word) = token.strip_prefix("1′-") {
+                mapped.push(format!("2-{word}"));
+            } else if token.starts_with(|x: char| x.is_ascii_digit()) && !token.starts_with("1-") {
+                return Err(invalid("invalid benzoate ester position"));
+            } else {
+                mapped.push(token.to_owned());
+            }
+        }
+        let Some(w) = carboxylic_polyester::allocate_organyls(
+            &mapped.join(" "),
+            &reference,
+            &ports,
+            &[1, 2],
+        )?
+        else {
+            return Ok(None);
+        };
+        syntax &= w.syntax && (!w.explicit || !equivalent && w.all_explicit);
+        (
+            w.graph,
+            if equivalent && !w.general {
                 D::Preferred
             } else {
                 D::GeneralSystematic
             },
         )
     };
-    let graph = Written {
-        links,
-        alcohols,
-        halos,
-    }
-    .build()?;
     let construction = match select_carboxylic(&graph) {
         Ok(c) => c,
         Err(e @ (NamingFailure::Unsupported { .. } | NamingFailure::Unresolved { .. })) => {
@@ -375,20 +355,4 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         selected,
         section: SECTION,
     }))
-}
-
-pub(super) fn parse_alcohols(head: &str) -> Result<[usize; 2], NamingFailure> {
-    let ns = if let Some((x, y)) = head.split_once(' ') {
-        [length(x)?, length(y)?]
-    } else {
-        let w = head
-            .strip_prefix("di")
-            .ok_or_else(|| invalid("missing alcohol multiplier"))?;
-        [length(
-            w.strip_prefix('(')
-                .and_then(|v| v.strip_suffix(')'))
-                .unwrap_or(w),
-        )?; 2]
-    };
-    Ok(ns)
 }

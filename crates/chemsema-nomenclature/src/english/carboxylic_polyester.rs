@@ -328,7 +328,7 @@ pub(crate) fn select_carboxylic(
         if a.acid_component == b.acid_component && g.bonds.len() == g.atoms.len() + 1 {
             let normalized =
                 crate::chemistry::normalized_benzene_representation(g).map_err(|m| invalid(&m))?;
-            if let Some(bridge) = super::multiplied_benzoate::classify(&normalized, &partition) {
+            if let Some(bridge) = super::multiplied_benzoate::classify(&normalized, &partition)? {
                 super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
                 if bridge.symmetric() {
                     return Ok(Some(EsterOwnerConstruction::MultipliedBenzoate(
