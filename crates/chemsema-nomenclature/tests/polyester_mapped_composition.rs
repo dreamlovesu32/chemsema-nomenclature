@@ -1168,3 +1168,33 @@ fn replacement_organyls_compare_attachments_instead_of_carbon_counts() {
         assert!(name_to_structure(&input(word)).is_err(),"{word}");
     }
 }
+
+#[test]
+fn phane_organyls_preserve_attachment_roots_and_composite_positions() {
+    for (word,sm) in [
+        ("(propan-2-yl) propyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","CC(C)OC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCCC)c4)c3)c2)c1"),
+        ("1³-(propan-2-yl) 23³-propyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","CC(C)OC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OCCC)c4)c3)cc2)c1"),
+        ("23³-(propan-2-yl) 1³-propyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","CCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC(C)C)c4)c3)cc2)c1"),
+        ("di(propan-2-yl) 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","CC(C)OC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC(C)C)c4)c3)cc2)c1"),
+        ("bis(2-chloroethyl) 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","ClCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OCCCl)c4)c3)cc2)c1"),
+        ("1³-(2-hydroxyethyl) 23³-methyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","OCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("1³-(2-aminoethyl) 23³-methyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","NCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for n in [0,17] {
+            g.atoms.rotate_left(n);
+            g.bonds.reverse();
+            let plan=english::ester_owner::plan_phane_ester(&g).unwrap().unwrap_or_else(||panic!("{word}"));
+            assert_eq!(plan.graph(),&g);
+            assert_eq!(plan.render(NameKind::Preferred).unwrap().name,word);
+            assert_eq!(structure_to_name(&g,&opts()).unwrap().name,word);
+        }
+        let parsed=name_to_structure(&input(word)).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let acid="2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate";
+    assert!(matches!(name_to_structure(&input(&format!("(propan-2-yl) propyl {acid}"))),Err(NamingFailure::Ambiguous{..})));
+    for head in ["1³-(propan-2-yl) 1³-propyl","1²-(propan-2-yl) 23³-propyl","1³-(propan-2-yl) propyl","bis(propan-2-yl)"] {
+        assert!(name_to_structure(&input(&format!("{head} {acid}"))).is_err(),"{head}");
+    }
+}

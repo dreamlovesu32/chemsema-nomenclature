@@ -795,7 +795,11 @@ impl EsterComponents {
                         .filter(|id| !self.prefix_atoms.contains_key(*id))
                         .count()
                         != core.len()
-                            + self.sites.iter().filter(|s| s.alcohol_component == index).count())
+                            + self
+                                .sites
+                                .iter()
+                                .filter(|s| s.alcohol_component == index)
+                                .count())
             {
                 return Ok(false);
             }
@@ -991,30 +995,85 @@ impl EsterComponents {
 
 // P65.6.3.3.2.1 and P14.5. Keep the suffix map paired with
 // each terminal group while sorting by the unlocanted organyl.
-pub(super) fn terminal_alkyl_words(
-    [a, b]: [usize; 2],
-    labels: Option<[String; 2]>,
-) -> Result<String, NamingFailure> {
-    let left = format!("{}yl", crate::english::plan::carbon_root(a)?);
-    if a == b {
-        let unit = if multiplied_simple_enclosure(&left) {
-            enclose(&left)
-        } else {
-            left
-        };
-        return Ok(format!("di{unit}"));
+#[derive(Debug, Clone)]
+pub(super) struct TerminalPair {
+    pub(super) children: [SubstituentAttachment; 2],
+    pub(super) identical: bool,
+}
+impl TerminalPair {
+    pub(super) fn map(
+        g: &ChemicalGraphV1,
+        parts: &EsterComponents,
+        endpoints: &[&EsterCut],
+    ) -> Result<Option<Self>, NamingFailure> {
+        let mut arms = Vec::new();
+        let mut roots = Vec::new();
+        for endpoint in endpoints {
+            let mut allowed = parts.components[endpoint.alcohol_component].clone();
+            allowed.remove(&endpoint.oxygen);
+            if g.atoms.iter().any(|a| {
+                allowed.contains(&a.id)
+                    && a.atomic_number != 6
+                    && !parts.prefix_atoms.contains_key(&a.id)
+            }) {
+                return Ok(None);
+            }
+            let Some(arm) = crate::english::rooted_residue::carbon_child(
+                g,
+                &endpoint.oxygen,
+                &endpoint.organyl,
+                &allowed,
+                0,
+            )?
+            else {
+                return Ok(None);
+            };
+            if !matches!(
+                arm.structure,
+                SubstituentStructure::Hydrocarbyl {
+                    order: FreeValenceOrderV1::Single,
+                    ..
+                }
+            ) {
+                return Ok(None);
+            }
+            roots.push(fragment(g, &allowed, &endpoint.organyl));
+            arms.push(arm);
+        }
+        let terminals: [SubstituentAttachment; 2] = arms
+            .try_into()
+            .map_err(|_| invalid("expected two ester terminals"))?;
+        let identical = !distinct_written_groups(&roots)?;
+        Ok(Some(Self {
+            children: terminals,
+            identical,
+        }))
     }
-    let right = format!("{}yl", crate::english::plan::carbon_root(b)?);
-    let mut ends = [(0, left), (1, right)];
-    ends.sort_by(|a, b| crate::english::preferred::compare_iupac_alphanumerical_names(&a.1, &b.1));
-    Ok(ends
-        .into_iter()
-        .map(|(i, w)| match &labels {
-            Some(ls) => format!("{}-{w}", ls[i]),
-            None => w,
+    pub(super) fn words(&self, labels: Option<[String; 2]>) -> Result<String, NamingFailure> {
+        use crate::english::{plan, preferred as pref};
+        let mut entries = Vec::new();
+        for (locant, child) in self.children.iter().enumerate() {
+            if let Some(issue) = plan::substituent_preferred_issue(child) {
+                return Err(issue);
+            }
+            entries.push((plan::residue_branch_word(child)?, child, locant));
+        }
+        entries.sort_by(|a, b| pref::compare_iupac_alphanumerical_names(&a.0, &b.0));
+        Ok(if self.identical {
+            multiplied_organyl_word(&entries[0].0, entries[0].1, 2)?
+        } else {
+            let mut words = Vec::new();
+            for (word, child, pos) in entries {
+                let body = multiplied_organyl_word(&word, child, 1)?;
+                words.push(if let Some(ls) = &labels {
+                    format!("{}-{body}", ls[pos])
+                } else {
+                    body
+                });
+            }
+            words.join(" ")
         })
-        .collect::<Vec<_>>()
-        .join(" "))
+    }
 }
 
 // Physical ring and alcohol maps shared by phanes and multiplied acids.
@@ -1146,10 +1205,13 @@ impl Builder {
         Ok(ids)
     }
     pub(super) fn carbonyl(&mut self) -> usize {
+        self.carbonyl_pair().0
+    }
+    pub(super) fn carbonyl_pair(&mut self) -> (usize, usize) {
         let c = self.add(6, 0);
         let o = self.add(8, 0);
         self.join(c, o, BondKind::Double);
-        c
+        (c, o)
     }
 
     pub(super) fn diacid_chain(&mut self, n: usize) -> [usize; 2] {

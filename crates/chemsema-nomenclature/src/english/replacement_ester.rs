@@ -14,8 +14,7 @@ pub struct ReplacementEsterPlan {
     graph: ChemicalGraphV1,
     chain: Vec<String>,
     ports: [String; 2],
-    terminals: [SubstituentAttachment; 2],
-    identical: bool,
+    terminals: super::ester_assembly::TerminalPair,
     locants_required: bool,
     positions: Positions,
 }
@@ -41,28 +40,9 @@ impl ReplacementEsterPlan {
             return Err(failure("polyoxa ester is not a retained name"));
         }
         let n = self.chain.len();
-        let mut entries = Vec::new();
-        for (locant, child) in [1, n].into_iter().zip(&self.terminals) {
-            if let Some(issue) = plan::substituent_preferred_issue(child) {
-                return Err(issue);
-            }
-            entries.push((plan::residue_branch_word(child)?, child, locant));
-        }
-        entries.sort_by(|a, b| pref::compare_iupac_alphanumerical_names(&a.0, &b.0));
-        let word = if self.identical {
-            multiplied_organyl_word(&entries[0].0, entries[0].1, 2)?
-        } else {
-            let mut words = Vec::new();
-            for (word, child, pos) in entries {
-                let body = multiplied_organyl_word(&word, child, 1)?;
-                words.push(if self.locants_required {
-                    format!("{pos}-{body}")
-                } else {
-                    body
-                });
-            }
-            words.join(" ")
-        };
+        let word = self
+            .terminals
+            .words(self.locants_required.then(|| ["1".into(), n.to_string()]))?;
         let Positions { oxa, oxo } = &self.positions;
         // P65.1.2/P65.6.3.3.4.3: replacement fixes the
         // numbering of both suffix sites even on a pure polyether.
@@ -232,60 +212,23 @@ pub fn plan_replacement_ester(
     let mut positions = key(&chain);
     chain.reverse();
     let reverse = key(&chain);
-    let mut arms = Vec::new();
-    let mut roots = Vec::new();
-    for endpoint in endpoints {
-        let mut allowed = parts.components[endpoint.alcohol_component].clone();
-        allowed.remove(&endpoint.oxygen);
-        if g.atoms.iter().any(|a| {
-            allowed.contains(&a.id)
-                && a.atomic_number != 6
-                && !parts.prefix_atoms.contains_key(&a.id)
-        }) {
-            return Ok(None);
-        }
-        let Some(arm) = crate::english::rooted_residue::carbon_child(
-            g,
-            &endpoint.oxygen,
-            &endpoint.organyl,
-            &allowed,
-            0,
-        )?
-        else {
-            return Ok(None);
-        };
-        if !matches!(
-            arm.structure,
-            SubstituentStructure::Hydrocarbyl {
-                order: FreeValenceOrderV1::Single,
-                ..
-            }
-        ) {
-            return Ok(None);
-        }
-        roots.push(super::ester_assembly::fragment(
-            g,
-            &allowed,
-            &endpoint.organyl,
-        ));
-        arms.push(arm);
-    }
-    let mut terminals: [SubstituentAttachment; 2] = arms
-        .try_into()
-        .map_err(|_| invalid("expected two ester terminals"))?;
-    let identical = !super::ester_assembly::distinct_written_groups(&roots)?;
+    let Some(mut terminals) = super::ester_assembly::TerminalPair::map(g, &parts, &endpoints)?
+    else {
+        return Ok(None);
+    };
+    let identical = terminals.identical;
     let locants_required = !identical && reverse != positions;
     let flip = reverse == positions
         && !identical
         && pref::compare_iupac_alphanumerical_names(
-            &plan::residue_branch_word(&terminals[1])?,
-            &plan::residue_branch_word(&terminals[0])?,
+            &plan::residue_branch_word(&terminals.children[1])?,
+            &plan::residue_branch_word(&terminals.children[0])?,
         )
         .is_lt();
     if reverse < positions || flip {
         positions = reverse;
         ports.reverse();
-        terminals.reverse();
+        terminals.children.reverse();
     } else {
         chain.reverse();
     }
@@ -295,7 +238,6 @@ pub fn plan_replacement_ester(
         positions,
         ports,
         terminals,
-        identical,
         locants_required,
     }))
 }

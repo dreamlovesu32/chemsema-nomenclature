@@ -23,7 +23,7 @@ enum Node {
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Term {
     Phenyl,
-    Alkyl([usize; 2]),
+    Diester,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Parent {
@@ -40,6 +40,7 @@ pub struct PhaneEsterPlan {
     path: Vec<Node>,
     parent: Parent,
     ports: Vec<String>,
+    terminals: Option<super::ester_assembly::TerminalPair>,
 }
 fn eligible(nodes: usize, count: usize) -> bool {
     pref::p52_2_5_phane_name_decision(pref::P5225PhaneProfile {
@@ -81,10 +82,7 @@ impl Parent {
                 .rev()
                 .map(|&(i, k)| (mirror(i), k))
                 .collect(),
-            term: match self.term {
-                Term::Phenyl => Term::Phenyl,
-                Term::Alkyl([a, b]) => Term::Alkyl([b, a]),
-            },
+            term: self.term.clone(),
         }
     }
     fn symmetric_acid(&self) -> bool {
@@ -132,18 +130,7 @@ impl Parent {
                 .collect(),
         }
     }
-    fn name(&self) -> Result<String, NamingFailure> {
-        let head = match self.term {
-            Term::Phenyl => "phenyl".into(),
-            Term::Alkyl([a, b]) => super::ester_assembly::terminal_alkyl_words(
-                [a, b],
-                if a != b && !self.symmetric_acid() {
-                    Some([composite(self.suffix[0]), composite(self.suffix[1])])
-                } else {
-                    None
-                },
-            )?,
-        };
+    fn name(&self, head: &str) -> Result<String, NamingFailure> {
         let prefix = alkane::prefix_multiplier(self.oxo.len(), false)
             .ok_or_else(|| failure("oxo multiplier"))?;
         let suffix = alkane::prefix_multiplier(self.suffix.len(), false)
@@ -181,7 +168,18 @@ impl PhaneEsterPlan {
         if kind == NameKind::Retained {
             return Err(failure("functional phane ester is not retained"));
         }
-        let mut n = result(self.parent.name()?, NameKind::Preferred, SECTION);
+        let head = if let Some(pair) = &self.terminals {
+            let labels = (!pair.identical && !self.parent.symmetric_acid()).then(|| {
+                [
+                    composite(self.parent.suffix[0]),
+                    composite(self.parent.suffix[1]),
+                ]
+            });
+            pair.words(labels)?
+        } else {
+            "phenyl".into()
+        };
+        let mut n = result(self.parent.name(&head)?, NameKind::Preferred, SECTION);
         n.decisions.push(self.mapping_decision());
         Ok(n)
     }
@@ -275,7 +273,7 @@ fn candidate(
                 ]);
                 incoming = s;
             }
-            Term::Alkyl([_, k]) => {
+            Term::Diester => {
                 let next = parts
                     .sites
                     .iter()
@@ -301,14 +299,11 @@ fn candidate(
                 if first || other.is_none() {
                     suffix.push((i, locant));
                 }
-                let path = alcohol_path(g, parts, next)?;
                 let Some(other) = other else {
-                    if path.len() != k {
-                        return None;
-                    }
                     ports.push(next.oxygen.clone());
                     break;
                 };
+                let path = alcohol_path(g, parts, next)?;
                 if path.last() != Some(&other.organyl) {
                     return None;
                 }
@@ -386,7 +381,7 @@ pub fn plan_phane_ester(
         || original
             .atoms
             .iter()
-            .any(|a| !matches!(a.atomic_number, 6 | 8))
+            .any(|a| !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 17 | 35 | 53))
     {
         return Ok(None);
     }
@@ -427,15 +422,9 @@ pub fn plan_phane_ester(
                 && parts.polyacid_ports().len() * 2 == parts.sites.len()
                 && parts.polyacid_ports().values().all(|v| v.len() == 2) =>
         {
-            let Some(k) = alcohol_path(g, &parts, a).map(|v| v.len()) else {
-                return Ok(None);
-            };
-            let Some(j) = alcohol_path(g, &parts, b).map(|v| v.len()) else {
-                return Ok(None);
-            };
             let (Some(left), Some(right)) = (
-                candidate(g, &parts, a, Term::Alkyl([k, j])),
-                candidate(g, &parts, b, Term::Alkyl([j, k])),
+                candidate(g, &parts, a, Term::Diester),
+                candidate(g, &parts, b, Term::Diester),
             ) else {
                 return Ok(None);
             };
@@ -455,7 +444,23 @@ pub fn plan_phane_ester(
     {
         return Ok(None);
     }
+    let terminals = if parent.term == Term::Diester {
+        let ends = ports
+            .iter()
+            .filter_map(|o| leaves.iter().copied().find(|s| s.oxygen == *o))
+            .collect::<Vec<_>>();
+        if ends.len() != 2 || ends[0].oxygen == ends[1].oxygen {
+            return Ok(None);
+        }
+        let Some(pair) = super::ester_assembly::TerminalPair::map(g, &parts, &ends)? else {
+            return Ok(None);
+        };
+        Some(pair)
+    } else {
+        None
+    };
     Ok(Some(PhaneEsterPlan {
+        terminals,
         graph: original.clone(),
         parent,
         path,
