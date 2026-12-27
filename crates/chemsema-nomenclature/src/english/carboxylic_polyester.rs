@@ -22,6 +22,7 @@ enum Selection {
     SingleAcid,
     CompetingDiacid(&'static str),
     AlcoholParent,
+    NitrogenBridge,
     AlcoholFinalist,
     BenzoatePrefixes,
     BenzoateFinalist,
@@ -159,7 +160,9 @@ impl CarboxylicPolyesterPlan {
             },
             SECTION,
         );
-        if self.selection == Selection::AlcoholParent {
+        if self.selection == Selection::NitrogenBridge {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-61.5.2","selected the longer alcohol chain and retained the nitroso group on the linking amino nitrogen"));
+        } else if self.selection == Selection::AlcoholParent {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.selection == Selection::AlcoholFinalist {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.2/P-45.5", "nonunique allocation on equal chains with one ring prefix at equal locants; compared both complete organyl and anion choices"));
@@ -400,6 +403,7 @@ fn simple_carboxylic(
             single_site(g, g, acid, site, ids, selection)
         };
         return match choice {
+            AlcoholChoice::AcrossNitrogen(site) => candidate(site, Selection::NitrogenBridge),
             AlcoholChoice::Selected(site) => candidate(site, Selection::AlcoholParent),
             AlcoholChoice::Finalists(a, b) => {
                 let complete = |site| {

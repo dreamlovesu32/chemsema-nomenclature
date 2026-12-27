@@ -82,6 +82,7 @@ pub(super) fn preferred_finalist<T>(
 
 pub(super) enum AlcoholChoice<'a> {
     Selected(&'a EsterCut),
+    AcrossNitrogen(&'a EsterCut),
     Finalists(&'a EsterCut, &'a EsterCut),
 }
 impl EsterComponents {
@@ -100,11 +101,33 @@ impl EsterComponents {
             || a.alcohol_component != b.alcohol_component
             || a.acid_component == b.acid_component
             || !self.independent_acid_alcohol_tree()
-            || g.bonds.len() != g.atoms.len()
         {
             return Ok(None);
         }
         let ids = &self.components[a.alcohol_component];
+        // P-61.5.2/P-65.6.3.3.4.2: the ester is senior to
+        // nitrous amide. Compare the actual unbranched alcohol chains
+        // across a trivalent nitrogen. The N=O child is not a chain atom.
+        if g.bonds.len()+1==g.atoms.len() {
+            let mut bridges=g.atoms.iter().filter(|n|ids.contains(&n.id)&&n.atomic_number==7
+                && n.implicit_hydrogens==0 && n.formal_charge==0 && adjacent(g,&n.id).len()==3);
+            let Some(bridge)=bridges.next() else{return Ok(None);};
+            if bridges.next().is_some(){return Ok(None);}
+            let core=BTreeSet::from([bridge.id.clone()]);
+            let mut seen=core.clone();
+            let Some((_,x))=alcohol_arm(g,&a.oxygen,&a.organyl,&core,&mut seen) else{return Ok(None);};
+            let Some((_,y))=alcohol_arm(g,&b.oxygen,&b.organyl,&core,&mut seen) else{return Ok(None);};
+            if x.len()==y.len() || x.is_empty() || y.is_empty(){return Ok(None);}
+            seen.extend([a.oxygen.clone(),b.oxygen.clone()]);
+            for (n,_) in adjacent(g,&bridge.id) {
+                if let Some(o)=crate::chemistry::nitroso_oxygen(g,&bridge.id,&n.id) {
+                    seen.extend([n.id.clone(),o.into()]);
+                }
+            }
+            if &seen!=ids {return Ok(None);}
+            return Ok(Some(AlcoholChoice::AcrossNitrogen(if x.len()>y.len(){a}else{b})));
+        }
+        if g.bonds.len()!=g.atoms.len(){return Ok(None);}
         let carbons = g
             .atoms
             .iter()

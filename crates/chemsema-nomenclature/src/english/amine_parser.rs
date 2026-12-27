@@ -11,6 +11,7 @@ pub enum AmineNSubstituentAst {
     Acyl {acid:Box<OrganicNameAst>},
     /// P-65.1.3.4/P-68.3.1.1.1: actual N-OH and N-O-R attachments.
     Hydroxy,
+    Nitroso,
     Oxy {unit:Box<MononuclearSubstituentAst>},
     /// P-68.3.1.1.1.2/.5: actual N-O-C(=O), distinct from N-C acyl.
     Acyloxy {source:Box<super::functional_acyl::ParsedFunctionalAcyl>},
@@ -59,11 +60,15 @@ fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
     // The enclosing N-group owns its outer marks. Supply that context to
     // the shared ester token without turning a missing virtual frame into
     // an intrinsic General property of the actual acyl component.
-    for source in [framed.as_str(),word] {
-        if let Some(p)=super::plan::ester_prefix::parse_token(source,true)? {
-            if p.tail.is_empty()&&p.count==1 {
-                if let super::plan::ester_prefix::SourceUnit::Acyloxy(acyl)=p.unit {
-                    return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Acyloxy {source:Box::new(acyl)},general_form:p.general,syntax_qualified:p.qualified}));
+    // P-65.6.3.2.3: the N-bound unit must itself end in oxy.
+    // A child such as (acetyloxy)methyl attaches through carbon.
+    if word.ends_with("oxy") {
+        for source in [framed.as_str(),word] {
+            if let Some(p)=super::plan::ester_prefix::parse_token(source,true)? {
+                if p.tail.is_empty()&&p.count==1 {
+                    if let super::plan::ester_prefix::SourceUnit::Acyloxy(acyl)=p.unit {
+                        return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Acyloxy {source:Box::new(acyl)},general_form:p.general,syntax_qualified:p.qualified}));
+                    }
                 }
             }
         }
@@ -122,7 +127,7 @@ fn simple_head(text: &str) -> Option<&str> {
         }
     };
     // P-66.1.1.4.5.1: bare oxamoyl is one retained acyl token.
-    for word in ["formyl","acetyl","benzoyl","oxalo","oxamoyl","hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
+    for word in ["formyl","acetyl","benzoyl","oxalo","oxamoyl","nitroso","hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -234,7 +239,7 @@ pub(crate) fn indexed_n_word(site:usize,primes:usize)->String {
 // P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
 pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_parser::MononuclearSubstituentAst> {
     Some(match node {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
         AmineNSubstituentAst::Located {child,..}=>return carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
         AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
@@ -361,7 +366,10 @@ pub(crate) fn single_unframed_group(word:&str)->Result<Option<ParsedGroupUnits>,
         ParsedGroupUnits {nodes:vec![source.node],citation_words:vec![word.into()],syntax_qualified,general_form:source.general_form}
     }))
 }
-pub(crate) fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
+pub(crate) fn group_units(rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
+    parse_group_units(rest,capacity,false)
+}
+fn parse_group_units(mut rest:&str, capacity:usize, subordinate:bool)->Result<Option<ParsedGroupUnits>,NamingFailure> {
     let mut groups = Vec::new();
     let mut citation_words=Vec::new();
     let mut general_form = false;
@@ -388,7 +396,12 @@ pub(crate) fn group_units(mut rest: &str, capacity: usize) -> Result<Option<Pars
             };
             (word, &rest[word.len()..])
         };
-        let Some(source) = residue_word(word)? else {
+        // P-61.5.2 vs P-67.1.2.6.3. The additional N is an
+        // N-bound prefix only inside an explicitly subordinate group.
+        let source=if subordinate && word=="nitroso" {
+            Some(ResidueWord {node:AmineNSubstituentAst::Nitroso,general_form:false,syntax_qualified:true})
+        }else{residue_word(word)?};
+        let Some(source) = source else {
             return Ok(None);
         };
         if groups.len() + count > capacity {
@@ -478,7 +491,7 @@ pub(crate) fn general_amine_ast(
         .unwrap_or(0);
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.
@@ -623,7 +636,7 @@ pub(crate) fn amino_prefix_token(
                     if before.is_empty() {
                         (vec![], true, azanyl)
                     } else {
-                        let Some(parsed) = group_units(before, 2)? else {
+                        let Some(parsed) = parse_group_units(before, 2, true)? else {
                             continue;
                         };
                         let general = azanyl

@@ -199,6 +199,7 @@ pub enum SubstituentStructure {
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
     Chalcogenylidene {atom:String,kind:super::functional_acyl::FunctionalAcylKind},
     Cyano {carbon:String,nitrogen:String},
+    Nitroso {nitrogen:String,oxygen:String},
     /// P-63.2.2/P-68.3.1.1.1.5: real divalent carrier and rooted
     /// component; an aminooxy interface retains N and its complete children.
     ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String>, atomic_number:u8, child:Box<SubstituentAttachment> },
@@ -979,6 +980,7 @@ impl MappedNamePlan {
                     SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
+                    SubstituentStructure::Nitroso {..} => "nitroso".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
                     SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
                         chalcogen_residue::render(*atomic_number,child).expect("validated rooted chalcogen residue"),
@@ -1054,7 +1056,8 @@ impl MappedNamePlan {
                             SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
-                            SubstituentStructure::Cyano {..} => "cyano".into(),
+                            SubstituentStructure::Nitroso {..} => "nitroso".into(),
+                    SubstituentStructure::Cyano {..} => "cyano".into(),
                             SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
                                 chalcogen_residue::render(*atomic_number,child).expect("validated rooted chalcogen residue"),
                             SubstituentStructure::Halogen { atomic_number, .. } => {
@@ -4088,6 +4091,7 @@ impl MappedNamePlan {
                 SubstituentStructure::Acyl {plan}=>(plan.word()?,plan.complex(),plan.acid_reference_parent().parent_family()==ParentFamily::SaturatedCarbonRing),
                 // P-65.1.3.4/P-68.3.1.1.1: a real N-O carrier
                 // keeps its complete mapped carbon child through rendering.
+                SubstituentStructure::Nitroso {..}=>("nitroso".into(),false,false),
                 SubstituentStructure::Hydroxy {..}=>("hydroxy".into(),false,false),
                 SubstituentStructure::ChalcogenEther {atomic_number:8,..}=> {
                     let word=residue_branch_word(child)?;
@@ -4261,6 +4265,7 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::CarbonRing {atoms,aromatic,branches}=>super::rooted_residue::ring_word(atoms,*aromatic,branches)?,
         SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Carboxy {..}=>"carboxy".into(),
+        SubstituentStructure::Nitroso {..}=>"nitroso".into(),
         SubstituentStructure::Cyano {..}=>"cyano".into(),
         SubstituentStructure::Chalcogenylidene {kind,..}=>kind.prefix().into(),
         SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),

@@ -51,34 +51,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "functional-class",
     ),
     source(
-        "propane-1,2,3-triyl triacetate",
-        NameKind::Preferred,
-        "CC(=O)OCC(COC(=O)C)OC(=O)C",
-        "P-65.6.3.2.2",
-        "multiplicative",
-    ),
-    source(
-        "dimethyl 1,4-phenylene dipropanedioate",
-        NameKind::Preferred,
-        "COC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)OC)cc1",
-        "P-65.6.3.2.2",
-        "multiplicative",
-    ),
-    source(
-        "1,4-phenylene di(methyl propanedioate)",
-        NameKind::Systematic,
-        "COC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)OC)cc1",
-        "P-65.6.3.2.2",
-        "older-multiplicative",
-    ),
-    source(
-        "ethyl methyl 1,4-phenylene dipropanedioate",
-        NameKind::Preferred,
-        "COC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)OCC)cc1",
-        "P-65.6.3.2.2",
-        "multiplicative",
-    ),
-    source(
         "3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide",
         NameKind::Preferred,
         "CCOC(=O)CC[N+](C)(C)C.[Br-]",
@@ -359,12 +331,6 @@ fn result(source: &SourceName) -> NamingResult {
         }
         "functional-class" => {
             "cited the monovalent organyl component before the acid-derived anion name in functional-class nomenclature"
-        }
-        "multiplicative" => {
-            "cited the di- or polyvalent hydroxylic component immediately before the shared acid-component anion name under the revised multiplicative operation"
-        }
-        "older-multiplicative" => {
-            "retained the printed older-style multiplicative alternative as a nonpreferred name kind"
         }
         "chain-prefix" => {
             "preferred the terminal alkoxy plus oxo chain-prefix method in the senior charged-parent name"

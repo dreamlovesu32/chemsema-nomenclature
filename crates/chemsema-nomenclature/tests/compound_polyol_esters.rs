@@ -202,3 +202,40 @@ fn competing_ester_alcohol_source_must_bind_the_selected_oxygen() {
         assert!(a.input_requirement.is_err(),"{word}");
     }
 }
+
+#[test]
+fn nitroso_ester_arms_use_the_longer_alcohol_and_keep_both_nitrogens() {
+    for (sm,name) in [
+        ("CC(=O)OCCCCN(COC(C)=O)N=O","4-{[(acetyloxy)methyl](nitroso)amino}butyl acetate"),
+        ("CCC(=O)OCCCN(CCOC(C)=O)N=O","3-{[2-(acetyloxy)ethyl](nitroso)amino}propyl propanoate"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n=structure_to_name(&g,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+            assert_eq!(n.name,name);
+            assert!(n.decisions.iter().any(|d|d.source_section.contains("P-61.5.2")));
+            g.atoms.rotate_left(5);g.bonds.reverse();
+        }
+        let a=analyze_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_ok(),"{name} {:?}",a.input_requirement);
+    }
+}
+
+#[test]
+fn shorter_nitroso_alcohol_preserves_structure_without_borrowing_pin() {
+    let g=smiles::parse_smiles("CC(=O)OCCCCN(COC(C)=O)N=O").unwrap();
+    for word in ["{[4-(acetyloxy)butyl](nitroso)amino}methyl acetate","((4-acetoxybutyl)(nitroso)amino)methyl acetate"] {
+        let a=analyze_name(&NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err(),"{word}");
+    }
+}
+
+#[test]
+fn nitroso_without_a_senior_group_keeps_the_amide_parent() {
+    let name=NameInput{name:"N-nitrosomethanamine".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+    assert!(name_to_structure(&name).is_err());
+    let g=smiles::parse_smiles("CNN=O").unwrap();
+    assert_eq!(structure_to_name(&g,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,"methylnitrous amide");
+}

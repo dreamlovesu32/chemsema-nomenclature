@@ -146,3 +146,28 @@ fn p656331_remaining_monoesters_and_rejected_substitutive_names_are_public() {
         );
     }
 }
+
+#[test]
+fn grouped_general_multiplier_preserves_the_acid_unit_and_the_pin() {
+    use chemsema_nomenclature::{analyze_name,chemistry,smiles,structure_to_name,english::general::NameDesignation};
+    for (smiles,source,pin) in [
+        ("COC(=O)CC(=O)Oc1ccc(OC(=O)CC(=O)OC)cc1","1,4-phenylene di(methyl propanedioate)","dimethyl 1,4-phenylene dipropanedioate"),
+        ("COC(=O)CC(=O)Oc1cccc(OC(=O)CC(=O)OC)c1","1,3-phenylene di(methyl propanedioate)","dimethyl 1,3-phenylene dipropanedioate"),
+        ("COC(=O)CCC(=O)Oc1ccc(OC(=O)CCC(=O)OC)cc1","1,4-phenylene bis(methyl butanedioate)","dimethyl 1,4-phenylene dibutanedioate"),
+    ] {
+        let mut target=smiles::parse_smiles(smiles).unwrap();
+        for _ in 0..2 {
+            for (kind,word) in [(NameKind::Preferred,pin),(NameKind::Systematic,source)] {
+                let n=structure_to_name(&target,&NamingOptions{language:NamingLanguage::English,kind}).unwrap();
+                assert_eq!(n.name,word);
+            }
+            target.atoms.rotate_left(5);target.bonds.reverse();
+        }
+        for kind in [NameKind::Preferred,NameKind::Systematic] {
+            let a=analyze_name(&NameInput{name:source.into(),language:NamingLanguage::English,kind:Some(kind)},&Default::default()).unwrap();
+            assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+            assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
+            assert_eq!(a.input_requirement.is_ok(),kind==NameKind::Systematic);
+        }
+    }
+}

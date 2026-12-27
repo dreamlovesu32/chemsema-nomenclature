@@ -610,6 +610,21 @@ pub(crate) fn append_n_children(
     for (branch, child) in children.iter().enumerate() {
         // P-65.1.3.4/P-68.3.1.1.1: the typed source supplies a
         // genuine N-O bond. Oxygen is never silently contracted away.
+        if matches!(child,Child::Nitroso) {
+            let mut n=format!("nitroso-{nitrogen}-{branch}");
+            while graph.atoms.iter().any(|a|a.id==n||a.id==format!("{n}-O")){n.push('_');}
+            let o=format!("{n}-O");
+            for (id,z) in [(&n,7),(&o,8)] {
+                graph.atoms.push(AtomV1{id:id.clone(),atomic_number:z,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:0});
+                if let Some(c)=graph.components.first_mut(){c.atoms.push(id.clone());}
+            }
+            for (a,b,kind) in [(nitrogen,&n,BondKind::Single),(n.as_str(),&o,BondKind::Double)] {
+                let mut id=format!("nitroso-bond-{b}");
+                while graph.bonds.iter().any(|x|x.id==id){id.push('_');}
+                graph.bonds.push(BondV1{id,atoms:[a.into(),b.clone()],kind,dative_direction:None});
+            }
+            continue;
+        }
         if matches!(child,Child::Hydroxy) {
             let id=format!("amine-{nitrogen}-N-oxygen-{branch}");
             graph.atoms.push(AtomV1 {id:id.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});
@@ -634,7 +649,7 @@ pub(crate) fn append_n_children(
             Child::Acyl {..}=>unreachable!("acyl handled by its typed constructor"),
             Child::Acyloxy {..}=>unreachable!("O-acyl handled by its typed constructor"),
             Child::Oxy {unit}=>unit.as_ref().clone(),
-            Child::Hydroxy=>unreachable!("hydroxy constructed above"),
+            Child::Nitroso|Child::Hydroxy=>unreachable!("heteroatom group constructed above"),
             Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
             Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
                 parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},

@@ -36,6 +36,18 @@ pub struct EsterNetworkPlan {
     central_prefix: Option<String>,
     preferred_issue: Option<NamingFailure>,
 }
+// P-65.6.3.2.2 (V3 PDF 614, BBerrors 11 Dec 2023) retains a
+// basic multiplier for the simple methyl propanedioate unit. This
+// spelling belongs to the grouped General form only. It says nothing
+// about the polyol, the attachment map or the preferred construction.
+// P-65.6.3.3.4.1 (28 May 2024) restores bis for methyl butanedioate.
+fn grouped_multiplier(count: usize, organyl: &str, anion: &str) -> Result<String, NamingFailure> {
+    if count == 2 && organyl == "methyl" && anion == "propanedioate" {
+        crate::english::fundamentals::basic_numerical_term(count)
+    } else {
+        crate::english::fundamentals::complex_numerical_term(count)
+    }.map_err(|m| invalid(&m))
+}
 impl EsterNetworkPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
         &self.graph
@@ -89,8 +101,7 @@ impl EsterNetworkPlan {
                 Some(loc) => format!("{loc}-{unit}"),
                 None => unit,
             };
-            let term = crate::english::fundamentals::complex_numerical_term(count)
-                .map_err(|m| invalid(&m))?;
+            let term = grouped_multiplier(count, &unit, &anion)?;
             let group = enclose(&format!("{unit} {anion}"));
             format!("{central} {term}{group}")
         } else {
@@ -166,6 +177,9 @@ impl EsterNetworkPlan {
             )
         {
             n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and at most two internal oxygens per path; neither a linear phane nor a replacement chain"));
+        }
+        if grouped {
+            n.decisions.push(trace("P-65.6.3.2.2/P-65.6.3.3.4.1","applied the grouped General multiplier to the monoester unit after mapping both attachments"));
         }
         if let Some(e) = &self.preferred_issue {
             n.warnings.push(format!(
@@ -988,9 +1002,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             && central.qualified
             && acid.qualified
             && tq
-            && term
-                == crate::english::fundamentals::complex_numerical_term(count)
-                    .map_err(|m| invalid(&m))?
+            && term == grouped_multiplier(count, inner[0], inner[1])?
             && mark == crate::english::plan::derived_residue_marks(inside).0;
         (central, acid, vec![(terminal, count)], syntax, true)
     } else {

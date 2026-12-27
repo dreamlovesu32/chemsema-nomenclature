@@ -540,13 +540,28 @@ fn carbon_child_on_path(
                 7 if links.len() + usize::from(a.implicit_hydrogens) == 3
                     && links
                         .iter()
-                        .all(|(n, k)| *k == BondKind::Single && atom(n).atomic_number == 6) =>
+                        .all(|(n, k)| *k == BondKind::Single && (atom(n).atomic_number == 6 || crate::chemistry::nitroso_oxygen(g,id,n).is_some())) =>
                 {
                     let mut children = Vec::new();
                     for (child, _) in links.iter().filter(|(n, _)| *n != carbon) {
                         let set = component(g, child, id, allowed);
                         if !covered.is_disjoint(&set) {
                             return Ok(None);
+                        }
+                        // P-61.5.2: nitroso is a child on N in a
+                        // substituent. Never lengthen the carbon chain.
+                        if let Some(o)=crate::chemistry::nitroso_oxygen(g,id,child) {
+                            let facts=crate::chemistry::functional_occurrences(g)
+                                .map_err(|message|NamingFailure::InvalidInput{message})?;
+                            if set.len()!=2 || !set.contains(o)
+                                || super::plan::principal_functional_class(g,&facts)!=Some("esters")
+                                || links.iter().filter(|(n,_)|atom(n).atomic_number==6).count()!=2 {
+                                return Ok(None);
+                            }
+                            covered.extend(set);
+                            children.push(Attachment {parent_atom:id.into(),attachment_atom:(*child).into(),
+                                structure:Structure::Nitroso {nitrogen:(*child).into(),oxygen:o.into()}});
+                            continue;
                         }
                         let Some(child) = carbon_child(g, id, child, &set, depth + 1)? else {
                             return Ok(None);

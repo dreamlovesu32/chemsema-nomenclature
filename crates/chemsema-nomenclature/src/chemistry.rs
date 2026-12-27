@@ -463,3 +463,23 @@ mod carbon_cycle_fact_tests {
         }
     }
 }
+
+/// Terminal neutral –N=O attached by one single bond to the given atom.
+/// Return the oxygen identity without inferring a nomenclatural role.
+pub(crate) fn nitroso_oxygen<'a>(g:&'a ChemicalGraphV1, parent:&str, n:&str)->Option<&'a str> {
+    let neutral=|id:&str,z|g.atoms.iter().any(|a|a.id==id && a.atomic_number==z
+        && a.formal_charge==0 && a.implicit_hydrogens==0 && a.radical==crate::graph::RadicalState::None);
+    if !neutral(n,7){return None;}
+    let mut oxygen=None;
+    let mut attached=false;
+    for b in g.bonds.iter().filter(|b|b.atoms.iter().any(|id|id==n)){
+        let id=b.atoms.iter().find(|id|id.as_str()!=n)?;
+        match b.kind {
+            BondKind::Single if id==parent && !attached=>attached=true,
+            BondKind::Double if neutral(id,8)&&oxygen.is_none()=>oxygen=Some(id.as_str()),
+            _=>return None,
+        }
+    }
+    let o=oxygen?;
+    (attached && g.bonds.iter().filter(|b|b.atoms.iter().any(|id|id==o)).count()==1).then_some(o)
+}
