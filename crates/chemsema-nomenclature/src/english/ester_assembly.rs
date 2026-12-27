@@ -580,6 +580,76 @@ pub(super) fn allocate(
     ))
 }
 
+// P44.1.1 is already tied on two incorporated acid endpoints. Only
+// compare prefixes after the full carbon-chain criteria. If two capped
+// acid parents are identical, all keys tie and P51.3 stays with network.
+pub(super) enum DiacidChoice {
+    Selected(usize, &'static str),
+    Finalists(usize, usize),
+}
+struct DiacidCandidate {
+    component: usize,
+    length: usize,
+    multiple: Vec<usize>,
+    double: Vec<usize>,
+    prefixes: Vec<usize>,
+    cited: Vec<usize>,
+}
+fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>, NamingFailure> {
+    use crate::rules::{rule_record, run_decision_program, DecisionCriterion};
+    let criteria: [DecisionCriterion<DiacidCandidate>; 7] = [
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p44.3.2",
+            compare: |a, b| b.length.cmp(&a.length),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p44.4.1.1",
+            compare: |a, b| b.multiple.len().cmp(&a.multiple.len()),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p44.4.1.2",
+            compare: |a, b| b.double.len().cmp(&a.double.len()),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p-44.4.1.10",
+            compare: |a, b| {
+                a.multiple
+                    .cmp(&b.multiple)
+                    .then_with(|| a.double.cmp(&b.double))
+            },
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p45.2.1",
+            compare: |a, b| b.prefixes.len().cmp(&a.prefixes.len()),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p45.2.2",
+            compare: |a, b| a.prefixes.cmp(&b.prefixes),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p45.2.3",
+            compare: |a, b| a.cited.cmp(&b.cited),
+        },
+    ];
+    let outcome = run_decision_program(candidates, &criteria)
+        .map_err(|message| NamingFailure::Internal { message })?;
+    let [winner] = outcome.winners.as_slice() else {
+        return Ok(None);
+    };
+    let step = outcome
+        .steps
+        .last()
+        .ok_or_else(|| invalid("missing diacid criterion"))?;
+    let section = if step.rule_id == "en.iupac2013.p-44.4.1.10" {
+        "P-44.4.1.10.1"
+    } else {
+        rule_record(step.rule_id)
+            .ok_or_else(|| invalid("unknown diacid criterion"))?
+            .source_section
+    };
+    Ok(Some(DiacidChoice::Selected(winner.component, section)))
+}
+
 // P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different acyclic
 // diacids share a benzenediol or a linear alpha,omega-diol. Each remaining end bears one alkyl
 // group. Multiplication cannot represent both nonidentical parents.
@@ -587,7 +657,7 @@ impl EsterComponents {
     pub(super) fn senior_chain_diacid(
         &self,
         g: &ChemicalGraphV1,
-    ) -> Result<Option<(usize, &'static str)>, NamingFailure> {
+    ) -> Result<Option<DiacidChoice>, NamingFailure> {
         if self.sites.len() != 4
             || self.components.len() != 5
             || !(g.bonds.len() == g.atoms.len() || g.bonds.len() + 1 == g.atoms.len())
@@ -689,55 +759,35 @@ impl EsterComponents {
             {
                 return Ok(None);
             }
-            // P44.4.1.1–2 rank multiple bonds of the selected chain.
-            // The carbonyls and any unsaturated side groups are outside it.
-            let mut multiple = Vec::new();
-            let mut double = Vec::new();
-            for (position, pair) in path.windows(2).enumerate() {
-                match reference
-                    .bonds
+            let bonds = parent.parent_multiple_bonds();
+            let (prefixes, cited) = parent.prefix_locant_key();
+            candidates.push(DiacidCandidate {
+                component: i,
+                length: path.len(),
+                multiple: bonds.iter().map(|(l, _)| *l).collect(),
+                double: bonds
                     .iter()
-                    .find(|b| b.atoms.contains(&pair[0].atom) && b.atoms.contains(&pair[1].atom))
-                    .map(|b| b.kind)
-                {
-                    Some(BondKind::Single) => (),
-                    Some(BondKind::Double) => {
-                        multiple.push(position + 1);
-                        double.push(position + 1);
-                    }
-                    Some(BondKind::Triple) => multiple.push(position + 1),
-                    _ => return Ok(None),
-                }
-            }
-            candidates.push((
-                [path.len(), multiple.len(), double.len()],
-                [multiple, double],
-                i,
-            ));
+                    .filter(|(_, k)| *k == BondKind::Double)
+                    .map(|(l, _)| *l)
+                    .collect(),
+                prefixes,
+                cited,
+            });
         }
-        let [(a, al, ai), (b, bl, bi)] = candidates.as_slice() else {
+        if let Some(selected) = decide_diacid(&candidates)? {
+            return Ok(Some(selected));
+        }
+        let [a, b] = candidates.as_slice() else {
             return Ok(None);
         };
-        for (index, rule) in ["P-44.3.2", "P-44.4.1.1", "P-44.4.1.2"]
-            .into_iter()
-            .enumerate()
-        {
-            if a[index] != b[index] {
-                return Ok(Some((if a[index] > b[index] { *ai } else { *bi }, rule)));
-            }
+        // Identical acids retain their multiplicative and allocation
+        // obligations, even when they present different attachment ends.
+        let left = self.acid_reference(g, a.component)?;
+        let right = self.acid_reference(g, b.component)?;
+        if left.is_isomorphic_to(&right).map_err(|m| invalid(&m))? {
+            return Ok(None);
         }
-        // P44.4.1.10.1. Standard-valent acyclic carbon chains with
-        // incorporated suffix endpoints tie on the intervening criteria.
-        // Compare all multiple-bond positions before just the ene positions.
-        for (left, right) in al.iter().zip(bl) {
-            if left != right {
-                return Ok(Some((
-                    if left < right { *ai } else { *bi },
-                    "P-44.4.1.10.1",
-                )));
-            }
-        }
-        Ok(None)
+        Ok(Some(DiacidChoice::Finalists(a.component, b.component)))
     }
 }
 

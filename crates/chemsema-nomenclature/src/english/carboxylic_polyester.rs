@@ -162,9 +162,11 @@ impl CarboxylicPolyesterPlan {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
+        } else if self.selection == Selection::ChainDiacid("P-45.5") {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-45.5","compared both fully rendered diacid candidates after tied parent and prefix criteria"));
         } else if let Selection::ChainDiacid(rule) = self.selection {
             named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
-                "compared mapped diacid chains by length, multiple-bond and double-bond counts, then their locants until decided; retained the complete other acid and terminal alcohol on the bridging diol"));
+                "compared mapped diacid chains by length, multiple-bond and double-bond counts, their locants and prefix criteria until decided; retained the complete other acid and terminal alcohol on the bridging diol"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }
@@ -375,15 +377,49 @@ fn simple_carboxylic(
         }
         return single_site(g, g, acid, site, ids, Selection::AlcoholParent);
     }
+    use super::ester_assembly::DiacidChoice;
     let ports = partition.polyacid_ports();
-    let competing = partition.senior_chain_diacid(g)?;
-    let principal = if let Some((index,_)) = competing {
-        index
-    } else if ports.len() == 1 {
-        *ports.first_key_value().unwrap().0
-    } else {
-        return Ok(None);
-    };
+    match partition.senior_chain_diacid(g)? {
+        Some(DiacidChoice::Selected(index, rule)) => {
+            map_polyacid(g, &partition, facts, index, Some(rule))
+        }
+        Some(DiacidChoice::Finalists(a, b)) => {
+            // P45.5 compares complete names only after both constructions
+            // survive. Never silently drop the missing candidate.
+            let build = |index| {
+                map_polyacid(g, &partition, facts, index, Some("P-45.5"))?.ok_or_else(|| {
+                    NamingFailure::Unresolved {
+                        message: "a tied diacid lacks a complete substituted organyl construction"
+                            .into(),
+                        rule_area: "P-45.5".into(),
+                        causes: vec![],
+                    }
+                })
+            };
+            super::ester_assembly::preferred_finalist(g, build(a)?, build(b)?, |p| {
+                p.render(NameKind::Preferred)
+            })
+            .map(Some)
+        }
+        None if ports.len() == 1 => map_polyacid(
+            g,
+            &partition,
+            facts,
+            *ports.first_key_value().unwrap().0,
+            None,
+        ),
+        None => Ok(None),
+    }
+}
+
+fn map_polyacid(
+    g: &ChemicalGraphV1,
+    partition: &super::ester_assembly::EsterComponents,
+    facts: &[crate::chemistry::FunctionalOccurrence],
+    principal: usize,
+    competing: Option<&'static str>,
+) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
+    let ports = partition.polyacid_ports();
     let main = &ports[&principal];
     let alcohols = main
         .iter()
@@ -592,7 +628,7 @@ fn simple_carboxylic(
         sites: mapped,
         numbering,
         locants_required: ambiguous,
-        selection: if let Some((_,rule))=competing {
+        selection: if let Some(rule) = competing {
             Selection::ChainDiacid(rule)
         } else {
             Selection::SingleAcid

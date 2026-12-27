@@ -585,10 +585,38 @@ fn unequal_diacids_compare_numbered_parents_before_unsaturation() {
 }
 
 #[test]
-fn equal_chain_lengths_cannot_be_decided_by_counting_side_group_atoms() {
-    let g=smiles::parse_smiles("CCOC(=O)CCC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1").unwrap();
-    assert!(!matches!(english::ester_owner::plan_carboxylic_polyester(&g),Ok(Some(_))));
-    assert!(structure_to_name(&g,&opts()).is_err());
+fn equal_chains_compare_prefix_count_and_locants_after_parent_selection() {
+    for (sm,name,criterion) in [
+        ("CCOC(=O)CCC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1",
+         "1-{4-[(4-ethoxy-4-oxobutanoyl)oxy]phenyl} 4-methyl 2-methylbutanedioate","P-45.2.1"),
+        ("COC(=O)CC(C)CC(=O)OCCOC(=O)C(C)CCC(=O)OC",
+         "1-{2-[(5-methoxy-3-methyl-5-oxopentanoyl)oxy]ethyl} 5-methyl 2-methylpentanedioate","P-45.2.2"),
+        ("COC(=O)CCC(CC)C(C)C(=O)OCCOC(=O)C(CC)C(C)CCC(=O)OC",
+         "1-{2-[(3-ethyl-6-methoxy-2-methyl-6-oxohexanoyl)oxy]ethyl} 6-methyl 2-ethyl-3-methylhexanedioate","P-45.2.3"),
+    ] {
+        pair(sm,name,2,true);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(6);
+        g.bonds.reverse();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert_eq!(n.name,name);
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with(criterion)));
+    }
+    // The two acid prefixes tie; both complete candidates are needed.
+    let sm="CCOC(=O)CC(CC)C(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1";
+    let g=smiles::parse_smiles(sm).unwrap();
+    let n=structure_to_name(&g,&opts()).unwrap();
+    assert_eq!(n.name,"1-{4-[(4-ethoxy-2-ethyl-4-oxobutanoyl)oxy]phenyl} 4-methyl 2-methylbutanedioate");
+    assert!(n.decisions.iter().any(|d|d.source_section.ends_with("P-45.5")));
+    pair(sm,"1-{4-[(4-ethoxy-2-ethyl-4-oxobutanoyl)oxy]phenyl} 4-methyl 2-methylbutanedioate",2,true);
+    let other="4-ethyl 1-{4-[(4-methoxy-2-methyl-4-oxobutanoyl)oxy]phenyl} 2-ethylbutanedioate";
+    let a=analyze_name(&input(other),&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+    assert!(a.input_requirement.is_err());
+    let mut rotated=g.clone();
+    rotated.atoms.reverse();
+    rotated.bonds.rotate_left(9);
+    assert_eq!(structure_to_name(&rotated,&opts()).unwrap().name,n.name);
 }
 
 #[test]
