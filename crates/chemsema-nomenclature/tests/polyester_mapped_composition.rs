@@ -684,3 +684,40 @@ fn dioyl_bridge_acids_do_not_borrow_symmetry_or_drop_descriptors(){
  let g=smiles::parse_smiles(sm).unwrap();assert!(structure_to_name(&g,&opts()).is_err(),"{sm}");
  }
 }
+#[test]
+fn hydrogenated_pyridine_esters_use_physical_nitro_and_ester_atoms(){
+ for (sm,word) in [
+ ("COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-]","dimethyl 2,6-dimethyl-4-(2-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate"),
+ ("CCOC(=O)C1=C(C)NC(C)=C(C(=O)OCC)C1c1cccc([N+]([O-])=O)c1","diethyl 2,6-dimethyl-4-(3-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate"),
+ ("COC(=O)C1=CNC=C(C(=O)OC)C1c1ccc([N+](=O)[O-])cc1","dimethyl 4-(4-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate"),
+ ("COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1","dimethyl 2,6-dimethyl-4-phenyl-1,4-dihydropyridine-3,5-dicarboxylate"),
+ ("CCOC(=O)C1=CNC=C(C(=O)OCC)C1","diethyl 1,4-dihydropyridine-3,5-dicarboxylate")
+ ]{
+ let mut g=smiles::parse_smiles(sm).unwrap();g.atoms.reverse();g.bonds.rotate_left(4);
+ let n=structure_to_name(&g,&opts()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+ assert_eq!(n.name,word);assert_eq!(n.iupac_designation(),Some(NameDesignation::Preferred));
+ let a=analyze_name(&input(word),&Default::default()).unwrap();
+ assert!(a.input_requirement.is_ok());assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+ assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&g).unwrap());
+ }
+}
+
+#[test]
+fn hydrogenated_pyridine_preserves_local_charges_and_ring_assignment(){
+ let pin="dimethyl 2,6-dimethyl-4-(2-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate";
+ let kekule="COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1C1=CC=CC=C1[N+](=O)[O-]";
+ let g=smiles::parse_smiles(kekule).unwrap();
+ assert_eq!(structure_to_name(&g,&opts()).unwrap().name,pin);
+ let a=analyze_name(&input(&pin.replace("2-nitro","6-nitro")),&Default::default()).unwrap();
+ assert!(a.input_requirement.is_err());
+ assert!(a.parsed.graph.is_isomorphic_to(&name_to_structure(&input(pin)).unwrap().graph).unwrap());
+ for bad in [
+ "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1N=O",
+ "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1O[N+](=O)[O-]",
+ "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[15N+](=O)[O-]",
+ "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-].[Na+]"
+ ]{
+ let other=smiles::parse_smiles(bad).unwrap();
+ assert!(!matches!(structure_to_name(&other,&opts()),Ok(n) if n.name==pin),"{bad}");
+ }
+}

@@ -303,6 +303,9 @@ pub fn plan_carboxylic_polyester(
 pub(crate) fn select_carboxylic(
     g: &ChemicalGraphV1,
 ) -> Result<Option<EsterOwnerConstruction>, NamingFailure> {
+    if let Some(plan) = super::hydropyridine::select(g)? {
+        return Ok(Some(EsterOwnerConstruction::Hydropyridine(plan)));
+    }
     if !closed(g) {
         return Ok(None);
     }

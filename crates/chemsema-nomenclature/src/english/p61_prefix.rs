@@ -256,6 +256,18 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
     })
 }
 
+// P61.5: downstream parent plans own only the marked local nitro group.
+pub(super) fn carbon_nitro_sites(graph:&ChemicalGraphV1)->Result<Vec<(String,Vec<String>)>,NamingFailure>{
+    let indexed=IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    Ok(find_p61_prefix_groups(graph,&indexed)?.into_iter().filter(|a|a.group==P61PrefixGroup::Nitro)
+       .map(|a|(a.parent_atom_id,a.group_atoms.into_iter().map(|i|indexed.atoms[i].id.clone()).collect())).collect())
+}
+pub(super) fn append_nitro(graph:ChemicalGraphV1,index:usize)->Result<ChemicalGraphV1,NamingFailure>{
+    let g=attach_groups_to_parent(graph,&[PrefixPlacement{group:P61PrefixGroup::Nitro,locant:index+1}])?;
+    crate::engine::validate_public_graph_semantics(&g)?;
+    Ok(g)
+}
+
 fn find_p61_prefix_groups(
     graph: &ChemicalGraphV1,
     indexed: &IndexedGraph,
