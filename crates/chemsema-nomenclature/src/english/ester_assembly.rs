@@ -1158,51 +1158,40 @@ pub(super) fn neighbours<'a>(
     iter.next().is_none().then_some(n)
 }
 
-pub(super) fn alcohol_path(
-    g: &ChemicalGraphV1,
+// Exclude only the two cut oxygens. Ether O inside the diol
+// remains a physical skeletal node. Every atom must be consumed.
+pub(super) fn diol_path<'a>(
+    g: &'a ChemicalGraphV1,
     parts: &EsterComponents,
-    s: &EsterCut,
-) -> Option<Vec<String>> {
-    let ids = &parts.components[s.alcohol_component];
-    let mut previous = &s.oxygen;
-    let mut current = &s.organyl;
+    start: &EsterCut,
+    end: &EsterCut,
+) -> Option<Vec<&'a AtomV1>> {
+    let ids = &parts.components[start.alcohol_component];
+    let mut previous = start.oxygen.as_str();
+    let mut current = start.organyl.as_str();
     let mut path = Vec::new();
     while path.len() < ids.len() {
-        let a = g.atoms.iter().find(|a| &a.id == current)?;
-        if a.atomic_number == 8 {
-            break;
-        }
-        if a.atomic_number != 6 || !ids.contains(current) {
+        let a = g.atoms.iter().find(|a| a.id == current)?;
+        if !ids.contains(current) || !matches!(a.atomic_number, 6 | 8) {
             return None;
         }
-        path.push(current.clone());
+        path.push(a);
         let mut next = adjacent(g, current)
             .into_iter()
-            .filter(|(n, _)| &n.id != previous);
-        let Some((n, kind)) = next.next() else {
-            break;
+            .filter(|(n, _)| n.id != previous);
+        let (n, BondKind::Single) = next.next()? else {
+            return None;
         };
-        if kind != BondKind::Single {
+        if next.next().is_some() || a.atomic_number == 8 && n.atomic_number == 8 {
             return None;
         }
-        if next.next().is_some() {
-            return None;
+        if n.id == end.oxygen {
+            return (current == end.organyl && path.len() + 2 == ids.len()).then_some(path);
         }
         previous = current;
         current = &n.id;
     }
-    if path.is_empty()
-        || path.len()
-            + parts
-                .sites
-                .iter()
-                .filter(|t| t.alcohol_component == s.alcohol_component)
-                .count()
-            != ids.len()
-    {
-        return None;
-    }
-    Some(path)
+    None
 }
 #[derive(Default)]
 pub(super) struct Builder {

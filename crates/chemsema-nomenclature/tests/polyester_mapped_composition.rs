@@ -511,6 +511,14 @@ fn replacement_unequal_alkyl_groups_bind_to_written_ports(){
 #[test]
 fn phane_mapped_linear_ester_bridges_and_local_positions(){
     for (name,sm) in [
+        ("dimethyl 2,6,8,16-tetraoxo-3,5,9,12,15-pentaoxa-1,17(1),4(1,4),7(1,3)-tetrabenzenaheptadecaphane-1³,17³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("17³-ethyl 1³-methyl 2,6,8,16-tetraoxo-3,5,9,12,15-pentaoxa-1,17(1),4(1,4),7(1,3)-tetrabenzenaheptadecaphane-1³,17³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOCCOC(=O)c4cccc(C(=O)OCC)c4)c3)cc2)c1"),
+        ("dimethyl 2,6,8,17-tetraoxo-3,5,9,13,16-pentaoxa-1,18(1),4(1,4),7(1,3)-tetrabenzenaoctadecaphane-1³,18³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCCOCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("dimethyl 2,6,8,12-tetraoxo-3,5,9,11-tetraoxa-1,13(1),4,7,10(1,3)-pentabenzenatridecaphane-1³,13³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2cccc(OC(=O)c3cccc(C(=O)Oc4cccc(OC(=O)c5cccc(C(=O)OC)c5)c4)c3)c2)c1"),
+        ("dimethyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),4(1,4),7(1,3)-tetrabenzenatetradecaphane-1³,14³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("1³-ethyl 14³-methyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),4(1,4),7(1,3)-tetrabenzenatetradecaphane-1³,14³-dicarboxylate","CCOC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("14³-ethyl 1³-methyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),4(1,4),7(1,3)-tetrabenzenatetradecaphane-1³,14³-dicarboxylate","COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)cc2)c1"),
+        ("ethyl methyl 2,6,8,12-tetraoxo-3,5,9,11-tetraoxa-1,13(1),4,10(1,2),7(1,4)-pentabenzenatridecaphane-1³,13³-dicarboxylate","CCOC(=O)c1cccc(C(=O)Oc2ccccc2OC(=O)c3ccc(C(=O)Oc4ccccc4OC(=O)c5cccc(C(=O)OC)c5)cc3)c1"),
         ("dimethyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
         ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8(1,2),15(1,4)-tetrabenzenadocosaphane-1⁴,22³-dicarboxylate","COC(=O)c1ccc(C(=O)OCCOC(=O)c2ccccc2C(=O)OCCOC(=O)c3ccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)cc3)cc1"),
         ("phenyl 2,5,8-trioxo-3,6,9-trioxa-1,10(1),4(1,2),7(1,4)-tetrabenzenadecaphane-10³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3ccc(OC(=O)c4ccccc4OC(=O)c5ccccc5)cc3)c2"),
@@ -556,7 +564,13 @@ fn phane_ester_positions_retain_original_structure_and_threshold(){
         "phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1⁷-carboxylate",
         "phenyl 2,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate",
     ]{assert!(english::ester_owner::analyze_source(source).is_err());}
+    let reverse="14³-ethyl 1³-methyl 2,7,9,13-tetraoxo-3,6,10,12-tetraoxa-1,14(1),8(1,3),11(1,4)-tetrabenzenatetradecaphane-1³,14³-dicarboxylate";
+    let a=analyze_name(&input(reverse),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("CCOC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1").unwrap()).unwrap());
+    assert!(a.input_requirement.is_err());
     for sm in [
+        "COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OC)c3)cc2)c1",
+        "COC(=O)c1cccc(C(=O)Oc2ccc(OC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2C)c1",
         "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OC)c3)c2)c1",
         "O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4ccccc4)c3)c2",
         "CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1C",

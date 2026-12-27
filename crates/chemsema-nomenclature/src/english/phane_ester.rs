@@ -1,7 +1,7 @@
 //! P-26, P-52.2.5.1, P-65.6.3.3.4.4. Linear benzena phanes.
 //! Each physical six-cycle is a node. Bridges retain their atom IDs.
 use super::ester_assembly::{
-    alcohol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
+    diol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
 };
 use super::*;
 use crate::english::{
@@ -190,7 +190,11 @@ impl PhaneEsterPlan {
 // Distinguish two repeating bridge families by actual ester cuts.
 // Direct O-C(=O) bridges lead from a free phenoxy end to the suffix.
 // Dicarbonyl bridges surround an alkylene dioxy segment.
-fn acid_ring(g: &ChemicalGraphV1, parts: &EsterComponents, index: usize) -> Option<Vec<String>> {
+fn component_ring(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+    index: usize,
+) -> Option<Vec<String>> {
     let mut ids = parts.components[index].clone();
     for s in &parts.sites {
         if s.acid_component == index {
@@ -240,7 +244,7 @@ fn candidate(
         if !seen.insert(index) {
             return None;
         }
-        let cycle = acid_ring(g, parts, index)?;
+        let cycle = component_ring(g, parts, index)?;
         let via = &neighbours(g, &incoming.carbon, &incoming.oxygen)?.id;
         let i = nodes.len() + 1;
         let first = i == 1;
@@ -279,9 +283,13 @@ fn candidate(
                     .iter()
                     .find(|s| s.acid_component == index && s.carbon != incoming.carbon)?;
                 let out = &neighbours(g, &next.carbon, &next.oxygen)?.id;
-                let other = parts.sites.iter().find(|s| {
+                let mut others = parts.sites.iter().filter(|s| {
                     s.alcohol_component == next.alcohol_component && s.oxygen != next.oxygen
                 });
+                let other = others.next();
+                if others.next().is_some() {
+                    return None;
+                }
                 let (ids, locant) = if first {
                     map_ring(&cycle, out, Some(via))?
                 } else {
@@ -303,15 +311,27 @@ fn candidate(
                     ports.push(next.oxygen.clone());
                     break;
                 };
-                let path = alcohol_path(g, parts, next)?;
-                if path.last() != Some(&other.organyl) {
-                    return None;
-                }
                 nodes.extend([
                     Node::Carbonyl(next.carbon.clone()),
                     Node::Oxygen(next.oxygen.clone()),
                 ]);
-                nodes.extend(path.into_iter().map(Node::Carbon));
+                // Each diol has exactly two oriented ester connections.
+                // A phenylene bridge contributes one superatom and two
+                // local attachment positions to the simplified skeleton.
+                if let Some(cycle) = component_ring(g, parts, next.alcohol_component) {
+                    let (ids, local) = map_ring(&cycle, &next.organyl, Some(&other.organyl))?;
+                    rings.insert(nodes.len() + 1, vec![1, local]);
+                    nodes.push(Node::Ring(ids));
+                } else {
+                    let path = diol_path(g, parts, next, other)?;
+                    nodes.extend(path.into_iter().map(|a| {
+                        if a.atomic_number == 8 {
+                            Node::Oxygen(a.id.clone())
+                        } else {
+                            Node::Carbon(a.id.clone())
+                        }
+                    }));
+                }
                 nodes.extend([
                     Node::Oxygen(other.oxygen.clone()),
                     Node::Carbonyl(other.carbon.clone()),
@@ -320,10 +340,10 @@ fn candidate(
             }
         }
     }
-    // Every ester must belong to a visited ring. A branched component
+    // Every acid site must belong to a visited ring. A branched component
     // may not disappear from the selected path.
-    let per_ring = if term == Term::Phenyl { 1 } else { 2 };
-    if seen.len() * per_ring != parts.sites.len() {
+    let sites_per_acid = if term == Term::Phenyl { 1 } else { 2 };
+    if seen.len() * sites_per_acid != parts.sites.len() {
         return None;
     }
     if !eligible(nodes.len(), rings.len()) {
@@ -413,7 +433,7 @@ pub fn plan_phane_ester(
     let chosen = match leaves.as_slice() {
         [start]
             if parts.polyacid_ports().is_empty()
-                && acid_ring(g, &parts, start.alcohol_component).is_some() =>
+                && component_ring(g, &parts, start.alcohol_component).is_some() =>
         {
             candidate(g, &parts, start, Term::Phenyl)
         }
