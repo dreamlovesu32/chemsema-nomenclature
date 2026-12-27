@@ -59,7 +59,7 @@ pub use phane::{PhaneEsterPlan,plan_phane_ester};
 pub(crate) use phane::analyze_source as analyze_phane_ester;
 pub use replacement::{ReplacementEsterPlan,plan_replacement_ester};
 pub use polyester_network::EsterNetworkPlan;
-pub(crate) use polyester_network::{plan_network,analyze_source as analyze_network_source};
+pub(crate) use polyester_network::plan_network;
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}

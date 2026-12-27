@@ -125,6 +125,7 @@ mod p65_partial_esters;
 mod p65_peroxy_acids_source;
 mod p65_polyanhydrides;
 mod p65_polycarbonic;
+#[cfg(test)]
 mod p65_polyesters_multiple;
 #[cfg(test)]
 mod p65_polyesters_single_acid;
@@ -552,10 +553,6 @@ pub(crate) use p65_polycarbonic::{
     name_p65_2_3_derived_group_systematic, name_p65_2_3_polycarbonic_acid,
     parse_p65_2_3_derived_group, parse_p65_2_3_derived_group_compound,
     parse_p65_2_3_derived_group_systematic, parse_p65_2_3_polycarbonic_acid,
-};
-pub(crate) use p65_polyesters_multiple::{
-    name_p65_6_3_3_4_preferred, name_p65_6_3_3_4_systematic,
-    parse_p65_6_3_3_4,
 };
 pub(crate) use p65_polyfunctional::{
     name_p65_3_3_polyfunctional, name_p65_3_source_systematic, p65_3_rejected_source_name,
