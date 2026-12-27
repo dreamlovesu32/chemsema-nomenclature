@@ -4,7 +4,6 @@ use super::*;
 struct ChainSource {
     n: usize,
     positions: Positions,
-    terminal: usize,
     qualified: bool,
 }
 fn read_positions(text: &str, n: usize, qualified: &mut bool) -> Result<Vec<usize>, NamingFailure> {
@@ -25,24 +24,8 @@ fn read_positions(text: &str, n: usize, qualified: &mut bool) -> Result<Vec<usiz
     Ok(values)
 }
 impl ChainSource {
-    fn parse(name: &str) -> Result<Option<Self>, NamingFailure> {
-        let Some((head, body)) = name.split_once(' ') else {
-            return Ok(None);
-        };
-        let Some((head, qualified)) = doubled_word(head) else {
-            return Ok(None);
-        };
-        let Some(body) = body.strip_suffix("-dioate") else {
-            return Ok(None);
-        };
-        let Some(terminal) = head.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
-            return Ok(None);
-        };
-        Self::numbered(body, terminal, qualified, false)
-    }
     fn numbered(
         body: &str,
-        terminal: usize,
         mut qualified: bool,
         residue: bool,
     ) -> Result<Option<Self>, NamingFailure> {
@@ -76,7 +59,7 @@ impl ChainSource {
                 n
             }
         };
-        plan::check_mapped_atom_budget(n + 2 * terminal + 4)?;
+        plan::check_mapped_atom_budget(n + 4)?;
         if let Some(ends) = ends {
             let ends = read_positions(ends, n, &mut qualified)?;
             if ends != [1, n] {
@@ -105,10 +88,9 @@ impl ChainSource {
                 "overlapping replacement, carbonyl or suffix locations",
             ));
         }
-        plan::check_mapped_atom_budget(n + 2 * terminal + 4 + oxo.len())?;
+        plan::check_mapped_atom_budget(n + 4 + oxo.len())?;
         Ok(Some(Self {
             n,
-            terminal,
             positions: Positions { oxa, oxo },
             qualified,
         }))
@@ -178,17 +160,6 @@ impl ChainSource {
         };
         Ok((reference, ports))
     }
-    fn graph(&self) -> Result<ChemicalGraphV1, NamingFailure> {
-        let (reference, ports) = self.skeleton(None)?;
-        let child = crate::english::organic_parser::carbon_residue_graph_at(
-            self.terminal,
-            1,
-            FreeValenceOrderV1::Single,
-            &[],
-            &[],
-        )?;
-        attach_fragments(&reference, &[&ports[0], &ports[1]], &[child], &[0, 0])
-    }
 }
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     if !name.contains("oxa") && !name.contains("bis(") {
@@ -200,36 +171,10 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     if let Some(s) = mixed_source(name)? {
         return Ok(Some(s));
     }
-    let (source, general) = if let Some(source) = ChainSource::parse(name)? {
-        (source, false)
-    } else if let Some(source) = general_chain(name)? {
-        (source, true)
-    } else {
+    let Some((head, source)) = general_chain(name)? else {
         return Ok(None);
     };
-    let graph = source.graph()?;
-    let Some(plan) = plan_replacement_ester(&graph)? else {
-        return Err(failure(
-            "polyoxa dioate requires a different component or heterounit method",
-        ));
-    };
-    let qualified = source.qualified
-        && (general || source.positions == plan.positions)
-        && [source.terminal; 2] == plan.terminal_sizes
-        && plan.chain.len() == source.n;
-    let selected = plan.render(NameKind::Preferred);
-    Ok(Some(OwnerSource {
-        family: EsterOwnerFamily::Replacement,
-        graph,
-        construction: Some(EsterOwnerConstruction::Replacement(plan)),
-        designation: qualified.then_some(if general {
-            D::GeneralSystematic
-        } else {
-            D::Preferred
-        }),
-        selected,
-        section: SECTION,
-    }))
+    allocate_source(head, source, true)
 }
 
 // P-65.6.3.3.4.3. Interpret a multiplied two-ended acid
@@ -332,7 +277,7 @@ fn central_units(word: &str) -> Result<Option<(Vec<Unit>, bool)>, NamingFailure>
     if !body.contains("oxa") {
         return Ok(None);
     }
-    let Some(s) = ChainSource::numbered(body, 0, true, false)? else {
+    let Some(s) = ChainSource::numbered(body, true, false)? else {
         return Ok(None);
     };
     let mut chain = vec![Carbon; s.n];
@@ -365,17 +310,17 @@ fn doubled_word(text: &str) -> Option<(&str, bool)> {
         enclosed.is_some() == multiplied_simple_enclosure(word),
     ))
 }
-fn general_chain(name: &str) -> Result<Option<ChainSource>, NamingFailure> {
-    let words = name.split(' ').collect::<Vec<_>>();
-    let [head, middle, acid] = words.as_slice() else {
+fn general_chain(name: &str) -> Result<Option<(&str, ChainSource)>, NamingFailure> {
+    let Some((left, acid)) = name.rsplit_once(' ') else {
+        return Ok(None);
+    };
+    let Some((head, middle)) = left.rsplit_once(' ') else {
         return Ok(None);
     };
     let Some((acid, aq)) = doubled_word(acid) else {
         return Ok(None);
     };
-    let Some((head, hq)) = doubled_word(head) else {
-        return Ok(None);
-    };
+
     let Some(n) = acid
         .strip_suffix("anedioate")
         .and_then(alkane::parse_alkane_root)
@@ -385,14 +330,12 @@ fn general_chain(name: &str) -> Result<Option<ChainSource>, NamingFailure> {
     if n < 3 {
         return Ok(None);
     }
-    let Some(terminal) = head.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
-        return Ok(None);
-    };
+
     let Some((centre, qualified)) = central_units(middle)? else {
         return Ok(None);
     };
     let total = 2 * (n + 1) + centre.len();
-    plan::check_mapped_atom_budget(total + 2 * terminal + 4)?;
+    plan::check_mapped_atom_budget(total + 4)?;
     let mut chain = vec![Carbon; total];
     for start in [n - 1, total - n] {
         chain[start] = Carbonyl;
@@ -411,14 +354,16 @@ fn general_chain(name: &str) -> Result<Option<ChainSource>, NamingFailure> {
         oxa: indices(Oxygen),
         oxo: indices(Carbonyl),
     };
-    plan::check_mapped_atom_budget(total + 2 * terminal + 4 + positions.oxo.len())?;
-    let qualified = qualified && aq && hq;
-    Ok(Some(ChainSource {
-        n: total,
-        terminal,
-        positions,
-        qualified,
-    }))
+    plan::check_mapped_atom_budget(total + 4 + positions.oxo.len())?;
+    let qualified = qualified && aq;
+    Ok(Some((
+        head,
+        ChainSource {
+            n: total,
+            positions,
+            qualified,
+        },
+    )))
 }
 
 // P65.6.3.3.4.3: two distinct alcohol fragments of an unsubstituted
@@ -438,7 +383,7 @@ fn mixed_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let Some((body, free)) = hetero.strip_suffix("-yl").and_then(|s| s.rsplit_once('-')) else {
         return Ok(None);
     };
-    let Some(s) = ChainSource::numbered(body, 0, true, true)? else {
+    let Some(s) = ChainSource::numbered(body, true, true)? else {
         return Ok(None);
     };
     let mut syntax = s.qualified;
@@ -522,52 +467,25 @@ fn mixed_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     }))
 }
 
-// P65.6.3.3.2.1: bind explicitly located alkyl groups to the
+// P65.6.3.3.2.1: bind explicitly located organyl groups to the
 // written (not renumbered) chain. Omitted positions require symmetry.
 fn separate_ends(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    let words = name.split(' ').collect::<Vec<_>>();
-    let [first, second, body] = words.as_slice() else {
+    let Some((organyls, body)) = name.rsplit_once(' ') else {
         return Ok(None);
     };
     let Some(body) = body.strip_suffix("-dioate") else {
         return Ok(None);
     };
-    let Some(source) = ChainSource::numbered(body, 0, true, false)? else {
+    let Some(source) = ChainSource::numbered(body, true, false)? else {
         return Ok(None);
     };
-    let mut sizes = Vec::new();
-    let mut labels = Vec::new();
-    let mut syntax = source.qualified;
-    let mut citation = Vec::new();
-    for w in [*first, *second] {
-        let (label, word) = match w.split_once('-') {
-            Some((digits, word)) => {
-                let n = digits
-                    .parse::<usize>()
-                    .map_err(|_| invalid("expected terminal ester position"))?;
-                if n != 1 && n != source.n {
-                    return Err(invalid(
-                        "organyl does not refer to a terminal suffix carbon",
-                    ));
-                }
-                syntax &= ordinary_locant_spelling(digits, n);
-                (Some(n), word)
-            }
-            None => (None, w),
-        };
-        let Some(size) = word.strip_suffix("yl").and_then(alkane::parse_alkane_root) else {
-            return Ok(None);
-        };
-        sizes.push(size);
-        labels.push(label);
-        citation.push(word);
-    }
-    plan::check_mapped_atom_budget(
-        source.n + source.positions.oxo.len() + 4 + sizes.iter().sum::<usize>(),
-    )?;
-    if labels[0].is_some() && labels[0] == labels[1] {
-        return Err(invalid("two organyls on one ester oxygen"));
-    }
+    allocate_source(organyls, source, false)
+}
+fn allocate_source(
+    organyls: &str,
+    source: ChainSource,
+    general: bool,
+) -> Result<Option<OwnerSource>, NamingFailure> {
     let (reference, ports) = source.skeleton(None)?;
     // Preserve the carbonyl C, oxo and ester oxygen mapping even
     // when the allocation solver only needs the attachment oxygen.
@@ -586,46 +504,41 @@ fn separate_ends(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
             Ok((c, oxo, id.clone()))
         })
         .collect::<Result<Vec<_>, NamingFailure>>()?;
-    let children = sizes
-        .iter()
-        .map(|n| {
-            crate::english::organic_parser::carbon_residue_graph_at(
-                *n,
-                1,
-                FreeValenceOrderV1::Single,
-                &[],
-                &[],
-            )
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    let (graph, ambiguous) = super::super::ester_assembly::allocate(
+    let Some(written) = super::super::carboxylic_polyester::allocate_organyls(
+        organyls,
         &reference,
         &sites,
         &[1, source.n],
-        &children,
-        &[(0, labels[0]), (1, labels[1])],
-    )?;
-    if ambiguous {
-        return Err(NamingFailure::Ambiguous {
-            message: "distinct organyls on inequivalent replacement chain ends require locants"
-                .into(),
-        });
-    }
+    )?
+    else {
+        return Ok(None);
+    };
+    let graph = written.graph;
     let Some(plan) = plan_replacement_ester(&graph)? else {
         return Err(failure(
             "different terminal alcohols need additional replacement selection",
         ));
     };
-    syntax &= sizes[0] != sizes[1]
-        && pref::compare_iupac_alphanumerical_names(citation[0], citation[1]).is_lt()
-        && source.positions == plan.positions
-        && labels.iter().all(|l| l.is_some() == plan.locants_required);
+    let syntax = written.syntax
+        && source.qualified
+        && plan.chain.len() == source.n
+        && (if general {
+            !written.explicit
+        } else {
+            source.positions == plan.positions
+        })
+        && written.explicit == plan.locants_required
+        && (!written.explicit || written.all_explicit);
     let selected = plan.render(NameKind::Preferred);
     Ok(Some(OwnerSource {
         family: EsterOwnerFamily::Replacement,
         graph,
         construction: Some(EsterOwnerConstruction::Replacement(plan)),
-        designation: syntax.then_some(D::Preferred),
+        designation: syntax.then_some(if general || written.general {
+            D::GeneralSystematic
+        } else {
+            D::Preferred
+        }),
         selected,
         section: SECTION,
     }))

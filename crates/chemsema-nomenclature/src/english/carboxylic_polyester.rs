@@ -885,6 +885,103 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         .iter()
         .map(|s| site_locant(&acid.graph, &written, &s.0))
         .collect::<Result<Vec<_>, _>>()?;
+    let retained = super::super::general::retained_acid_designation(&format!("{stem}ic acid"));
+    let mut syntax =
+        !acid.ast.unqualified_syntax && !parser::retained_amino_ast_preference_pending(&acid.ast);
+    let mut general = acid.ast.general_form;
+    let Some(allocation) = allocate_organyls(organyls, &acid.graph, sites, &positions)? else {
+        return Ok(None);
+    };
+    let WrittenOrganyls {
+        graph,
+        explicit,
+        all_explicit,
+        ..
+    } = allocation;
+    syntax &= allocation.syntax;
+    general |= allocation.general;
+    let construction = select_carboxylic(&graph)?;
+    // A central-acid spelling can reconstruct the same graph but does
+    // not express both multiplied outer acids.
+    if matches!(
+        construction,
+        Some(EsterOwnerConstruction::DioylBridge(_) | EsterOwnerConstruction::Network(_))
+    ) {
+        syntax = false;
+    }
+    if let Some(EsterOwnerConstruction::CarboxylicPolyester(plan)) = &construction {
+        // P-14.3/P-65.6.3.3.2.1: only written organyl positions claim
+        // the full ester numbering. Without them the acid map plus unique
+        // structural allocation is the proof; no preferred-string roundtrip.
+        let written_sites = sites.iter().map(|site| &site.0).collect::<BTreeSet<_>>();
+        syntax &= plan
+            .sites
+            .iter()
+            .map(|site| &site.carbon)
+            .collect::<BTreeSet<_>>()
+            == written_sites;
+        syntax &= if explicit {
+            super::super::rooted_residue::numbered_graph_equivalent(
+                &graph,
+                &written,
+                &plan.numbering,
+            )
+        } else {
+            let selected = plan
+                .acid
+                .numbering()
+                .iter()
+                .map(|n| n.atom.clone())
+                .collect::<Vec<_>>();
+            super::super::rooted_residue::numbered_graph_equivalent(
+                &acid.graph,
+                &written,
+                &selected,
+            )
+        };
+        // P-14.3.4: redundant organyl positions are not PIN writing.
+        syntax &= explicit == plan.locants_required;
+        // P-14.3.3: once essential organyl locants are cited, retain
+        // the complete positions of every organyl structural unit.
+        syntax &= !explicit || all_explicit;
+    }
+    let selected = construction
+        .as_ref()
+        .ok_or_else(|| {
+            failure("direct polyester graph requires a further parent/component operation")
+        })
+        .and_then(|p| p.render(NameKind::Preferred));
+    let designation = (syntax && selected.is_ok()).then_some(match (general, retained.is_some()) {
+        (true, true) => D::RetainedGeneral,
+        (false, true) => D::RetainedPreferred,
+        (true, false) => D::GeneralSystematic,
+        (false, false) => D::Preferred,
+    });
+    Ok(Some(OwnerSource {
+        family: EsterOwnerFamily::CarboxylicPolyester,
+        graph,
+        construction,
+        designation,
+        selected,
+        section: SECTION,
+    }))
+}
+
+// P-65.6.3.3.2.1. Bind the same organyl grammar to the suffix
+// sites of a carbon parent or a numbered replacement skeleton.
+pub(super) struct WrittenOrganyls {
+    pub(super) graph: ChemicalGraphV1,
+    pub(super) syntax: bool,
+    pub(super) general: bool,
+    pub(super) explicit: bool,
+    pub(super) all_explicit: bool,
+}
+pub(super) fn allocate_organyls(
+    organyls: &str,
+    reference: &ChemicalGraphV1,
+    sites: &[(String, String, String)],
+    positions: &[usize],
+) -> Result<Option<WrittenOrganyls>, NamingFailure> {
     let mut parts = Vec::new();
     let mut depth = 0isize;
     let mut start = 0;
@@ -903,10 +1000,8 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let mut fragments = Vec::new();
     let mut bindings = Vec::new();
     let mut words = Vec::new();
-    let retained = super::super::general::retained_acid_designation(&format!("{stem}ic acid"));
-    let mut syntax =
-        !acid.ast.unqualified_syntax && !parser::retained_amino_ast_preference_pending(&acid.ast);
-    let mut general = acid.ast.general_form;
+    let mut syntax = true;
+    let mut general = false;
     let mut explicit = false;
     let mut all_explicit = true;
     for part in parts {
@@ -977,7 +1072,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     syntax &= words
         .windows(2)
         .all(|p| super::super::preferred::compare_iupac_alphanumerical_names(&p[0], &p[1]).is_lt());
-    let (graph, ambiguous) = allocate(&acid.graph, sites, &positions, &fragments, &bindings)?;
+    let (graph, ambiguous) = allocate(reference, sites, positions, &fragments, &bindings)?;
     if ambiguous {
         return Err(NamingFailure::Ambiguous {
             message:
@@ -985,69 +1080,11 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                     .into(),
         });
     }
-    let construction = select_carboxylic(&graph)?;
-    // A central-acid spelling can reconstruct the same graph but does
-    // not express both multiplied outer acids.
-    if matches!(
-        construction,
-        Some(EsterOwnerConstruction::DioylBridge(_) | EsterOwnerConstruction::Network(_))
-    ) {
-        syntax = false;
-    }
-    if let Some(EsterOwnerConstruction::CarboxylicPolyester(plan)) = &construction {
-        // P-14.3/P-65.6.3.3.2.1: only written organyl positions claim
-        // the full ester numbering. Without them the acid map plus unique
-        // structural allocation is the proof; no preferred-string roundtrip.
-        let written_sites = sites.iter().map(|site| &site.0).collect::<BTreeSet<_>>();
-        syntax &= plan
-            .sites
-            .iter()
-            .map(|site| &site.carbon)
-            .collect::<BTreeSet<_>>()
-            == written_sites;
-        syntax &= if explicit {
-            super::super::rooted_residue::numbered_graph_equivalent(
-                &graph,
-                &written,
-                &plan.numbering,
-            )
-        } else {
-            let selected = plan
-                .acid
-                .numbering()
-                .iter()
-                .map(|n| n.atom.clone())
-                .collect::<Vec<_>>();
-            super::super::rooted_residue::numbered_graph_equivalent(
-                &acid.graph,
-                &written,
-                &selected,
-            )
-        };
-        // P-14.3.4: redundant organyl positions are not PIN writing.
-        syntax &= explicit == plan.locants_required;
-        // P-14.3.3: once essential organyl locants are cited, retain
-        // the complete positions of every organyl structural unit.
-        syntax &= !explicit || all_explicit;
-    }
-    let selected = construction
-        .as_ref()
-        .ok_or_else(|| {
-            failure("direct polyester graph requires a further parent/component operation")
-        })
-        .and_then(|p| p.render(NameKind::Preferred));
-    let designation = (syntax && selected.is_ok()).then_some(match (general, retained.is_some()) {
-        (true, true) => D::RetainedGeneral,
-        (false, true) => D::RetainedPreferred,
-        (true, false) => D::GeneralSystematic,
-        (false, false) => D::Preferred,
-    });
-    Ok(Some(OwnerSource {
-        family: EsterOwnerFamily::CarboxylicPolyester,
+    Ok(Some(WrittenOrganyls {
         graph,
-        construction,
-        designation,
-        selected,
-        section: SECTION,
+        syntax,
+        general,
+        explicit,
+        all_explicit,
     }))
 }
