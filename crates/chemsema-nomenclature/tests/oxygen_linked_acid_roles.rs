@@ -91,3 +91,65 @@ fn oxygen_interface_caps_do_not_remove_intrinsic_amino_parent_obligations() {
     let parsed=name_to_structure(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)}).unwrap();
     assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
 }
+
+#[test]
+fn aminooxy_suffix_carbonyls_keep_their_oxygen_and_nitrogen_children() {
+    for (sm,name) in [
+        ("NOC(=O)c1ccccc1","aminooxy(phenyl)methanone"),
+        ("CN(C)OC(=O)C","1-[(dimethylamino)oxy]ethan-1-one"),
+        ("CCN(CC)OC(=O)CC","1-[(diethylamino)oxy]propan-1-one"),
+        ("CCN(C)OC(=O)CCC","1-{[ethyl(methyl)amino]oxy}butan-1-one"),
+        ("CN(C)OC(=O)CCCl","3-chloro-1-[(dimethylamino)oxy]propan-1-one"),
+        ("CN(C)OC(=O)CC(=O)C","1-[(dimethylamino)oxy]butane-1,3-dione"),
+        ("CN(C)OC(=O)CO","1-[(dimethylamino)oxy]-2-hydroxyethan-1-one"),
+        ("CN(C)OC(=O)CC(=O)O","3-[(dimethylamino)oxy]-3-oxopropanoic acid"),
+    ] {
+        let target=smiles::parse_smiles(sm).unwrap();
+        let named=structure_to_name(&permuted(&target,73),&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap_or_else(|err|panic!("{sm}: {err:?}"));
+        assert_eq!(named.name,name);
+        if !name.ends_with("acid") {
+            assert!(named.decisions.iter().any(|d|d.source_section=="P-64.3.2"),"{name}");
+            if !name.ends_with("dione") {assert!(!named.decisions.iter().any(|d|d.source_section=="P-64.1.1"));}
+        }
+        let interpreted=english::organic_parser::analyze_organic_name(name).unwrap().unwrap_or_else(||panic!("missing organic AST {name}"));
+        assert!(interpreted.parsed.graph.is_isomorphic_to(&target).unwrap());
+        let parsed=name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap_or_else(|err|panic!("{name}: {err:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    }
+}
+
+#[test]
+fn o_acyl_general_source_binds_each_element_locant() {
+    for (name,sm,pin) in [
+        ("O-benzoylhydroxylamine","NOC(=O)c1ccccc1","aminooxy(phenyl)methanone"),
+        ("O-acetyl-N,N-dimethylhydroxylamine","CC(=O)ON(C)C","1-[(dimethylamino)oxy]ethan-1-one"),
+        ("O-acetyl-N,N-diethylhydroxylamine","CC(=O)ON(CC)CC","1-[(diethylamino)oxy]ethan-1-one"),
+        ("O-butanoyl-N,N-dimethylhydroxylamine","CCCC(=O)ON(C)C","1-[(dimethylamino)oxy]butan-1-one"),
+    ] {
+        let mut source=NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
+        let parsed=name_to_structure(&source).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        assert_eq!(parsed.canonical_name,pin);
+        source.kind=Some(NameKind::Preferred);
+        assert!(name_to_structure(&source).is_err());
+    }
+    // P-14.5: the acyl component cannot jump a senior prefix.
+    let mut source=NameInput{name:"O-propanoyl-N,N-dimethylhydroxylamine".into(),language:NamingLanguage::English,kind:None};
+    assert!(name_to_structure(&source).unwrap().graph.is_isomorphic_to(&smiles::parse_smiles("CCC(=O)ON(C)C").unwrap()).unwrap());
+    source.kind=Some(NameKind::Systematic);
+    assert!(name_to_structure(&source).is_err());
+    for name in ["1-methoxyethan-1-one","2-[(dimethylamino)oxy]ethan-1-one","1-[(dimethylamino)oxy]ethanal","ethan-1-one"] {
+        assert!(name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err(),"{name}");
+    }
+}
+
+#[test]
+fn benzoyl_aminooxy_binds_the_single_methanone_position() {
+    let target=smiles::parse_smiles("NOC(=O)c1ccccc1").unwrap();
+    for name in ["O-benzoylhydroxylamine","aminooxy(phenyl)methanone"] {
+        let parsed=english::parse_p68_3_1_1(name).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(parsed.canonical_name,"aminooxy(phenyl)methanone");
+    }
+    assert_eq!(english::name_p68_3_1_1_preferred(&target).unwrap().name,"aminooxy(phenyl)methanone");
+}

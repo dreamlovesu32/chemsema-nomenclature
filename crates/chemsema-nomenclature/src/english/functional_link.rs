@@ -109,7 +109,36 @@ impl HydroxylamineLinkPlan {
     }
 }
 
-struct ParsedLink {graph:ChemicalGraphV1,designation:Option<super::general::NameDesignation>,selected:Result<NamingResult,NamingFailure>}
+struct ParsedLink {section:&'static str,graph:ChemicalGraphV1,designation:Option<super::general::NameDesignation>,selected:Result<NamingResult,NamingFailure>}
+// P-65.6.3.4.1/P-68.3.1.1.1.2-.3. The O-acyl and N-alkyl
+// locants describe different atoms. Decode the actual acyl carbon
+// and both equal N children before asking for a preferred construction.
+fn o_acyl_source(head:&str)->Result<Option<ParsedLink>,NamingFailure> {
+    let (acyl,size,ordered)=if let Some((acyl,alkyl))=head.split_once("-N,N-di") {
+        let Some(size)=alkyl.strip_suffix("yl").and_then(super::alkane::parse_alkane_root) else{return Ok(None)};
+        (acyl,size,super::preferred::compare_iupac_alphanumerical_names(acyl,alkyl).is_lt())
+    } else {(head,0,true)};
+    if acyl!="benzoyl" && !super::p65_acyl_classes::parse_linear_monoacyl_name(acyl).is_some_and(|n|n>=2) {return Ok(None);}
+    let Some(part)=super::p65_acyl_classes::parse_mapped_monoacyl(acyl)? else{return Ok(None)};
+    let mut graph=part.fragment;
+    super::plan::check_mapped_atom_budget(graph.atoms.len()+2*size+2)?;
+    graph.set_free_valence_topology(FreeValenceTopologyV1{sites:vec![]}).map_err(|e|invalid(&e))?;
+    for (id,z,root) in [("link-O",8,part.carbon.as_str()),("link-N",7,"link-O")] {
+        graph.atoms.push(AtomV1{id:id.into(),atomic_number:z,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:0});
+        graph.components[0].atoms.push(id.into());
+        graph.bonds.push(BondV1{id:format!("bond-{id}"),atoms:[root.into(),id.into()],kind:BondKind::Single,dative_direction:None});
+    }
+    let children=if size==0 {vec![]} else {vec![super::amine_parser::AmineNSubstituentAst::Alkyl{carbons:size};2]};
+    super::amine_plan::append_n_children(&mut graph,"link-N",&children,0)?;
+    graph.validate().map_err(|e|invalid(&e))?;
+    crate::engine::validate_public_graph_semantics(&graph)?;
+    let selected=super::plan::plan_organic_graph(&graph)
+        .and_then(|p|p.and_then(|p|p.structure).ok_or_else(||unsupported("O-acyl hydroxylamine lacks a mapped carbonyl parent")))
+        .and_then(|p|p.render());
+    // P-14.5: O-acyl precedes the N prefix only in citation order.
+    let designation=(ordered&&part.qualified).then_some(super::general::NameDesignation::GeneralSystematic);
+    Ok(Some(ParsedLink{section:"P-65.6.3.4.1/P-68.3.1.1.1.2/.3",graph,designation,selected}))
+}
 // P-68.3.1.1.1.2/P-29/P-12.4: construct complete parent/carrier
 // graphs directly. Name generation is a subsequent optional analysis.
 fn parse_source(name:&str)->Result<Option<ParsedLink>,NamingFailure> {
@@ -125,6 +154,7 @@ fn parse_source(name:&str)->Result<Option<ParsedLink>,NamingFailure> {
         let Some(head)=body.strip_suffix("hydroxylamine") else{return Ok(None);};
         // P-68.3.1.1.1.3: N-substitution changes the parent family;
         // keep that source with its N/O substitution grammar, not this R word.
+        if ls=="O" && let Some(parsed)=o_acyl_source(head)? {return Ok(Some(parsed));}
         if head.contains("-N") {return Ok(None);}
         if let Some((inside,tail,mark))=super::orthography::split_source_enclosure(head).map_err(|e|invalid(&e))? {if !tail.is_empty(){return Ok(None);}(inside,Some(mark))}else{(head,None)}
     }else{
@@ -201,7 +231,7 @@ fn parse_source(name:&str)->Result<Option<ParsedLink>,NamingFailure> {
     }else {qualified=false;}
     let designation=qualified.then_some(if general {super::general::NameDesignation::GeneralSystematic}else{super::general::NameDesignation::Preferred});
     let selected=planned.and_then(|p|p.ok_or_else(||unsupported("constructed functional-parent source has no selected owner"))).and_then(|p|p.render());
-    Ok(Some(ParsedLink {graph,designation,selected}))
+    Ok(Some(ParsedLink {section:"P-12.4/P-29/P-68.3.1.1.1.2",graph,designation,selected}))
 }
 
 // P-68.3.1.1.1/.2/P-41: a standard acyclic N-Ch single bond
@@ -219,7 +249,7 @@ pub(crate) fn has_hydroxylamine_function(g:&ChemicalGraphV1)->bool {
 pub(crate) fn source_designation(name:&str)->Option<Option<super::general::NameDesignation>> {parse_source(name).ok().flatten().map(|p|p.designation)}
 pub(crate) fn parse_public(input:&crate::NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<crate::NameParseResult>,NamingFailure> {
     let Some(p)=parse_source(&input.name)? else{return Ok(None);};
-    *evidence=Some(crate::name_analysis::NameEvidence::from_selection(&input.name,p.designation,Some(false),&p.selected,"P-12.4/P-29/P-68.3.1.1.1.2"));
+    *evidence=Some(crate::name_analysis::NameEvidence::from_selection(&input.name,p.designation,Some(false),&p.selected,p.section));
     if let Some(kind)=input.kind {if !p.designation.is_some_and(|d|d.satisfies(kind)){return Err(unsupported("supplied functional-parent source lacks requested qualification"));}}
     let (canonical_name,kind,decisions,warnings)=match p.selected {
         Ok(n)=>(n.name,n.kind,n.decisions,n.warnings),

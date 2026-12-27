@@ -217,7 +217,7 @@ fn cyclic_hydrogen_count(family: ParentFamily, locants: &[usize], i: usize) -> u
 fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize,family:ParentFamily)->Option<usize> {
     // P-14.3.4.2(a)/P-16.5.1.3.2: methanol has one skeletal position;
     // an amino suffix instead has independently substitutable N-H sites.
-    if carbons==1 && matches!(principal,OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Hydride) {return Some(1);}
+    if carbons==1 && matches!(principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Alcohol {locant:1}|OrganicPrincipalAst::Polyol {..}|OrganicPrincipalAst::Hydride) {return Some(1);}
     // P-14.3.4.6/P-22: in a three-membered chalcogen pseudoketone,
     // only carbon3 bears H. Ring N would also have a substitutable H.
     if family!=ParentFamily::SaturatedNitrogenRing&&carbons==3&&matches!(principal,OrganicPrincipalAst::CyclicPseudoketone {locants,..} if locants.as_slice()==[2]) {return Some(3);}
@@ -953,6 +953,13 @@ fn parse_organic_ast_with_suffix_sites(
                 break;
             }
         }
+        // P-64.3.2/P-68.3.1.1.1.2: only a single carbon belongs
+        // to the parent when the other carbon is in a ring child.
+        if parent.is_none() && let Some(prefix)=body.strip_suffix("methanone")
+            && prefix.contains("aminooxy") {
+            carbonyl_spelling=Some(CarbonylParentSpelling::Systematic);
+            parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,1,OrganicPrincipalAst::Ketone {locants:vec![1]},false));
+        }
         // P-64.2.2.1/P-14.3.4: one unsubstituted ring ketone omits1;
         // the actual numerical stem has no separate C20 source vocabulary.
         if parent.is_none() {for n in carbon_root_candidates(body) {if n<3 {continue;}
@@ -1540,7 +1547,9 @@ fn finish_selected_organic_ast(
             // P-16.2.4.1(b): a following locant needs its separator;
             // a terminal parent word must not acquire a dangling one.
             let missing_separator=token.tail.chars().next().is_some_and(|c|c.is_ascii_digit());
-            syntax_qualified &=token.qualified && token.tail!="-" && !missing_separator;
+            let sole_aminooxy=carbons==1 && matches!(principal,OrganicPrincipalAst::Ketone {..}) && token.children.is_empty();
+            syntax_qualified &= (if sole_aminooxy {word.starts_with("aminooxy") && token.count==1} else {token.qualified})
+                && token.tail!="-" && !missing_separator;
             general_form |=token.general;citation_words.push(token.citation_word.into());
             for locant in positions {prefixes.push(OrganicPrefixAst::AminoOxy {locant,children:token.children.clone(),citation_word:token.citation_word.into()});}
             rest=token.tail.strip_prefix('-').unwrap_or(token.tail);continue;
@@ -2208,7 +2217,7 @@ fn interpret_organic_ast_with_group(
             principal_group=Some(OrganicPrincipalGroupAtoms::Carbonyl {sites});
         }
         OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants} => {
-            // P-64.1.1/P-64.2.2.1/P-66.6.1.1.1: only real classical
+            // P-64.1.1/P-64.3.2/P-66.6.1.1.1: classical or O-N pseudoketone
             // carbonyl sites on this acyclic parent; valence checked afterward.
             let aldehyde=matches!(ast.principal,OrganicPrincipalAst::Aldehyde {..});
             if !matches!(ast.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) && !(ast.family==ParentFamily::SaturatedCarbonRing&&!aldehyde)
@@ -2217,13 +2226,16 @@ fn interpret_organic_ast_with_group(
                 || locants.iter().any(|&l|l==0||l>ast.carbons||if aldehyde {l!=1&&l!=ast.carbons}else{ast.family!=ParentFamily::SaturatedCarbonRing&&(l==1||l==ast.carbons)
                     // P-64.1.1: a written chain endpoint may still have two
                     // actual carbon attachments when a real carbon child is present.
+                    // P-65.6.3.4.1 requires the O-N child at this very
+                    // suffix site. An alkoxy child remains an ester.
+                    &&!(ast.carbons>=2 && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::AminoOxy {locant,..} if *locant==l)))
                     &&!ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..}
                         if *locant==l&&matches!(unit.as_ref(),MononuclearSubstituentAst::Phenyl|MononuclearSubstituentAst::CarbonRing {..}|MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..})))}) {
                 return Err(invalid("invalid classical carbonyl suffix sites"));
             }
             let mut sites=Vec::new();
             for &l in locants {
-                // P-64.1.1: two single C bonds exclude ketene/pseudoketone.
+                // P-64.1.1/P-64.3.2: neither suffix construction permits a ketene.
                 if !aldehyde && (multiple.contains_key(&(l-1))||multiple.contains_key(&l))
                     || aldehyde && (multiple.contains_key(&l)||l==ast.carbons&&multiple.contains_key(&(l-1))) {
                     return Err(invalid("classical carbonyl suffix requires single carbon attachments"));
@@ -2623,6 +2635,12 @@ fn interpret_organic_ast_with_group(
             // carbon carrier and one H, even on a one-carbon parent. Only
             // actual incorporated methanal has no carbon neighbor and two H.
             let formaldehyde=matches!(ast.principal,OrganicPrincipalAst::Aldehyde {..})&&ast.carbons==1;
+            // P-64.3.2: verify the actual O-N bonds after attaching the
+            // child. Other terminal heteroatoms cannot satisfy this suffix.
+            if !aldehyde && super::plan::chalcogen_residue::aminooxy_ketone(&g,carbon,oxygen) {continue;}
+            if !aldehyde && ast.carbons==1 && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::AminoOxy{..})) {
+                return Err(invalid("methanone needs a carbon residue and the actual aminooxy group"));
+            }
             let expected=if aldehyde {usize::from(!formaldehyde)}else{2};
             if neighbors.len()!=expected || neighbors.iter().any(|(id,k)|*k!=BondKind::Single || !g.atoms.iter().any(|a|&a.id==*id&&a.atomic_number==6))
                 || usize::from(atom.implicit_hydrogens)!=if aldehyde {if formaldehyde {2}else{1}}else{0} {

@@ -153,7 +153,7 @@ mod p66_primary_amides;
 mod p66_secondary_hidden_amides;
 mod p66_substituted_primary_amides;
 mod p66_urea_isourea;
-mod p67_derivatives;
+pub(crate) mod p67_derivatives;
 mod p67_disulfurous;
 mod p67_nonfundamental;
 mod p67_polyacid_derivatives;
@@ -560,7 +560,7 @@ pub(crate) use p65_polyfunctional::{
     parse_p65_3_3_polyfunctional, parse_p65_3_source_systematic,
 };
 pub(crate) use p65_pseudoesters::{
-    name_p65_6_3_4_preferred, name_p65_6_3_4_systematic, p65_6_3_4_rejected_name, parse_p65_6_3_4,
+    name_p65_6_3_4_preferred, p65_6_3_4_rejected_name, parse_p65_6_3_4,
 };
 pub(crate) use p65_retained_acids::{
     name_p65_1_1_retained_general, p65_1_1_rejected_retained_acid, parse_p65_1_1_retained_general,

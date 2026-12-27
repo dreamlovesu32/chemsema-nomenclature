@@ -78,6 +78,7 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    if super::p67_derivatives::neutral_bridge_conflict(name) {return Some(NameDesignation::GeneralSystematic);}
     if let Some(designation)=super::n_parent_link::source_designation(name) {return designation;}
     // P-45.1.1 is a method-level property, shared with name analysis.
     // It precedes suffix-specific shortcuts, including external acids.

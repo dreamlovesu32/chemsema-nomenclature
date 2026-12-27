@@ -1347,6 +1347,16 @@ impl MappedNamePlan {
                 let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                 let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
                 let mut named=render_functional_result(if principal_role==Some(GroupRole::PrincipalKetone) {OxygenFunctionClass::Ketone}else{OxygenFunctionClass::Aldehyde},self.numbering.len(),&sites,&doubles,&triples)?;
+                let pseudo=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalKetone
+                    && matches!(&g.occurrence,FunctionalOccurrence::Carbonyl {carbon,oxygen} if chalcogen_residue::aminooxy_ketone(&self.graph,carbon,oxygen))).count();
+                if pseudo>0 {
+                    // P-14.3.4/P-68.3.1.1.1.2 (V3 p.746): methanone
+                    // has a single carbon position for suffix and prefixes.
+                    if self.numbering.len()==1 {named.name="methanone".into();}
+                    if pseudo==sites.len() {named.decisions.retain(|d|!d.source_section.starts_with("P-64.2")&&d.source_section!="P-64.1.1");}
+                    named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-64.3.2".into(),source_section:"P-64.3.2".into(),summary:"numbered the actual acyclic pseudoketone carbonyls with every other suffix carbonyl".into()});
+                    named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-65.6.3.4.1".into(),source_section:"P-65.6.3.4.1".into(),summary:"retained the complete O-bound amino group with its N substituents at the suffix carbon".into()});
+                }
                 if principal_role==Some(GroupRole::PrincipalAldehyde) {
                     // P-66.6.1.1.1/.2.1: this branch really used either
                     // incorporated chain al/dial or its retained C1/C2 parent.
@@ -1504,6 +1514,12 @@ impl MappedNamePlan {
         for s in &self.substituents {
             if let SubstituentStructure::ChalcogenEther {atomic_number,child,..}=&s.structure {
                 let word=chalcogen_residue::render(*atomic_number,child)?;
+                // The unmodified aminooxy prefix precedes later simple
+                // groups at the sole methanone site without outer marks.
+                if principal_role==Some(GroupRole::PrincipalKetone) && self.numbering.len()==1
+                    && *atomic_number==8 && matches!(child.structure,SubstituentStructure::Amino {..}) {
+                    if let Some(g)=groups.iter_mut().find(|g|g.base_name==word) {g.complex=false;}
+                }
                 // P-16.5.2.4: compound child parentheses require square
                 // outer brackets for both a single group and bis/tris groups.
                 if word.contains('(') {
@@ -2123,6 +2139,15 @@ pub(crate) fn classical_carbonyl_class(graph:&ChemicalGraphV1,fact:&FunctionalOc
         }
 }
 
+// P-41/P-64.3.2: suffix seniority is shared with classical ketones,
+// while the O-N connection remains a mapped child of the actual carbonyl.
+fn carbonyl_suffix_class(graph:&ChemicalGraphV1,fact:&FunctionalOccurrence)->Option<&'static str> {
+    classical_carbonyl_class(graph,fact).or_else(||match fact {
+        FunctionalOccurrence::Carbonyl {carbon,oxygen} if chalcogen_residue::aminooxy_ketone(graph,carbon,oxygen)=>Some("ketones"),
+        _=>None,
+    })
+}
+
 // P-41/P-65.3/P-67: real noncarbon oxoacid sites have senior acid
 // ownership. The carboxylic C/O/N terminal operation does not own their
 // full parent grammar; preserve them for that domain before local projection.
@@ -2170,7 +2195,7 @@ pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[Function
                     &&!nitrogen_in_ring(graph,id));
                 Some(if ordinary {"amides"} else {"ketones"})
             },
-            FunctionalOccurrence::Carbonyl {..} => classical_carbonyl_class(graph,f),
+            FunctionalOccurrence::Carbonyl {..} => carbonyl_suffix_class(graph,f),
             FunctionalOccurrence::PrimaryCarboxamide {..} => Some("amides"),
             FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
             FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
@@ -2484,7 +2509,7 @@ fn plan_organic_graph_on_path(
         None
     } else if matches!(principal_class,Some("aldehydes"|"ketones")) {
         // P-64.2.2.1/P-66.6.1.1.1: retain every suffix C/O pair.
-        let sites=facts.iter().filter(|f|classical_carbonyl_class(graph,f)==principal_class).collect::<Vec<_>>();
+        let sites=facts.iter().filter(|f|carbonyl_suffix_class(graph,f)==principal_class).collect::<Vec<_>>();
         // P-66.6.1/P-44: a forced path owns only its represented CHO
         // occurrences, with their actual incorporated or external carrier.
         if principal_class==Some("aldehydes") {

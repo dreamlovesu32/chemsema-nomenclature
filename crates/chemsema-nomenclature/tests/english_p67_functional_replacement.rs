@@ -4068,11 +4068,11 @@ fn p67_1_3_2_normal_alkyl_phosphates_are_generated_bidirectionally() {
 }
 
 #[test]
-fn p67_1_3_3_all_printed_neutral_anhydrides_roundtrip_by_bridge_class() {
+fn p67_1_3_3_uncontested_neutral_anhydrides_roundtrip_by_bridge_class() {
     for name in [
         "acetic dimethylborinic anhydride",
         "acetic dimethylarsinic anhydride",
-        "acetic boric trianhydride",
+        // V3 pp.624/704 conflict covered in english_p65_pseudoesters.
         "benzoic hypoiodous anhydride",
         "diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride",
         "dimethylborinic peroxyanhydride",

@@ -55,6 +55,13 @@ pub(crate) fn aminooxy_carbonyl_site(g:&ChemicalGraphV1,carbon:&str,oxo:&str)->b
     }
     found
 }
+// P-64.3.2/P-65.6.3.4.1: a single R-C(=O)-O-N port.
+// Formyl and carbonate centres lack the required carbon neighbour.
+pub(crate) fn aminooxy_ketone(g:&ChemicalGraphV1,carbon:&str,oxo:&str)->bool {
+    let links=neighbors(g,carbon);
+    links.len()==3 && links.iter().any(|(id,_)|g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))
+        && aminooxy_carbonyl_site(g,carbon,oxo)
+}
 fn aminooxy_attachment(g:&ChemicalGraphV1,parent:&str,oxygen:&str,allowed:&BTreeSet<String>)
     ->Result<Option<SubstituentAttachment>,NamingFailure> {
     let Some(o)=g.atoms.iter().find(|a|a.id==oxygen&&a.atomic_number==8&&a.implicit_hydrogens==0&&a.formal_charge==0&&a.isotope.is_none()&&a.radical==crate::graph::RadicalState::None)else{return Ok(None);};
@@ -63,8 +70,8 @@ fn aminooxy_attachment(g:&ChemicalGraphV1,parent:&str,oxygen:&str,allowed:&BTree
     let n=links.iter().find_map(|(id,_)|g.atoms.iter().find(|a|a.id==*id&&a.atomic_number==7));let Some(n)=n else{return Ok(None);};
     // P-64.3/.5.2/P-68: a senior suffix may subordinate the
     // actual pseudoketone, but its carbonyl can never disappear.
-    if neighbors(g,parent).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8))
-        && !has_senior_pseudoketone_suffix(g)? {return Ok(None);}
+    if neighbors(g,parent).iter().any(|(id,k)|*k==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==8)
+        && !aminooxy_ketone(g,parent,id)) && !has_senior_pseudoketone_suffix(g)? {return Ok(None);}
     let ns=neighbors(g,&n.id);if n.formal_charge!=0||n.isotope.is_some()||n.radical!=crate::graph::RadicalState::None||ns.len()+usize::from(n.implicit_hydrogens)!=3||ns.iter().any(|(_,k)|*k!=BondKind::Single){return Ok(None);}
     let Some((children,atoms))=super::super::amine_plan::subordinate_amino_children(g,&n.id,oxygen)?else{return Ok(None);};
     if children.len()>2||children.len()+usize::from(n.implicit_hydrogens)!=2||!atoms.is_subset(allowed)||atoms.contains(parent)||atoms.contains(oxygen){return Ok(None);}

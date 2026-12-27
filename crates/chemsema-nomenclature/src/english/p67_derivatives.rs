@@ -2090,6 +2090,16 @@ fn name_mixed_anhydride_organic_acid(graph: &ChemicalGraphV1) -> Result<String, 
 /// C(O)-O-E bridge in both directions, restore each acid independently, then
 /// alphabetize the complete acid names before `anhydride`.
 pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, NamingFailure> {
+    Ok(mixed_bridge_plan(graph)?.name)
+}
+
+pub(crate) struct BridgePlan {
+    pub name:String,
+    pub conflict:bool,
+    pub links:Vec<(String,String,String)>,
+}
+
+pub(crate) fn mixed_bridge_plan(graph:&ChemicalGraphV1)->Result<BridgePlan,NamingFailure> {
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
@@ -2108,7 +2118,7 @@ pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, N
             // P-67.1.3.3, PDF p. 704: peroxy, thio, and cyanic bridges do
             // not satisfy the ordinary C(O)-O-E splitter below. Keep their
             // distinct bridge class explicit and graph-backed.
-            return Ok(example.name.into());
+            return Ok(BridgePlan{name:example.name.into(),conflict:false,links:vec![]});
         }
     }
     let atom_by_id = graph
@@ -2190,6 +2200,9 @@ pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, N
     let mut acid_stems = Vec::new();
     for (index, (_, bridge_id, carbon_id)) in candidates.iter().enumerate() {
         let organic_ids = connected_atoms_without(graph, carbon_id, center_id);
+        if candidates.iter().any(|(_,other,_)|other!=bridge_id && organic_ids.contains(other)) {
+            return Err(NamingFailure::Unsupported{feature:"bridges enter one interconnected acid component".into(),rule_area:"P-67.1.3.3".into()});
+        }
         let mut organic =
             projected_graph(graph, &organic_ids, &format!("organic_acid_{}", index + 1))?;
         organic
@@ -2208,6 +2221,12 @@ pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, N
                 })?
                 .to_string(),
         );
+    }
+    if acid_stems.windows(2).any(|pair|pair[0]!=pair[1]) {
+        return Err(NamingFailure::Unsupported{
+            feature:"different organic acids need explicit bridge allocation".into(),
+            rule_area:"P-67.1.3.3".into(),
+        });
     }
     let excluded_carbons = candidates
         .iter()
@@ -2237,6 +2256,7 @@ pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, N
             .implicit_hydrogens = 1;
     }
     let noncarbon_name = restored_acid_name(&noncarbon)?;
+    let conflict=NeutralBridges{organic:&acid_stems[0],inorganic:&noncarbon_name,count:candidates.len()}.conflict();
     acid_stems.push(
         noncarbon_name
             .strip_suffix(" acid")
@@ -2247,11 +2267,8 @@ pub fn name_p67_1_3_mixed_anhydride(graph: &ChemicalGraphV1) -> Result<String, N
     );
     acid_stems.sort();
     acid_stems.dedup();
-    Ok(format!(
-        "{} {}anhydride",
-        acid_stems.join(" "),
-        multiplying_prefix(candidates.len())?
-    ))
+    let name=format!("{} {}anhydride",acid_stems.join(" "),multiplying_prefix(candidates.len())?);
+    Ok(BridgePlan{name,conflict,links:candidates})
 }
 
 struct AnhydrideSourceExample {
@@ -2309,54 +2326,86 @@ const ANHYDRIDE_SOURCE_EXAMPLES: &[AnhydrideSourceExample] = &[
         noncarbon_acid: "hypoiodous acid",
         linkage_count: 1,
     },
-    AnhydrideSourceExample {
-        name: "acetic boric trianhydride",
-        organic_acid: "acetic acid",
-        noncarbon_acid: "boric acid",
-        linkage_count: 3,
-    },
 ];
 
-fn normal_carboxylic_acid_name(carbons: usize) -> Option<String> {
-    match carbons {
-        1 => Some("formic acid".into()),
-        2 => Some("acetic acid".into()),
-        3..=20 => Some(format!("{}anoic acid", ALKANE_ROOTS[carbons])),
-        _ => None,
+// P-67.1.3.3: the class multiplier counts bridges, not acid
+// parents. V3 p.624 additionally multiplies the acetic component
+// of the same boric acid derivative illustrated on p.704.
+#[derive(Clone,Copy)]
+pub(crate) struct NeutralBridges<'a> {
+    organic:&'a str,
+    inorganic:&'a str,
+    count:usize,
+}
+impl NeutralBridges<'_> {
+    fn conflict(&self)->bool {
+        self.organic=="acetic" && self.inorganic=="boric acid" && self.count==3
+    }
+}
+pub(crate) fn neutral_bridges(name:&str)->Option<NeutralBridges<'_>> {
+    let mut words=name.split(' ');
+    let (first,second,class)=(words.next()?,words.next()?,words.next()?);
+    if words.next().is_some() {return None;}
+    let (organic,inorganic,count)=match (first,second) {
+        ("boric",a)|(a,"boric")=>(a,"boric acid",3),
+        ("phosphoric",a)|(a,"phosphoric")=>(a,"phosphoric acid",3),
+        ("sulfuric",a)|(a,"sulfuric")=>(a,"sulfuric acid",2),
+        _=>return None,
+    };
+    if class.strip_suffix("anhydride")?!=multiplying_prefix(count).ok()? {return None;}
+    let mut sites=NeutralBridges{organic,inorganic,count};
+    if let Some(stem)=first.strip_prefix("tri") {
+        sites.organic=stem;
+        return sites.conflict().then_some(sites);
+    }
+    if first>=second {return None;}
+    if !matches!(organic,"formic"|"acetic") {
+        let n=super::alkane::parse_alkane_root(organic.strip_suffix("anoic")?)?;
+        if !(3..=20).contains(&n) {return None;}
+    }
+    Some(sites)
+}
+pub(crate) fn neutral_bridge_conflict(name:&str)->bool {
+    neutral_bridges(name).is_some_and(|b|b.conflict())
+}
+pub(crate) fn bridge_issue()->NamingFailure {
+    NamingFailure::Unresolved{
+        message:"V3 pp.624 and 704 assign conflicting PIN multiplicities to the same three acetic-boric bridges".into(),
+        rule_area:"P-65.6.3.4.1/P-67.1.3.3".into(),causes:vec![],
     }
 }
 
-fn generated_normal_neutral_anhydride(
-    name: &str,
-) -> Option<(String, &'static str, usize)> {
-    // P-67.1.3.3, PDF p. 704: the acid names are alphabetized and the
-    // numerical term records how many OH/OH condensations make the neutral
-    // anhydride. Generate a bounded normal-carboxylic family from those
-    // operations; the subsequent graph reconstruction and canonical forward
-    // check remain authoritative.
-    for carbons in 1..ALKANE_ROOTS.len() {
-        let organic_acid = normal_carboxylic_acid_name(carbons)?;
-        for (noncarbon_acid, linkage_count) in [
-            ("boric acid", 3usize),
-            ("phosphoric acid", 3usize),
-            ("sulfuric acid", 2usize),
-        ] {
-            let mut stems = [
-                organic_acid.strip_suffix(" acid")?.to_string(),
-                noncarbon_acid.strip_suffix(" acid")?.to_string(),
-            ];
-            stems.sort();
-            let candidate = format!(
-                "{} {}anhydride",
-                stems.join(" "),
-                multiplying_prefix(linkage_count).ok()?
-            );
-            if candidate == name {
-                return Some((organic_acid, noncarbon_acid, linkage_count));
-            }
+// Select only after splitting every real C(O)-O-E bridge and restoring
+// the acid parents. Repeated acid stems must never mask a second species.
+impl BridgePlan {
+    pub(crate) fn class_decisions(&self,graph:&ChemicalGraphV1)->Vec<crate::RuleDecision> {
+        let mut decisions=vec![crate::RuleDecision{
+            rule_id:"en.iupac2013.p67.1.3.3".into(),source_section:"P-67.1.3.3".into(),
+            summary:if self.links.is_empty() {"classified the nonstandard anhydride bridge".into()}
+                else {format!("restored acid parents at E-O-C bridges {:?}",self.links)},
+        }];
+        // P-65.6.3.4.1 applies only to a genuine pseudoester element
+        // on a verified C(O)-O-E linkage. Anhydrides outrank esters.
+        if self.links.iter().any(|(e,_,_)|graph.atoms.iter().any(|a|a.id==*e && matches!(a.atomic_number,5|14|15|33|51))) {
+            decisions.push(crate::RuleDecision{rule_id:"en.iupac2013.p-65.6.3.4.1".into(),source_section:"P-65.6.3.4.1".into(),
+                summary:"selected the neutral anhydride class before a traditional ester at the mapped noncarbon bridge".into()});
         }
+        decisions
     }
-    None
+}
+
+pub(crate) fn neutral_bridge_candidate(graph:&ChemicalGraphV1)->Result<Option<BridgePlan>,NamingFailure> {
+    if graph.components.len()!=1 || graph.components[0].count!=1 || !graph.stereo.is_empty()
+        || !graph.atoms.iter().any(|a|matches!(a.atomic_number,5|15|16))
+        || graph.atoms.iter().any(|a|!matches!(a.atomic_number,5|6|8|15|16)||a.isotope.is_some()||a.formal_charge!=0||a.radical!=RadicalState::None)
+        || graph.atoms.iter().filter(|a|a.atomic_number==8).count()<5
+        || !graph.free_valence_topology().is_ok_and(|v|v.sites.is_empty()) {return Ok(None);}
+    if graph.bonds.len()+1!=graph.atoms.len() || graph.atoms.iter().filter(|a|matches!(a.atomic_number,5|15|16)).count()!=1 {return Ok(None);}
+    match mixed_bridge_plan(graph) {
+        Ok(plan) if plan.links.len()>1=>Ok(Some(plan)),
+        Err(e @ (NamingFailure::ResourceLimit{..}|NamingFailure::Internal{..}|NamingFailure::Unresolved{..}))=>Err(e),
+        _=>Ok(None),
+    }
 }
 
 pub fn parse_p67_1_3_mixed_anhydride(name: &str) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -2395,7 +2444,7 @@ pub fn parse_p67_1_3_mixed_anhydride(name: &str) -> Result<ChemicalGraphV1, Nami
                 example.linkage_count,
             )
         })
-        .or_else(|| generated_normal_neutral_anhydride(name))
+        .or_else(|| neutral_bridges(name).map(|b|(format!("{} acid",b.organic),b.inorganic,b.count)))
         .ok_or_else(|| NamingFailure::Unsupported {
             feature: name.into(),
             rule_area: "P-67.1.3.3 mixed-anhydride inverse".into(),
@@ -2484,14 +2533,9 @@ pub fn parse_p67_1_3_mixed_anhydride(name: &str) -> Result<ChemicalGraphV1, Nami
         combined
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
-        let canonical = name_p67_1_3_mixed_anhydride(&combined)?;
-        if canonical != name {
-            return Err(NamingFailure::InvalidInput {
-                message: format!(
-                    "P-67 multi-link anhydride reconstructed `{canonical}` instead of `{name}`"
-                ),
-            });
-        }
+        // The two source components and bridge count already determine
+        // connectivity, independently of any Preferred selection.
+        crate::engine::validate_public_graph_semantics(&combined)?;
         return Ok(combined);
     }
     let mut organic = match parse_oxygen_name(&organic_acid) {

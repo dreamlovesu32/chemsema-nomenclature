@@ -102,7 +102,7 @@ use crate::english::{
     name_p65_6_3_3_5_preferred, name_p65_6_3_3_5_retained,
     name_p65_6_3_3_5_systematic, name_p65_6_3_3_6_preferred, name_p65_6_3_3_6_systematic,
     name_p65_6_3_3_7_preferred, name_p65_6_3_3_7_systematic, name_p65_6_3_4_preferred,
-    name_p65_6_3_4_systematic, name_p65_6_3_5_preferred, name_p65_6_3_5_systematic,
+    name_p65_6_3_5_preferred, name_p65_6_3_5_systematic,
     name_p65_6_3_6_preferred, name_p65_6_3_6_retained, name_p65_7_0_2_preferred,
     name_p65_7_0_2_systematic, name_p65_7_3_5_preferred, name_p65_7_3_5_systematic,
     name_p65_7_6_preferred, name_p65_7_6_systematic, name_p65_7_7_preferred,
@@ -206,7 +206,7 @@ use crate::english::{
     validate_p26_preferred_parent,
 };
 use crate::english::{
-    name_p67_1_3_mixed_anhydride, name_p67_1_3_mononuclear_ester, name_p67_1_3_mononuclear_salt,
+    name_p67_1_3_mononuclear_ester, name_p67_1_3_mononuclear_salt,
     name_p67_1_3_multiplicative_ester, name_p67_1_4_1_1_5_hydroxyphosphoryl_dibenzoic_acid,
     name_p67_1_4_1_3_compound, name_p67_1_4_4_2_compound, name_p67_1_4_5_halogen_prefix_benzene,
     name_p67_1_4_acid_prefix, name_p67_1_4_general_hydro_prefix, p67_1_4_prefix_source_section,
@@ -807,11 +807,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p65-pseudoester-preferred",
         "P-65.6.3.4 preferred pseudoester, anhydride, and pseudoketone routes",
         name_p65_6_3_4_preferred,
-    ),
-    route(
-        "p65-pseudoester-systematic",
-        "P-65.6.3.4 general pseudoester alternatives",
-        name_p65_6_3_4_systematic,
     ),
     route(
         "p65-functional-replacement-ester-preferred",
@@ -2342,13 +2337,11 @@ fn name_p67_1_3_multiplicative_ester_public_graph(
 fn name_p67_1_3_mixed_anhydride_public_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
-    let name = name_p67_1_3_mixed_anhydride(graph)?;
-    Ok(naming_result(
-        &name,
-        NameKind::Preferred,
-        "P-67.1.3.3",
-        "split the neutral C(O)-O-E linkage into its two restored acid parents, alphabetized their complete names, and appended anhydride",
-    ))
+    let plan=crate::english::p67_derivatives::mixed_bridge_plan(graph)?;
+    if plan.conflict {return Err(crate::english::p67_derivatives::bridge_issue());}
+    let decisions=plan.class_decisions(graph);
+    Ok(NamingResult{name:plan.name,language:NamingLanguage::English,kind:NameKind::Preferred,
+        rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings:vec![]})
 }
 
 fn name_p67_1_4_acid_prefix_public_graph(
@@ -2619,6 +2612,13 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // closed domain contains no competing higher functional class.
         if options.kind==NameKind::Systematic {
             if let Some(named)=crate::english::plan::name_hydroxy_functional_class(graph)? {return finish_verified_name_result(named);}
+        }
+        if let Some(plan)=crate::english::p67_derivatives::neutral_bridge_candidate(graph)? {
+            if options.kind==NameKind::Preferred && plan.conflict {return Err(crate::english::p67_derivatives::bridge_issue());}
+            let decisions=plan.class_decisions(graph);
+            let (kind,warnings)=if plan.conflict {(NameKind::Systematic,vec![format!("{:?}",crate::english::p67_derivatives::bridge_issue())])}else{(NameKind::Preferred,vec![])};
+            return finish_public_name_result(NamingResult{name:plan.name,kind,language:NamingLanguage::English,
+                rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings},options.kind);
         }
         if let Some(named)=crate::english::name_polyether_diacid(graph,options.kind)? {
             return finish_verified_name_result(named);
@@ -3334,6 +3334,20 @@ impl EnglishIupac2013Engine {
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
+        // P-67.1.3.3: the written constituents determine actual OH
+        // condensations before any canonical name selection.
+        if crate::english::p67_derivatives::neutral_bridges(&input.name).is_some() {
+            let graph=parse_p67_1_3_mixed_anhydride(&input.name)?;
+            let conflict=crate::english::p67_derivatives::neutral_bridge_conflict(&input.name);
+            let designation=if conflict {crate::english::general::NameDesignation::GeneralSystematic}else{crate::english::general::NameDesignation::Preferred};
+            let selected=self.name_graph(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred});
+            let mut proof=crate::name_analysis::NameEvidence::from_selection(&input.name,Some(designation),Some(false),&selected,"P-65.6.3.4.1/P-67.1.3.3");
+            proof.supplied.qualification_issue=selected.as_ref().err().cloned();
+            proof.supplied.check(input.kind)?;
+            *evidence=Some(proof);
+            let (canonical_name,kind,decisions,warnings)=selected.map_or_else(|error|(input.name.clone(),NameKind::Systematic,vec![],vec![format!("{error:?}")]),|n|(n.name,n.kind,n.decisions,n.warnings));
+            return Ok(NameParseResult{graph,canonical_name,kind,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings});
+        }
         // P-65/P-12.4: interpreted owner graphs and their source proof
         // share one consumer for analysis and strict input requirements.
         if let Some(parsed)=crate::english::ester_owner::parse_public(input,evidence)? {return Ok(parsed);}

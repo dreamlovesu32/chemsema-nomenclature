@@ -35,8 +35,6 @@ pub(crate) struct P65634ParseResult {
 enum Method {
     TraditionalEster,
     Anhydride,
-    PreselectedHydroxylamine,
-    GeneralHydroxylamine,
     Group16Pseudoketone,
 }
 
@@ -70,24 +68,9 @@ const SOURCE_NAMES: &[SourceName] = &[
         Method::TraditionalEster,
     ),
     preferred(
-        "triacetic boric trianhydride",
-        "B(OC(=O)C)(OC(=O)C)OC(=O)C",
-        Method::Anhydride,
-    ),
-    preferred(
         "acetic phosphinous anhydride",
         "[PH2]OC(=O)C",
         Method::Anhydride,
-    ),
-    preferred(
-        "1-[(dimethylamino)oxy]ethan-1-one",
-        "CN(C)OC(=O)C",
-        Method::PreselectedHydroxylamine,
-    ),
-    systematic(
-        "O-acetyl-N,N-dimethylhydroxylamine",
-        "CN(C)OC(=O)C",
-        Method::GeneralHydroxylamine,
     ),
     preferred(
         "acetic dimethylphosphinous anhydride",
@@ -140,15 +123,6 @@ const fn preferred(name: &'static str, smiles: &'static str, method: Method) -> 
     }
 }
 
-const fn systematic(name: &'static str, smiles: &'static str, method: Method) -> SourceName {
-    SourceName {
-        name,
-        kind: NameKind::Systematic,
-        smiles,
-        method,
-    }
-}
-
 pub(crate) fn p65_6_3_4_rejected_name(name: &str) -> bool {
     REJECTED.contains(&name)
 }
@@ -157,12 +131,6 @@ pub(crate) fn name_p65_6_3_4_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     name_with_kind(graph, NameKind::Preferred)
-}
-
-pub(crate) fn name_p65_6_3_4_systematic(
-    graph: &ChemicalGraphV1,
-) -> Result<NamingResult, NamingFailure> {
-    name_with_kind(graph, NameKind::Systematic)
 }
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
@@ -305,16 +273,6 @@ fn result(source: &SourceName) -> NamingResult {
             "P-65.6.3.4.1/P-65.7",
             "anhydride-priority",
             "applied the class priority salt over acid over anhydride over ester and selected the anhydride construction",
-        ),
-        Method::PreselectedHydroxylamine => (
-            "P-65.6.3.4.1/P-68.3.1.1.1",
-            "preselected-parent",
-            "used the preselected hydroxylamine parent rule and emitted its preferred pseudoketone name",
-        ),
-        Method::GeneralHydroxylamine => (
-            "P-65.6.3.4.1/P-68.3.1.1.1",
-            "general-hydroxylamine",
-            "retained the O-acetyl hydroxylamine construction as a general alternative only",
         ),
         Method::Group16Pseudoketone => (
             "P-65.6.3.4.2/P-68.4.2.4",
