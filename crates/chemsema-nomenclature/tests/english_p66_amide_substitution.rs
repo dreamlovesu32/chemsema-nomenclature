@@ -58,7 +58,7 @@ fn p661133_p661134_general_forms_share_the_pin_graph() {
         ("3-amino-3-oxopropanoic acid", "malonamic acid"),
         ("N-phenylformamide", "formanilide"),
         ("N-phenylacetamide", "acetanilide"),
-        ("N-phenylhexanamide", "hexanilide"),
+        ("N-phenylhexanamide", "hexananilide"),
         ("N-methyl-N-phenylbenzamide", "N-methylbenzanilide"),
         (
             "N,4-dimethyl-N-(3-methylphenyl)benzamide",
@@ -71,9 +71,14 @@ fn p661133_p661134_general_forms_share_the_pin_graph() {
     ] {
         // P-12.4: a direct aromatic AST and a historical alternating
         // benzene graph retain the same complete chemical structure.
-        assert!(chemsema_nomenclature::chemistry::same_benzene_core_representation(
-            &graph(preferred, NameKind::Preferred),&graph(general, NameKind::Systematic)
-        ).unwrap(),"{preferred} / {general}");
+        assert!(
+            chemsema_nomenclature::chemistry::same_benzene_core_representation(
+                &graph(preferred, NameKind::Preferred),
+                &graph(general, NameKind::Systematic)
+            )
+            .unwrap(),
+            "{preferred} / {general}"
+        );
     }
 }
 
@@ -95,5 +100,203 @@ fn p661135_source_rejected_shortcuts_are_not_pins() {
                 })
                 .is_err()
         );
+    }
+}
+
+#[test]
+fn anilide_source_assigns_primed_positions_to_the_n_ring_only() {
+    use chemsema_nomenclature::{chemistry, english, name_to_structure, smiles};
+    for (sm, pin, general) in [
+        ("O=CNc1ccccc1", "N-phenylformamide", "formanilide"),
+        ("CC(=O)Nc1ccccc1", "N-phenylacetamide", "acetanilide"),
+        ("CCCCCC(=O)Nc1ccccc1", "N-phenylhexanamide", "hexananilide"),
+        (
+            "CN(C(=O)c1ccccc1)c1ccccc1",
+            "N-methyl-N-phenylbenzamide",
+            "N-methylbenzanilide",
+        ),
+        (
+            "CN(C(=O)c1ccc(C)cc1)c1cc(C)ccc1",
+            "N,4-dimethyl-N-(3-methylphenyl)benzamide",
+            "N,3′,4-trimethylbenzanilide",
+        ),
+        (
+            "CCC(=O)Nc1ccc(Cl)cc1",
+            "N-(4-chlorophenyl)propanamide",
+            "4′-chloropropananilide",
+        ),
+        ("CCCC(=O)Nc1ccccc1", "N-phenylbutanamide", "butananilide"),
+        ("O=C(Nc1ccccc1)c1ccccc1", "N-phenylbenzamide", "benzanilide"),
+        (
+            "CCN(C(C)=O)c1ccccc1",
+            "N-ethyl-N-phenylacetamide",
+            "N-ethylacetanilide",
+        ),
+        (
+            "O=C(Nc1cc(Cl)ccc1)c1ccc(Cl)cc1",
+            "4-chloro-N-(3-chlorophenyl)benzamide",
+            "3′,4-dichlorobenzanilide",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        target.atoms.rotate_left(3);
+        target.bonds.reverse();
+        let named = chemsema_nomenclature::structure_to_name(
+            &target,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named.name, pin);
+        for (word, kind) in [(general, NameKind::Systematic), (pin, NameKind::Preferred)] {
+            let mut source = NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(kind),
+            };
+            let parsed = name_to_structure(&source).unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert!(
+                chemistry::same_benzene_core_representation(&parsed.graph, &target).unwrap(),
+                "{word}"
+            );
+            assert_eq!(parsed.canonical_name, pin, "{word}");
+            assert!(
+                parsed
+                    .decisions
+                    .iter()
+                    .any(|d| d.source_section == "P-66.1.1.3.4"),
+                "{word}"
+            );
+            if word == general {
+                assert!(
+                    english::organic_parser::parse_organic_name(word)
+                        .unwrap()
+                        .unwrap()
+                        .ast
+                        .general_form
+                );
+                source.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&source).is_err());
+            }
+        }
+    }
+}
+
+#[test]
+fn differentiated_fused_parent_and_phenyl_positions() {
+    use chemsema_nomenclature::{name_to_structure, smiles, structure_to_name};
+    for (sm, pin, general) in [
+        (
+            "Clc1c(S(=O)(=O)Nc2ccccc2Cl)cc2ccccc2c1",
+            "3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide",
+            "2′,3-dichloronaphthalene-2-sulfonanilide",
+        ),
+        (
+            "Fc1c(S(=O)(=O)Nc2ccccc2F)cc2ccccc2c1",
+            "3-fluoro-N-(2-fluorophenyl)naphthalene-2-sulfonamide",
+            "2′,3-difluoronaphthalene-2-sulfonanilide",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        for i in [1, 5, 8] {
+            target.atoms.swap(i, 2 * i + 1);
+            target.bonds.rotate_left(i);
+            let n = structure_to_name(
+                &target,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap();
+            assert_eq!(n.name, pin);
+        }
+        for (word, kind) in [(general, NameKind::Systematic), (pin, NameKind::Preferred)] {
+            let mut source = NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(kind),
+            };
+            let parsed = name_to_structure(&source).unwrap();
+            assert_eq!(parsed.canonical_name, pin);
+            assert_eq!(parsed.kind, NameKind::Preferred);
+            if word == general {
+                source.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&source).is_err());
+            }
+        }
+    }
+}
+#[test]
+fn anilide_source_rejects_wrong_roles_without_losing_numbered_isomers() {
+    use chemsema_nomenclature::{chemistry, name_to_structure, smiles};
+    for (name, sm) in [
+        ("5′-chlorobenzanilide", "O=C(Nc1cc(Cl)ccc1)c1ccccc1"),
+        ("3′-chlorobenzanilide", "O=C(Nc1cc(Cl)ccc1)c1ccccc1"),
+        ("3-chlorobenzanilide", "O=C(Nc1ccccc1)c1cc(Cl)ccc1"),
+    ] {
+        let mut input = NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: None,
+        };
+        let parsed = name_to_structure(&input).unwrap();
+        assert!(
+            chemistry::same_benzene_core_representation(
+                &parsed.graph,
+                &smiles::parse_smiles(sm).unwrap()
+            )
+            .unwrap()
+        );
+        input.kind = Some(NameKind::Systematic);
+        assert_eq!(name_to_structure(&input).is_ok(), !name.starts_with('5'));
+    }
+    for name in [
+        "hexanilide",
+        "1′-chlorobenzanilide",
+        "7′-chloroacetanilide",
+        "2′,4′-chloroacetanilide",
+        "N,N-dimethylacetanilide",
+        "3′,3′-dichlorobenzanilide",
+    ] {
+        assert!(
+            name_to_structure(&NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Systematic)
+            })
+            .is_err(),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn mixed_halo_order_uses_the_whole_child_prefix() {
+    use chemsema_nomenclature::{name_to_structure, smiles, structure_to_name};
+    for (sm, pin) in [
+        (
+            "Fc1c(S(=O)(=O)Nc2ccccc2Cl)cc2ccccc2c1",
+            "N-(2-chlorophenyl)-3-fluoronaphthalene-2-sulfonamide",
+        ),
+        (
+            "Clc1c(S(=O)(=O)Nc2ccccc2F)cc2ccccc2c1",
+            "3-chloro-N-(2-fluorophenyl)naphthalene-2-sulfonamide",
+        ),
+    ] {
+        let target = smiles::parse_smiles(sm).unwrap();
+        let options = NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        };
+        assert_eq!(structure_to_name(&target, &options).unwrap().name, pin);
+        let source = NameInput {
+            name: pin.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        };
+        assert_eq!(name_to_structure(&source).unwrap().canonical_name, pin);
     }
 }

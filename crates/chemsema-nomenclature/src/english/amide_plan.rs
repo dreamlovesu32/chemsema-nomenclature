@@ -41,6 +41,10 @@ impl MappedAmidePlan {
         let mut named=if self.nitrogen_locants.len()==1 {
             self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
         }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}?;
+        if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Phenyl {..}|super::plan::SubstituentStructure::CarbonRing {aromatic:true,..})) {
+            named.decisions.push(crate::RuleDecision{rule_id:"en.iupac2013.p-66.1.1.3.4".into(),source_section:"P-66.1.1.3.4".into(),
+                summary:"expressed the amide N-bound phenyl group and its own numbered children as an N substituent".into()});
+        }
         // P-65.1.3.4/P-68.3.1.1.1: retain the actual oxygen-specific
         // operation in the public trace, independently of amide numbering.
         if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {

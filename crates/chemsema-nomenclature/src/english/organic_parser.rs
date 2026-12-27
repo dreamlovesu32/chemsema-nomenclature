@@ -450,7 +450,12 @@ pub(crate) fn interpret_acyl_projection_ast(ast:OrganicNameAst)->Result<ParsedOr
 // retained-parent policy; General child prefixes are a separate dimension.
 const RETAINED_DIACID_PARENTS:[(&str,usize,bool);4]=[("oxalic acid",2,false),("malonic acid",3,true),("succinic acid",4,true),("glutaric acid",5,true)];
 pub(crate) fn retained_diacid_source_parent(word:&str)->Option<&'static str>{RETAINED_DIACID_PARENTS.iter().find_map(|(name,_,_)|word.ends_with(name).then_some(*name))}
+#[path="anilide_source.rs"]
+mod anilide_source;
 pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, NamingFailure> {
+    if let Some(stem)=name.strip_suffix("anilide") {
+        return anilide_source::parse(stem);
+    }
     // P-65.1.3.4: the General hydroxamic suffix specifies an actual
     // N-OH amide operation. Expand source grammar into the same AST, never
     // ask a graph-to-name generator to admit the supplied name.

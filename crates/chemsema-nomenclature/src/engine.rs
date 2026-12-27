@@ -2700,6 +2700,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::n_parent_link::plan_n_parent_links(graph)? {
             return finish_verified_name_result(crate::english::n_parent_link::name_selected_plan(&plan,options.kind)?);
         }
+        if let Some(named)=crate::english::sulfonanilide::name(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
             return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }

@@ -15,8 +15,6 @@ pub(crate) struct P661135ParseResult {
 enum Method {
     AmicPreferredAminoOxo,
     AmicGeneralPrefix,
-    AnilidePreferredNPhenyl,
-    AnilideGeneral,
     GeneralSubstitution,
 }
 
@@ -61,59 +59,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         Method::AmicGeneralPrefix,
     ),
     general("malonamic acid", "NC(=O)CC(=O)O", Method::AmicGeneralPrefix),
-    // P-66.1.1.3.4: PINs express the phenyl group as N substitution.
-    pin(
-        "N-phenylformamide",
-        "O=CNC1=CC=CC=C1",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general("formanilide", "O=CNC1=CC=CC=C1", Method::AnilideGeneral),
-    pin(
-        "N-phenylacetamide",
-        "CC(=O)NC1=CC=CC=C1",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general("acetanilide", "CC(=O)NC1=CC=CC=C1", Method::AnilideGeneral),
-    pin(
-        "N-phenylhexanamide",
-        "CCCCCC(=O)NC1=CC=CC=C1",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general(
-        "hexanilide",
-        "CCCCCC(=O)NC1=CC=CC=C1",
-        Method::AnilideGeneral,
-    ),
-    pin(
-        "N-methyl-N-phenylbenzamide",
-        "CN(C(=O)C1=CC=CC=C1)C1=CC=CC=C1",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general(
-        "N-methylbenzanilide",
-        "CN(C(=O)C1=CC=CC=C1)C1=CC=CC=C1",
-        Method::AnilideGeneral,
-    ),
-    pin(
-        "N,4-dimethyl-N-(3-methylphenyl)benzamide",
-        "CN(C(=O)C1=CC=C(C)C=C1)C1=CC(=CC=C1)C",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general(
-        "N,3′,4-trimethylbenzanilide",
-        "CN(C(=O)C1=CC=C(C)C=C1)C1=CC(=CC=C1)C",
-        Method::AnilideGeneral,
-    ),
-    pin(
-        "3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide",
-        "ClC1=C(S(=O)(=O)NC2=C(Cl)C=CC=C2)C2=CC=CC=C2C=C1",
-        Method::AnilidePreferredNPhenyl,
-    ),
-    general(
-        "2′,3-dichloronaphthalene-2-sulfonanilide",
-        "ClC1=C(S(=O)(=O)NC2=C(Cl)C=CC=C2)C2=CC=CC=C2C=C1",
-        Method::AnilideGeneral,
-    ),
     // P-66.1.1.3.5: normal parent and N substitution rules apply.
     pin(
         "3-chloropropanamide",
@@ -252,16 +197,6 @@ fn result(source: &SourceName) -> NamingResult {
             "P-66.1.1.3.3",
             "amic-general-prefix",
             "recognized carbamoyl, aminocarbonyl, or retained amic-acid wording as a general alternative",
-        ),
-        Method::AnilidePreferredNPhenyl => (
-            "P-66.1.1.3.4",
-            "anilide-n-phenyl",
-            "expressed the N-phenyl group by normal amide N-substitution for the preferred name",
-        ),
-        Method::AnilideGeneral => (
-            "P-66.1.1.3.4",
-            "anilide-general",
-            "recognized anilide terminology and primed N-phenyl-ring locants only as general nomenclature",
         ),
         Method::GeneralSubstitution => (
             "P-66.1.1.3.5/P-65.1.2.4",

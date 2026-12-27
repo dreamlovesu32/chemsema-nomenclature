@@ -1771,8 +1771,9 @@ fn direct_hidden_carbon_amide_source(name: &str) -> Result<Option<(ChemicalGraph
 
 // P-66.1.3/.5.1: the disjoint lexical domains distinguish a carbonyl
 // inside the N ring from an actual exterior N-acyl bond before any selection.
-enum AmideSourceFamily { Exterior, Lactam, Imide, ImideAcid }
+enum AmideSourceFamily { Exterior, Lactam, Imide, ImideAcid, Sulfonanilide }
 fn direct_carbon_amide_source(name:&str) -> Result<Option<(ChemicalGraphV1, Option<super::general::NameDesignation>, AmideSourceFamily)>, NamingFailure> {
+    if let Some((graph,d))=super::sulfonanilide::source(name)? {return Ok(Some((graph,d,AmideSourceFamily::Sulfonanilide)));}
     if let Some((graph,d)) = super::p66_imides::imide_acid::source(name)? {return Ok(Some((graph,d,AmideSourceFamily::ImideAcid)));}
     if let Some((graph,d)) = super::ester_owner::imide_source(name)? {return Ok(Some((graph,d,AmideSourceFamily::Imide)));}
     if let Some((graph,d)) = super::ester_owner::lactam_source(name)? {return Ok(Some((graph,d,AmideSourceFamily::Lactam)));}
@@ -1788,6 +1789,7 @@ pub(crate) fn parse_direct_carbon_amide_public(input:&crate::NameInput, evidence
     // P-12.4: optional selected-name analysis cannot reject a constructed
     // permitted General source or confer its own properties on that source.
     let (selected,section) = match family {
+        AmideSourceFamily::Sulfonanilide => (super::sulfonanilide::name(&graph).and_then(|n|n.ok_or_else(||unsupported("no selected sulfonanilide parent"))),"P-66.1.1.3.4/P-25.3.3"),
         AmideSourceFamily::Lactam => (super::p66_cyclic_amides::name_p66_1_5_preferred(&graph),"P-66.1.5.1/P-64.3/P-12.4"),
         AmideSourceFamily::ImideAcid => (super::p66_imides::name_p66_2_preferred(&graph),"P-66.2.2/P-25.3.3/P-65.1/P-12.4"),
         AmideSourceFamily::Imide => (super::p66_imides::name_p66_2_preferred(&graph),"P-66.2.1/P-64.3/P-12.4"),

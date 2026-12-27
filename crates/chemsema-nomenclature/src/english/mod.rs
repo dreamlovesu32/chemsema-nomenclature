@@ -34,6 +34,8 @@ pub mod orthography;
 mod p10_biochemical;
 mod p25_bridges;
 mod p25_fused_parents;
+mod naphthalene;
+pub(crate) mod sulfonanilide;
 mod p25_phenalene;
 mod p25_repeated_components;
 mod p25_two_component;
