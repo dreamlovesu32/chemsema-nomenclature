@@ -580,14 +580,14 @@ pub(super) fn allocate(
     ))
 }
 
-// P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different straight
+// P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different acyclic
 // diacids share a benzenediol or a linear alpha,omega-diol. Each remaining end bears one alkyl
 // group. Multiplication cannot represent both nonidentical parents.
 impl EsterComponents {
-    pub(super) fn senior_linear_diacid(
+    pub(super) fn senior_chain_diacid(
         &self,
         g: &ChemicalGraphV1,
-    ) -> Result<Option<usize>, NamingFailure> {
+    ) -> Result<Option<(usize, &'static str)>, NamingFailure> {
         if self.sites.len() != 4
             || self.components.len() != 5
             || !(g.bonds.len() == g.atoms.len() || g.bonds.len() + 1 == g.atoms.len())
@@ -648,31 +648,12 @@ impl EsterComponents {
                 if self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id) {
                     continue;
                 }
-                if a.atomic_number != 6
-                    || adjacent(g, &a.id)
-                        .iter()
-                        .filter(|(n, _)| n.atomic_number == 6)
-                        .count()
-                        > 2
-                    || adjacent(g, &a.id)
-                        .iter()
-                        .any(|(n, k)| n.atomic_number == 6 && *k != BondKind::Single)
-                {
+                if a.atomic_number != 6 {
                     return Ok(None);
                 }
             }
         }
-        for site in self.sites.iter().filter(|s| s.alcohol_component != *center) {
-            if adjacent(g, &site.organyl)
-                .iter()
-                .filter(|(n, _)| n.atomic_number == 6)
-                .count()
-                > 1
-            {
-                return Ok(None);
-            }
-        }
-        let mut lens = Vec::new();
+        let mut candidates = Vec::new();
         for (&i, sites) in &acids {
             if sites
                 .iter()
@@ -682,17 +663,81 @@ impl EsterComponents {
             {
                 return Ok(None);
             }
-            let size = self.components[i].len() - 2;
-            if size < 3 {
+            // P44.1.1, P44.3.2. The number of skeleton atoms in the
+            // selected path excludes every pendant branch. The two
+            // ester carbons must be the ends of that same path.
+            let reference = self.acid_reference(g, i)?;
+            let Some(parent) =
+                crate::english::plan::plan_organic_graph(&reference)?.and_then(|p| p.structure)
+            else {
+                return Ok(None);
+            };
+            if !matches!(
+                parent.parent_family(),
+                crate::english::plan::ParentFamily::SaturatedCarbonChain
+                    | crate::english::plan::ParentFamily::UnsaturatedCarbonChain
+            ) || parent.preferred_issue().is_some()
+            {
                 return Ok(None);
             }
-            lens.push((size, i));
+            let path = parent.numbering();
+            if path.len() < 3
+                || sites[0].carbon == sites[1].carbon
+                || !sites
+                    .iter()
+                    .all(|s| s.carbon == path[0].atom || s.carbon == path[path.len() - 1].atom)
+            {
+                return Ok(None);
+            }
+            // P44.4.1.1–2 rank multiple bonds of the selected chain.
+            // The carbonyls and any unsaturated side groups are outside it.
+            let mut multiple = Vec::new();
+            let mut double = Vec::new();
+            for (position, pair) in path.windows(2).enumerate() {
+                match reference
+                    .bonds
+                    .iter()
+                    .find(|b| b.atoms.contains(&pair[0].atom) && b.atoms.contains(&pair[1].atom))
+                    .map(|b| b.kind)
+                {
+                    Some(BondKind::Single) => (),
+                    Some(BondKind::Double) => {
+                        multiple.push(position + 1);
+                        double.push(position + 1);
+                    }
+                    Some(BondKind::Triple) => multiple.push(position + 1),
+                    _ => return Ok(None),
+                }
+            }
+            candidates.push((
+                [path.len(), multiple.len(), double.len()],
+                [multiple, double],
+                i,
+            ));
         }
-        Ok(match lens[0].0.cmp(&lens[1].0) {
-            std::cmp::Ordering::Greater => Some(lens[0].1),
-            std::cmp::Ordering::Less => Some(lens[1].1),
-            std::cmp::Ordering::Equal => None,
-        })
+        let [(a, al, ai), (b, bl, bi)] = candidates.as_slice() else {
+            return Ok(None);
+        };
+        for (index, rule) in ["P-44.3.2", "P-44.4.1.1", "P-44.4.1.2"]
+            .into_iter()
+            .enumerate()
+        {
+            if a[index] != b[index] {
+                return Ok(Some((if a[index] > b[index] { *ai } else { *bi }, rule)));
+            }
+        }
+        // P44.4.1.10.1. Standard-valent acyclic carbon chains with
+        // incorporated suffix endpoints tie on the intervening criteria.
+        // Compare all multiple-bond positions before just the ene positions.
+        for (left, right) in al.iter().zip(bl) {
+            if left != right {
+                return Ok(Some((
+                    if left < right { *ai } else { *bi },
+                    "P-44.4.1.10.1",
+                )));
+            }
+        }
+        Ok(None)
     }
 }
 

@@ -571,16 +571,24 @@ fn unequal_diacids_preserve_the_losing_acid_and_its_terminal_alcohol(){
 }
 
 #[test]
-fn unequal_diacids_do_not_apply_chain_length_outside_the_saturated_linear_domain() {
-    for sm in [
-        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1",
-        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)C=CC(=O)OC)cc1",
-        "CCOC(=O)CC(=O)Oc1ccc(OC(=O)CCC(=O)OC(C)C)cc1",
+fn unequal_diacids_compare_numbered_parents_before_unsaturation() {
+    for (sm,word,locants) in [
+        ("CCOC(=O)CC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1",
+         "1-{4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl} 4-methyl 2-methylbutanedioate",true),
+        ("CCOC(=O)CC(=O)Oc1ccc(OC(=O)C=CC(=O)OC)cc1",
+         "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl methyl but-2-enedioate",false),
+        ("CCOC(=O)CC(=O)Oc1ccc(OC(=O)CCC(=O)OC(C)C)cc1",
+         "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl (propan-2-yl) butanedioate",false),
     ] {
-        let g=smiles::parse_smiles(sm).unwrap();
-        assert!(!matches!(english::ester_owner::plan_carboxylic_polyester(&g),Ok(Some(_))),"{sm}");
-        assert!(structure_to_name(&g,&opts()).is_err(),"{sm}");
+        pair(sm,word,2,locants);
     }
+}
+
+#[test]
+fn equal_chain_lengths_cannot_be_decided_by_counting_side_group_atoms() {
+    let g=smiles::parse_smiles("CCOC(=O)CCC(=O)Oc1ccc(OC(=O)C(C)CC(=O)OC)cc1").unwrap();
+    assert!(!matches!(english::ester_owner::plan_carboxylic_polyester(&g),Ok(Some(_))));
+    assert!(structure_to_name(&g,&opts()).is_err());
 }
 
 #[test]
@@ -734,4 +742,34 @@ fn unequal_linear_acids_on_alkylene_diols_retain_both_ends(){
  let a=analyze_name(&input(other),&Default::default()).unwrap();
  assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());assert!(a.input_requirement.is_err());assert_eq!(a.supplied.designation,None);
  }
+}
+
+#[test]
+fn diacid_unsaturation_uses_only_the_selected_parent_bonds() {
+    for (sm,name,criterion) in [
+        ("COC(=O)CCC(=O)OCCOC(=O)C=CC(=O)OC",
+         "2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl methyl but-2-enedioate","P-44.4.1.1"),
+        ("COC(=O)C#CC(=O)OCCOC(=O)C=CC(=O)OC",
+         "2-[(4-methoxy-4-oxobut-2-ynoyl)oxy]ethyl methyl but-2-enedioate","P-44.4.1.2"),
+        ("COC(=O)C=CC(=O)OCCOC(=O)CCCC(=O)OC",
+         "2-[(4-methoxy-4-oxobut-2-enoyl)oxy]ethyl methyl pentanedioate","P-44.3.2"),
+    ] {
+        pair(sm,name,2,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(7);
+        g.bonds.reverse();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert_eq!(n.name,name);
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with(criterion)));
+    }
+}
+
+#[test]
+fn equal_ene_counts_use_the_acid_path_locants() {
+    let sm="COC(=O)CC=CCC(=O)OCCOC(=O)C=CCCC(=O)OC";
+    let name="1-{2-[(6-methoxy-6-oxohex-3-enoyl)oxy]ethyl} 6-methyl hex-2-enedioate";
+    pair(sm,name,2,true);
+    let g=smiles::parse_smiles(sm).unwrap();
+    let n=structure_to_name(&g,&opts()).unwrap();
+    assert!(n.decisions.iter().any(|d|d.source_section.ends_with("P-44.4.1.10.1")));
 }

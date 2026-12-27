@@ -20,7 +20,7 @@ pub struct EsterSite {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Selection {
     SingleAcid,
-    LongerDiacid,
+    ChainDiacid(&'static str),
     AlcoholParent,
     BenzoatePrefixes,
     BenzoateFinalist,
@@ -162,8 +162,9 @@ impl CarboxylicPolyesterPlan {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
-        } else if self.selection == Selection::LongerDiacid {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.1/P-44.3.2","same number of suffix sites on two saturated linear diacids; longer chain is senior; retained the complete other acid and terminal alcohol on the bridging diol"));
+        } else if let Selection::ChainDiacid(rule) = self.selection {
+            named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
+                "compared mapped diacid chains by length, multiple-bond and double-bond counts, then their locants until decided; retained the complete other acid and terminal alcohol on the bridging diol"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }
@@ -375,8 +376,8 @@ fn simple_carboxylic(
         return single_site(g, g, acid, site, ids, Selection::AlcoholParent);
     }
     let ports = partition.polyacid_ports();
-    let competing = partition.senior_linear_diacid(g)?;
-    let principal = if let Some(index) = competing {
+    let competing = partition.senior_chain_diacid(g)?;
+    let principal = if let Some((index,_)) = competing {
         index
     } else if ports.len() == 1 {
         *ports.first_key_value().unwrap().0
@@ -591,8 +592,8 @@ fn simple_carboxylic(
         sites: mapped,
         numbering,
         locants_required: ambiguous,
-        selection: if competing.is_some() {
-            Selection::LongerDiacid
+        selection: if let Some((_,rule))=competing {
+            Selection::ChainDiacid(rule)
         } else {
             Selection::SingleAcid
         },
