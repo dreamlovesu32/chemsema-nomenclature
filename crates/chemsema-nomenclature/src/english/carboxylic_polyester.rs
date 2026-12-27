@@ -20,7 +20,7 @@ pub struct EsterSite {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Selection {
     SingleAcid,
-    ChainDiacid(&'static str),
+    CompetingDiacid(&'static str),
     AlcoholParent,
     BenzoatePrefixes,
     BenzoateFinalist,
@@ -162,9 +162,11 @@ impl CarboxylicPolyesterPlan {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
-        } else if self.selection == Selection::ChainDiacid("P-45.5") {
+        } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-52.2.8","two mapped carboxyl sites per carbon parent; ring preferred over chain"));
+        } else if self.selection == Selection::CompetingDiacid("P-45.5") {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-45.5","compared both fully rendered diacid candidates after tied parent and prefix criteria"));
-        } else if let Selection::ChainDiacid(rule) = self.selection {
+        } else if let Selection::CompetingDiacid(rule) = self.selection {
             named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
                 "compared mapped diacid chains by length, multiple-bond and double-bond counts, their locants and prefix criteria until decided; retained the complete other acid and terminal alcohol on the bridging diol"));
         } else if self.has_ester_bearing_organyl() {
@@ -379,7 +381,7 @@ fn simple_carboxylic(
     }
     use super::ester_assembly::DiacidChoice;
     let ports = partition.polyacid_ports();
-    match partition.senior_chain_diacid(g)? {
+    match partition.senior_diacid(g)? {
         Some(DiacidChoice::Selected(index, rule)) => {
             map_polyacid(g, &partition, facts, index, Some(rule))
         }
@@ -629,7 +631,7 @@ fn map_polyacid(
         numbering,
         locants_required: ambiguous,
         selection: if let Some(rule) = competing {
-            Selection::ChainDiacid(rule)
+            Selection::CompetingDiacid(rule)
         } else {
             Selection::SingleAcid
         },

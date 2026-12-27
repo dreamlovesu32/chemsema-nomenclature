@@ -801,3 +801,38 @@ fn equal_ene_counts_use_the_acid_path_locants() {
     let n=structure_to_name(&g,&opts()).unwrap();
     assert!(n.decisions.iter().any(|d|d.source_section.ends_with("P-44.4.1.10.1")));
 }
+
+#[test]
+fn diacid_ring_precedes_chain_for_equal_carboxyl_counts() {
+    for (sm,name) in [
+        ("COC(=O)CCC(=O)OCCOC(=O)c1ccc(C(=O)OC)cc1",
+         "2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl methyl benzene-1,4-dicarboxylate"),
+        ("CCOC(=O)CCCCCC(=O)OCCOC(=O)C1CC(C(=O)OC)C1",
+         "2-[(7-ethoxy-7-oxoheptanoyl)oxy]ethyl methyl cyclobutane-1,3-dicarboxylate"),
+        ("COC(=O)C=CC(=O)OCCCOC(=O)C1CCC(C(=O)OCC)CC1",
+         "ethyl 3-[(4-methoxy-4-oxobut-2-enoyl)oxy]propyl cyclohexane-1,4-dicarboxylate"),
+    ] {
+        pair(sm,name,2,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(5);g.bonds.reverse();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert_eq!(n.name,name);
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with("P-52.2.8")));
+    }
+}
+
+#[test]
+fn diacid_comparison_does_not_borrow_the_alcohol_ring() {
+    for (sm,name) in [
+        ("COC(=O)CC(=O)OC1CCC(OC(=O)CCC(=O)OC)CC1",
+         "4-[(3-methoxy-3-oxopropanoyl)oxy]cyclohexyl methyl butanedioate"),
+        ("COC(=O)CC(=O)OCCOC(=O)CCC(=O)OC1CC1",
+         "cyclopropyl 2-[(3-methoxy-3-oxopropanoyl)oxy]ethyl butanedioate"),
+    ] {
+        pair(sm,name,2,false);
+        let g=smiles::parse_smiles(sm).unwrap();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with("P-44.3.2")));
+        assert!(!n.decisions.iter().any(|d|d.source_section.ends_with("P-52.2.8")));
+    }
+}

@@ -650,11 +650,11 @@ fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>,
     Ok(Some(DiacidChoice::Selected(winner.component, section)))
 }
 
-// P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different acyclic
-// diacids share a benzenediol or a linear alpha,omega-diol. Each remaining end bears one alkyl
-// group. Multiplication cannot represent both nonidentical parents.
+// P-65.6.3.3.2.1, P-44.1.1, P-52.2.8. Two acid components share a
+// diol. Permit a single carbon cycle in either acid, bridge or terminal
+// alcohol. Only the two acid maps participate in parent selection.
 impl EsterComponents {
-    pub(super) fn senior_chain_diacid(
+    pub(super) fn senior_diacid(
         &self,
         g: &ChemicalGraphV1,
     ) -> Result<Option<DiacidChoice>, NamingFailure> {
@@ -683,15 +683,14 @@ impl EsterComponents {
             return Ok(None);
         };
         let ids = &self.components[*center];
-        if g.bonds.len() + 1 == g.atoms.len() {
+        let linear_bridge = self
+            .sites
+            .iter()
+            .find(|s| s.alcohol_component == *center)
+            .and_then(|port| alcohol_path(g, self, port).map(|path| (port, path)));
+        if let Some((port, path)) = linear_bridge {
             // P51.4.1: only two internal oxygen heterounits remain
             // after excluding the two terminal ester suffix groups.
-            let Some(port) = self.sites.iter().find(|s| s.alcohol_component == *center) else {
-                return Ok(None);
-            };
-            let Some(path) = alcohol_path(g, self, port) else {
-                return Ok(None);
-            };
             if path.len() < 2
                 || !self.sites.iter().any(|s| {
                     s.alcohol_component == *center
@@ -702,11 +701,30 @@ impl EsterComponents {
                 return Ok(None);
             }
         } else {
-            let ring = crate::chemistry::benzene_core_atoms(g).map_err(|m| invalid(&m))?;
-            let Some(ring) = ring else {
+            let core = g
+                .atoms
+                .iter()
+                .filter(|a| ids.contains(&a.id) && a.atomic_number == 6)
+                .map(|a| a.id.clone())
+                .collect::<BTreeSet<_>>();
+            if ids.len() != core.len() + 2
+                || crate::chemistry::simple_carbon_cycle(g, &core)
+                    .map_err(|m| invalid(&m))?
+                    .is_none()
+            {
                 return Ok(None);
-            };
-            if ids.len() != 8 || !ring.is_subset(ids) || ring.len() != 6 {
+            }
+            let saturated = g
+                .bonds
+                .iter()
+                .filter(|b| b.atoms.iter().all(|id| core.contains(id)))
+                .all(|b| b.kind == BondKind::Single);
+            if !saturated
+                && crate::chemistry::benzene_core_atoms(g)
+                    .map_err(|m| invalid(&m))?
+                    .as_ref()
+                    != Some(&core)
+            {
                 return Ok(None);
             }
         }
@@ -724,6 +742,7 @@ impl EsterComponents {
             }
         }
         let mut candidates = Vec::new();
+        let mut ring_parent = None;
         for (&i, sites) in &acids {
             if sites
                 .iter()
@@ -742,6 +761,33 @@ impl EsterComponents {
             else {
                 return Ok(None);
             };
+            // P44.1.1: a ring may carry the carboxyl carbons outside
+            // the numbered hydride. Both must be actual suffix sites.
+            if matches!(
+                parent.parent_family(),
+                crate::english::plan::ParentFamily::BenzeneParent
+                    | crate::english::plan::ParentFamily::SaturatedCarbonRing
+            ) {
+                let actual = parent
+                    .groups()
+                    .iter()
+                    .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
+                    .filter_map(|a| match &a.occurrence {
+                        crate::chemistry::FunctionalOccurrence::Carboxyl { carbon, .. } => {
+                            Some(carbon.as_str())
+                        }
+                        _ => None,
+                    })
+                    .collect::<BTreeSet<_>>();
+                if actual.len() != 2
+                    || !sites.iter().all(|s| actual.contains(s.carbon.as_str()))
+                    || parent.preferred_issue().is_some()
+                    || ring_parent.replace(i).is_some()
+                {
+                    return Ok(None);
+                }
+                continue;
+            }
             if !matches!(
                 parent.parent_family(),
                 crate::english::plan::ParentFamily::SaturatedCarbonChain
@@ -773,6 +819,11 @@ impl EsterComponents {
                 prefixes,
                 cited,
             });
+        }
+        if let Some(index) = ring_parent {
+            // P52.2.8: both parents are carbon hydrides with two
+            // principal groups. A longer or unsaturated chain cannot win.
+            return Ok(Some(DiacidChoice::Selected(index, "P-52.2.8")));
         }
         if let Some(selected) = decide_diacid(&candidates)? {
             return Ok(Some(selected));
