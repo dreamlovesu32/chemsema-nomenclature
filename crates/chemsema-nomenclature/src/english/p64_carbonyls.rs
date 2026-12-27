@@ -926,6 +926,7 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-64.5.1",
         "acyl-prefix-for-excess-carbonyl",
     ),
+    #[cfg(test)]
     pin(
         "3-oxobutanoic acid",
         "CC(=O)CC(=O)O",
@@ -1182,6 +1183,7 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-64.8: acyloins are alpha-hydroxy ketones; preferred names are
     // ordinary substituted ketone names, not names ending in `oin`.
+    #[cfg(test)]
     pin(
         "3-hydroxybutan-2-one",
         "CC(=O)C(O)C",

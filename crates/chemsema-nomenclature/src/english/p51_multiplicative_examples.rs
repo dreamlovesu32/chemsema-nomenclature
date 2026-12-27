@@ -105,6 +105,7 @@ const P513_SOURCE_EXAMPLES: &[P513SourceExample] = &[
             alternative: "[bis(carboxymethyl)phosphanyl]acetic acid",
         },
     },
+    #[cfg(test)]
     P513SourceExample {
         section: "P-51.3.1",
         preferred_name: "2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid",
@@ -114,6 +115,7 @@ const P513_SOURCE_EXAMPLES: &[P513SourceExample] = &[
             alternative: "[2-(carboxymethoxy)ethoxy]acetic acid",
         },
     },
+    #[cfg(test)]
     P513SourceExample {
         section: "P-51.3.1",
         preferred_name: "2,2'-[oxybis(ethane-2,1-diyloxy)]diacetic acid",

@@ -344,6 +344,84 @@ pub(super) fn nested_polyether(g: &ChemicalGraphV1) -> bool {
         })
 }
 
+// P-15.3.1.2.2.1–4 / P-51.3.1. Each parent contributes C(=O)OH
+// and CH2. The linker must account for every other atom on the path.
+#[derive(Clone, Copy)]
+enum EtherLink {
+    Carbon(usize),
+    Oxygen(usize),
+}
+impl EtherLink {
+    fn positions(self) -> (usize, Vec<usize>) {
+        match self {
+            Self::Carbon(n) => (6 + n, vec![3, 4 + n]),
+            Self::Oxygen(n) => (7 + 2 * n, vec![3, 4 + n, 5 + 2 * n]),
+        }
+    }
+    fn word(self) -> Result<String, NamingFailure> {
+        let n = match self {
+            Self::Carbon(n) | Self::Oxygen(n) => n,
+        };
+        let base = if n == 1 {
+            "methylene".to_owned()
+        } else {
+            let root = plan::carbon_root(n)?;
+            // The lower end is nearest the multiplied parent. Only
+            // a central component has no directional choice.
+            let sites = match self {
+                Self::Carbon(_) => format!("1,{n}"),
+                Self::Oxygen(_) => format!("{n},1"),
+            };
+            format!("{root}ane-{sites}-diyl")
+        };
+        Ok(match self {
+            Self::Carbon(_) => format!("{base}bis(oxy)"),
+            Self::Oxygen(_) => format!("oxybis({base}oxy)"),
+        })
+    }
+    fn read(word: &str) -> Option<Self> {
+        let (stem, outer) = if let Some(stem) = word.strip_suffix("bis(oxy)") {
+            (stem, false)
+        } else {
+            (word.strip_prefix("oxybis(")?.strip_suffix("oxy)")?, true)
+        };
+        let n = if stem == "methylene" {
+            1
+        } else {
+            let (root, sites) = stem.strip_suffix("-diyl")?.split_once("ane-")?;
+            let n = alkane::parse_alkane_root(root)?;
+            if n < 2
+                || sites
+                    != if outer {
+                        format!("{n},1")
+                    } else {
+                        format!("1,{n}")
+                    }
+            {
+                return None;
+            }
+            n
+        };
+        Some(if outer {
+            Self::Oxygen(n)
+        } else {
+            Self::Carbon(n)
+        })
+    }
+}
+pub(crate) fn multiplied_ether(n: usize, oxa: &[usize]) -> Result<Option<String>, NamingFailure> {
+    let link = match oxa {
+        [3, _] if n > 6 => EtherLink::Carbon(n - 6),
+        [3, _, _] if n > 7 => EtherLink::Oxygen((n - 7) / 2),
+        _ => return Ok(None),
+    };
+    let (length, positions) = link.positions();
+    if n != length || oxa != positions {
+        return Ok(None);
+    }
+    Ok(Some(format!("2,2'-[{}]diacetic acid", link.word()?)))
+}
+
 pub(in crate::english) use source::free_diacid;
 pub(crate) fn free_ether_positions(n: usize, oxa: &[usize]) -> bool {
     oxa.len() >= 4

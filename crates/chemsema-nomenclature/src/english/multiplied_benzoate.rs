@@ -1,16 +1,25 @@
 //! P-51.3.1 and P-65.6.3.3.2.2. Distinguish the acid symmetry
 //! from the alcohol identity. Keep the bridge and both physical rings.
 use super::ester_assembly::{
-    map_ring, neighbours, physical_ring, EsterComponents, EsterCut, TerminalPair,
+    EsterComponents, EsterCut, TerminalPair, map_ring, neighbours, physical_ring,
 };
 use super::*;
 use crate::english::halogen::carbon_halogen_prefixes;
 const SECTION: &str = "P-65.6.3.3.2.2/P-15.3.2/P-51.3.1/P-14.5";
 #[derive(Clone, Debug)]
-struct Arm {
+struct RingArm {
     ring: Vec<String>,
     link: usize,
     halo: Option<(usize, u8)>,
+}
+impl RingArm {
+    fn equivalent(&self, other: &Self) -> bool {
+        self.link == other.link && self.halo == other.halo
+    }
+}
+#[derive(Clone, Debug)]
+struct Arm {
+    mapped: RingArm,
     site: EsterCut,
 }
 #[derive(Clone, Debug)]
@@ -26,11 +35,17 @@ pub struct MultipliedBenzoatePlan {
 }
 impl Bridge {
     pub(super) fn symmetric(&self) -> bool {
-        self.arms[0].link == self.arms[1].link && self.arms[0].halo == self.arms[1].halo
+        self.arms[0].mapped.equivalent(&self.arms[1].mapped)
     }
 }
 fn arm(g: &ChemicalGraphV1, s: &EsterCut, bridge: &str) -> Option<Arm> {
-    let root = &neighbours(g, &s.carbon, &s.oxygen)?.id;
+    Some(Arm {
+        mapped: ring_arm(g, &s.carbon, &s.oxygen, bridge)?,
+        site: s.clone(),
+    })
+}
+fn ring_arm(g: &ChemicalGraphV1, carbon: &str, oxygen: &str, bridge: &str) -> Option<RingArm> {
+    let root = &neighbours(g, carbon, oxygen)?.id;
     let mut ids = BTreeSet::new();
     let mut stack = vec![root];
     while let Some(v) = stack.pop() {
@@ -56,7 +71,7 @@ fn arm(g: &ChemicalGraphV1, s: &EsterCut, bridge: &str) -> Option<Arm> {
     let mut halo = None;
     for (i, id) in ring.iter().enumerate() {
         for (a, k) in adjacent(g, id) {
-            if ids.contains(&a.id) || a.id == s.carbon || a.id == bridge {
+            if ids.contains(&a.id) || a.id == carbon || a.id == bridge {
                 continue;
             }
             if halo.is_some()
@@ -76,11 +91,10 @@ fn arm(g: &ChemicalGraphV1, s: &EsterCut, bridge: &str) -> Option<Arm> {
             halo = Some((8 - pos, z));
         }
     }
-    Some(Arm {
+    Some(RingArm {
         ring,
         link: loc,
         halo,
-        site: s.clone(),
     })
 }
 pub(super) fn classify(
@@ -111,8 +125,15 @@ pub(super) fn classify(
     let (Some(left), Some(right)) = (arm(g, a, o), arm(g, b, o)) else {
         return Ok(None);
     };
-    if left.ring.iter().any(|id| right.ring.contains(id))
-        || ids.len() != 17 + usize::from(left.halo.is_some()) + usize::from(right.halo.is_some())
+    if left
+        .mapped
+        .ring
+        .iter()
+        .any(|id| right.mapped.ring.contains(id))
+        || ids.len()
+            != 17
+                + usize::from(left.mapped.halo.is_some())
+                + usize::from(right.mapped.halo.is_some())
     {
         return Ok(None);
     }
@@ -130,7 +151,18 @@ impl MultipliedBenzoatePlan {
         &self.graph
     }
     pub(super) fn mapping_decision(&self) -> RuleDecision {
-        trace(SECTION,&format!("bridging O {} joins equivalent benzoate positions {:?}; each ester retains its original alcohol path",self.bridge.oxygen,self.bridge.arms.each_ref().map(|a|(&a.site.carbon,&a.ring[a.link-1],&a.site.organyl))))
+        trace(
+            SECTION,
+            &format!(
+                "bridging O {} joins equivalent benzoate positions {:?}; each ester retains its original alcohol path",
+                self.bridge.oxygen,
+                self.bridge.arms.each_ref().map(|a| (
+                    &a.site.carbon,
+                    &a.mapped.ring[a.mapped.link - 1],
+                    &a.site.organyl
+                ))
+            ),
+        )
     }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
         if kind == NameKind::Retained {
@@ -138,8 +170,8 @@ impl MultipliedBenzoatePlan {
         }
         let a = &self.bridge.arms[0];
         let head = self.bridge.terminals.words(None)?;
-        let k = a.link;
-        let parent = if let Some((pos, z)) = a.halo {
+        let k = a.mapped.link;
+        let parent = if let Some((pos, z)) = a.mapped.halo {
             let (_, prefix) = carbon_halogen_prefixes()
                 .find(|&(atom, _)| atom == z)
                 .ok_or_else(|| invalid("unknown benzoate halogen"))?;
@@ -152,7 +184,7 @@ impl MultipliedBenzoatePlan {
             NameKind::Preferred,
             SECTION,
         );
-        if a.halo.is_some() {
+        if a.mapped.halo.is_some() {
             n.decisions.push(trace(
                 "P-15.3.2.4.1/P-61.3.1",
                 "identical halogen and positions on both mapped benzoate rings",
@@ -339,7 +371,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                 designation: None,
                 selected: Err(e),
                 section: SECTION,
-            }))
+            }));
         }
         Err(e) => return Err(e),
     };
@@ -355,4 +387,235 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         selected,
         section: SECTION,
     }))
+}
+
+// P-45.1.1, P-51.3.1 and .3.3: the free acid has the same ring
+// coordinates as the ester, but no alcohol terminals.
+use crate::english::alkane::{Substituent, group_substituents, render_prefix_groups};
+use crate::english::preferred::compare_iupac_alphanumerical_names as compare;
+fn halo_word(z: u8) -> Result<&'static str, NamingFailure> {
+    carbon_halogen_prefixes()
+        .find(|&(n, _)| n == z)
+        .map(|(_, word)| word)
+        .ok_or_else(|| invalid("unmapped halogen"))
+}
+impl RingArm {
+    // Number the ring from the actual point of attachment, in both
+    // directions. The phenoxy child starts at the link, not the acid.
+    fn prefixes(&self, child: Option<&str>) -> Result<Vec<Substituent>, NamingFailure> {
+        let (start, other, word) = match child {
+            Some(w) => (1, self.link, w),
+            None => (self.link, 1, "carboxy"),
+        };
+        let mut choices = Vec::new();
+        for reverse in [false, true] {
+            let position = |i: usize| {
+                if reverse {
+                    (start + 6 - i) % 6 + 1
+                } else {
+                    (i + 6 - start) % 6 + 1
+                }
+            };
+            let mut p = vec![Substituent {
+                locant: position(other),
+                base_name: word.into(),
+                alphabet_key: word.into(),
+                complex: child.is_some(),
+            }];
+            if let Some((i, z)) = self.halo {
+                let h = halo_word(z)?;
+                p.push(Substituent {
+                    locant: position(i),
+                    base_name: h.into(),
+                    alphabet_key: h.into(),
+                    complex: false,
+                });
+            }
+            choices.push(p);
+        }
+        Ok(choices
+            .into_iter()
+            .min_by_key(|p| crate::english::plan::carbon_attachment_numbering_key(1, p))
+            .unwrap())
+    }
+    fn substituted(&self, other: &Self) -> Result<(Vec<Substituent>, String), NamingFailure> {
+        let render = |p: &[Substituent]| {
+            render_prefix_groups(&group_substituents(p))
+                .ok_or_else(|| invalid("benzoic acid prefix"))
+        };
+        let child = format!("{}phenoxy", render(&other.prefixes(None)?)?);
+        let groups = self.prefixes(Some(&child))?;
+        let name = format!("{}benzoic acid", render(&groups)?);
+        Ok((groups, name))
+    }
+}
+fn acid_decision(section: &str, message: String) -> RuleDecision {
+    let id = if section == "P-45.5" {
+        "p45.5".into()
+    } else {
+        section.to_ascii_lowercase()
+    };
+    RuleDecision {
+        rule_id: format!("en.iupac2013.{id}"),
+        source_section: section.into(),
+        summary: message,
+    }
+}
+pub(crate) fn free_acid(g: &ChemicalGraphV1) -> Result<Option<NamingResult>, NamingFailure> {
+    use crate::chemistry::FunctionalOccurrence as F;
+    if g.bonds.len() != g.atoms.len() + 1
+        || !(19..=21).contains(&g.atoms.len())
+        || g.atoms.iter().filter(|a| a.atomic_number == 8).count() != 5
+        || !closed(g)
+    {
+        return Ok(None);
+    }
+    let g = &crate::chemistry::normalized_benzene_representation(g).map_err(|m| invalid(&m))?;
+    let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
+    let mut acid = Vec::new();
+    let mut ether = None;
+    for f in &facts {
+        match f {
+            F::Carboxyl {
+                carbon, hydroxy, ..
+            } => acid.push((carbon, hydroxy)),
+            F::DivalentChalcogenBridge { chalcogen, .. } => {
+                if ether.replace(chalcogen).is_some() {
+                    return Ok(None);
+                }
+            }
+            _ => (),
+        }
+    }
+    let (Some(o), [(a, oa), (b, ob)]) = (ether, acid.as_slice()) else {
+        return Ok(None);
+    };
+    let (Some(x), Some(y)) = (ring_arm(g, a, oa, o), ring_arm(g, b, ob, o)) else {
+        return Ok(None);
+    };
+    if x.ring.iter().any(|id| y.ring.contains(id))
+        || g.atoms.len() != 19 + usize::from(x.halo.is_some()) + usize::from(y.halo.is_some())
+    {
+        return Ok(None);
+    }
+    let equal = x.equivalent(&y);
+    let mut decisions = vec![acid_decision(
+        "P-45.1.1",
+        format!(
+            "ether {o} links ring atoms {} and {} with equivalent substituted acid arms: {equal}",
+            x.ring[x.link - 1],
+            y.ring[y.link - 1]
+        ),
+    )];
+    let name = if equal {
+        decisions.push(acid_decision(
+            "P-51.3.1",
+            "identical benzoic acid parents, suffix and prefix positions".into(),
+        ));
+        let parent = match x.halo {
+            Some((i, z)) => format!("oxybis({i}-{}benzoic acid)", halo_word(z)?),
+            None => "oxydibenzoic acid".into(),
+        };
+        format!("{0},{0}'-{parent}", x.link)
+    } else {
+        decisions.push(acid_decision(
+            "P-51.3.3",
+            "different rooted benzoic acid units require substitutive comparison".into(),
+        ));
+        let (left, l) = x.substituted(&y)?;
+        let (right, r) = y.substituted(&x)?;
+        let (_, la, lc) = crate::english::plan::carbon_attachment_numbering_key(1, &left);
+        let (_, ra, rc) = crate::english::plan::carbon_attachment_numbering_key(1, &right);
+        let (section, order) = if la.len() != ra.len() {
+            ("P-45.2.1", ra.len().cmp(&la.len()))
+        } else if la != ra {
+            ("P-45.2.2", la.cmp(&ra))
+        } else if lc != rc {
+            ("P-45.2.3", lc.cmp(&rc))
+        } else {
+            ("P-45.5", compare(&l, &r))
+        };
+        decisions.push(acid_decision(
+            section,
+            format!(
+                "compared prefix positions {la:?} vs {ra:?}, in citation order {lc:?} vs {rc:?}"
+            ),
+        ));
+        match order {
+            std::cmp::Ordering::Less => l,
+            std::cmp::Ordering::Greater => r,
+            std::cmp::Ordering::Equal => {
+                return Err(NamingFailure::Unresolved {
+                    message: "distinct ether acid candidates tie".into(),
+                    rule_area: "P-45".into(),
+                    causes: Vec::new(),
+                });
+            }
+        }
+    };
+    Ok(Some(NamingResult {
+        name,
+        kind: NameKind::Preferred,
+        language: NamingLanguage::English,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: Vec::new(),
+    }))
+}
+
+pub(crate) fn read_acid(
+    word: &str,
+) -> Result<Option<(ChemicalGraphV1, Option<D>, NamingResult)>, NamingFailure> {
+    let repeated = if let Some(head) = word.strip_suffix("-oxydibenzoic acid") {
+        Some((head, None))
+    } else if let Some((head, body)) = word
+        .strip_suffix("benzoic acid)")
+        .and_then(|s| s.split_once("-oxybis("))
+    {
+        let Some((loc, halo)) = body.split_once('-') else {
+            return Ok(None);
+        };
+        let Some((z, _)) = carbon_halogen_prefixes().find(|&(_, w)| w == halo) else {
+            return Ok(None);
+        };
+        Some((head, Some((position(loc)?, z))))
+    } else {
+        None
+    };
+    let graph = if let Some((head, halo)) = repeated {
+        let Some((a, b)) = head
+            .strip_suffix(['\'', '′'])
+            .and_then(|s| s.split_once(','))
+        else {
+            return Ok(None);
+        };
+        if !a.chars().all(|c| c.is_ascii_digit()) {
+            return Ok(None);
+        }
+        Written {
+            links: [position(a)?, position(b)?],
+            halos: [halo; 2],
+        }
+        .build()?
+        .0
+    } else if word.ends_with("benzoic acid") && word.contains("phenoxy") && word.contains("carboxy")
+    {
+        let Some(parsed) = crate::english::organic_parser::parse_organic_name(word)? else {
+            return Ok(None);
+        };
+        parsed.graph
+    } else {
+        return Ok(None);
+    };
+    let Some(selected) = free_acid(&graph)? else {
+        return Ok(None);
+    };
+    // The graph remains available even when the submitted numbering or
+    // method does not prove PIN.
+    let designation = if word.replace('′', "'") == selected.name {
+        Some(D::Preferred)
+    } else {
+        None
+    };
+    Ok(Some((graph, designation, selected)))
 }

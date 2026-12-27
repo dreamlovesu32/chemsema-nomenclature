@@ -71,6 +71,8 @@ fn sub_four_ether_units_do_not_claim_replacement_pin() {
             .unwrap();
             assert_eq!(named.name, expected, "elements={elements:?}");
         }
+        let oxygen=chemsema_nomenclature::english::parse_oxygen_name(expected).unwrap();
+        assert!(target.is_isomorphic_to(&oxygen.graph).unwrap(),"{expected}");
         let direct = chemsema_nomenclature::english::organic_parser::parse_organic_name(expected)
             .unwrap()
             .unwrap();

@@ -614,6 +614,23 @@ fn allocate_source(
 pub(crate) fn free_diacid(
     name: &str,
 ) -> Result<Option<(ChemicalGraphV1, usize, Option<D>)>, NamingFailure> {
+    if let Some(link) = name
+        .strip_prefix("2,2'-[")
+        .or_else(|| name.strip_prefix("2,2′-["))
+        .and_then(|w| w.strip_suffix("]diacetic acid"))
+        .and_then(EtherLink::read)
+    {
+        let (n, oxa) = link.positions();
+        plan::check_mapped_atom_budget(n + 4)?;
+        let chain = ChainSource {
+            n,
+            positions: Positions { oxa, oxo: vec![] },
+            qualified: true,
+        };
+        let (graph, _) = chain.skeleton(None)?;
+        crate::engine::validate_public_graph_semantics(&graph)?;
+        return Ok(Some((graph, n, Some(D::Preferred))));
+    }
     let Some(tail) = name.strip_suffix("dioic acid") else {
         return Ok(None);
     };

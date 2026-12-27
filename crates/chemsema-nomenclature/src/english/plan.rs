@@ -1502,6 +1502,9 @@ impl MappedNamePlan {
                 result.name=format!("{stem}ate");
             }
         }
+        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::Hydrocarbyl{atoms,..} if atoms.len()>1)) {
+            result.decisions.push(decision("P-46.0","used the rooted substituent chain and its free-valence position independently of the functional parent numbering"));
+        }
         // P-32.1.1: the actual child bond map is retained through final realization.
         if self.substituents.iter().chain(n_substituents).any(has_unsaturated_child) {
             result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p32.1.1.mapped-child".into(),source_section:"P-32.1.1".into(),summary:"retained actual ene/yne child bonds and assigned free-valence locants before unsaturation and detachable prefixes".into()});
@@ -1755,10 +1758,24 @@ impl MappedNamePlan {
             || self.substituents.iter().any(has_amino_prefix) {
             result.decisions.push(decision("P-62.2.3", "expressed the actual subordinate amino occurrence and its complete mapped N children, including amino groups nested in carbon residues"));
         }
+        if principal_role==Some(GroupRole::PrincipalAlcohol)
+            && self.groups.iter().any(|g|g.role==GroupRole::AminoPrefix) {
+            result.decisions.push(decision("P-63.7","retained hydroxy as suffix ahead of the actual subordinate amino group"));
+        }
+        // P-64.8: an acyloin requires a direct C(OH)-C(=O) linkage.
+        if principal_role==Some(GroupRole::PrincipalKetone) && self.groups.iter().any(|k|
+            k.role==GroupRole::PrincipalKetone && classical_carbonyl_class(&self.graph,&k.occurrence)==Some("ketones")
+            && self.groups.iter().any(|h|h.role==GroupRole::HydroxyPrefix &&
+                neighbors(&self.graph,&k.parent_atom).iter().any(|(id,b)|*id==h.parent_atom && *b==BondKind::Single))) {
+            result.decisions.push(decision("P-64.8","expressed the adjacent hydroxy group as a prefix on the actual ketone parent"));
+        }
         // P-64.5.1(b): only an actual ketone carbonyl supports this
         // decision. A terminal CHO has a separate aldehyde operation.
         if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix
             && classical_carbonyl_class(&self.graph,&g.occurrence)==Some("ketones")) {
+            if principal_role==Some(GroupRole::PrincipalAcid){
+                result.decisions.push(decision("P-64.7.1","retained the senior acid suffix over an actual ketone carbonyl"));
+            }
             result.decisions.push(decision("P-64.5.1","expressed an incorporated ketone carbonyl as oxo below the senior suffix"));
         }
         if principal_role==Some(GroupRole::PrincipalAcid)

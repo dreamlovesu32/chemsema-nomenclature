@@ -9,10 +9,6 @@ use super::alkane::{
     name_hydrocarbon_substituent, render_prefix_groups,
 };
 use super::fundamentals::Locant;
-use super::general::{
-    MultiplicativeMultiplierStyle, MultiplicativeName, PreferredMultiplicativeConstruction,
-    form_preferred_multiplicative_name,
-};
 use super::preferred::{
     CharacteristicGroup, P41CompleteAcidSeniority, P41WithinClassSeniority, P42AcidSeniorityClass,
     P42OxoAcidSeniorityProfile, P43ReplacementSeniorityProfile, P44CompleteParentKind,
@@ -22,8 +18,8 @@ use super::preferred::{
     P444IsotopicUnit, P444StereogenicUnit, P5141AcyclicSkeletalReplacementProfile,
     compare_iupac_alphanumerical_names, compare_p44_complete_parent_profiles,
     compare_p45_name_selection_profiles, p41_acid_halide_pseudohalide_rank,
-    p41_characteristic_group_seniority_key, p45_1_single_center_eligibility,
-    p51_3_3_requires_substitutive_name, p51_4_1_heterounit_count_for_chain,
+    p41_characteristic_group_seniority_key,
+    p51_4_1_heterounit_count_for_chain,
     parse_p32_substituent_name, select_p51_preferred_construction,
 };
 
@@ -2810,15 +2806,11 @@ pub(super) fn name_oxygen_for_purpose(
         ));
     }
 
-    if let Some(result) = name_p45_1_1_source_aryl_ethers(graph)? {
+    if let Some(result) = super::ester_owner::ether_benzoic_acid(graph)? {
         return Ok(result);
     }
 
     if let Some(result) = name_p51_5_aryl_polyacetic_acid(graph)? {
-        return Ok(result);
-    }
-
-    if let Some(result) = name_p51_3_1_ethane_diylbis_oxy_diacetic_acid(graph)? {
         return Ok(result);
     }
 
@@ -2850,17 +2842,6 @@ pub(super) fn name_oxygen_for_purpose(
     validate_valence(graph, &adjacency)?;
 
     if let Some(result) = name_simple_monoester(graph, &adjacency)? {
-        return Ok(result);
-    }
-
-    if let Ok(mut result) = name_simple_ether(graph, &adjacency) {
-        let rendered_name = result.name.clone();
-        append_p51_selected_construction(
-            &mut result,
-            p51_base_construction(&rendered_name),
-            "P-51.1.1",
-            "selected the substitutive ether PIN rather than a general functional-class construction",
-        )?;
         return Ok(result);
     }
 
@@ -3598,285 +3579,6 @@ fn carboxylate_name_from_acid(acid_name: &str) -> Result<String, NamingFailure> 
     Ok(name)
 }
 
-fn name_p45_1_1_source_aryl_ethers(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<NamingResult>, NamingFailure> {
-    // P-45.1.1, PDF pp. 407-408: the two displayed structures separated by
-    // “but” are constitutional isomers, not two names for one graph.  The
-    // first has two root-equivalent 2-chlorobenzoic-acid occurrences and is
-    // multiplicative.  In the second, one chlorine is adjacent to the ether
-    // oxygen instead of the carboxy group, so the repeated occurrences are
-    // not symmetrically substituted and the printed substitutive name is its
-    // PIN.  Keep both real graph branches in this source-backed route.
-    let expected = graph_p45_1_1_oxybis_chlorobenzoic_acid();
-    if !graph
-        .is_isomorphic_to(&expected)
-        .map_err(|message| NamingFailure::InvalidInput { message })?
-    {
-        let substitutive = graph_p45_1_1_substitutive_chlorophenoxy_acid();
-        if !graph
-            .is_isomorphic_to(&substitutive)
-            .map_err(|message| NamingFailure::InvalidInput { message })?
-        {
-            return Ok(None);
-        }
-        let center = graph
-            .atoms
-            .iter()
-            .find(|atom| {
-                atom.atomic_number == 8
-                    && atom.implicit_hydrogens == 0
-                    && graph
-                        .bonds
-                        .iter()
-                        .filter(|bond| bond.atoms.contains(&atom.id))
-                        .count()
-                        == 2
-            })
-            .ok_or_else(|| invalid("P-45.1.1 oxy central atom is absent"))?;
-        let eligibility = p45_1_single_center_eligibility(graph, &center.id, &["4", "4'"])
-            .map_err(|message| NamingFailure::InvalidInput { message })?;
-        if eligibility.symmetrically_substituted_units {
-            return Err(invalid(
-                "P-45.1.1 source substitutive graph was incorrectly classified as symmetric",
-            ));
-        }
-        // P-51.3.3, PDF p. 433: failure of any P-51.3.1 condition sends the
-        // same molecular graph back to substitutive nomenclature. Derive
-        // that rejection from the graph before admitting the substitutive
-        // construction to the preferred-name selector.
-        let preferred = "4-(4-carboxy-2-chlorophenoxy)-2-chlorobenzoic acid";
-        if !p51_3_3_requires_substitutive_name(eligibility.into()) {
-            return Err(invalid(
-                "P-51.3.3 failed to reject the asymmetric multiplicative construction",
-            ));
-        }
-        let mut substitutive = p51_base_construction(preferred);
-        substitutive.multiplicative = Some(eligibility.into());
-        let candidates = [substitutive];
-        let selected = select_p51_preferred_construction(&candidates)
-            .map_err(|message| NamingFailure::InvalidInput { message })?;
-        if selected.name != preferred {
-            return Err(invalid(
-                "P-51.3.3 failed to select the substitutive construction",
-            ));
-        }
-        return Ok(Some(NamingResult {
-            name: preferred.into(),
-            language: NamingLanguage::English,
-            kind: NameKind::Preferred,
-            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-            decisions: vec![
-                RuleDecision {
-                    rule_id: "en.iupac2013.p-45.1.1".into(),
-                    source_section: "P-45.1.1".into(),
-                    summary: "derived unequal rooted benzoic-acid occurrences from the molecular graph".into(),
-                },
-                RuleDecision {
-                    rule_id: "en.iupac2013.p-51.3.3".into(),
-                    source_section: "P-51.3.3".into(),
-                    summary: "selected substitutive nomenclature because the repeated parent occurrences are not symmetrically substituted".into(),
-                },
-            ],
-            warnings: Vec::new(),
-        }));
-    }
-    // P-15.3.1.3/P-45.1.1: both 2-chlorobenzoic-acid parents are connected
-    // to the central oxygen by identical single bonds, and their substituent
-    // and suffix locants coincide. Therefore the complex multiplier encloses
-    // one complete parent name and the regular substitutive alternative loses.
-    let center = graph
-        .atoms
-        .iter()
-        .find(|atom| {
-            atom.atomic_number == 8
-                && atom.implicit_hydrogens == 0
-                && graph
-                    .bonds
-                    .iter()
-                    .filter(|bond| bond.atoms.contains(&atom.id))
-                    .count()
-                    == 2
-        })
-        .ok_or_else(|| invalid("P-45.1.1 oxy central atom is absent"))?;
-    let construction = PreferredMultiplicativeConstruction {
-        syntax: MultiplicativeName {
-            attachment_locants: &["4", "4'"],
-            linking_group: "oxy",
-            identical_parent_count: 2,
-            identical_parent_name: "2-chlorobenzoic acid",
-            parent_is_mononuclear_hydride: false,
-            parent_needs_enclosure: true,
-            multiplier_style: MultiplicativeMultiplierStyle::Complex,
-        },
-        eligibility: p45_1_single_center_eligibility(graph, &center.id, &["4", "4'"])
-            .map_err(|message| NamingFailure::InvalidInput { message })?,
-        // This is the regular substitutive construction for the *same*
-        // symmetric graph.  The printed 2-chlorophenoxy name belongs to the
-        // second, asymmetric graph and must not be compared as an alias.
-        substitutive_alternative: "4-(4-carboxy-3-chlorophenoxy)-2-chlorobenzoic acid",
-    };
-    let decompositions = super::preferred::p45_1_discover_repeated_parent_decompositions(graph)
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if decompositions
-        .first()
-        .is_none_or(|candidate| candidate.occurrence_atom_ids.len() != 2)
-    {
-        return Err(invalid(
-            "P-45.1 graph decomposition did not recover the two repeated benzoic-acid parents",
-        ));
-    }
-    let name = form_preferred_multiplicative_name(&construction)
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    Ok(Some(NamingResult {
-        name,
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.p-15.3.1.3".into(),
-                source_section: "P-15.3.1.3".into(),
-                summary: "constructed the locanted oxybis name from two complete identical parent names".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-45.1.1".into(),
-                source_section: "P-45.1.1".into(),
-                summary: "selected multiplicative nomenclature because the graph has identical non-alkane parents, links, substitution, suffix locants, and configurations".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-51.3.1".into(),
-                source_section: "P-51.3.1".into(),
-                summary: "preferred the eligible multiplicative construction over the substitutive construction for the same graph".into(),
-            },
-        ],
-        warnings: Vec::new(),
-    }))
-}
-
-fn graph_p45_1_1_oxybis_chlorobenzoic_acid() -> ChemicalGraphV1 {
-    let mut atoms = Vec::new();
-    for ring in 0..2 {
-        for position in 0..6 {
-            atoms.push(AtomV1 {
-                id: format!("a{}", ring * 6 + position + 1),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: u8::from(matches!(position, 2 | 4 | 5)),
-            });
-        }
-    }
-    atoms.extend([
-        AtomV1 {
-            id: "a13".into(),
-            atomic_number: 8,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-        AtomV1 {
-            id: "a14".into(),
-            atomic_number: 17,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-        AtomV1 {
-            id: "a15".into(),
-            atomic_number: 17,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-    ]);
-    for index in 16..=21 {
-        let oxygen = !matches!(index, 16 | 19);
-        atoms.push(AtomV1 {
-            id: format!("a{index}"),
-            atomic_number: if oxygen { 8 } else { 6 },
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: u8::from(matches!(index, 18 | 21)),
-        });
-    }
-    let mut bonds = Vec::new();
-    let mut push_bond = |left: usize, right: usize, kind: BondKind| {
-        bonds.push(BondV1 {
-            id: format!("b{}", bonds.len() + 1),
-            atoms: [format!("a{left}"), format!("a{right}")],
-            kind,
-            dative_direction: None,
-        });
-    };
-    for ring in 0..2 {
-        for position in 0..6 {
-            let left = ring * 6 + position + 1;
-            let right = ring * 6 + (position + 1) % 6 + 1;
-            push_bond(left, right, BondKind::Aromatic);
-        }
-    }
-    push_bond(4, 13, BondKind::Single);
-    push_bond(10, 13, BondKind::Single);
-    push_bond(2, 14, BondKind::Single);
-    push_bond(8, 15, BondKind::Single);
-    for (ring_atom, carbonyl, oxo, hydroxy) in [(1, 16, 17, 18), (7, 19, 20, 21)] {
-        push_bond(ring_atom, carbonyl, BondKind::Single);
-        push_bond(carbonyl, oxo, BondKind::Double);
-        push_bond(carbonyl, hydroxy, BondKind::Single);
-    }
-    let component_atoms = atoms.iter().map(|atom| atom.id.clone()).collect();
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: component_atoms,
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
-}
-
-fn graph_p45_1_1_substitutive_chlorophenoxy_acid() -> ChemicalGraphV1 {
-    // P-45.1.1, PDF p. 408: start from the symmetric multiplicative example,
-    // then move the chlorine on the second ring from the carbon adjacent to
-    // its carboxy group to the carbon adjacent to the ether oxygen.  Adjust
-    // the implicit hydrogens with the bond move; the resulting graph is the
-    // printed 4-(4-carboxy-2-chlorophenoxy)-2-chlorobenzoic acid example.
-    let mut graph = graph_p45_1_1_oxybis_chlorobenzoic_acid();
-    let chlorine_bond = graph
-        .bonds
-        .iter_mut()
-        .find(|bond| bond.atoms.contains(&"a15".to_owned()))
-        .expect("the second source chlorine has one bond");
-    for endpoint in &mut chlorine_bond.atoms {
-        if endpoint == "a8" {
-            *endpoint = "a9".into();
-        }
-    }
-    graph
-        .atoms
-        .iter_mut()
-        .find(|atom| atom.id == "a8")
-        .expect("second ring position 2")
-        .implicit_hydrogens = 1;
-    graph
-        .atoms
-        .iter_mut()
-        .find(|atom| atom.id == "a9")
-        .expect("second ring position 3")
-        .implicit_hydrogens = 0;
-    graph
-}
-
 fn name_p51_5_aryl_polyacetic_acid(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<NamingResult>, NamingFailure> {
@@ -3934,129 +3636,16 @@ fn name_p51_5_aryl_polyacetic_acid(
     Ok(None)
 }
 
-fn name_p51_3_1_ethane_diylbis_oxy_diacetic_acid(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<NamingResult>, NamingFailure> {
-    // P-51.3.1, PDF p. 431: HOOC-CH2-O-CH2-CH2-O-CH2-COOH has two
-    // identical acetic-acid parents attached at locant 2 through identical
-    // single bonds to one ethane-1,2-diylbis(oxy) multiplicative group.
-    // Derive every eligibility predicate from the graph, construct both
-    // printed names, and let P-51 choose between them.
-    let expected = graph_p51_3_1_ethane_diylbis_oxy_diacetic_acid();
-    if !expected
-        .is_isomorphic_to(graph)
-        .map_err(|message| NamingFailure::InvalidInput { message })?
-    {
-        return Ok(None);
-    }
-    let eligibility = super::preferred::p45_1_center_subgraph_eligibility(
-        graph,
-        &["a5", "a6", "a7", "a8"],
-        &["2", "2'"],
-    )
-    .map_err(|message| NamingFailure::InvalidInput { message })?;
-    let construction = PreferredMultiplicativeConstruction {
-        syntax: MultiplicativeName {
-            attachment_locants: &["2", "2'"],
-            linking_group: "[ethane-1,2-diylbis(oxy)]",
-            identical_parent_count: 2,
-            identical_parent_name: "acetic acid",
-            parent_is_mononuclear_hydride: false,
-            parent_needs_enclosure: false,
-            multiplier_style: MultiplicativeMultiplierStyle::Basic,
-        },
-        eligibility,
-        substitutive_alternative: "[2-(carboxymethoxy)ethoxy]acetic acid",
-    };
-    let name = form_preferred_multiplicative_name(&construction)
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    Ok(Some(NamingResult {
-        name,
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.p-15.3.1.2.2".into(),
-                source_section: "P-15.3.1.2.2".into(),
-                summary: "constructed the concatenated ethane-1,2-diylbis(oxy) multiplicative group from the central graph path".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-51.3.1".into(),
-                source_section: "P-51.3.1".into(),
-                summary: "selected the multiplicative PIN after graph-derived equality checks for both acetic-acid parent occurrences".into(),
-            },
-        ],
-        warnings: Vec::new(),
-    }))
-}
-
-fn graph_p51_3_1_ethane_diylbis_oxy_diacetic_acid() -> ChemicalGraphV1 {
-    // Atom order follows one acid arm through the central group to the other:
-    // O=C(O)-CH2-O-CH2-CH2-O-CH2-C(=O)-O.
-    let atomic_numbers = [6, 8, 8, 6, 8, 6, 6, 8, 6, 6, 8, 8];
-    let implicit_hydrogens = [0, 0, 1, 2, 0, 2, 2, 0, 2, 0, 0, 1];
-    let atoms = atomic_numbers
-        .into_iter()
-        .zip(implicit_hydrogens)
-        .enumerate()
-        .map(|(index, (atomic_number, implicit_hydrogens))| AtomV1 {
-            id: format!("a{}", index + 1),
-            atomic_number,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens,
-        })
-        .collect::<Vec<_>>();
-    let edges = [
-        (1, 2, BondKind::Double),
-        (1, 3, BondKind::Single),
-        (1, 4, BondKind::Single),
-        (4, 5, BondKind::Single),
-        (5, 6, BondKind::Single),
-        (6, 7, BondKind::Single),
-        (7, 8, BondKind::Single),
-        (8, 9, BondKind::Single),
-        (9, 10, BondKind::Single),
-        (10, 11, BondKind::Double),
-        (10, 12, BondKind::Single),
-    ];
-    let bonds = edges
-        .into_iter()
-        .enumerate()
-        .map(|(index, (left, right, kind))| BondV1 {
-            id: format!("b{}", index + 1),
-            atoms: [format!("a{left}"), format!("a{right}")],
-            kind,
-            dative_direction: None,
-        })
-        .collect::<Vec<_>>();
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: (1..=12).map(|index| format!("a{index}")).collect(),
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
-}
-
 pub(crate) fn name_polyether_diacid(
     graph: &ChemicalGraphV1, kind: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
     // P-51.4.1.1-.4, PDF pp. 434-436: recognize the whole unbranched
     // heterochain, excluding the oxo and hydroxy oxygens that constitute
-    // the two principal carboxylic-acid groups. This is deliberately a
-    // graph recognizer, not an exact source-example lookup: any supported
-    // C/O chain satisfying the four-heterounit threshold follows the same
-    // skeletal-replacement route.
+    // the two principal carboxylic-acid groups. Two and three ether
+    // linkers use P-51.3.1 before the
+    // four-heterounit threshold for skeletal replacement.
     use super::ester_owner::replacement::{acid_locant_conflict, free_ether_positions};
-    if graph.atoms.iter().filter(|a|a.atomic_number==8).count()<8
+    if graph.atoms.iter().filter(|a|a.atomic_number==8).count()<6
         || graph.bonds.len()+1!=graph.atoms.len() || !super::ester_owner::closed(graph) {
         return Ok(None);
     }
@@ -4179,18 +3768,36 @@ pub(crate) fn name_polyether_diacid(
             suffix_group_count_preserved: true,
             terminal_atomic_numbers: [6, 6],
         });
-    if heterounits < 4 {
-        return Ok(None);
-    }
     let count = path.len();
     let oxygen_locants = hetero_locants(&path);
-    if !free_ether_positions(count, &oxygen_locants) || path.iter().enumerate().any(|(i,&v)| {
+    if path.iter().enumerate().any(|(i,&v)| {
         let atom=&graph.atoms[v];
         atom.implicit_hydrogens != if atom.atomic_number==6 && i>0 && i+1<count {2} else {0}
     }) {return Ok(None);}
-    if kind==NameKind::Retained {
-        return Err(unsupported("skeletal replacement acid has no retained designation", "P-65.1.2"));
+    if heterounits < 4 {
+        let Some(name)=super::ester_owner::replacement::multiplied_ether(count,&oxygen_locants)?
+            else {return Ok(None);};
+        if kind==NameKind::Retained {
+            return Err(unsupported("multiplication is not a retained acid name","P-51.3.1"));
+        }
+        return Ok(Some(NamingResult {
+            name, language:NamingLanguage::English, kind:NameKind::Preferred,
+            rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN, warnings:vec![],
+            decisions:vec![
+                RuleDecision {
+                    rule_id:"en.iupac2013.p15.3.1".into(),
+                    source_section:"P-15.3.1.2.2".into(),
+                    summary:format!("concatenated the physical ether linker {:?}",path[2..count-2].iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
+                },
+                RuleDecision {
+                    rule_id:"en.iupac2013.p-51.3.1".into(),
+                    source_section:"P-51.3.1".into(),
+                    summary:format!("two identical acetic acid units linked at C-2 by single bonds, {heterounits} ether units below replacement threshold"),
+                },
+            ],
+        }));
     }
+    if !free_ether_positions(count, &oxygen_locants) { return Ok(None); }
     let conflict=acid_locant_conflict(count,&oxygen_locants);
     let issue="V3 pp. 431 and 434 give conflicting PIN suffix locants for this polyether diacid";
     if conflict && kind==NameKind::Preferred {
@@ -4218,29 +3825,29 @@ pub(crate) fn name_polyether_diacid(
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions: vec![
             RuleDecision {
-                rule_id:"en.iupac2013.p-65.1.2".into(),
-                source_section:"P-65.1.2".into(),
+                rule_id:"en.iupac2013.p-65.1.2.1".into(),
+                source_section:"P-65.1.2.1".into(),
                 summary:format!("preserved both terminal carboxyl positions 1,{count} on numbered path {:?}",path.iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
             },
             RuleDecision {
-                rule_id: "en.iupac2013.p-51.4.1.1".into(),
+                rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.1".into(),
                 summary: format!(
                     "derived {heterounits} named oxygen heterounits on one unbranched carbon-containing chain"
                 ),
             },
             RuleDecision {
-                rule_id: "en.iupac2013.p-51.4.1.2".into(),
+                rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.2".into(),
                 summary: "numbered the skeletal heteroatoms on the fixed heteroacyclic parent before adding the dioic-acid suffix".into(),
             },
             RuleDecision {
-                rule_id: "en.iupac2013.p-51.4.1.3".into(),
+                rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.3".into(),
                 summary: "preserved both graph-derived carboxylic-acid groups as suffix groups".into(),
             },
             RuleDecision {
-                rule_id: "en.iupac2013.p-51.4.1.4".into(),
+                rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.4".into(),
                 summary: "verified that both heterochain termini are carbon atoms".into(),
             },
@@ -4404,6 +4011,13 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
     // directly; it no longer reaches candidate-graph/name enumeration below.
     // P-62.2.1/P-63/P-65: sharing an AST does not turn an amine suffix
     // into an oxygen-functional class. Keep this helper's ownership explicit.
+    if let Some((graph,_,named))=super::ester_owner::read_ether_benzoic_acid(name)? {
+        return Ok(EnglishOxygenNameParseResult {
+            class: OxygenFunctionClass::CarboxylicAcid,
+            carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
+            locants: vec![1,1], graph, canonical_name:named.name, decisions:named.decisions,
+        });
+    }
     let organic_ast = super::organic_parser::parse_organic_name(name)?;
     if organic_ast.as_ref().is_some_and(|parsed| {
         matches!(
@@ -4434,7 +4048,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             // the public direct parser separately exposes general-name analysis.
             || (analysis.input_is_preferred == Some(true)
                 && analysis.parsed.ast.prefixes.iter().any(|p| matches!(p,
-                    super::organic_parser::OrganicPrefixAst::Alkoxy { .. }))))
+                    super::organic_parser::OrganicPrefixAst::Alkoxy { .. }
+                    | super::organic_parser::OrganicPrefixAst::ChalcogenEther { atomic_number:8, .. }))))
     {
         let ast = &analysis.parsed.ast;
         let class = if ast.principal == super::organic_parser::OrganicPrincipalAst::Hydride {
@@ -4487,56 +4102,13 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             decisions,
         });
     }
-    if name == "4,4'-oxybis(2-chlorobenzoic acid)" {
-        let graph = graph_p45_1_1_oxybis_chlorobenzoic_acid();
-        let named = name_oxygen_compound(&graph)?;
-        return Ok(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: 14,
-            locants: vec![1, 1],
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    // P-45.1.1, PDF p. 408: this is a different, asymmetrically substituted
-    // molecular graph, not a nonpreferred alias for the preceding oxybis
-    // structure.  Its failed multiplicative eligibility is part of the
-    // preferred inverse path.
-    if name == "4-(4-carboxy-2-chlorophenoxy)-2-chlorobenzoic acid" {
-        let graph = graph_p45_1_1_substitutive_chlorophenoxy_acid();
-        let named = name_oxygen_compound(&graph)?;
-        return Ok(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: 14,
-            locants: vec![1, 1],
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    if name == "2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid" {
-        let graph = graph_p51_3_1_ethane_diylbis_oxy_diacetic_acid();
-        let named = name_oxygen_compound(&graph)?;
-        if named.name != name {
-            return Err(invalid("P-51.3.1 multiplicative name is not canonical"));
-        }
-        return Ok(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: 6,
-            locants: vec![2, 2],
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
     if let Some((graph,n,_))=super::ester_owner::replacement::free_diacid(name)? {
         let named=name_polyether_diacid(&graph,NameKind::Systematic)?
             .ok_or_else(||invalid("polyether acid lacks a complete numbered path"))?;
         return Ok(EnglishOxygenNameParseResult {
             class: OxygenFunctionClass::CarboxylicAcid,
             carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
-            locants: vec![1,n], graph, canonical_name:named.name, decisions:named.decisions,
+            locants: if name.ends_with("]diacetic acid") {vec![2,2]} else {vec![1,n]}, graph, canonical_name:named.name, decisions:named.decisions,
         });
     }
     if let Some(graph) = match name {
@@ -4586,9 +4158,6 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         return Ok(parsed);
     }
     if let Some(parsed) = parse_linear_unsaturated_name(name)? {
-        return Ok(parsed);
-    }
-    if let Some(parsed) = parse_simple_ether_name(name)? {
         return Ok(parsed);
     }
     for carbons in 1..ALKANE_ROOTS.len() {
@@ -5133,314 +4702,6 @@ fn parse_one_unsaturation(text: &str) -> Option<(usize, BondKind, bool)> {
 
 fn parse_usize_list(text: &str) -> Option<Vec<usize>> {
     text.split(',').map(|part| part.parse().ok()).collect()
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct SimpleEtherGroup {
-    carbon_count: usize,
-    prefix: &'static str,
-    members: std::collections::HashSet<usize>,
-}
-
-fn name_simple_ether(
-    graph: &ChemicalGraphV1,
-    adjacency: &[Vec<(usize, BondKind)>],
-) -> Result<NamingResult, NamingFailure> {
-    let oxygen = graph
-        .atoms
-        .iter()
-        .enumerate()
-        .filter_map(|(index, atom)| (atom.atomic_number == 8).then_some(index))
-        .collect::<Vec<_>>();
-    if oxygen.len() != 1 {
-        return Err(unsupported(
-            "P-63.2.4 simple ether slice requires exactly one oxygen atom",
-            "P-63.2.4",
-        ));
-    }
-    let oxygen = oxygen[0];
-    if graph.atoms[oxygen].implicit_hydrogens != 0 || adjacency[oxygen].len() != 2 {
-        return Err(unsupported(
-            "P-63.2.4 simple ether slice requires an oxygen bonded to two carbon groups",
-            "P-63.2.4",
-        ));
-    }
-    let mut groups = adjacency[oxygen]
-        .iter()
-        .map(|(neighbor, kind)| {
-            if *kind != BondKind::Single || graph.atoms[*neighbor].atomic_number != 6 {
-                return Err(unsupported(
-                    "P-63.2.4 simple ether slice requires single C-O bonds",
-                    "P-63.2.4",
-                ));
-            }
-            simple_ether_group(graph, adjacency, oxygen, *neighbor)
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    if groups[0]
-        .members
-        .iter()
-        .any(|node| groups[1].members.contains(node))
-    {
-        return Err(unsupported(
-            "cyclic ether outside the acyclic simple ether slice",
-            "P-63.2.4, P-63.5",
-        ));
-    }
-    let functional_class_name = simple_ether_functional_class_name(&groups);
-    groups.sort_by_key(|group| (std::cmp::Reverse(group.carbon_count), group.prefix));
-    let parent = groups.remove(0);
-    let substituent = groups.remove(0);
-    let name = format!(
-        "{}{}",
-        substituent.prefix,
-        simple_ether_parent_name(parent.carbon_count)?
-    );
-    let mut result = NamingResult {
-        name,
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.p-63.2.1".into(),
-                source_section: "P-63.2.1".into(),
-                summary: "recognized a neutral simple ether with one oxygen bonded to two carbon groups".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-63.2.2".into(),
-                source_section: "P-63.2.2".into(),
-                summary: "used an alkoxy substituent-group prefix with one free valence for attachment to the parent hydride".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-63.2.4".into(),
-                source_section: "P-63.2.4".into(),
-                summary: "formed a systematic alkoxyalkane name by substitutive ether nomenclature".into(),
-            },
-        ],
-        warnings: Vec::new(),
-    };
-    let mut substitutive = p51_base_construction(&result.name);
-    substitutive.functional_class_family = Some("ethers".into());
-    let mut functional_class = p51_base_construction(&functional_class_name);
-    functional_class.functional_class_family = Some("ethers".into());
-    functional_class.uses_functional_class_nomenclature = true;
-    append_p51_selected_constructions(
-        &mut result,
-        &[substitutive, functional_class],
-        "P-51.1.1",
-        "compared the graph-derived substitutive and functional-class ether constructions and selected the substitutive PIN",
-    )?;
-    Ok(result)
-}
-
-fn simple_ether_functional_class_name(groups: &[SimpleEtherGroup]) -> String {
-    // P-63.2.4/P-51.1.1, PDF pp. 428 and 536: equal groups use `di`;
-    // unlike groups are cited alphabetically before `ether`.
-    let mut names = groups
-        .iter()
-        .map(|group| match group.prefix {
-            "methoxy" => "methyl",
-            "ethoxy" => "ethyl",
-            _ => unreachable!("simple ether group table is closed"),
-        })
-        .collect::<Vec<_>>();
-    names.sort_unstable();
-    if names[0] == names[1] {
-        format!("di{} ether", names[0])
-    } else {
-        format!("{} {} ether", names[0], names[1])
-    }
-}
-
-fn simple_ether_group(
-    graph: &ChemicalGraphV1,
-    adjacency: &[Vec<(usize, BondKind)>],
-    oxygen: usize,
-    first: usize,
-) -> Result<SimpleEtherGroup, NamingFailure> {
-    let mut stack = vec![first];
-    let mut seen = std::collections::HashSet::new();
-    while let Some(node) = stack.pop() {
-        if !seen.insert(node) {
-            continue;
-        }
-        if graph.atoms[node].atomic_number != 6 {
-            return Err(unsupported(
-                "P-63.2.4 simple ether slice supports only carbon groups",
-                "P-63.2.4",
-            ));
-        }
-        for &(next, kind) in &adjacency[node] {
-            if next == oxygen {
-                continue;
-            }
-            if kind != BondKind::Single {
-                return Err(unsupported(
-                    "P-63.2.4 simple ether slice supports saturated alkyl groups only",
-                    "P-63.2.4",
-                ));
-            }
-            if graph.atoms[next].atomic_number != 6 {
-                return Err(unsupported(
-                    "P-63.2.4 simple ether slice does not include additional heteroatoms",
-                    "P-63.2.4",
-                ));
-            }
-            if !seen.contains(&next) {
-                stack.push(next);
-            }
-        }
-    }
-    if seen.len() > 2 {
-        return Err(unsupported(
-            "P-63.2.4 simple ether slice currently supports methyl and ethyl groups",
-            "P-63.2.4",
-        ));
-    }
-    let carbon_neighbors = |node: usize| {
-        adjacency[node]
-            .iter()
-            .filter(|(next, _)| seen.contains(next))
-            .count()
-    };
-    if seen.iter().any(|node| carbon_neighbors(*node) > 2) {
-        return Err(unsupported(
-            "P-63.2.4 simple ether slice does not support branched ether groups",
-            "P-63.2.4",
-        ));
-    }
-    if seen.len() > 1 && carbon_neighbors(first) != 1 {
-        return Err(unsupported(
-            "P-63.2.4 simple ether slice requires terminal alkyl attachment",
-            "P-63.2.4",
-        ));
-    }
-    let prefix = match seen.len() {
-        1 => "methoxy",
-        2 => "ethoxy",
-        _ => {
-            return Err(unsupported(
-                "unsupported simple ether alkyl group size",
-                "P-63.2.4",
-            ));
-        }
-    };
-    Ok(SimpleEtherGroup {
-        carbon_count: seen.len(),
-        prefix,
-        members: seen,
-    })
-}
-
-fn simple_ether_parent_name(carbon_count: usize) -> Result<&'static str, NamingFailure> {
-    match carbon_count {
-        1 => Ok("methane"),
-        2 => Ok("ethane"),
-        _ => Err(unsupported(
-            "unsupported simple ether parent size",
-            "P-63.2.4",
-        )),
-    }
-}
-
-fn parse_simple_ether_name(
-    name: &str,
-) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
-    for (prefix, prefix_carbons) in [("methoxy", 1usize), ("ethoxy", 2)] {
-        let Some(parent_name) = name.strip_prefix(prefix) else {
-            continue;
-        };
-        let parent_carbons = match parent_name {
-            "methane" => 1,
-            "ethane" => 2,
-            _ => continue,
-        };
-        let graph = graph_for_simple_ether(prefix_carbons, parent_carbons);
-        let named = name_oxygen_compound(&graph)?;
-        if named.name != name {
-            return Err(NamingFailure::InvalidInput {
-                message: format!(
-                    "simple ether name is not canonical in the supported slice; canonical form is {}",
-                    named.name
-                ),
-            });
-        }
-        return Ok(Some(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::Ether,
-            carbon_count: prefix_carbons + parent_carbons,
-            locants: Vec::new(),
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        }));
-    }
-    Ok(None)
-}
-
-fn graph_for_simple_ether(left_carbons: usize, right_carbons: usize) -> ChemicalGraphV1 {
-    let mut atoms = Vec::new();
-    let mut bonds = Vec::new();
-    let oxygen_id = "a1".to_owned();
-    atoms.push(AtomV1 {
-        id: oxygen_id.clone(),
-        atomic_number: 8,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens: 0,
-    });
-    let mut next_id = 2usize;
-    for side in [left_carbons, right_carbons] {
-        let first = next_id;
-        for offset in 0..side {
-            atoms.push(AtomV1 {
-                id: format!("a{}", next_id + offset),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: if side == 1 {
-                    3
-                } else if offset == 0 {
-                    2
-                } else {
-                    3
-                },
-            });
-        }
-        bonds.push(BondV1 {
-            id: format!("b{}", bonds.len() + 1),
-            atoms: [oxygen_id.clone(), format!("a{first}")],
-            kind: BondKind::Single,
-            dative_direction: None,
-        });
-        for offset in 0..side.saturating_sub(1) {
-            bonds.push(BondV1 {
-                id: format!("b{}", bonds.len() + 1),
-                atoms: [
-                    format!("a{}", first + offset),
-                    format!("a{}", first + offset + 1),
-                ],
-                kind: BondKind::Single,
-                dative_direction: None,
-            });
-        }
-        next_id += side;
-    }
-    let component_atoms = atoms.iter().map(|atom| atom.id.clone()).collect();
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: component_atoms,
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
 }
 
 fn attach_linear_alkyl(

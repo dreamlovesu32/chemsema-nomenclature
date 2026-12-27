@@ -41,6 +41,7 @@ mod dioyl_bridge;
 pub use dioyl_bridge::DioylBridgePlan;
 #[path="multiplied_benzoate.rs"]
 mod multiplied_benzoate;
+pub(crate) use multiplied_benzoate::{free_acid as ether_benzoic_acid,read_acid as read_ether_benzoic_acid};
 pub use multiplied_benzoate::MultipliedBenzoatePlan;
 pub(crate) use carboxylic_polyester::select_carboxylic;
 #[path="carboxylic_polyester.rs"]
@@ -300,10 +301,13 @@ fn ordinary_locant_spelling(written:&str,value:usize)->bool {
 pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<NameParseResult>,NamingFailure> {
     // The free acid and ester share the numbered skeleton and source
     // evidence contract. A free acid has no ester assembly or organyl ports.
-    let (graph,designation,selected,section,construction)=if let Some((graph,_,designation))=replacement::free_diacid(&input.name)? {
+    let (graph,designation,selected,section,construction)=if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
+        (graph,d,Ok(selected),"P-45.1.1/P-51.3",None)
+    } else if let Some((graph,_,designation))=replacement::free_diacid(&input.name)? {
         let selected=super::name_polyether_diacid(&graph,NameKind::Preferred)
             .and_then(|n|n.ok_or_else(||invalid("incomplete polyether acid path")));
-        (graph,designation,selected,"P-51.4.1.2/P-65.1.2",None)
+        let rule=if input.name.ends_with("]diacetic acid") {"P-51.3.1"}else{"P-51.4.1.2/P-65.1.2"};
+        (graph,designation,selected,rule,None)
     } else {
         let Some(OwnerSource {graph,designation,selected,section,construction,..})=analyze_source(&input.name)? else {return Ok(None);};
         (graph,designation,selected,section,construction)

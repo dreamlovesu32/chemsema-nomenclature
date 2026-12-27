@@ -431,7 +431,7 @@ fn evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public() {
             named
                 .decisions
                 .iter()
-                .any(|decision| decision.source_section == "P-63.1.2")
+                .any(|decision| decision.source_section == if name=="phenol" {"P-63.1.1"}else{"P-63.1.2"})
         );
         let kind = if name == "phenol" {
             NameKind::Retained
@@ -455,7 +455,15 @@ fn evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public() {
         .unwrap();
         assert!(parsed.graph.is_isomorphic_to(&public_parsed.graph).unwrap());
     }
-    assert!(parse_oxygen_name("vinyl alcohol").is_err());
+    // P-32.3 and P-63.1.2(2): general functional class, not PIN.
+    let vinyl=NameInput{name:"vinyl alcohol".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+    let target=parse_smiles("C=CO").unwrap();
+    let source=parse_oxygen_name(&vinyl.name).unwrap();
+    assert!(source.graph.is_isomorphic_to(&target).unwrap());
+    let a=chemsema_nomenclature::analyze_name(&vinyl,&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(a.supplied.general_use==Some(true) && a.input_requirement.is_err());
+    assert_eq!(structure_to_name(&target,&NamingOptions{language:vinyl.language,kind:NameKind::Preferred}).unwrap().name,"ethenol");
 }
 
 #[test]
@@ -703,7 +711,7 @@ fn public_roundtrip_cites_p_65_1_2_3_carboxylic_acid_numbering_seniority() {
 
 #[test]
 fn public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names() {
-    assert_public_oxygen_roundtrip_cites("P-66.6.1", "CCCC=O", "butanal");
+    assert_public_oxygen_roundtrip_cites("P-66.6.1.1.1", "CCCC=O", "butanal");
 }
 
 #[test]
@@ -857,7 +865,10 @@ fn public_p51_3_2_maximizes_identical_parent_occurrences() {
         },
     )
     .unwrap();
-    assert_eq!(named.name, preferred);
+    let target=parse_smiles("O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O").unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+    // P-16.9: keep every prime, accepting its equivalent typographical representation.
+    assert_eq!(named.name.replace('‴',"′′′").replace('″',"′′").replace('′',"'"), preferred);
     assert!(
         named
             .decisions
@@ -906,7 +917,8 @@ fn public_p51_4_1_selects_the_skeletal_replacement_diacid() {
 
 #[test]
 fn public_roundtrip_cites_p_63_7_polyfunctional_alcohols() {
-    assert_public_oxygen_roundtrip_cites("P-63.7", "OCCC(O)C", "butane-1,3-diol");
+    assert_public_oxygen_roundtrip_cites("P-63.1.2", "OCCC(O)C", "butane-1,3-diol");
+    assert_public_oxygen_roundtrip_cites("P-63.7", "NCCO", "2-aminoethan-1-ol");
 }
 
 #[test]
@@ -927,6 +939,10 @@ fn public_roundtrip_cites_p_64_7_1_carbonyl_seniority() {
 #[test]
 fn public_roundtrip_names_p_64_8_alpha_hydroxy_ketone() {
     assert_public_oxygen_roundtrip_cites("P-64.8", "CC(=O)C(O)C", "3-hydroxybutan-2-one");
+    assert_public_oxygen_roundtrip_cites("P-64.8", "CC(=O)C(O)CC", "3-hydroxypentan-2-one");
+    let remote=name_oxygen_compound(&parse_smiles("CC(=O)CC(O)C").unwrap()).unwrap();
+    assert_eq!(remote.name,"4-hydroxypentan-2-one");
+    assert!(!remote.decisions.iter().any(|d|d.source_section=="P-64.8"));
 }
 
 #[test]
@@ -1745,15 +1761,15 @@ fn simple_monoester_slice_does_not_flatten_cyclic_esters() {
     )
     .unwrap();
     assert_eq!(named.name,"oxolan-2-one");
-    assert!(named.decisions.iter().any(|d|d.source_section=="P-65.6.3.5.1"));
+    assert!(named.decisions.iter().any(|d|d.source_section.split('/').next()==Some("P-65.6.3.5.1")));
     let parsed=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
     assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
 }
 
 #[test]
-fn public_roundtrip_cites_p_65_1_7_2_retained_acid_pins() {
+fn public_roundtrip_cites_p_65_1_1_1_retained_free_acid_pins() {
     assert_public_oxygen_roundtrip_cites_kind(
-        "P-65.1.7.2",
+        "P-65.1.1.1",
         "CC(=O)O",
         "acetic acid",
         NameKind::Retained,
@@ -1983,6 +1999,7 @@ fn public_p51_4_1_real_paths_number_oxa_before_suffixes() {
             graph.bonds.rotate_right(i);
             let actual=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
             assert_eq!(actual.name,name);
+            validate_decision_trace(&actual.decisions).unwrap();
         }
     }
     for name in ["4,7,10,13-tetraoxapentadecane-1,15-dioic acid","3,6,9,12-tetraoxapentadecanedioic acid"] {
@@ -1995,4 +2012,82 @@ fn public_p51_4_1_real_paths_number_oxa_before_suffixes() {
     for name in ["3,6,9,12-tetraoxapentadecane-1,14-dioic acid","3,6,6,12-tetraoxapentadecane-1,15-dioic acid"] {
         assert!(name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:None}).is_err());
     }
+}
+
+#[test]
+fn ether_diacids_use_physical_bridges_and_both_real_acid_ends() {
+    let options=NamingOptions { language:NamingLanguage::English, kind:NameKind::Preferred };
+    let mut issues=vec![];
+    for (word,sm) in [
+        ("2,2'-[methylenebis(oxy)]diacetic acid","O=C(O)COCOCC(=O)O"),
+        ("2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid","O=C(O)COCCOCC(=O)O"),
+        ("2,2'-[propane-1,3-diylbis(oxy)]diacetic acid","O=C(O)COCCCOCC(=O)O"),
+        ("2,2'-[oxybis(ethane-2,1-diyloxy)]diacetic acid","O=C(O)COCCOCCOCC(=O)O"),
+        ("2,2'-[oxybis(propane-3,1-diyloxy)]diacetic acid","O=C(O)COCCCOCCCOCC(=O)O"),
+    ] {
+        let mut g=parse_smiles(sm).unwrap();
+        for a in &mut g.atoms {a.id=format!("real-{}",a.id);}
+        for b in &mut g.bonds {for id in &mut b.atoms {*id=format!("real-{id}");}}
+        for c in &mut g.components {for id in &mut c.atoms {*id=format!("real-{id}");}}
+        g.atoms.rotate_left(3);
+        g.atoms.swap(0,4);
+        g.bonds.reverse();
+        g.validate().unwrap();
+        for result in [name_oxygen_compound(&g),structure_to_name(&g,&options)] {
+            match result {
+                Ok(named) if named.name==word && named.decisions.iter().any(|d|d.source_section=="P-51.3.1")=>chemsema_nomenclature::rules::validate_decision_trace(&named.decisions).unwrap(),
+                other=>issues.push(format!("{word} forward {other:?}")),
+            }
+        }
+        let input=NameInput {name:word.into(),language:options.language,kind:Some(options.kind)};
+        match name_to_structure(&input) {
+            Ok(p) if p.graph.is_isomorphic_to(&g).unwrap()=>(),
+            _=>issues.push(format!("{word} inverse")),
+        }
+        if !parse_oxygen_name(word).is_ok_and(|p|p.graph.is_isomorphic_to(&g).unwrap()) {
+            issues.push(format!("{word} oxygen inverse"));
+        }
+    }
+    assert!(issues.is_empty(),"{issues:?}");
+    for name in ["2,2'-[oxybis(propane-1,3-diyloxy)]diacetic acid","2,2'-[propane-1,2-diylbis(oxy)]diacetic acid"] {
+        assert!(name_to_structure(&NameInput{name:name.into(),language:options.language,kind:Some(options.kind)}).is_err());
+    }
+    for sm in ["O=C(O)COCCOCCCOCC(=O)O","O=C(O)COCCOCCC(=O)O","O=C(O)COC=COCC(=O)O"] {
+        let g=parse_smiles(sm).unwrap();
+        assert!(!structure_to_name(&g,&options).is_ok_and(|n|n.name.ends_with("diyloxy)]diacetic acid")||n.name.ends_with("diylbis(oxy)]diacetic acid")));
+    }
+}
+
+#[test]
+fn aryl_ether_acids_compare_physical_substitution_before_multiplication() {
+    let options=NamingOptions { language:NamingLanguage::English, kind:NameKind::Preferred };
+    let mut failures=Vec::new();
+    for (word,sm,rule) in [
+        ("4,4'-oxybis(2-chlorobenzoic acid)","O=C(O)c1c(Cl)cc(Oc2ccc(C(=O)O)c(Cl)c2)cc1","P-51.3.1"),
+        ("4-(4-carboxy-2-chlorophenoxy)-2-chlorobenzoic acid","O=C(O)c1c(Cl)cc(Oc2c(Cl)cc(C(=O)O)cc2)cc1","P-51.3.3"),
+        ("4,4'-oxybis(2-bromobenzoic acid)","O=C(O)c1c(Br)cc(Oc2ccc(C(=O)O)c(Br)c2)cc1","P-51.3.1"),
+        ("2-bromo-4-(2-bromo-4-carboxyphenoxy)benzoic acid","O=C(O)c1c(Br)cc(Oc2c(Br)cc(C(=O)O)cc2)cc1","P-51.3.3"),
+        ("2,2'-oxybis(5-fluorobenzoic acid)","O=C(O)c1cc(F)ccc1Oc1ccc(F)cc1C(=O)O","P-51.3.1"),
+        ("3,3'-oxydibenzoic acid","O=C(O)c1cccc(Oc2cccc(C(=O)O)c2)c1","P-51.3.1"),
+        ("3-(4-carboxyphenoxy)benzoic acid","O=C(O)c1cccc(Oc2ccc(C(=O)O)cc2)c1","P-51.3.3"),
+    ] {
+        let mut g=parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(9);g.bonds.reverse();
+        let input=NameInput {name:word.into(),language:options.language,kind:Some(options.kind)};
+        for n in [structure_to_name(&g,&options),name_oxygen_compound(&g)] {
+            match n {
+                Ok(n) if n.name==word && n.decisions.iter().any(|d|d.source_section==rule)=>if let Err(err)=chemsema_nomenclature::rules::validate_decision_trace(&n.decisions) { failures.push(err); },
+                other=>failures.push(format!("{word}: {other:?}")),
+            }
+        }
+        if !name_to_structure(&input).is_ok_and(|p|p.graph.is_isomorphic_to(&g).unwrap()) {failures.push(format!("{word}: inverse"));}
+    }
+    assert!(failures.is_empty(),"{failures:?}");
+    let kekule=parse_smiles("O=C(O)C1=C(Cl)C=C(OC2=CC=C(C(=O)O)C(Cl)=C2)C=C1").unwrap();
+    assert_eq!(structure_to_name(&kekule,&options).unwrap().name,"4,4'-oxybis(2-chlorobenzoic acid)");
+    let opposite="4,4′-oxybis(6-chlorobenzoic acid)";
+    let input=NameInput{name:opposite.into(),language:options.language,kind:Some(options.kind)};
+    let a=chemsema_nomenclature::analyze_name(&input,&Default::default()).unwrap();
+    assert!(a.input_requirement.is_err());
+    assert!(a.parsed.graph.is_isomorphic_to(&parse_smiles("O=C(O)c1c(Cl)cc(Oc2ccc(C(=O)O)c(Cl)c2)cc1").unwrap()).unwrap());
 }

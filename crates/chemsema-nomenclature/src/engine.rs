@@ -2621,6 +2621,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             return finish_public_name_result(NamingResult{name:plan.name,kind,language:NamingLanguage::English,
                 rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings},options.kind);
         }
+        if let Some(named)=crate::english::ester_owner::ether_benzoic_acid(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::name_polyether_diacid(graph,options.kind)? {
             return finish_verified_name_result(named);
         }
