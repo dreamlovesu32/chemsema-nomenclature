@@ -472,7 +472,9 @@ pub fn plan_phane_ester(
         if ends.len() != 2 || ends[0].oxygen == ends[1].oxygen {
             return Ok(None);
         }
-        let Some(pair) = super::ester_assembly::TerminalPair::map(g, &parts, &ends)? else {
+        let Some(pair) = super::ester_assembly::TerminalPair::on_linear_phane(
+            g, &parts, &ends, parent.rings.len(),
+        )? else {
             return Ok(None);
         };
         Some(pair)

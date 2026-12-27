@@ -1474,9 +1474,29 @@ impl TerminalPair {
         parts: &EsterComponents,
         endpoints: &[&EsterCut],
     ) -> Result<Option<Self>, NamingFailure> {
+        Self::map_checked(g, parts, endpoints, None)
+    }
+
+    // P-52.2.5.1/.3, P-65.6.3.3.4.4: a complete linear phane
+    // owner has already qualified its parent without either terminal.
+    pub(super) fn on_linear_phane(
+        g: &ChemicalGraphV1,
+        parts: &EsterComponents,
+        endpoints: &[&EsterCut],
+        parent_rings: usize,
+    ) -> Result<Option<Self>, NamingFailure> {
+        Self::map_checked(g, parts, endpoints, Some(parent_rings))
+    }
+
+    fn map_checked(
+        g: &ChemicalGraphV1,
+        parts: &EsterComponents,
+        endpoints: &[&EsterCut],
+        phane_rings: Option<usize>,
+    ) -> Result<Option<Self>, NamingFailure> {
         let mut arms = Vec::new();
         let mut roots = Vec::new();
-        let mut has_ring = false;
+        let mut terminal_rings = 0;
         for endpoint in endpoints {
             let mut allowed = parts.components[endpoint.alcohol_component].clone();
             allowed.remove(&endpoint.oxygen);
@@ -1497,9 +1517,8 @@ impl TerminalPair {
             else {
                 return Ok(None);
             };
-            // P52.2.5.1: only the callers with a proved non-phane
-            // skeleton may add isolated cyclic alcohols. Count the
-            // original graph here, including both terminal residues.
+            // Count only connected, isolated monocyclic residues with
+            // the oxygen attached directly to a physical ring atom.
             let edges = g
                 .bonds
                 .iter()
@@ -1513,7 +1532,7 @@ impl TerminalPair {
                 SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
                     if edges == allowed.len() =>
                 {
-                    has_ring = true;
+                    terminal_rings += 1;
                     let carbons = g
                         .atoms
                         .iter()
@@ -1532,7 +1551,10 @@ impl TerminalPair {
             roots.push(fragment(g, &allowed, &endpoint.organyl));
             arms.push(arm);
         }
-        if has_ring && g.bonds.len() >= g.atoms.len() + 3 {
+        let assigned = phane_rings.is_some_and(|n| {
+            n >= 4 && g.bonds.len() + 1 == g.atoms.len() + n + terminal_rings
+        });
+        if terminal_rings > 0 && g.bonds.len() >= g.atoms.len() + 3 && !assigned {
             return Err(NamingFailure::Unresolved {
                 message:
                     "cyclic alcohols require a whole-structure comparison with phane nomenclature"

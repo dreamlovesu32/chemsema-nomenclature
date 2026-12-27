@@ -1396,3 +1396,26 @@ fn ether_linked_diacids_bind_source_parent_and_count_internal_units() {
             .is_none()
     );
 }
+
+#[test]
+fn established_linear_phane_keeps_cyclic_ester_alcohols_outside_the_parent() {
+    for (sm, word) in [
+        ("O=C(Oc5ccccc5)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)Oc6ccccc6)c4)c3)c2)c1",
+         "diphenyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate"),
+        ("O=C(OC5CCCCC5)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)Oc6ccccc6)c4)c3)c2)c1",
+         "cyclohexyl phenyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate"),
+        ("O=C(Oc5ccccc5)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1",
+         "23³-methyl 1³-phenyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(&g, &opts()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(n.name, word);
+            g.atoms.rotate_left(13);
+            g.bonds.reverse();
+        }
+        let a = analyze_name(&input(word), &Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.input_requirement.is_ok(), "{word}: {:?}", a.input_requirement);
+        assert!(chemistry::same_benzene_core_representation(&g, &a.parsed.graph).unwrap());
+    }
+}
