@@ -506,6 +506,9 @@ fn replacement_unequal_alkyl_groups_bind_to_written_ports(){
 #[test]
 fn phane_mapped_linear_ester_bridges_and_local_positions(){
     for (name,sm) in [
+        ("dimethyl 2,7,9,14,16,22-hexaoxo-3,6,10,13,17,21-hexaoxa-1,23(1),8(1,4),15(1,3)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8(1,2),15(1,4)-tetrabenzenadocosaphane-1⁴,22³-dicarboxylate","COC(=O)c1ccc(C(=O)OCCOC(=O)c2ccccc2C(=O)OCCOC(=O)c3ccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)cc3)cc1"),
+        ("phenyl 2,5,8-trioxo-3,6,9-trioxa-1,10(1),4(1,2),7(1,4)-tetrabenzenadecaphane-10³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3ccc(OC(=O)c4ccccc4OC(=O)c5ccccc5)cc3)c2"),
         ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2"),
         ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1"),
         ("diethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)c2)c1"),
@@ -868,4 +871,33 @@ fn substituted_ring_acyl_requires_its_own_locant() {
 #[test]
 fn unequal_acid_chains_keep_substituted_bridges(){
     pair("COC(=O)CC(=O)OCC(C)COC(=O)CCC(=O)OC","3-[(3-methoxy-3-oxopropanoyl)oxy]-2-methylpropyl methyl butanedioate",2,false);
+}
+
+#[test]
+fn isolated_bridge_ring_is_not_an_acid_candidate() {
+    for (sm,name,rule) in [
+        ("COC(=O)CC(=O)Oc1ccc(OC(=O)c2ccc(C(=O)OC)cc2)cc1",
+         "4-[(3-methoxy-3-oxopropanoyl)oxy]phenyl methyl benzene-1,4-dicarboxylate","P-52.2.8"),
+        ("COC(=O)c1ccc(C(=O)Oc3ccc(OC(=O)c2cccc(C(=O)OC)c2)cc3)cc1",
+         "4-{[4-(methoxycarbonyl)benzoyl]oxy}phenyl methyl benzene-1,3-dicarboxylate","P-44.4.1.8"),
+    ] {
+        pair(sm,name,2,false);
+        let g=smiles::parse_smiles(sm).unwrap();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with(rule)));
+    }
+}
+
+#[test]
+fn phane_opposite_numbering_preserves_graph_without_pin_qualification() {
+    for (source,sm) in [
+        ("dimethyl 2,8,10,15,17,22-hexaoxo-3,7,11,14,18,21-hexaoxa-1,23(1),9(1,3),16(1,4)-tetrabenzenatricosaphane-1³,23³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2ccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCCOC(=O)c4cccc(C(=O)OC)c4)c3)cc2)c1"),
+        ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8(1,4),15(1,2)-tetrabenzenadocosaphane-1³,22⁴-dicarboxylate","COC(=O)c1ccc(C(=O)OCCOC(=O)c2ccccc2C(=O)OCCOC(=O)c3ccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)cc3)cc1"),
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4(1,4),7(1,2)-tetrabenzenadecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3ccc(OC(=O)c4ccccc4OC(=O)c5ccccc5)cc3)c2"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&input(source),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap(),"{source}");
+        assert!(a.input_requirement.is_err(),"{source}");
+    }
 }

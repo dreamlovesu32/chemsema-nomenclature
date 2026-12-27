@@ -173,6 +173,9 @@ fn acid_ring(g: &ChemicalGraphV1, parts: &EsterComponents, index: usize) -> Opti
     }
     physical_ring(g, &ids)
 }
+// P26.4.1.1, P26.4.2.2 and P26.5.4.1. Superatom positions precede
+// local benzene attachment sets, which precede skeletal oxygen positions.
+// Compare the carboxylate suffix before the remaining oxo prefixes.
 fn order_key(
     p: &Parent,
 ) -> (
@@ -322,6 +325,38 @@ fn candidate(
     ))
 }
 
+// A monoester path starts at the unique suffix. Numbering can run
+// from the opposite end when the inner rings have unlike connections.
+// Reverse the physical nodes and remap each internal ring so its first
+// attachment still faces the lower numbered node (P26.3.2.2).
+fn orient_monoester(parent: &mut Parent, path: &mut [Node]) -> Option<()> {
+    let mirror = |i: usize| parent.length + 1 - i;
+    let reverse = Parent {
+        rings: parent
+            .rings
+            .iter()
+            .map(|(&i, v)| (mirror(i), v.clone()))
+            .collect(),
+        oxa: parent.oxa.iter().rev().map(|&i| mirror(i)).collect(),
+        oxo: parent.oxo.iter().rev().map(|&i| mirror(i)).collect(),
+        suffix: parent.suffix.iter().map(|&(i, k)| (mirror(i), k)).collect(),
+        ..parent.clone()
+    };
+    if order_key(&reverse) < order_key(parent) {
+        for (&i, locants) in &parent.rings {
+            if let [1, k] = locants.as_slice() {
+                let Node::Ring(ids) = &mut path[i - 1] else {
+                    return None;
+                };
+                *ids = map_ring(ids, &ids[k - 1], Some(&ids[0]))?.0;
+            }
+        }
+        path.reverse();
+        *parent = reverse;
+    }
+    Some(())
+}
+
 pub fn plan_phane_ester(
     original: &ChemicalGraphV1,
 ) -> Result<Option<PhaneEsterPlan>, NamingFailure> {
@@ -388,19 +423,11 @@ pub fn plan_phane_ester(
         }
         _ => None,
     };
-    let Some((parent, path, ports)) = chosen else {
+    let Some((mut parent, mut path, ports)) = chosen else {
         return Ok(None);
     };
-    // The supported linear domain contains one repeated attachment
-    // pattern on the internal amplificants and equal bridge lengths.
-    let sizes = parent.rings.keys().copied().collect::<Vec<_>>();
-    if !sizes.windows(3).all(|p| p[1] - p[0] == p[2] - p[1])
-        || !parent
-            .rings
-            .values()
-            .filter(|v| v.len() > 1)
-            .all(|a| a == &parent.rings[&sizes[1]])
-        || parent.suffix.len() != ports.len()
+    if parent.suffix.len() != ports.len()
+        || (parent.term == Term::Phenyl && orient_monoester(&mut parent, &mut path).is_none())
     {
         return Ok(None);
     }

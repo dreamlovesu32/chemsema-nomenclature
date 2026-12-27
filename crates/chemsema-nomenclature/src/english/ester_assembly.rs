@@ -676,54 +676,75 @@ fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>,
     Ok(Some(DiacidChoice::Selected(winner.component, section)))
 }
 
-// P-65.6.3.3.2.1, P-44.1.1, P-52.2.8. Two acid components share a
-// diol. Permit two separate acid rings or a single cycle on an acid,
-// the bridge or a terminal alcohol. Only the two acid maps participate in parent selection.
 impl EsterComponents {
-    // P15.3.1.2.1.2 and P15.3.3.1. A saturated acyclic central
-    // group need not have equivalent ends. The connected component
-    // contains two actual O ports and otherwise only carbon atoms.
-    pub(super) fn saturated_diol_tree(&self, g: &ChemicalGraphV1, index: usize) -> bool {
-        let ids = &self.components[index];
-        let oxygens = self
-            .sites
-            .iter()
-            .filter(|s| s.alcohol_component == index)
-            .map(|s| &s.oxygen)
-            .collect::<BTreeSet<_>>();
-        if oxygens.len() != 2
-            || ids.len() < 4
-            || !g
+    // P51.4.1, P52.2.5.1, P65.6.3.3.4. Two terminal ester
+    // oxygens belong to the characteristic groups. Only two internal
+    // ether positions remain. Count independent rings on the actual
+    // cut components, excluding fused/bridged systems and linear phanes.
+    pub(super) fn simple_diacid_network(
+        &self,
+        g: &ChemicalGraphV1,
+        center: usize,
+    ) -> Result<bool, NamingFailure> {
+        if self.sites.len() != 4
+            || self.components.len() != 5
+            || g.bonds.len() > g.atoms.len() + 2
+            || !self.independent_acid_alcohol_tree()
+            || !crate::english::plan::p45_5_simple_domain(g)
+            || !g.atoms.iter().all(|a| matches!(a.atomic_number, 6 | 8))
+            || g.atoms.iter().filter(|a| a.atomic_number == 8).count() != 8
+        {
+            return Ok(false);
+        }
+        for (index, ids) in self.components.iter().enumerate() {
+            let internal = || {
+                g.bonds
+                    .iter()
+                    .filter(|b| b.atoms.iter().all(|id| ids.contains(id)))
+            };
+            let edges = internal().count();
+            // Each component is connected by construction. P15.3 permits
+            // a substituted saturated bridge even with inequivalent ends.
+            if edges + 1 == ids.len() {
+                if index == center
+                    && (ids.len() < 4 || internal().any(|b| b.kind != BondKind::Single))
+                {
+                    return Ok(false);
+                }
+                continue;
+            }
+            if edges != ids.len() {
+                return Ok(false);
+            }
+            let carbons = g
                 .atoms
                 .iter()
-                .filter(|a| ids.contains(&a.id))
-                .all(|a| a.atomic_number == if oxygens.contains(&a.id) { 8 } else { 6 })
-        {
-            return false;
-        }
-        let mut edges = 0;
-        for bond in g
-            .bonds
-            .iter()
-            .filter(|b| b.atoms.iter().all(|id| ids.contains(id)))
-        {
-            if bond.kind != BondKind::Single {
-                return false;
+                .filter(|a| a.atomic_number == 6 && ids.contains(&a.id))
+                .map(|a| a.id.clone())
+                .collect::<BTreeSet<_>>();
+            let Some(ring) =
+                crate::chemistry::simple_carbon_cycle(g, &carbons).map_err(|m| invalid(&m))?
+            else {
+                return Ok(false);
+            };
+            let core = ring.iter().cloned().collect::<BTreeSet<_>>();
+            if index == center && (core != carbons || ids.len() != core.len() + 2) {
+                return Ok(false);
             }
-            edges += 1;
+            if internal()
+                .any(|b| b.atoms.iter().all(|id| core.contains(id)) && b.kind != BondKind::Single)
+                && super::super::plan::benzene_cycle(g, &core, &ring[0]).is_none()
+            {
+                return Ok(false);
+            }
         }
-        edges + 1 == ids.len()
+        Ok(true)
     }
     pub(super) fn senior_diacid(
         &self,
         g: &ChemicalGraphV1,
     ) -> Result<Option<DiacidChoice>, NamingFailure> {
-        if self.sites.len() != 4
-            || self.components.len() != 5
-            || g.bonds.len() > g.atoms.len() + 1
-            || !self.independent_acid_alcohol_tree()
-            || !crate::english::plan::p45_5_simple_domain(g)
-        {
+        if self.sites.len() != 4 {
             return Ok(None);
         }
         let acids = self.polyacid_ports();
@@ -742,47 +763,8 @@ impl EsterComponents {
         let [center] = centers.as_slice() else {
             return Ok(None);
         };
-        let ids = &self.components[*center];
-        if !self.saturated_diol_tree(g, *center) {
-            let core = g
-                .atoms
-                .iter()
-                .filter(|a| ids.contains(&a.id) && a.atomic_number == 6)
-                .map(|a| a.id.clone())
-                .collect::<BTreeSet<_>>();
-            if ids.len() != core.len() + 2
-                || crate::chemistry::simple_carbon_cycle(g, &core)
-                    .map_err(|m| invalid(&m))?
-                    .is_none()
-            {
-                return Ok(None);
-            }
-            let saturated = g
-                .bonds
-                .iter()
-                .filter(|b| b.atoms.iter().all(|id| core.contains(id)))
-                .all(|b| b.kind == BondKind::Single);
-            if !saturated
-                && crate::chemistry::benzene_core_atoms(g)
-                    .map_err(|m| invalid(&m))?
-                    .as_ref()
-                    != Some(&core)
-            {
-                return Ok(None);
-            }
-        }
-        for (index, ids) in self.components.iter().enumerate() {
-            if index == *center {
-                continue;
-            }
-            for a in g.atoms.iter().filter(|a| ids.contains(&a.id)) {
-                if self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id) {
-                    continue;
-                }
-                if a.atomic_number != 6 {
-                    return Ok(None);
-                }
-            }
+        if !self.simple_diacid_network(g, *center)? {
+            return Ok(None);
         }
         let mut candidates = Vec::new();
 
@@ -897,14 +879,9 @@ impl EsterComponents {
                 cited,
             });
         }
-        // A second cycle is admitted here only for two separate simple
-        // acid rings. Phanes, fused systems and cyclic bridges stay outside.
         let [a, b] = candidates.as_slice() else {
             return Ok(None);
         };
-        if g.bonds.len() > g.atoms.len() && !(a.ring && b.ring) {
-            return Ok(None);
-        }
         if a.ring != b.ring {
             // P52.2.8 precedes the separate ring and chain criteria.
             return Ok(Some(DiacidChoice::Selected(

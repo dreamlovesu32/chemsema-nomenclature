@@ -105,6 +105,9 @@ mod tests {
 
     #[test]
     fn mapped_network_general_survives_pending_preferred_method() {
+        let mixed = crate::smiles::parse_smiles("COC(=O)C1=CC=CC(C(=O)Oc3ccc(OC(=O)c2cccc(C(=O)OC)c2)cc3)=C1").unwrap();
+        let plan = super::super::ester_owner::plan_network(&mixed).unwrap().unwrap();
+        assert_eq!(plan.graph(), &mixed);
         let name = "dimethyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)";
         let parsed = parse_p65_6_3_3_4(name, NameKind::Systematic).unwrap();
         let gold = crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)c1")
@@ -113,9 +116,9 @@ mod tests {
         assert_eq!(parsed.canonical_name, name);
         let pin = parse_p65_6_3_3_4(name, NameKind::Preferred).unwrap();
         assert!(pin.graph.is_isomorphic_to(&gold).unwrap());
-        let cyclic = "dimethyl cyclohexane-1,4-diyl di(benzene-1,3-dicarboxylate)";
+        let cyclic = "diphenyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)";
         let expected =
-            crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OC3CCC(OC(=O)c2cccc(C(=O)OC)c2)CC3)c1")
+            crate::smiles::parse_smiles("O=C(Oc1ccccc1)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)Oc3ccccc3)c2)c1")
                 .unwrap();
         let parsed = parse_p65_6_3_3_4(cyclic, NameKind::Systematic).unwrap();
         assert!(parsed.graph.is_isomorphic_to(&expected).unwrap());

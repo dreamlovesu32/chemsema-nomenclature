@@ -150,7 +150,7 @@ impl EsterNetworkPlan {
                 ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
             )
         {
-            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","two equivalent oriented ring acids, a saturated acyclic diol and only two internal oxygens; neither a linear phane nor a replacement chain"));
+            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and only two internal oxygens; neither a linear phane nor a replacement chain"));
         }
         if let Some(e) = &self.preferred_issue {
             n.warnings.push(format!(
@@ -191,6 +191,12 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     if !parts.independent_acid_alcohol_tree() {
         return Ok(None);
     }
+    let original = g;
+    // Preserve original IDs, normalize only certified isolated benzene
+    // cycles before comparing rooted ports, complete arms and allocations.
+    let normalized =
+        crate::chemistry::normalized_benzene_representation(g).map_err(|m| invalid(&m))?;
+    let g = &normalized;
     // Different diacid parents on one linear diol or benzenediol cannot
     // multiply. The P44/P52 carboxylate owner keeps the other arm.
     if parts.senior_diacid(g)?.is_some() {
@@ -264,6 +270,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             "actual network centre lacks its complete alcohol organyl operation",
         ));
     };
+    let simple_pair = count == 2 && parts.simple_diacid_network(g, central_index)?;
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
     let mut preferred_issue = None;
@@ -309,21 +316,13 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             acid.parent_family(),
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
         ) {
-            // P51.3.1 / P52.2.5.1. Exactly two isolated ring acids
-            // connected by a saturated acyclic diol. Neither phane nor
-            // skeletal replacement can outrank this multiplication.
-            let simple_pair = matches!(
-                acid.parent_family(),
-                ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
-            ) && count == 2
-                && parts.sites.len() == 4
-                && g.bonds.len() == g.atoms.len() + 1
-                && acid.suffix_operation_prefix_records().is_empty()
-                && g.atoms.iter().all(|a| matches!(a.atomic_number, 6 | 8))
-                && g.atoms.iter().filter(|a| a.atomic_number == 8).count() == 8
-                && crate::english::plan::p45_5_simple_domain(g)
-                && parts.saturated_diol_tree(g, central_index);
-            if !simple_pair {
+            if !simple_pair
+                || !matches!(
+                    acid.parent_family(),
+                    ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
+                )
+                || !acid.suffix_operation_prefix_records().is_empty()
+            {
                 preferred_issue = Some(unresolved(
                     "network cyclic acid requires its full parent and higher-method comparison",
                 ));
@@ -431,10 +430,12 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 "terminal components lack their complete carbon organyl operation",
             ));
         }
-        if matches!(
-            terminal.structure,
-            SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
-        ) {
+        if !simple_pair
+            && matches!(
+                terminal.structure,
+                SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
+            )
+        {
             preferred_issue = Some(unresolved(
                 "cyclic terminal components require the full network higher-method comparison",
             ));
@@ -480,7 +481,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         }
     }
     Ok(Some(EsterNetworkPlan {
-        graph: g.clone(),
+        graph: original.clone(),
         components: parts,
         central_index,
         alcohol,

@@ -65,9 +65,9 @@ fn two_equivalent_ring_acids_keep_their_own_positions() {
 }
 
 #[test]
-fn cyclic_bridge_keeps_unique_ring_source_while_preferred_method_is_pending(){
-    let name="dimethyl cyclohexane-1,4-diyl di(benzene-1,3-dicarboxylate)";
-    let gold=smiles::parse_smiles("COC(=O)c1cccc(C(=O)OC3CCC(OC(=O)c2cccc(C(=O)OC)c2)CC3)c1").unwrap();
+fn four_rings_keep_unique_source_while_preferred_method_is_pending(){
+    let name="diphenyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)";
+    let gold=smiles::parse_smiles("O=C(Oc1ccccc1)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)Oc3ccccc3)c2)c1").unwrap();
     let a=analyze_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},
         &NameAnalysisOptions{context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
@@ -255,4 +255,25 @@ fn substituted_central_diyl_separates_multiplication_from_end_assignment(){
     }
     let input=NameInput{name:"ethyl methyl butane-1,3-diyl di(benzene-1,3-dicarboxylate)".into(),kind:None,language:NamingLanguage::English};
     assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
+}
+
+#[test]
+fn isolated_rings_on_acids_bridge_and_terminals_use_their_own_maps() {
+    for (name, sm) in [
+        ("dimethyl cyclohexane-1,4-diyl di(benzene-1,3-dicarboxylate)", "COC(=O)c1cccc(C(=O)OC3CCC(OC(=O)c2cccc(C(=O)OC)c2)CC3)c1"),
+        ("dimethyl 1,4-phenylene di(benzene-1,3-dicarboxylate)", "COC(=O)c1cccc(C(=O)Oc3ccc(OC(=O)c2cccc(C(=O)OC)c2)cc3)c1"),
+        ("diphenyl ethane-1,2-diyl dibutanedioate", "O=C(Oc1ccccc1)CCC(=O)OCCOC(=O)CCC(=O)Oc1ccccc1"),
+        ("diphenyl 1,4-phenylene dibutanedioate", "O=C(Oc1ccccc1)CCC(=O)Oc1ccc(OC(=O)CCC(=O)Oc2ccccc2)cc1"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        let pin = NamingOptions { language:NamingLanguage::English, kind:NameKind::Preferred };
+        g.atoms.rotate_left(5);
+        g.bonds.reverse();
+        assert_eq!(structure_to_name(&g,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}")).name,name);
+        let parsed = name_to_structure(&NameInput { name:name.into(), language:pin.language, kind:Some(pin.kind) }).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let mixed = smiles::parse_smiles("COC(=O)C1=CC=CC(C(=O)Oc3ccc(OC(=O)c2cccc(C(=O)OC)c2)cc3)=C1").unwrap();
+    let pin = NamingOptions { language:NamingLanguage::English, kind:NameKind::Preferred };
+    assert_eq!(structure_to_name(&mixed,&pin).unwrap().name,"dimethyl 1,4-phenylene di(benzene-1,3-dicarboxylate)");
 }
