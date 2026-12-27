@@ -160,7 +160,7 @@ fn parent_locant_key(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignment]
 // P-44/P-52.2.8: one chemical parent-profile decision shared by
 // full substitutive construction and multiplicative-parent eligibility.
 // Keep every tied actual mapping; no name or storage-order discriminator.
-fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment])
+pub(super) fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment])
     ->Result<(Vec<Vec<String>>,Vec<crate::rules::DecisionStep>),NamingFailure> {
     let principals=groups.iter().filter(|a|a.role.is_principal()).collect::<Vec<_>>();
     if paths.is_empty() {

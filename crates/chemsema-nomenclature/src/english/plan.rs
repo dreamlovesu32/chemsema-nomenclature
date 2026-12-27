@@ -2198,18 +2198,29 @@ pub(crate) fn plan_amido_reference(g:&ChemicalGraphV1,sites:&BTreeSet<String>)->
 // P-29.3.2/P-65.6.3.3.3: only the actual esterified OH sites
 // supply the organyl free valences. Remaining OH/oxo groups are prefixes.
 // Oxygen identities keep distinct geminal occurrences on the same carbon.
-pub(crate) fn plan_alcohol_chain_reference(g:&ChemicalGraphV1,path:&[String],oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+fn alcohol_reference_groups(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<Vec<GroupAssignment>>,NamingFailure> {
     let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let groups=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Hydroxy {carbon,oxygen}if oxygens.contains(oxygen)=>Some(GroupAssignment {occurrence:f.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
     if groups.len()!=oxygens.len()||groups.is_empty(){return Ok(None);}
+    Ok(Some(groups))
+}
+
+// Parent ranking precedes prefix construction. Use all the hydrolysed
+// ester ports for the P44 comparison, then recover only the winning
+// ports when constructing each local alcohol reference.
+pub(crate) fn alcohol_parent_paths(g:&ChemicalGraphV1, paths:Vec<Vec<String>>, oxygens:&BTreeSet<String>)
+ ->Result<(Vec<Vec<String>>,Vec<crate::rules::DecisionStep>),NamingFailure> {
+    let groups=alcohol_reference_groups(g,oxygens)?.ok_or_else(||NamingFailure::Internal {message:"competing alcohol ports do not match physical hydroxyl sites".into()})?;
+    carbon_parent::profiled_paths(g,paths,&groups)
+}
+pub(crate) fn plan_alcohol_chain_reference(g:&ChemicalGraphV1,path:&[String],oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let Some(groups)=alcohol_reference_groups(g,oxygens)? else{return Ok(None);};
     if groups.iter().any(|a|!path.contains(&a.parent_atom)){return Ok(None);}
     let scope=FunctionalPrefixScope {role:GroupRole::PrincipalAlcohol,sites:oxygens.clone()};
     carbon_parent::select_paths_for_prefix_reference(g,vec![path.to_vec(),path.iter().rev().cloned().collect()],&groups,&scope)
 }
 pub(crate) fn plan_alcohol_attachment_reference(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<NameConstructionPlan>,NamingFailure> {
-    let facts=functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
-    let groups=facts.iter().filter_map(|f|match f {FunctionalOccurrence::Hydroxy {carbon,oxygen}if oxygens.contains(oxygen)=>Some(GroupAssignment {occurrence:f.clone(),role:GroupRole::PrincipalAlcohol,parent_atom:carbon.clone()}),_=>None}).collect::<Vec<_>>();
-    if groups.len()!=oxygens.len()||groups.is_empty(){return Ok(None);}
+    let Some(groups)=alcohol_reference_groups(g,oxygens)? else{return Ok(None);};
     let mut carbons=BTreeSet::new();let mut todo=vec![groups[0].parent_atom.clone()];
     while let Some(id)=todo.pop(){if !carbons.insert(id.clone()){continue;}todo.extend(neighbors(g,&id).into_iter().filter(|(id,_)|g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).map(|(id,_)|id.to_owned()));}
     if groups.iter().any(|a|!carbons.contains(&a.parent_atom)){return Ok(None);}

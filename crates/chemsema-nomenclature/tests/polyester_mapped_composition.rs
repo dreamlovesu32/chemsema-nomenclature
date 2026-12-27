@@ -1297,3 +1297,40 @@ fn paired_cyclic_terminals_preserve_ring_budget_and_suffix_orientation() {
     }
     assert!(matches!(name_to_structure(&input("methyl phenyl 3,6,9,12-tetraoxapentadecane-1,15-dioate")),Err(NamingFailure::Ambiguous{..})));
 }
+
+#[test]
+fn pendant_polyols_rank_site_count_before_length_and_locants() {
+    for (name,sm,rule) in [
+        ("1-{2-[3-(acetyloxy)propyl]cyclohexyl}ethane-1,2-diyl 1-butanoate 2-propanoate","C1(C(OC(=O)CCC)COC(=O)CC)C(CCCOC(=O)C)CCCC1","P-44.1.1"),
+        ("1-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}propane-1,3-diyl 1-butanoate 3-propanoate","C1(C(OC(=O)CCC)CCOC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1","P-44.3.2"),
+        ("1-{2-[3-(acetyloxy)-1-(formyloxy)propyl]cyclohexyl}propane-1,2-diyl 1-butanoate 2-propanoate","C1(C(OC(=O)CCC)C(OC(=O)CC)C)C(C(OC=O)CCOC(=O)C)CCCC1","P-44.4.1.8"),
+        ("3-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}propane-1,2-diyl 2-butanoate 1-propanoate","C1(CC(OC(=O)CCC)COC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1","P-44.3.2"),
+        ("1-{2-[3-(acetyloxy)-2-(formyloxy)propyl]cyclohexyl}propane-1,2-diyl 1-butanoate 2-propanoate","C1(C(OC(=O)CCC)C(OC(=O)CC)C)C(CC(OC=O)COC(=O)C)CCCC1","P-45.2.2"),
+        ("1-{2-[3-(acetyloxy)propyl]phenyl}ethane-1,2-diyl 1-butanoate 2-propanoate","c1(C(OC(=O)CCC)COC(=O)CC)c(CCCOC(=O)C)cccc1","P-44.1.1"),
+        ("1-{2-[3-(acetyloxy)propyl]cyclohexyl}ethane-1,2-diyl dipropanoate","C1(C(OC(=O)CC)COC(=O)CC)C(CCCOC(=O)C)CCCC1","P-44.1.1"),
+        ("1-{2-[3-(acetyloxy)propyl]cyclohexyl}ethane-1,2-diyl 1-acetate 2-propanoate","C1(C(OC(=O)C)COC(=O)CC)C(CCCOC(=O)C)CCCC1","P-44.1.1"),
+        ("1-{2-[3-(acetyloxy)propyl]phenyl}ethane-1,2-diyl 1-butanoate 2-propanoate","C1(C(OC(=O)CCC)COC(=O)CC)=C(CCCOC(=O)C)C=CC=C1","P-44.1.1"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let out=structure_to_name(&g,&opts()).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+            assert_eq!(out.name,name);
+            assert!(out.decisions.iter().any(|d|d.source_section==rule),"{name} needs {rule}");
+            assert!(!out.decisions.iter().any(|d|d.source_section=="P-45.5"));
+            g.atoms.rotate_left(7);g.bonds.reverse();
+        }
+        let a=analyze_name(&input(name),&Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+        assert!(a.input_requirement.is_ok(),"{name} {:?}",a.input_requirement);
+    }
+}
+
+#[test]
+fn shorter_pendant_source_does_not_inherit_the_preferred_designation() {
+    let g=smiles::parse_smiles("C1(C(OC(=O)CCC)CCOC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1").unwrap();
+    let other="1-{2-[1-(butanoyloxy)-3-(propanoyloxy)propyl]cyclohexyl}ethane-1,2-diyl 2-acetate 1-formate";
+    let a=analyze_name(&input(other),&Default::default()).unwrap();
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.supplied.designation,None);
+}

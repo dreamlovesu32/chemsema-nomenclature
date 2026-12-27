@@ -32,7 +32,7 @@ pub(crate) fn plan_alcohol_organyl(reference:&ChemicalGraphV1,oxygens:&BTreeSet<
 #[derive(Debug,Clone)]
 pub struct PolyolAcidArm {pub oxygen:String,pub carrier:String,pub acyl:AcylSubstituentPlan}
 #[derive(Debug,Clone)]
-pub struct AlcoholPolyesterPlan {geometry:Option<(String,geometry::Descriptor)>,competing_chains:bool,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
+pub struct AlcoholPolyesterPlan {geometry:Option<(String,geometry::Descriptor)>,chain_rule:Option<&'static str>,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
 struct Anion {word:String,substituted:bool}
 fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
     let acid=acyl.acid_reference_parent();
@@ -82,9 +82,16 @@ impl AlcoholPolyesterPlan {
         if self.geometry.is_some() {
             named.decisions.push(trace("P-92.2.1/P-92.4.1/P-93.4.2.1.1","the two carbon references on CH=CH outrank hydrogen; mapped onto the acid chain"));
         }
-        if self.competing_chains {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-44/P-45.2","two equal-length fully esterified chains with equal suffix and ring-prefix locants"));
-            named.decisions.push(trace("P-45.5","compared both complete functional class names after the parent criteria tied"));
+        if let Some(rule)=self.chain_rule {
+            named.decisions.push(trace("P-65.6.3.3.4.2","compared two mapped alcohol parents while retaining off-parent esters as prefixes"));
+            let detail=match rule {
+                "P-44.1.1"=>"more ester-bearing sites on the alcohol parent",
+                "P-44.3.2"=>"longer chain after equal ester site counts",
+                "P-44.4.1.8"=>"lower free-valence locants after equal chain lengths",
+                "P-45.2.2"=>"lower ring prefix locant after equal free-valence locants",
+                _=>"compared both complete functional class names after the parent and prefix criteria tied",
+            };
+            named.decisions.push(trace(rule,detail));
         }
         named.decisions.push(self.mapping_decision());if self.alcohol.compound().is_none(){named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));}named.decisions.extend(self.alcohol.parent().parent_selection_steps().iter().map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
         if let Some(e)=issue {named.warnings.push(format!("General construction; complete Preferred qualification unavailable: {e:?}"));}
@@ -144,7 +151,7 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     if ambiguous && alcohol.compound().is_some(){
         return Err(pending("nonequivalent compound alcohol sites require composite attachment locants"));
     }
-    Ok(Some(AlcoholPolyesterPlan {geometry:None,competing_chains:false,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
+    Ok(Some(AlcoholPolyesterPlan {geometry:None,chain_rule:None,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]

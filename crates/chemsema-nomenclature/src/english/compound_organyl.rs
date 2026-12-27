@@ -90,7 +90,7 @@ pub(super) fn repeated_pair(g:&ChemicalGraphV1,parts:&EsterComponents,index:usiz
     if plan.central.parent_family()!=ParentFamily::SaturatedCarbonRing
         || !plan.central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
     let numbering=plan.numbering();
-    Ok(Some(AlcoholPolyesterPlan {geometry:None,competing_chains:false,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
+    Ok(Some(AlcoholPolyesterPlan {geometry:None,chain_rule:None,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
 }
 // P15/P29/P65: direct composition AST. Central and arm source syntax are
 // interpreted independently; no generated full name is compared for admission.
@@ -156,29 +156,30 @@ fn append_arms(mut graph:ChemicalGraphV1,roots:Vec<String>,mut numbering:Vec<Str
 fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bonds.iter().any(|b|b.id==format!("compound-source-b-{n}")){n+=1;}format!("compound-source-b-{n}")}
 
 // P-65.6.3.3.4.2. Two disjoint pendant polyol chains. Establish
-// equal P44/P45.2 keys structurally before comparing the complete names.
+// the P44 key on the entire polyol before building local references.
 pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:usize)->Result<Option<AlcoholPolyesterPlan>,NamingFailure>{
-    if parts.sites.len()<4 || g.bonds.len()!=g.atoms.len() || !crate::english::plan::p45_5_simple_domain(g){return Ok(None);}
+    if parts.sites.len()<3 || g.bonds.len()!=g.atoms.len() || !crate::english::plan::p45_5_simple_domain(g){return Ok(None);}
     let ids=&parts.components[index];
     let carbons=g.atoms.iter().filter(|a|ids.contains(&a.id)&&a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
-    if ids.len()!=carbons.len()+parts.sites.len() || g.bonds.iter().any(|b|b.atoms.iter().all(|id|ids.contains(id))&&b.kind!=BondKind::Single){return Ok(None);}
+    if ids.len()!=carbons.len()+parts.sites.len(){return Ok(None);}
     let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))? else{return Ok(None);};
-    let ring=cycle.into_iter().collect::<BTreeSet<_>>();
+    let ring=cycle.iter().cloned().collect::<BTreeSet<_>>();
+    let benzene=crate::english::plan::benzene_cycle(g,&ring,&cycle[0]).is_some();
+    if g.bonds.iter().any(|b|b.atoms.iter().all(|id|ids.contains(id))&&b.kind!=BondKind::Single
+        && !(benzene && b.atoms.iter().all(|id|ring.contains(id)))){return Ok(None);}
     let mut outside=carbons.difference(&ring).cloned().collect::<BTreeSet<_>>();
     let carriers=parts.sites.iter().map(|s|s.organyl.clone()).collect::<BTreeSet<_>>();
-    if carriers!=outside || carriers.len()!=parts.sites.len(){return Ok(None);}
-    // Distinct straight-chain alkanoates only. Repeated acids may
-    // require an independent multiplicative construction.
-    let mut lengths=BTreeSet::new();
+    if !carriers.is_subset(&outside) || carriers.len()!=parts.sites.len(){return Ok(None);}
+    // Saturated unbranched monoacids. Unlike arms cannot multiply.
     for site in &parts.sites {
         let acid=&parts.components[site.acid_component];
-        if !lengths.insert(acid.len())||g.atoms.iter().filter(|a|acid.contains(&a.id)&&a.id!=site.oxo).any(|a|
+        if g.atoms.iter().filter(|a|acid.contains(&a.id)&&a.id!=site.oxo).any(|a|
             a.atomic_number!=6||adjacent(g,&a.id).iter().filter(|(n,_)|n.atomic_number==6).count()>2||
             adjacent(g,&a.id).iter().any(|(n,k)|n.id!=site.oxo&&*k!=BondKind::Single)){return Ok(None);}
     }
     let mut paths=Vec::new();
     for anchor in &ring {
-        let mut next=adjacent(g,anchor).into_iter().filter(|(n,_)|carriers.contains(&n.id)).map(|(n,_)|n.id.clone()).collect::<Vec<_>>();
+        let mut next=adjacent(g,anchor).into_iter().filter(|(n,_)|outside.contains(&n.id)).map(|(n,_)|n.id.clone()).collect::<Vec<_>>();
         if next.is_empty(){continue;}
         let mut path=Vec::new();
         while let Some(id)=next.pop(){
@@ -188,8 +189,20 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
         }
         paths.push(path);
     }
-    let [left,right]=paths.as_slice() else{return Ok(None);};
-    if !outside.is_empty()||left.len()!=right.len(){return Ok(None);}
+    if !outside.is_empty()||paths.len()!=2||paths.iter().any(|path|!path.iter().any(|id|carriers.contains(id))){return Ok(None);}
+    // Multiplication is possible only for equivalent alcohol arms.
+    // Use the complete component rooted at the ring-side carbon, including
+    // all ester-derived OH positions. Preserve that case for a separate
+    // decision when any monoacid is repeated across the two arms.
+    let polyol=parts.alcohol_reference(g,index)?;
+    let normalized=crate::chemistry::normalized_benzene_representation(&polyol).map_err(|m|invalid(&m))?;
+    if same_rooted_component(&normalized,&paths[0][0],&normalized,&paths[1][0])? {
+        let acids=|path:&[String]|parts.sites.iter().filter(|s|path.contains(&s.organyl))
+            .map(|s|parts.components[s.acid_component].len()).collect::<BTreeSet<_>>();
+        if !acids(&paths[0]).is_disjoint(&acids(&paths[1])){return Ok(None);}
+    }
+    let ports=parts.sites.iter().map(|s|s.oxygen.clone()).collect();
+    let (paths,steps)=crate::english::plan::alcohol_parent_paths(&polyol,paths,&ports)?;
     let candidate=|path:&[String]|->Result<AlcoholPolyesterPlan,NamingFailure>{
         let mut keep=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
         let mut recovered=BTreeSet::new();
@@ -203,10 +216,35 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
         crate::engine::validate_public_graph_semantics(&reference)?;
         let mapped=crate::english::plan::plan_alcohol_chain_reference(&reference,path,&recovered)?.and_then(|p|p.structure)
             .ok_or_else(||pending("pendant polyol requires a complete substituted ring prefix"))?;
-        let mut plan=finish_alcohol_plan(g,parts,reference,recovered,AlcoholOrganylPlan::Simple(mapped))?.ok_or_else(||pending("missing pendant alcohol plan"))?;
-        if plan.numbering!=path{return Err(pending("ring prefix must have the first chain locant"));}
-        plan.competing_chains=true;
-        Ok(plan)
+        finish_alcohol_plan(g,parts,reference,recovered,AlcoholOrganylPlan::Simple(mapped))?
+            .ok_or_else(||pending("missing pendant alcohol plan"))
     };
-    super::super::ester_assembly::preferred_finalist(g,candidate(left)?,candidate(right)?,|p|p.render(NameKind::Preferred)).map(Some)
+    let (mut selected,rule)=match paths.as_slice(){
+        [winner]=>{
+            let step=steps.iter().find(|s|s.survivors_before>s.survivors_after);
+            let rule=match step.map(|s|s.rule_id) {
+                Some("en.iupac2013.p-44.1.1")=>"P-44.1.1",
+                Some("en.iupac2013.p44.3.2")=>"P-44.3.2",
+                Some("en.iupac2013.p-44.4.1.8")=>"P-44.4.1.8",
+                _=>return Err(pending("unexpected parent criterion on saturated pendant chains")),
+            };
+            (candidate(winner)?,rule)
+        }
+        [left,right]=>{
+            let (a,b)=(candidate(left)?,candidate(right)?);
+            // Both paths have exactly one ring prefix. With no other
+            // substituent, citation order cannot distinguish equal locants.
+            let key=|p:&AlcoholPolyesterPlan|p.alcohol.parent().prefix_locant_key().0;
+            let (x,y)=(key(&a),key(&b));
+            if x.len()!=1||y.len()!=1{return Err(pending("expected a single mapped ring prefix per pendant chain"));}
+            match x.cmp(&y){
+                std::cmp::Ordering::Less=>(a,"P-45.2.2"),
+                std::cmp::Ordering::Greater=>(b,"P-45.2.2"),
+                std::cmp::Ordering::Equal=>(super::super::ester_assembly::preferred_finalist(g,a,b,|p|p.render(NameKind::Preferred))?,"P-45.5"),
+            }
+        }
+        _=>return Err(pending("no pendant alcohol parent survived")),
+    };
+    selected.chain_rule=Some(rule);
+    Ok(Some(selected))
 }
