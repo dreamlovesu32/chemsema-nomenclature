@@ -14,8 +14,47 @@ enum Central {
     Carbon(MappedNamePlan),
     Bridge { atom: String, group: Bridge },
 }
-// P-14.3, P-15.3.1.2.2.4, P-65.6.3.3.3.2. The central atom is
-// outside both local numberings. Its index never appears in a name.
+// P-14.3, P-15.3.1.2.2.4, P-65.6.3.3.3.2. The centre is
+// outside both local numberings. Its indices never appear in acid locants.
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+pub(crate) struct PairedArms {
+    centre: usize,
+    length: usize,
+}
+impl PairedArms {
+    // Retain the ring numbering only when the entire hydrolysed
+    // alcohol admits that symmetry. The caller checks the labelled graph.
+    pub(super) fn alternatives(self, selected: &[String], anchors: [&str; 2]) -> Vec<Vec<String>> {
+        let (core, arms) = selected.split_at(self.centre);
+        let mut other = arms.to_vec();
+        other.rotate_left(self.length);
+        let mut choices = vec![selected.to_vec()];
+        if self.centre == 1 {
+            choices.push([core, &other].concat());
+        } else {
+            // A ring map exchanging two anchors is determined by the
+            // image of one anchor and the direction. At most two survive.
+            let position = |id: &str| core.iter().position(|a| a == id);
+            let (Some(a), Some(b)) = (position(anchors[0]), position(anchors[1])) else {
+                return choices;
+            };
+            let n = core.len();
+            for forward in [true, false] {
+                let image = |i: usize| if forward {
+                    (b + i + n - a) % n
+                } else {
+                    (a + b + n - i) % n
+                };
+                if image(b) == a {
+                    let ring = (0..n).map(|i| core[image(i)].clone());
+                    choices.push(ring.chain(other.iter().cloned()).collect());
+                }
+            }
+        }
+        choices
+    }
+}
+
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
 pub(super) struct ArmPosition {
     local: usize,
@@ -23,11 +62,12 @@ pub(super) struct ArmPosition {
 }
 
 impl ArmPosition {
-    pub(super) fn from_index(index: usize, length: usize) -> Result<Self, NamingFailure> {
-        if length == 0 || index <= 1 || index - 2 >= 2 * length {
+    pub(super) fn from_index(index: usize, pair: PairedArms) -> Result<Self, NamingFailure> {
+        let PairedArms { centre, length } = pair;
+        if length == 0 || index <= centre || index - centre > 2 * length {
             return Err(invalid("ester attachment is outside the two arms"));
         }
-        Ok(Self { local: (index - 2) % length + 1, primed: index - 2 >= length })
+        Ok(Self { local: (index - centre - 1) % length + 1, primed: index - centre - 1 >= length })
     }
 
     pub(super) fn key(self) -> (usize, bool) {
@@ -38,7 +78,8 @@ impl ArmPosition {
         format!("{}{}", self.local, if self.primed { "′" } else { "" })
     }
 
-    pub(super) fn read_group(text: &str, length: usize) -> Result<(Vec<usize>, bool), NamingFailure> {
+    pub(super) fn read_group(text: &str, pair: PairedArms) -> Result<(Vec<usize>, bool), NamingFailure> {
+        let PairedArms { centre, length } = pair;
         let mut previous = None;
         let mut qualified = true;
         let mut indices = Vec::new();
@@ -51,21 +92,19 @@ impl ArmPosition {
             let label = Self { local, primed: s != n };
             qualified &= previous.is_none_or(|p|p < label) && label.spelling() == s;
             previous = Some(label);
-            indices.push(1 + local + if label.primed { length } else { 0 });
+            indices.push(centre + local + if label.primed { length } else { 0 });
         }
         Ok((indices, qualified))
     }
 }
 
 impl CompoundOrganyl {
-    pub(super) fn paired_length(&self) -> Option<usize> {
-        if !self.extra.is_empty() && matches!(self.central, Central::Bridge { .. })
-            && !self.dioxy_chain() && self.arms.len() == 2
-        {
-            Some(self.arms[0].path.len())
-        } else {
-            None
+    pub(super) fn paired_arms(&self) -> Option<PairedArms> {
+        if self.extra.is_empty() || self.dioxy_chain() || self.arms.len() != 2 {
+            return None;
         }
+        let centre = self.carbon_parent().map_or(1, |m|m.numbering().len());
+        Some(PairedArms { centre, length: self.arms[0].path.len() })
     }
     pub(super) fn carbon_parent(&self) -> Option<&MappedNamePlan> {
         match &self.central {
@@ -554,9 +593,20 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
     let polyol=parts.alcohol_reference(g,index)?;
     let normalized=crate::chemistry::normalized_benzene_representation(&polyol).map_err(|m|invalid(&m))?;
     if same_rooted_component(&normalized,&paths[0][0],&normalized,&paths[1][0])? {
-        let acids=|path:&[String]|parts.sites.iter().filter(|s|path.contains(&s.organyl))
-            .map(|s|parts.components[s.acid_component].len()).collect::<BTreeSet<_>>();
-        if !acids(&paths[0]).is_disjoint(&acids(&paths[1])){return Ok(None);}
+        // Test equality at the carbonyl carbon. Atom counts alone
+        // cannot certify an acid class once isomeric residues are present.
+        let acids = |path: &[String]| parts.sites.iter()
+            .filter(|s| path.contains(&s.organyl))
+            .map(|s| fragment(g, &parts.components[s.acid_component], &s.carbon))
+            .collect::<Vec<_>>();
+        let right = acids(&paths[1]);
+        for (acid, root) in acids(&paths[0]) {
+            for (other, anchor) in &right {
+                if same_rooted_component(&acid, &root, other, anchor)? {
+                    return Ok(None);
+                }
+            }
+        }
     }
     let ports=parts.sites.iter().map(|s|s.oxygen.clone()).collect();
     let (paths,steps)=crate::english::plan::alcohol_parent_paths(&polyol,paths,&ports)?;
@@ -867,8 +917,11 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
     let Some(mut base) = base else {
         return Ok(None);
     };
-    if base.numbering.len() == 1 + 2 * n && base.sites.len() == 2 {
-        base.positions = AlcoholPositions::Paired(n);
+    if base.sites.len() == 2 {
+        base.positions = AlcoholPositions::Paired(PairedArms {
+            centre: base.numbering.len() - 2 * n,
+            length: n,
+        });
     }
     let num = base.sites.len();
     let graph = &mut base.graph;

@@ -78,8 +78,8 @@ impl AlcoholPolyesterPlan {
             let mut ls=indices.iter().map(|i|locant(&self.numbering,&self.arms[*i].carrier)).collect::<Result<Vec<_>,_>>()?;ls.sort_unstable();
             let label=if !self.locants_required {
                 String::new()
-            } else if let Some(length)=self.alcohol.compound().and_then(compound::CompoundOrganyl::paired_length) {
-                let mut labels=ls.iter().map(|&i|compound::ArmPosition::from_index(i,length)).collect::<Result<Vec<_>,_>>()?;
+            } else if let Some(layout)=self.alcohol.compound().and_then(compound::CompoundOrganyl::paired_arms) {
+                let mut labels=ls.iter().map(|&i|compound::ArmPosition::from_index(i,layout)).collect::<Result<Vec<_>,_>>()?;
                 labels.sort_unstable();
                 format!("{}-",labels.into_iter().map(|l|l.spelling()).collect::<Vec<_>>().join(","))
             } else {format!("{}-",ls.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
@@ -160,13 +160,9 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     // locants. The full allocation test below proves whether all
     // assignments to a concatenated group give the same graph.
     let selected=alcohol.numbering();let mut numberings=Vec::new();
-    let pair=alcohol.compound().and_then(compound::CompoundOrganyl::paired_length);
-    if let Some(length)=pair {
-        // Only switch two whole equivalent arms. The local free-valence
-        // directions and the common bridge remain fixed.
-        let mut swapped=selected.clone();
-        swapped[1..].rotate_left(length);
-        numberings.extend([selected.clone(),swapped]);
+    let pair=alcohol.compound().and_then(compound::CompoundOrganyl::paired_arms);
+    if let (Some(layout),Some(c))=(pair,alcohol.compound()) {
+        numberings=layout.alternatives(&selected,[&c.arms[0].central,&c.arms[1].central]);
     }else if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().map(MappedNamePlan::parent_family),Some(ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
     // P-29.3.2/P-14.4 precedes acid citation order. Hydrolysis can
     // make a free OH and an ester-derived OH chemically equal; only maps
@@ -187,7 +183,7 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
                 if anion.word != *word {continue;}
                 let index=locant(n,&a.carrier)?;
                 labels.push(match pair {
-                    Some(length)=>compound::ArmPosition::from_index(index,length)?.key(),
+                    Some(layout)=>compound::ArmPosition::from_index(index,layout)?.key(),
                     None=>(index,false),
                 });
             }
@@ -207,7 +203,7 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub(crate) enum AlcoholPositions { Parent, Compound, Paired(usize) }
+pub(crate) enum AlcoholPositions { Parent, Compound, Paired(compound::PairedArms) }
 pub(crate) struct WrittenAlcohol {pub(crate) positions:AlcoholPositions,pub(crate) graph:ChemicalGraphV1,pub(crate) sites:Vec<(String,String)>,pub(crate) numbering:Vec<String>,pub(crate) qualified:bool}
 pub(crate) fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
     if let Some(compound)=compound::parse(word)? {return Ok(Some(compound));}
@@ -277,8 +273,8 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     for &part in &words[1..] {
         let (labels,parsed)=if let Some(a)=counted_anion(part)?{all_explicit=false;(None,a)}else{
             let Some((labels,body))=part.split_once('-')else{return Ok(None);};
-            let labels=if let AlcoholPositions::Paired(length)=alcohol.positions {
-                let (indices,qualified)=compound::ArmPosition::read_group(labels,length)?;
+            let labels=if let AlcoholPositions::Paired(layout)=alcohol.positions {
+                let (indices,qualified)=compound::ArmPosition::read_group(labels,layout)?;
                 syntax &= qualified;
                 indices
             }else{

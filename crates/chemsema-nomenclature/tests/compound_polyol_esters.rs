@@ -784,3 +784,58 @@ fn repeated_arm_local_positions_distinguish_equal_formula_allocations() {
     assert!(a.parsed.graph.is_isomorphic_to(&targets[1]).unwrap());
     assert!(a.input_requirement.is_err());
 }
+
+#[test]
+fn ring_centres_exchange_whole_arms_only_with_a_matching_ring_map() {
+    for (sm, word) in [
+        ("CC(=O)OCC(OC(=O)CC)c1ccc(C(OC(C)=O)COC(=O)CC)cc1",
+         "1,4-phenylenedi(ethane-1,1,2-triyl) 1,2′-diacetate 1′,2-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)c1ccc(C(OC(=O)CC)COC(C)=O)cc1",
+         "1,4-phenylenedi(ethane-1,1,2-triyl) 2,2′-diacetate 1,1′-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)C1CC(C(OC(C)=O)COC(=O)CC)CCC1",
+         "cyclohexane-1,3-diyldi(ethane-1,1,2-triyl) 1,2′-diacetate 1′,2-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)Cc1ccccc1CC(OC(C)=O)COC(=O)CC",
+         "1,2-phenylenedi(propane-3,1,2-triyl) 1,2′-diacetate 1′,2-dipropanoate"),
+        // Disjoint acid classes stay in P-65.6.3.3.4.2 / P-45.5.
+        ("CC(=O)OCC(OC(C)=O)c1ccc(C(OC(=O)CC)COC(=O)CC)cc1",
+         "1-{4-[1,2-bis(acetyloxy)ethyl]phenyl}ethane-1,2-diyl dipropanoate"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..3 {
+            let named = structure_to_name(&g, &NamingOptions {
+                language: NamingLanguage::English, kind: NameKind::Preferred,
+            }).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(named.name, word);
+            if word.contains("bis(acetyloxy)") {
+                assert!(named.decisions.iter().any(|d| d.source_section=="P-45.5"));
+            }
+            g.atoms.rotate_left(7);
+            for bond in &mut g.bonds { bond.atoms.reverse(); }
+            g.bonds.reverse();
+        }
+        let input = NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+        };
+        let a = analyze_name(&input, &Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.input_requirement.is_ok(), "{word} {:?}", a.input_requirement);
+        assert!(chemistry::same_benzene_core_representation(&g, &a.parsed.graph).unwrap());
+    }
+}
+
+#[test]
+fn disjoint_repeated_acids_keep_both_competing_parents() {
+    // P-65.6.3.3.4.2, P-45.5. Both candidates have two oxygens,
+    // two parent carbons and a single phenyl prefix at the same position.
+    // The acetyloxy prefix precedes propanoyloxy.
+    let g = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)c1ccc(C(OC(=O)CC)COC(=O)CC)cc1").unwrap();
+    for (word, preferred) in [
+        ("1-{4-[1,2-bis(acetyloxy)ethyl]phenyl}ethane-1,2-diyl dipropanoate", true),
+        ("1-{4-[1,2-bis(propanoyloxy)ethyl]phenyl}ethane-1,2-diyl diacetate", false),
+    ] {
+        let a = analyze_name(&NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+        }, &Default::default()).unwrap();
+        assert!(chemistry::same_benzene_core_representation(&g, &a.parsed.graph).unwrap());
+        assert_eq!(a.input_requirement.is_ok(), preferred);
+    }
+}
