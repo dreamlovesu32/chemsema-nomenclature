@@ -170,6 +170,18 @@ impl EsterNetworkPlan {
                 &format!("each repeated monoester bears its terminal organyl at acid locant {loc}"),
             ));
         }
+        for rule in self
+            .components
+            .terminal_prefix_atoms
+            .values()
+            .copied()
+            .collect::<BTreeSet<_>>()
+        {
+            n.decisions.push(trace(
+                &format!("P-41/{rule}/P-65.6.3.3.4.1"),
+                "terminal carbon-bound prefix retained in the complete alcohol arm",
+            ));
+        }
         n.decisions.extend(acid.decisions);
         n.decisions.push(self.mapping_decision());
         Ok(n)
@@ -397,7 +409,9 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         }
         allowed.remove(&outer.oxygen);
         if g.atoms.iter().filter(|a| allowed.contains(&a.id)).any(|a| {
-            !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53) && !ester_oxygens.contains(&a.id)
+            !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53)
+                && !ester_oxygens.contains(&a.id)
+                && !parts.terminal_prefix_atoms.contains_key(&a.id)
         }) {
             return Err(unresolved(
                 "terminal network alcohol needs its further functional/replacement operation",

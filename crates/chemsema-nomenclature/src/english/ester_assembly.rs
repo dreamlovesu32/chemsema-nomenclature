@@ -15,6 +15,9 @@ pub(crate) struct EsterCut {
 pub(crate) struct EsterComponents {
     pub sites: Vec<EsterCut>,
     pub components: Vec<BTreeSet<String>>,
+    // P41, P62.2.3, P63.1.4. Only monovalent, carbon-bound
+    // alcohol-side groups can be prefixes without extending a bridge.
+    pub(super) terminal_prefix_atoms: BTreeMap<String, &'static str>,
 }
 // P-15.3.1.2.2/P-44.3.2. Trace from the alcohol oxygen to
 // the physical ring. The path excludes the ring carbon and is ordered
@@ -262,7 +265,7 @@ impl EsterComponents {
             }
             components.push(component);
         }
-        let sites = sites
+        let sites: Vec<EsterCut> = sites
             .into_iter()
             .map(|(carbon, oxo, oxygen, organyl)| EsterCut {
                 acid_component: owner[&carbon],
@@ -273,7 +276,44 @@ impl EsterComponents {
                 organyl,
             })
             .collect();
-        Ok(Some(Self { sites, components }))
+        let mut terminal_prefix_atoms = BTreeMap::new();
+        let mut alcohol_counts = vec![0usize; components.len()];
+        let mut acid_sites = vec![false; components.len()];
+        for site in &sites {
+            alcohol_counts[site.alcohol_component] += 1;
+            acid_sites[site.acid_component] = true;
+        }
+        let carbons = g
+            .atoms
+            .iter()
+            .filter(|a| a.atomic_number == 6)
+            .map(|a| a.id.as_str())
+            .collect::<BTreeSet<_>>();
+        for fact in facts {
+            use crate::chemistry::FunctionalOccurrence as F;
+            let (carbon, atom, rule) = match fact {
+                F::Hydroxy { carbon, oxygen } => (carbon, oxygen, "P-63.1.4"),
+                F::Amino {
+                    attached_atom,
+                    nitrogen,
+                } => (attached_atom, nitrogen, "P-62.2.3"),
+                F::Halogen { carbon, atom, .. } => (carbon, atom, "P-61.3.1"),
+                _ => continue,
+            };
+            let index = owner[carbon];
+            if owner[atom] == index
+                && alcohol_counts[index] == 1
+                && !acid_sites[index]
+                && carbons.contains(carbon.as_str())
+            {
+                terminal_prefix_atoms.insert(atom.clone(), rule);
+            }
+        }
+        Ok(Some(Self {
+            sites,
+            components,
+            terminal_prefix_atoms,
+        }))
     }
     // P65.1/P65.6: a private acid reference restores each actual ester
     // oxygen as OH. That oxygen also belongs to its own alcohol reference;
@@ -691,8 +731,11 @@ impl EsterComponents {
             || g.bonds.len() > g.atoms.len() + 2
             || !self.independent_acid_alcohol_tree()
             || !crate::english::plan::p45_5_simple_domain(g)
-            || !g.atoms.iter().all(|a| matches!(a.atomic_number, 6 | 8))
-            || g.atoms.iter().filter(|a| a.atomic_number == 8).count() != 8
+            || g.atoms.iter().any(|a| {
+                a.atomic_number != 6
+                    && !self.terminal_prefix_atoms.contains_key(&a.id)
+                    && !self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id)
+            })
         {
             return Ok(false);
         }

@@ -277,3 +277,62 @@ fn isolated_rings_on_acids_bridge_and_terminals_use_their_own_maps() {
     let pin = NamingOptions { language:NamingLanguage::English, kind:NameKind::Preferred };
     assert_eq!(structure_to_name(&mixed,&pin).unwrap().name,"dimethyl 1,4-phenylene di(benzene-1,3-dicarboxylate)");
 }
+
+#[test]
+fn terminal_alcohol_prefixes_survive_acid_multiplication() {
+    for (word,sm) in [
+        ("bis(2-aminoethyl) 2-hydroxypropane-1,3-diyl dibutanedioate","NCCOC(=O)CCC(=O)OCC(O)COC(=O)CCC(=O)OCCN"),
+        ("bis(3-chloro-2-hydroxypropyl) ethane-1,2-diyl dibutanedioate","ClCC(O)COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC(O)CCl"),
+        ("bis(2-hydroxyethyl) ethane-1,2-diyl dibutanedioate", "OCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCO"),
+        ("bis(2-aminoethyl) ethane-1,2-diyl dibutanedioate", "NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCN"),
+        ("(2-aminoethyl) (2-hydroxyethyl) ethane-1,2-diyl dibutanedioate", "NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCO"),
+        ("bis(2-hydroxyethyl) ethane-1,2-diyl di(benzene-1,3-dicarboxylate)", "OCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCO)c2)c1"),
+        ("bis(2-chloroethyl) ethane-1,2-diyl di(benzene-1,3-dicarboxylate)", "ClCCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCCl)c2)c1"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+        gold.atoms.rotate_right(7);
+        gold.bonds.reverse();
+        let n=structure_to_name(&gold,&pin).unwrap_or_else(|e| panic!("{sm}: {e:?}"));
+        assert_eq!(n.name,word);
+        for (rule,group) in [("P-63.1.4","hydroxy"),("P-62.2.3","amino"),("P-61.3.1","chloro")] {
+            let terminal=word.split(' ').take_while(|w|!w.ends_with("diyl")).any(|w|w.contains(group));
+            assert_eq!(n.decisions.iter().any(|d|d.source_section.starts_with(&format!("P-41/{rule}/"))),terminal,"{word}");
+        }
+        let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
+        let parsed=name_to_structure(&input).unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}
+
+#[test]
+fn unequal_acids_keep_functionalized_alcohol_atoms() {
+    for (word,sm) in [
+        ("(2-hydroxyethyl) 2-[(3-methoxy-3-oxopropanoyl)oxy]ethyl butanedioate","COC(=O)CC(=O)OCCOC(=O)CCC(=O)OCCO"),
+        ("2-{[3-(2-aminoethoxy)-3-oxopropanoyl]oxy}ethyl methyl butanedioate","NCCOC(=O)CC(=O)OCCOC(=O)CCC(=O)OC"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+        let n=structure_to_name(&gold,&pin).unwrap_or_else(|e| panic!("{sm}: {e:?}"));
+        assert_eq!(n.name,word);
+        let parsed=name_to_structure(&NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)}).unwrap_or_else(|e| panic!("{word}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}
+
+#[test]
+fn terminal_alcohol_prefixes_preserve_assignment_and_method_boundaries() {
+    let input=NameInput{name:"(2-aminoethyl) (2-hydroxyethyl) butane-1,3-diyl dibutanedioate".into(),kind:None,language:NamingLanguage::English};
+    assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
+    let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    let wrong=NameInput{name:"di(2-aminoethyl) ethane-1,2-diyl dibutanedioate".into(),kind:Some(NameKind::Preferred),..input};
+    assert!(name_to_structure(&wrong).is_err());
+    for sm in [
+        "NCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OCCO",
+        "COCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC",
+        "NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC[15NH2]",
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        assert!(structure_to_name(&g,&pin).is_err(),"{sm}");
+    }
+}
