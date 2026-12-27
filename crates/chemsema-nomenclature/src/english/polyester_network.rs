@@ -150,7 +150,7 @@ impl EsterNetworkPlan {
                 ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
             )
         {
-            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1","two equivalent oriented ring acids, a terminal diol and only two internal oxygens; neither a linear phane nor a replacement chain"));
+            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","two equivalent oriented ring acids, a saturated acyclic diol and only two internal oxygens; neither a linear phane nor a replacement chain"));
         }
         if let Some(e) = &self.preferred_issue {
             n.warnings.push(format!(
@@ -310,7 +310,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
         ) {
             // P51.3.1 / P52.2.5.1. Exactly two isolated ring acids
-            // connected by a straight terminal diol. Neither phane nor
+            // connected by a saturated acyclic diol. Neither phane nor
             // skeletal replacement can outrank this multiplication.
             let simple_pair = matches!(
                 acid.parent_family(),
@@ -322,8 +322,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 && g.atoms.iter().all(|a| matches!(a.atomic_number, 6 | 8))
                 && g.atoms.iter().filter(|a| a.atomic_number == 8).count() == 8
                 && crate::english::plan::p45_5_simple_domain(g)
-                && super::ester_assembly::alcohol_path(g, &parts, inner)
-                    .is_some_and(|path| path.len() >= 2);
+                && parts.saturated_diol_tree(g, central_index);
             if !simple_pair {
                 preferred_issue = Some(unresolved(
                     "network cyclic acid requires its full parent and higher-method comparison",

@@ -864,3 +864,8 @@ fn substituted_ring_acyl_requires_its_own_locant() {
     let n=structure_to_name(&g,&opts()).unwrap();
     assert_eq!(n.name,"2-{[4-(methoxycarbonyl)cyclohexane-1-carbonyl]oxy}ethyl methyl benzene-1,4-dicarboxylate");
 }
+
+#[test]
+fn unequal_acid_chains_keep_substituted_bridges(){
+    pair("COC(=O)CC(=O)OCC(C)COC(=O)CCC(=O)OC","3-[(3-methoxy-3-oxopropanoyl)oxy]-2-methylpropyl methyl butanedioate",2,false);
+}

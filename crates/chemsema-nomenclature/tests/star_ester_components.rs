@@ -65,9 +65,9 @@ fn two_equivalent_ring_acids_keep_their_own_positions() {
 }
 
 #[test]
-fn branched_bridge_keeps_unique_ring_source_while_preferred_method_is_pending(){
-    let name="dimethyl 2-methylpropane-1,3-diyl di(benzene-1,3-dicarboxylate)";
-    let gold=smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCC(C)COC(=O)c2cccc(C(=O)OC)c2)c1").unwrap();
+fn cyclic_bridge_keeps_unique_ring_source_while_preferred_method_is_pending(){
+    let name="dimethyl cyclohexane-1,4-diyl di(benzene-1,3-dicarboxylate)";
+    let gold=smiles::parse_smiles("COC(=O)c1cccc(C(=O)OC3CCC(OC(=O)c2cccc(C(=O)OC)c2)CC3)c1").unwrap();
     let a=analyze_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)},
         &NameAnalysisOptions{context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
@@ -235,4 +235,24 @@ fn grouped_child_locants_do_not_select_acid_ports() {
         }).unwrap();
         assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
     }
+}
+
+#[test]
+fn substituted_central_diyl_separates_multiplication_from_end_assignment(){
+    for (sm,name) in [
+        ("COC(=O)c1cccc(C(=O)OCC(C)COC(=O)c2cccc(C(=O)OC)c2)c1",
+         "dimethyl 2-methylpropane-1,3-diyl di(benzene-1,3-dicarboxylate)"),
+        ("CCOC(=O)c1cccc(C(=O)OCC(C)COC(=O)c2cccc(C(=O)OC)c2)c1",
+         "ethyl methyl 2-methylpropane-1,3-diyl di(benzene-1,3-dicarboxylate)"),
+        ("COC(=O)c1cccc(C(=O)OCCC(C)OC(=O)c2cccc(C(=O)OC)c2)c1",
+         "dimethyl butane-1,3-diyl di(benzene-1,3-dicarboxylate)"),
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let n=structure_to_name(&g,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+        assert_eq!(n.name,name);
+        let parsed=name_to_structure(&NameInput{name:name.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English}).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let input=NameInput{name:"ethyl methyl butane-1,3-diyl di(benzene-1,3-dicarboxylate)".into(),kind:None,language:NamingLanguage::English};
+    assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
 }

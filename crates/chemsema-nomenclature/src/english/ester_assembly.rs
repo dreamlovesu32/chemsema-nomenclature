@@ -680,6 +680,40 @@ fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>,
 // diol. Permit two separate acid rings or a single cycle on an acid,
 // the bridge or a terminal alcohol. Only the two acid maps participate in parent selection.
 impl EsterComponents {
+    // P15.3.1.2.1.2 and P15.3.3.1. A saturated acyclic central
+    // group need not have equivalent ends. The connected component
+    // contains two actual O ports and otherwise only carbon atoms.
+    pub(super) fn saturated_diol_tree(&self, g: &ChemicalGraphV1, index: usize) -> bool {
+        let ids = &self.components[index];
+        let oxygens = self
+            .sites
+            .iter()
+            .filter(|s| s.alcohol_component == index)
+            .map(|s| &s.oxygen)
+            .collect::<BTreeSet<_>>();
+        if oxygens.len() != 2
+            || ids.len() < 4
+            || !g
+                .atoms
+                .iter()
+                .filter(|a| ids.contains(&a.id))
+                .all(|a| a.atomic_number == if oxygens.contains(&a.id) { 8 } else { 6 })
+        {
+            return false;
+        }
+        let mut edges = 0;
+        for bond in g
+            .bonds
+            .iter()
+            .filter(|b| b.atoms.iter().all(|id| ids.contains(id)))
+        {
+            if bond.kind != BondKind::Single {
+                return false;
+            }
+            edges += 1;
+        }
+        edges + 1 == ids.len()
+    }
     pub(super) fn senior_diacid(
         &self,
         g: &ChemicalGraphV1,
@@ -709,24 +743,7 @@ impl EsterComponents {
             return Ok(None);
         };
         let ids = &self.components[*center];
-        let linear_bridge = self
-            .sites
-            .iter()
-            .find(|s| s.alcohol_component == *center)
-            .and_then(|port| alcohol_path(g, self, port).map(|path| (port, path)));
-        if let Some((port, path)) = linear_bridge {
-            // P51.4.1: only two internal oxygen heterounits remain
-            // after excluding the two terminal ester suffix groups.
-            if path.len() < 2
-                || !self.sites.iter().any(|s| {
-                    s.alcohol_component == *center
-                        && s.oxygen != port.oxygen
-                        && path.last() == Some(&s.organyl)
-                })
-            {
-                return Ok(None);
-            }
-        } else {
+        if !self.saturated_diol_tree(g, *center) {
             let core = g
                 .atoms
                 .iter()
