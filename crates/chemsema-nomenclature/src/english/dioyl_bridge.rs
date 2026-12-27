@@ -1,5 +1,6 @@
 //! P-15.3.1.2.2 and P-65.6.3.3.2.2. A central dioyl group
-//! connects two equivalent diacids via a pair of oxyphenylene groups.
+//! joins two outer diacids via phenylene units. Select the senior paths
+//! before choosing the multiplicative or substitutive construction.
 use super::ester_assembly::{
     alcohol_path, map_ring, physical_ring, Builder, EsterComponents, EsterCut,
 };
@@ -76,10 +77,16 @@ fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Opti
         terminal: terminal.clone(),
     })
 }
-pub(super) fn select(
+struct ThreeAcids {
+    index: usize,
+    center: Vec<String>,
+    sides: [Side; 2],
+}
+
+fn mapped_acids(
     g: &ChemicalGraphV1,
     parts: &EsterComponents,
-) -> Result<Option<DioylBridgePlan>, NamingFailure> {
+) -> Result<Option<ThreeAcids>, NamingFailure> {
     if parts.sites.len() != 6
         || g.bonds.len() != g.atoms.len() + 1
         || !parts.independent_acid_alcohol_tree()
@@ -118,17 +125,102 @@ pub(super) fn select(
     ) else {
         return Ok(None);
     };
-    // For unlike dicarboxylate lengths a seniority comparison is still required.
-    if a.link != b.link || a.acid.len() != b.acid.len() || a.acid.len() != center.len() {
-        return Err(failure(
-            "nonequivalent bridge arms or distinct diacid lengths need a separate method comparison",
-        ));
-    }
-    Ok(Some(DioylBridgePlan {
-        graph: g.clone(),
+    Ok(Some(ThreeAcids {
+        index: mid[0].acid_component,
         center,
         sides: [a, b],
     }))
+}
+
+// P44.3.2/P51.3.1. Each adjacent pair of senior diacids
+// shares one diol. Return the excluded acid and terminal alcohol
+// for each such choice. Equivalent outer arms instead use the
+// full concatenated bridge (P65.6.3.3.2.2.1).
+pub(super) fn adjacent_pairs(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+) -> Result<Vec<(usize, usize)>, NamingFailure> {
+    let Some(ThreeAcids {
+        center,
+        sides: [a, b],
+        ..
+    }) = mapped_acids(g, parts)?
+    else {
+        return Ok(Vec::new());
+    };
+    let length = center.len();
+    if a.acid.len() > length
+        || b.acid.len() > length
+        || a.link == b.link && a.acid.len() == b.acid.len()
+    {
+        return Ok(Vec::new());
+    }
+    Ok([(&a, &b), (&b, &a)]
+        .into_iter()
+        .filter(|(included, _)| included.acid.len() == length)
+        .map(|(_, other)| {
+            (
+                other.terminal.acid_component,
+                other.terminal.alcohol_component,
+            )
+        })
+        .collect())
+}
+
+pub(super) fn select(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+    facts: &[crate::chemistry::FunctionalOccurrence],
+) -> Result<Option<EsterOwnerConstruction>, NamingFailure> {
+    let Some(ThreeAcids {
+        index,
+        center,
+        sides: [a, b],
+    }) = mapped_acids(g, parts)?
+    else {
+        return Ok(None);
+    };
+    // P44.1.1, P44.3.2, P65.6.3.3.4.2: each acid offers two
+    // suffix sites. Rank the three actual carbon paths before asking
+    // whether two senior parents can multiply (P51.3.1).
+    let lengths = [center.len(), a.acid.len(), b.acid.len()];
+    let longest = lengths[0].max(lengths[1]).max(lengths[2]);
+    if a.link == b.link && lengths[1] == longest && lengths[2] == longest {
+        return Ok(Some(EsterOwnerConstruction::DioylBridge(DioylBridgePlan {
+            graph: g.clone(),
+            center,
+            sides: [a, b],
+        })));
+    }
+    if lengths[1] == lengths[2] && lengths[0] < longest {
+        // P15.3.1.2.2.3/P51.3.3: unlike phenylene arms cannot
+        // concatenate. Only the two outer acids remain tied.
+        return Ok(carboxylic_polyester::compare_diacid_finalists(
+            g,
+            parts,
+            facts,
+            a.terminal.acid_component,
+            b.terminal.acid_component,
+        )?
+        .map(EsterOwnerConstruction::CarboxylicPolyester));
+    }
+    let components = [index, a.terminal.acid_component, b.terminal.acid_component];
+    let mut seniors = components
+        .into_iter()
+        .zip(lengths)
+        .filter_map(|(component, len)| (len == longest).then_some(component));
+    let Some(principal) = seniors.next() else {
+        return Err(invalid("missing mapped senior diacid"));
+    };
+    if seniors.next().is_some() {
+        // The same adjacent-pair owner must also select the result
+        // when the source used a subordinate carboxylate spelling.
+        return Ok(super::polyester_network::plan_network(g)?.map(EsterOwnerConstruction::Network));
+    }
+    Ok(
+        carboxylic_polyester::map_polyacid(g, parts, facts, principal, Some("P-44.3.2"))?
+            .map(EsterOwnerConstruction::CarboxylicPolyester),
+    )
 }
 impl DioylBridgePlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -156,15 +248,23 @@ impl DioylBridgePlan {
         let [a, b] = &self.sides;
         let head = super::multiplied_benzoate::alcohol_words(a.alkyl.len(), b.alkyl.len())?;
         let center = plan::carbon_root(self.center.len())?;
-        let acid = plan::carbon_root(a.acid.len())?;
+        let acid = format!("{}anedioate", plan::carbon_root(a.acid.len())?);
+        let acid = if multiplied_simple_enclosure(&acid) {
+            enclose(&acid)
+        } else {
+            acid
+        };
         let mut n = result(
             format!(
-                "{head} {center}anedioylbis(oxy-{},1-phenylene)di{acid}anedioate",
+                "{head} {center}anedioylbis(oxy-{},1-phenylene)di{acid}",
                 a.link
             ),
             NameKind::Preferred,
             SECTION,
         );
+        if self.center.len() != a.acid.len() {
+            n.decisions.push(trace("P-44.3.2/P-51.3.1", "both outer diacids are longer than the central dioyl path and have equivalent linking groups"));
+        }
         n.decisions.push(self.mapping_decision());
         Ok(n)
     }
@@ -239,10 +339,17 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             D::GeneralSystematic,
         )
     } else {
-        let acid = tail
+        let raw = tail
             .strip_prefix("di")
-            .and_then(|s| s.strip_suffix("dioate"))
             .ok_or_else(|| invalid("missing multiplied acid"))?;
+        let unit = raw
+            .strip_prefix('(')
+            .and_then(|s| s.strip_suffix(')'))
+            .unwrap_or(raw);
+        syntax &= (unit != raw) == multiplied_simple_enclosure(unit);
+        let acid = unit
+            .strip_suffix("dioate")
+            .ok_or_else(|| invalid("missing acid suffix"))?;
         let ns = super::multiplied_benzoate::parse_alcohols(groups)?;
         syntax &= groups == super::multiplied_benzoate::alcohol_words(ns[0], ns[1])?;
         (ns, acid, D::Preferred)
@@ -256,6 +363,9 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         ends,
     }
     .build()?;
+    // A shorter pair can form a multiplicative source, but the
+    // senior central diacid owns the substitutive preferred name.
+    let d = if center > n { D::GeneralSystematic } else { d };
     let (construction, selected) = match select_carboxylic(&graph) {
         Ok(Some(p)) => {
             let selected = p.render(NameKind::Preferred);

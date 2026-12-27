@@ -32,6 +32,7 @@ pub struct EsterNetworkPlan {
     arms: Vec<NetworkArm>,
     terminal_groups: Vec<(usize, usize)>,
     terminal_locant: Option<usize>,
+    compared_adjacent: bool,
     preferred_issue: Option<NamingFailure>,
 }
 impl EsterNetworkPlan {
@@ -163,7 +164,12 @@ impl EsterNetworkPlan {
             .iter()
             .any(|arm| carboxylic_polyester::has_acyloxy(&arm.terminal))
         {
-            n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","terminal monoacids expressed on complete organyl groups attached to repeated diacid parents"));
+            n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","peripheral esters expressed on complete organyl groups attached to repeated diacid parents"));
+        }
+        if self.compared_adjacent {
+            n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "unlike phenylene link positions preclude a shared concatenated bridge; compared both complete adjacent pairs"));
+        } else if self.components.polyacid_ports().len() > self.arms.len() {
+            n.decisions.push(trace("P-44.3.2/P-51.3.1/P-65.6.3.3.4.1", "multiplied adjacent senior diacids, retaining the shorter diacid and its terminal alcohol on the complete phenyl residue"));
         }
         if let Some(loc) = self.terminal_locant {
             n.decisions.push(trace(
@@ -215,11 +221,39 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     if parts.senior_diacid(g)?.is_some() {
         return Ok(None);
     }
-    let ports = parts.polyacid_ports();
+    let choices = super::dioyl_bridge::adjacent_pairs(g, &parts)?;
+    if let [left, right] = choices.as_slice() {
+        let candidate = |side| {
+            mapped_star(original, g, parts.clone(), Some(side))?
+                .ok_or_else(|| unresolved("one adjacent diacid pair lacks a complete plan"))
+        };
+        let mut selected = super::ester_assembly::preferred_finalist(
+            g,
+            candidate(*left)?,
+            candidate(*right)?,
+            |p| p.render(NameKind::Preferred),
+        )?;
+        selected.compared_adjacent = true;
+        return Ok(Some(selected));
+    }
+    mapped_star(original, g, parts, choices.first().copied())
+}
+
+fn mapped_star(
+    original: &ChemicalGraphV1,
+    g: &ChemicalGraphV1,
+    parts: EsterComponents,
+    junior: Option<(usize, usize)>,
+) -> Result<Option<EsterNetworkPlan>, NamingFailure> {
+    let mut ports = parts.polyacid_ports();
+    if let Some((index, _)) = junior {
+        ports.remove(&index);
+    }
     let acids = ports.keys().copied().collect::<BTreeSet<_>>();
     let alcohols = parts
         .sites
         .iter()
+        .filter(|s| junior.is_none_or(|(index, _)| s.acid_component != index))
         .map(|s| s.alcohol_component)
         .collect::<BTreeSet<_>>();
     let count = acids.len();
@@ -287,8 +321,8 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     // visits at most two arms. Only their inner ester oxygens can be
     // internal heterounits. Apply the ring and bridge checks to the
     // whole star, including arms outside that path (P52.2.5.1).
-    let simple_star = parts.sites.len() == 2 * count
-        && parts.simple_carbon_components(g, Some(central_index))?;
+    let simple_star =
+        parts.sites.len() == 2 * count && parts.simple_carbon_components(g, Some(central_index))?;
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
     let mut method_issues = Vec::new();
@@ -397,6 +431,18 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             allowed.extend(parts.components[side.acid_component].iter().cloned());
             ester_oxygens.extend([side.oxygen.clone(), side.oxo.clone()]);
         }
+        if let Some((acid, end)) = junior {
+            if parts
+                .sites
+                .iter()
+                .any(|s| s.acid_component == acid && s.alcohol_component == outer.alcohol_component)
+            {
+                allowed.extend(parts.components[end].iter().cloned());
+                for s in parts.sites.iter().filter(|s| s.acid_component == acid) {
+                    ester_oxygens.extend([s.oxygen.clone(), s.oxo.clone()]);
+                }
+            }
+        }
         allowed.remove(&outer.oxygen);
         if g.atoms.iter().filter(|a| allowed.contains(&a.id)).any(|a| {
             !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53)
@@ -435,6 +481,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             ));
         }
         if !simple_star
+            && junior.is_none()
             && matches!(
                 terminal.structure,
                 SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
@@ -505,6 +552,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         arms,
         terminal_groups,
         terminal_locant,
+        compared_adjacent: false,
         preferred_issue,
     }))
 }
@@ -829,11 +877,12 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let planned = plan_network(&graph);
     let (construction, selected) = match planned {
         Ok(Some(p)) => {
-            syntax &= crate::english::rooted_residue::numbered_graph_equivalent(
-                &central.graph,
-                &central.numbering,
-                &p.numbering,
-            );
+            syntax &= p.numbering.iter().all(|id| central.numbering.contains(id))
+                && crate::english::rooted_residue::numbered_graph_equivalent(
+                    &central.graph,
+                    &central.numbering,
+                    &p.numbering,
+                );
             let selected = p.render(NameKind::Preferred);
             (Some(EsterOwnerConstruction::Network(p)), selected)
         }

@@ -163,12 +163,15 @@ impl CarboxylicPolyesterPlan {
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-52.2.8","two mapped carboxyl sites per carbon parent; ring preferred over chain"));
+            named.decisions.push(trace(
+                "P-65.6.3.3.4.2/P-44.1.2.2/P-52.2.8",
+                "two mapped carboxyl sites per carbon parent; ring preferred over chain",
+            ));
         } else if self.selection == Selection::CompetingDiacid("P-45.5") {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-51.3.1/P-51.3.3/P-45.5","different rooted acid attachments preclude multiplication; compared both complete names after tied parent and prefix criteria"));
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-51.3.1/P-51.3.3/P-45.5","inequivalent linking arms or acid attachments preclude multiplication; compared both complete names after tied parent and prefix criteria"));
         } else if let Selection::CompetingDiacid(rule) = self.selection {
             named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
-                "compared two mapped acid parents by applicable skeleton, unsaturation, suffix or prefix criteria; retained both terminal alcohols"));
+                "compared mapped acid parents by applicable skeleton, unsaturation, suffix or prefix criteria; retained both terminal alcohols"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }
@@ -184,7 +187,7 @@ impl CarboxylicPolyesterPlan {
 // P65.6.3.3.4.2: a single acyloxyalkyl component has its own
 // locants and enclosure. Only multiplication encloses the whole word.
 pub(super) fn has_acyloxy(child: &SubstituentAttachment) -> bool {
-    matches!(&child.structure,SubstituentStructure::Hydrocarbyl{branches,..} if branches.iter().any(|a|
+    matches!(&child.structure,SubstituentStructure::Hydrocarbyl{branches,..} | SubstituentStructure::CarbonRing{branches,..} if branches.iter().any(|a|
         matches!(&a.structure,SubstituentStructure::ChalcogenEther{atomic_number:8,child,..}
             if matches!(child.structure,SubstituentStructure::Acyl{..}))))
 }
@@ -318,8 +321,8 @@ pub(crate) fn select_carboxylic(
     let Some(partition) = super::ester_assembly::EsterComponents::from_facts(g, &facts)? else {
         return Ok(None);
     };
-    if let Some(plan) = super::dioyl_bridge::select(g, &partition)? {
-        return Ok(Some(EsterOwnerConstruction::DioylBridge(plan)));
+    if let Some(plan) = super::dioyl_bridge::select(g, &partition, &facts)? {
+        return Ok(Some(plan));
     }
     if let [a, b] = partition.sites.as_slice() {
         if a.acid_component == b.acid_component && g.bonds.len() == g.atoms.len() + 1 {
@@ -385,24 +388,7 @@ fn simple_carboxylic(
         Some(DiacidChoice::Selected(index, rule)) => {
             map_polyacid(g, &partition, facts, index, Some(rule))
         }
-        Some(DiacidChoice::Finalists(a, b)) => {
-            // P45.5 compares complete names only after both constructions
-            // survive. Never silently drop the missing candidate.
-            let build = |index| {
-                map_polyacid(g, &partition, facts, index, Some("P-45.5"))?.ok_or_else(|| {
-                    NamingFailure::Unresolved {
-                        message: "a tied diacid lacks a complete substituted organyl construction"
-                            .into(),
-                        rule_area: "P-45.5".into(),
-                        causes: vec![],
-                    }
-                })
-            };
-            super::ester_assembly::preferred_finalist(g, build(a)?, build(b)?, |p| {
-                p.render(NameKind::Preferred)
-            })
-            .map(Some)
-        }
+        Some(DiacidChoice::Finalists(a, b)) => compare_diacid_finalists(g, &partition, facts, a, b),
         None if ports.len() == 1 => map_polyacid(
             g,
             &partition,
@@ -414,7 +400,31 @@ fn simple_carboxylic(
     }
 }
 
-fn map_polyacid(
+// P45.5 compares complete names only after both constructions
+// survive. Never silently drop the missing candidate.
+pub(super) fn compare_diacid_finalists(
+    g: &ChemicalGraphV1,
+    partition: &super::ester_assembly::EsterComponents,
+    facts: &[crate::chemistry::FunctionalOccurrence],
+    a: usize,
+    b: usize,
+) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
+    let build = |index| {
+        map_polyacid(g, partition, facts, index, Some("P-45.5"))?.ok_or_else(|| {
+            NamingFailure::Unresolved {
+                message: "a tied diacid lacks a complete substituted organyl construction".into(),
+                rule_area: "P-45.5".into(),
+                causes: vec![],
+            }
+        })
+    };
+    super::ester_assembly::preferred_finalist(g, build(a)?, build(b)?, |p| {
+        p.render(NameKind::Preferred)
+    })
+    .map(Some)
+}
+
+pub(super) fn map_polyacid(
     g: &ChemicalGraphV1,
     partition: &super::ester_assembly::EsterComponents,
     facts: &[crate::chemistry::FunctionalOccurrence],
@@ -978,7 +988,10 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let construction = select_carboxylic(&graph)?;
     // A central-acid spelling can reconstruct the same graph but does
     // not express both multiplied outer acids.
-    if matches!(construction, Some(EsterOwnerConstruction::DioylBridge(_))) {
+    if matches!(
+        construction,
+        Some(EsterOwnerConstruction::DioylBridge(_) | EsterOwnerConstruction::Network(_))
+    ) {
         syntax = false;
     }
     if let Some(EsterOwnerConstruction::CarboxylicPolyester(plan)) = &construction {

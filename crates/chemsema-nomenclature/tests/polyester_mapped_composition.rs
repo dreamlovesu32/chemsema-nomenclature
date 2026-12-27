@@ -720,9 +720,8 @@ fn dioyl_bridge_acids_do_not_borrow_symmetry_or_drop_descriptors(){
  assert!(name_to_structure(&input(invalid)).is_err(),"{invalid}");
  }
  for sm in [
- "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1",
- "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)OC",
- "COC(=O)CCC(=O)Oc1ccccc1OC(=O)[13CH2]CC(=O)Oc1ccccc1OC(=O)CCC(=O)OC"]{
+ "COC(=O)CCC(=O)Oc1ccccc1OC(=O)[13CH2]CC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
+ "COC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)Oc1cccc(OC(=O)CCC(=O)[18O]C)c1"]{
  let g=smiles::parse_smiles(sm).unwrap();assert!(structure_to_name(&g,&opts()).is_err(),"{sm}");
  }
 }
@@ -1014,4 +1013,73 @@ fn oxybenzoates_assign_terminals_by_whole_substituted_arm() {
 fn oxybenzoates_unlike_halos_or_positions_require_substitutive_comparison() {
     pair("COC(=O)c1cc(F)ccc1Oc1ccc(Br)cc1C(=O)OC","methyl 2-[4-bromo-2-(methoxycarbonyl)phenoxy]-5-fluorobenzoate",1,false);
     pair("COC(=O)c1c(Br)cc(Oc2c(Br)cc(C(=O)OC)cc2)cc1","methyl 2-bromo-4-[2-bromo-4-(methoxycarbonyl)phenoxy]benzoate",1,false);
+}
+
+#[test]
+fn dioyl_bridge_acids_compare_senior_chain_before_multiplication() {
+    for (word,sm) in [
+        ("dimethyl propanedioylbis(oxy-2,1-phenylene)dibutanedioate","COC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)Oc1ccccc1OC(=O)CCC(=O)OC"),
+        ("ethyl methyl butanedioylbis(oxy-3,1-phenylene)di(pentanedioate)","CCOC(=O)CCCC(=O)Oc1cccc(OC(=O)CCC(=O)Oc2cccc(OC(=O)CCCC(=O)OC)c2)c1"),
+        ("bis{2-[(3-methoxy-3-oxopropanoyl)oxy]phenyl} butanedioate","COC(=O)CC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)OC"),
+        ("3-[(4-methoxy-4-oxobutanoyl)oxy]phenyl 2-[(3-methoxy-3-oxopropanoyl)oxy]phenyl pentanedioate","COC(=O)CC(=O)Oc1ccccc1OC(=O)CCCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1"),
+        ("2-[(4-{3-[(3-methoxy-3-oxopropanoyl)oxy]phenoxy}-4-oxobutanoyl)oxy]phenyl methyl pentanedioate","COC(=O)CCCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CC(=O)OC)c1"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        graph.atoms.rotate_left(11);
+        graph.bonds.reverse();
+        let pin=structure_to_name(&graph,&opts()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(pin.name,word);
+        assert!(pin.decisions.iter().any(|d|d.source_section.contains("P-44.3.2")));
+        assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+    }
+    let other="dimethyl butanedioylbis(oxy-2,1-phenylene)dipropanedioate";
+    let a=analyze_name(&input(other),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)OC").unwrap()).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
+    assert_eq!(structure_to_name(&a.parsed.graph,&opts()).unwrap().name,"bis{2-[(3-methoxy-3-oxopropanoyl)oxy]phenyl} butanedioate");
+}
+
+#[test]
+fn dioyl_bridge_adjacent_senior_pair_uses_its_own_phenylene() {
+    for (word,sm) in [
+        ("2-[(3-methoxy-3-oxopropanoyl)oxy]phenyl methyl 1,2-phenylene dibutanedioate","COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)OC"),
+        ("ethyl 3-[(4-methoxy-4-oxobutanoyl)oxy]phenyl 1,4-phenylene di(pentanedioate)","COC(=O)CCC(=O)Oc1cccc(OC(=O)CCCC(=O)Oc2ccc(OC(=O)CCCC(=O)OCC)cc2)c1"),
+    ] {
+        let graph=smiles::parse_smiles(sm).unwrap();
+        let pin=structure_to_name(&graph,&opts()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(pin.name,word);
+        assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+    }
+    let omitted="ethyl methyl butanedioylbis(oxy-3,1-phenylene)dipentanedioate";
+    let a=analyze_name(&input(omitted),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("CCOC(=O)CCCC(=O)Oc1cccc(OC(=O)CCC(=O)Oc2cccc(OC(=O)CCCC(=O)OC)c2)c1").unwrap()).unwrap());
+    assert!(a.input_requirement.is_err());
+}
+
+#[test]
+fn dioyl_bridge_tied_adjacent_pairs_compare_both_complete_names() {
+    for (word,sm) in [
+        ("2-[(4-methoxy-4-oxobutanoyl)oxy]phenyl methyl 1,3-phenylene dibutanedioate","COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1"),
+        ("2-[(4-ethoxy-4-oxobutanoyl)oxy]phenyl methyl 1,3-phenylene dibutanedioate","CCOC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1"),
+        ("2-[(3-{3-[(4-methoxy-4-oxobutanoyl)oxy]phenoxy}-3-oxopropanoyl)oxy]phenyl methyl butanedioate","COC(=O)CCC(=O)Oc1ccccc1OC(=O)CC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        for offset in [0, 9] {
+            graph.atoms.rotate_left(offset);
+            graph.bonds.reverse();
+            let pin=structure_to_name(&graph,&opts()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(pin.name,word);
+            assert!(pin.decisions.iter().any(|d|d.source_section.contains("P-45.5")));
+            assert!(name_to_structure(&input(word)).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        }
+    }
+    let other="3-[(4-methoxy-4-oxobutanoyl)oxy]phenyl methyl 1,2-phenylene dibutanedioate";
+    let a=analyze_name(&input(other),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1").unwrap()).unwrap());
+    assert!(a.input_requirement.is_err());
+    let single="2-[(4-methoxy-4-oxobutanoyl)oxy]phenyl 3-[(4-methoxy-4-oxobutanoyl)oxy]phenyl butanedioate";
+    let a=analyze_name(&input(single),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1").unwrap()).unwrap());
+    assert!(a.input_requirement.is_err());
 }
