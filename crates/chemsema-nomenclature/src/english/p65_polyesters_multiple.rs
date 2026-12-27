@@ -111,7 +111,15 @@ mod tests {
             .unwrap();
         assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
         assert_eq!(parsed.canonical_name, name);
-        assert!(parse_p65_6_3_3_4(name, NameKind::Preferred).is_err());
+        let pin = parse_p65_6_3_3_4(name, NameKind::Preferred).unwrap();
+        assert!(pin.graph.is_isomorphic_to(&gold).unwrap());
+        let branched = "dimethyl 2-methylpropane-1,3-diyl di(benzene-1,3-dicarboxylate)";
+        let expected =
+            crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCC(C)COC(=O)c2cccc(C(=O)OC)c2)c1")
+                .unwrap();
+        let parsed = parse_p65_6_3_3_4(branched, NameKind::Systematic).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&expected).unwrap());
+        assert!(parse_p65_6_3_3_4(branched, NameKind::Preferred).is_err());
     }
 
     #[test]

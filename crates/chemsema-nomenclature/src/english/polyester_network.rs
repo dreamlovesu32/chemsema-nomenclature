@@ -68,8 +68,8 @@ impl EsterNetworkPlan {
         // P65.6.3.3.4.1 (erratum 28 May 2024), P16.3.5. Group a
         // complete identical monoester unit, not the already multiplied
         // terminal and anion words. The acyclic acid domain has a single
-        // incorporated suffix pair. External ring suffixes keep their
-        // explicit leading construction pending their method comparison.
+        // incorporated suffix pair. Ring suffixes retain their numbered
+        // hydride inside the multiplied anion.
         let grouped = kind == NameKind::Systematic
             && self.terminal_groups.len() == 1
             && matches!(
@@ -144,6 +144,14 @@ impl EsterNetworkPlan {
             },
             SECTION,
         );
+        if self.preferred_issue.is_none()
+            && matches!(
+                first.acid.parent_family(),
+                ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
+            )
+        {
+            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1","two equivalent oriented ring acids, a terminal diol and only two internal oxygens; neither a linear phane nor a replacement chain"));
+        }
         if let Some(e) = &self.preferred_issue {
             n.warnings.push(format!(
                 "General network construction; Preferred method unresolved: {e:?}"
@@ -301,9 +309,29 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             acid.parent_family(),
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
         ) {
-            preferred_issue = Some(unresolved(
-                "network cyclic acid requires its full parent and higher-method comparison",
-            ));
+            // P51.3.1 / P52.2.5.1. Exactly two isolated ring acids
+            // connected by a straight terminal diol. Neither phane nor
+            // skeletal replacement can outrank this multiplication.
+            let simple_pair = matches!(
+                acid.parent_family(),
+                ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
+            ) && count == 2
+                && parts.sites.len() == 4
+                && g.bonds.len() == g.atoms.len() + 1
+                && acid.suffix_operation_prefix_records().is_empty()
+                && g.atoms.iter().all(|a| matches!(a.atomic_number, 6 | 8))
+                && g.atoms.iter().filter(|a| a.atomic_number == 8).count() == 8
+                && crate::english::plan::p45_5_simple_domain(g)
+                && super::ester_assembly::alcohol_path(g, &parts, inner)
+                    .is_some_and(|path| path.len() >= 2);
+            if !simple_pair {
+                preferred_issue = Some(unresolved(
+                    "network cyclic acid requires its full parent and higher-method comparison",
+                ));
+            }
+        }
+        if let Some(issue) = acid.preferred_issue() {
+            preferred_issue = Some(issue.clone());
         }
         let actual = acid
             .groups()
