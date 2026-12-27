@@ -1,7 +1,7 @@
 //! P-65.6.3.3.4 polyesters from multiple acid and alcoholic components.
 
 use crate::graph::ChemicalGraphV1;
-use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
+use crate::{NameKind, NamingFailure, NamingResult, RuleDecision};
 
 #[derive(Debug)]
 pub(crate) struct P656334ParseResult {
@@ -11,48 +11,7 @@ pub(crate) struct P656334ParseResult {
     pub kind: NameKind,
 }
 
-#[derive(Clone, Copy)]
-struct SourceName {
-    name: &'static str,
-    kind: NameKind,
-    smiles: &'static str,
-    method: &'static str,
-}
-
-const SOURCE_NAMES: &[SourceName] = &[
-    // P-65.6.3.3.4.4: the acid component is a phane parent; functional
-    // class ester assembly supplies the terminal phenyl or methyl components.
-    source(
-        "phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate",
-        NameKind::Preferred,
-        "O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2",
-        "phane-pin",
-    ),
-    source(
-        "dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate",
-        NameKind::Preferred,
-        "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1",
-        "phane-pin",
-    ),
-];
-
-const REJECTED: &[&str] = &[
-    "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
-];
-
-const fn source(
-    name: &'static str,
-    kind: NameKind,
-    smiles: &'static str,
-    method: &'static str,
-) -> SourceName {
-    SourceName {
-        name,
-        kind,
-        smiles,
-        method,
-    }
-}
+const REJECTED: &[&str] = &["ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate"];
 
 pub(crate) fn p65_6_3_3_4_rejected_name(name: &str) -> bool {
     REJECTED.contains(&name)
@@ -76,13 +35,8 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     if let Some(plan) = super::ester_owner::plan_network(graph)? {
         return plan.render(kind);
     }
-    for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
-        if graph
-            .is_isomorphic_to(&source_graph(source)?)
-            .map_err(invalid)?
-        {
-            return Ok(result(source));
-        }
+    if let Some(plan) = super::ester_owner::plan_phane_ester(graph)? {
+        return plan.render(kind);
     }
     Err(unsupported(
         "graph is not a reviewed P-65.6.3.3.4 polyester",
@@ -100,62 +54,47 @@ pub(crate) fn parse_p65_6_3_3_4(
     }
     // P65.6.3.3.4.1/P12: the migrated domain uses the same direct
     // component AST and source qualification as the public owner.
-    if let Some(source)=super::ester_owner::analyze_network_source(name)? {
-        let permitted=match source.designation {Some(super::general::NameDesignation::Preferred)=>kind!=NameKind::Retained,Some(super::general::NameDesignation::GeneralSystematic)=>kind==NameKind::Systematic,_=>false};
-        if !permitted{return Err(unsupported("source network spelling does not satisfy its requested designation"));}
+    if let Some(source) = super::ester_owner::analyze_network_source(name)? {
+        let permitted = match source.designation {
+            Some(super::general::NameDesignation::Preferred) => kind != NameKind::Retained,
+            Some(super::general::NameDesignation::GeneralSystematic) => {
+                kind == NameKind::Systematic
+            }
+            _ => false,
+        };
+        if !permitted {
+            return Err(unsupported(
+                "source network spelling does not satisfy its requested designation",
+            ));
+        }
         // A qualified General source need not have a resolved PIN.
         let named = match source.selected {
-            Err(_) if kind == NameKind::Systematic => source.construction
-                .ok_or_else(||unsupported("missing qualified network construction"))?.render(kind)?,
+            Err(_) if kind == NameKind::Systematic => source
+                .construction
+                .ok_or_else(|| unsupported("missing qualified network construction"))?
+                .render(kind)?,
             selected => selected?,
         };
-        return Ok(P656334ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind});
+        return Ok(P656334ParseResult {
+            graph: source.graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+            kind,
+        });
     }
-    let source = SOURCE_NAMES
-        .iter()
-        .find(|source| source.name == name && source.kind == kind)
-        .ok_or_else(|| unsupported("name is not a reviewed P-65.6.3.3.4 polyester"))?;
-    let graph = source_graph(source)?;
-    let named = name_with_kind(&graph, kind)?;
-    Ok(P656334ParseResult {
-        graph,
-        canonical_name: named.name,
-        decisions: named.decisions,
-        kind,
-    })
-}
-
-fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(source.smiles).map_err(invalid)
-}
-
-fn result(source: &SourceName) -> NamingResult {
-    let subsection = match source.method {
-        "phane-pin" => "P-65.6.3.3.4.4",
-        _ => "P-65.6.3.3.4.2",
-    };
-    let summary = match source.method {
-        "phane-pin" => {
-            "formed the ester by functional-class nomenclature and named its polycyclic acid component by phane nomenclature"
+    if let Some(source) = super::ester_owner::analyze_phane_ester(name)? {
+        if !source.designation.is_some_and(|d| d.satisfies(kind)) {
+            return Err(unsupported("phane source not qualified"));
         }
-        _ => unreachable!(),
-    };
-    NamingResult {
-        name: source.name.into(),
-        language: NamingLanguage::English,
-        kind: source.kind,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: format!(
-                "en.iupac2013.{}.{}",
-                subsection.to_ascii_lowercase().replace('-', ""),
-                source.method
-            ),
-            source_section: format!("{subsection}/P-13.6.2"),
-            summary: summary.into(),
-        }],
-        warnings: Vec::new(),
+        let named = source.selected?;
+        return Ok(P656334ParseResult {
+            graph: source.graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+            kind,
+        });
     }
+    Err(unsupported("outside mapped multiple polyester sources"))
 }
 
 fn unsupported(feature: &str) -> NamingFailure {
@@ -179,24 +118,25 @@ mod tests {
     fn mapped_network_general_survives_pending_preferred_method() {
         let name = "dimethyl ethane-1,2-diyl di(benzene-1,3-dicarboxylate)";
         let parsed = parse_p65_6_3_3_4(name, NameKind::Systematic).unwrap();
-        let gold=crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)c1").unwrap();
+        let gold = crate::smiles::parse_smiles("COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)c1")
+            .unwrap();
         assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
-        assert_eq!(parsed.canonical_name,name);
+        assert_eq!(parsed.canonical_name, name);
         assert!(parse_p65_6_3_3_4(name, NameKind::Preferred).is_err());
     }
 
     #[test]
     fn remaining_source_pairs_are_bidirectional() {
-        for source in SOURCE_NAMES {
-            let parsed = parse_p65_6_3_3_4(source.name, source.kind).unwrap();
-            let named = name_with_kind(&parsed.graph, source.kind).unwrap();
-            assert_eq!(named.kind, source.kind);
-            assert!(
-                named
-                    .decisions
-                    .iter()
-                    .any(|decision| decision.source_section.starts_with("P-65.6.3.3.4"))
-            );
+        for (word,sm) in [
+            ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2"),
+            ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1"),
+        ]{
+            let parsed=parse_p65_6_3_3_4(word,NameKind::Preferred).unwrap();
+            let gold=crate::smiles::parse_smiles(sm).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+            let named=name_with_kind(&gold,NameKind::Preferred).unwrap();
+            assert_eq!(named.name,word);
+            assert!(named.decisions.iter().any(|d|d.source_section.starts_with("P-65.6.3.3.4.4")));
         }
         for rejected in REJECTED {
             assert!(matches!(

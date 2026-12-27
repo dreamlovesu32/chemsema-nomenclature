@@ -43,17 +43,21 @@ pub(crate) use alcohol_polyester::{AlcoholOrganylPlan,plan_alcohol_organyl,writt
 mod polyester_network;
 #[path="replacement_ester.rs"]
 mod replacement;
+#[path="phane_ester.rs"]
+mod phane;
+pub use phane::{PhaneEsterPlan,plan_phane_ester};
+pub(crate) use phane::analyze_source as analyze_phane_ester;
 pub use replacement::{ReplacementEsterPlan,plan_replacement_ester};
 pub use polyester_network::EsterNetworkPlan;
 pub(crate) use polyester_network::{plan_network,analyze_source as analyze_network_source};
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement}
+pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane}
 #[derive(Debug,Clone)]
-pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan)}
+pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan),Phane(PhaneEsterPlan)}
 impl EsterOwnerConstruction {
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::Network(p)=>p.render(kind),Self::Heteroaryl(p)=>p.render(kind),Self::Replacement(p)=>p.render(kind)}}
-    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::Network(p)=>p.graph(),Self::Heteroaryl(p)=>p.graph(),Self::Replacement(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::Network(p)=>p.render(kind),Self::Heteroaryl(p)=>p.render(kind),Self::Replacement(p)=>p.render(kind),Self::Phane(p)=>p.render(kind)}}
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::Network(p)=>p.graph(),Self::Heteroaryl(p)=>p.graph(),Self::Replacement(p)=>p.graph(),Self::Phane(p)=>p.graph()}}
     fn mapping_evidence(&self)->RuleDecision {
         // P-12.4/P-65: carry the actual construction map into the existing
         // source-evidence consumer; mapping does not itself grant source PIN.
@@ -65,6 +69,7 @@ impl EsterOwnerConstruction {
             Self::Network(p)=>p.mapping_decision(),
             Self::Heteroaryl(p)=>p.mapping_decision(),
             Self::Replacement(p)=>p.mapping_decision(),
+            Self::Phane(p)=>p.mapping_decision(),
         }
     }
 }
@@ -258,6 +263,7 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    if let Some(source)=analyze_phane_ester(name)? {return Ok(Some(source));}
     if let Some(source)=replacement::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=alcohol_polyester::heteroaryl::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=polyester_network::analyze_source(name)? {return Ok(Some(source));}

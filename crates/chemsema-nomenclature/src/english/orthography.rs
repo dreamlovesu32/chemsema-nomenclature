@@ -1631,7 +1631,7 @@ fn leading_element_locants_remainder(name: &str) -> Option<&str> {
     saw_locant.then_some(remainder)
 }
 
-fn superscript_number(number: usize) -> String {
+pub(super) fn superscript_number(number: usize) -> String {
     number
         .to_string()
         .chars()
@@ -1651,7 +1651,7 @@ fn superscript_number(number: usize) -> String {
         .collect()
 }
 
-fn parse_superscript_number(value: &str) -> Result<Option<usize>, String> {
+pub(super) fn parse_superscript_number(value: &str) -> Result<Option<usize>, String> {
     if value.is_empty() {
         return Ok(None);
     }

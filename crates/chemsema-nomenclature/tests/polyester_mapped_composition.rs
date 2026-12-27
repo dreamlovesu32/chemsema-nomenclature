@@ -502,3 +502,52 @@ fn replacement_unequal_alkyl_groups_bind_to_written_ports(){
     assert!(matches!(name_to_structure(&input(&format!("ethyl methyl {body}"))),Err(NamingFailure::Ambiguous{..})));
     assert!(name_to_structure(&input(&format!("1-ethyl 1-methyl {body}"))).is_err());
 }
+
+#[test]
+fn phane_mapped_linear_ester_bridges_and_local_positions(){
+    for (name,sm) in [
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2"),
+        ("dimethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1"),
+        ("diethyl 2,7,9,14,16,21-hexaoxo-3,6,10,13,17,20-hexaoxa-1,22(1),8,15(1,3)-tetrabenzenadocosaphane-1³,22³-dicarboxylate","CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)c2)c1"),
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,4)-tetrabenzenadecaphane-1⁴-carboxylate","O=C(Oc1ccccc1)c2ccc(OC(=O)c3ccc(OC(=O)c4ccc(OC(=O)c5ccccc5)cc4)cc3)cc2"),
+        ("phenyl 3,6,9,12-tetraoxo-2,5,8,11-tetraoxa-1,13(1),4,7,10(1,3)-pentabenzenatridecaphane-1³-carboxylate","O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5cccc(OC(=O)c6ccccc6)c5)c4)c3)c2"),
+    ]{
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2{
+            let p=english::ester_owner::plan_phane_ester(&g).unwrap().unwrap_or_else(||panic!("missing plan for {name}"));
+            assert_eq!(p.graph(),&g);
+            assert_eq!(p.render(NameKind::Preferred).unwrap().name,name);
+            assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+            g.atoms.reverse();g.bonds.rotate_left(7);
+        }
+        let a=analyze_name(&input(name),&Default::default()).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        a.input_requirement.unwrap();
+    }
+}
+
+#[test]
+fn phane_ester_positions_retain_original_structure_and_threshold(){
+    let sm="O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4cccc(OC(=O)c5ccccc5)c4)c3)c2";
+    let gold=smiles::parse_smiles(sm).unwrap();
+    for source in [
+        "phenyl 3,6,9-trioxo-2,5,8-trioxa-1(1),10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate",
+        "phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1⁵-carboxylate",
+        "phenyl 2,5,8-trioxo-3,6,9-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-10³-carboxylate",
+    ]{
+        let a=analyze_name(&input(source),&Default::default()).unwrap_or_else(|e|panic!("{source} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    for source in [
+        "phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1¹-carboxylate",
+        "phenyl 3,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1⁷-carboxylate",
+        "phenyl 2,6,9-trioxo-2,5,8-trioxa-1,10(1),4,7(1,3)-tetrabenzenadecaphane-1³-carboxylate",
+    ]{assert!(english::ester_owner::analyze_source(source).is_err());}
+    for sm in [
+        "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OC)c3)c2)c1",
+        "COC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OCC)c4)c3)c2)c1",
+        "O=C(Oc1ccccc1)c2cccc(OC(=O)c3cccc(OC(=O)c4ccccc4)c3)c2",
+        "CCOC(=O)c1cccc(C(=O)OCCOC(=O)c2cccc(C(=O)OCCOC(=O)c3cccc(C(=O)OCCOC(=O)c4cccc(C(=O)OC)c4)c3)c2)c1C",
+    ]{assert!(english::ester_owner::plan_phane_ester(&smiles::parse_smiles(sm).unwrap()).unwrap().is_none());}
+}
