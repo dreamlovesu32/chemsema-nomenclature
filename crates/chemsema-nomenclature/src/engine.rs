@@ -107,7 +107,7 @@ use crate::english::{
     name_p65_7_0_2_systematic, name_p65_7_3_5_preferred, name_p65_7_3_5_systematic,
     name_p65_7_6_preferred, name_p65_7_6_systematic, name_p65_7_7_preferred,
     name_p65_7_7_systematic, name_p66_1_1_1_2_preferred, name_p66_1_1_1_2_systematic,
-    name_p66_1_1_3_3_5_preferred, name_p66_1_1_3_preferred,
+    name_p66_1_1_3_preferred,
     name_p66_1_1_4_1_2_preferred, name_p66_1_1_4_1_2_systematic, name_p66_1_1_4_3_5_preferred,
     name_p66_1_1_4_3_5_systematic, name_p66_1_2_3_preferred, name_p66_1_2_3_systematic,
     name_p66_1_4_preferred, name_p66_1_4_systematic, name_p66_1_5_preferred,
@@ -141,7 +141,7 @@ use crate::english::{
     p65_1_8_rejected_source_name, p65_3_rejected_source_name, p65_6_3_3_1_rejected_name,
     p65_6_3_3_7_rejected_name,
     p65_6_3_4_rejected_name, p65_6_3_5_rejected_name, p65_7_3_5_rejected_name,
-    p65_7_7_rejected_name, p66_1_1_1_2_rejected_name, p66_1_1_3_3_5_rejected_name,
+    p65_7_7_rejected_name, p66_1_1_1_2_rejected_name,
     p66_1_1_3_rejected_name, p66_1_1_4_3_5_rejected_name, p66_1_2_3_rejected_name,
     p66_1_4_rejected_name, p66_1_6_1_1_2_rejected_name, p66_1_6_1_3_4_rejected_name,
     p66_1_6_2_3_rejected_name, p66_2_rejected_name, p66_3_rejected_name, p66_4_rejected_name,
@@ -192,7 +192,7 @@ use crate::english::{
     parse_p65_5_4_halide_substituent, parse_p65_6_2_salt, parse_p65_6_3_2_ester,
     parse_p65_6_3_3_5, parse_p65_6_3_3_6, parse_p65_6_3_3_7,
     parse_p65_6_3_4, parse_p65_6_3_5, parse_p65_6_3_6, parse_p65_7_0_2, parse_p65_7_3_5,
-    parse_p65_7_6, parse_p65_7_7, parse_p66_1_1_1_2, parse_p66_1_1_3, parse_p66_1_1_3_3_5,
+    parse_p65_7_6, parse_p65_7_7, parse_p66_1_1_1_2, parse_p66_1_1_3,
     parse_p66_1_1_4_1_2, parse_p66_1_1_4_3_5, parse_p66_1_2_3, parse_p66_1_4, parse_p66_1_5,
     parse_p66_1_6_1_1_2, parse_p66_1_6_1_3_4, parse_p66_1_6_2_3, parse_p66_1_7, parse_p66_2,
     parse_p66_3, parse_p66_4, parse_p66_5, parse_p66_6, parse_p67_1_5_source_example,
@@ -717,11 +717,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p66-amide-prefix-part1-systematic",
         "P-66.1.1.4.1-.2 general amino-carbonyl and amino-chalcogenyl alternatives",
         name_p66_1_1_4_1_2_systematic,
-    ),
-    route(
-        "p66-amide-substitution-preferred",
-        "P-66.1.1.3.5 remaining substituted amides",
-        name_p66_1_1_3_3_5_preferred,
     ),
     route(
         "p66-substituted-primary-amide-preferred",
@@ -2694,6 +2689,12 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // across N are selected before projecting a private amide reference.
         if let Some(plan)=crate::english::n_parent_link::plan_n_parent_links(graph)? {
             return finish_verified_name_result(crate::english::n_parent_link::name_selected_plan(&plan,options.kind)?);
+        }
+        if let Some(named)=crate::english::p66_amide_substitution::name(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
+        if let Some(named)=crate::english::aryl_amide::name(graph)? {
+            return finish_public_name_result(named,options.kind);
         }
         if let Some(named)=crate::english::sulfonanilide::name(graph)? {
             return finish_public_name_result(named,options.kind);
@@ -6883,20 +6884,6 @@ impl EnglishIupac2013Engine {
                     }
                     Err(error) => failures.push(error),
                 }
-            }
-            match parse_p66_1_1_3_3_5(&input.name, kind) {
-                Ok(result) => parsed.push((
-                    result.graph,
-                    result.canonical_name,
-                    result.decisions,
-                    result.kind,
-                )),
-                Err(error @ NamingFailure::InvalidInput { .. })
-                    if p66_1_1_3_3_5_rejected_name(&input.name) =>
-                {
-                    return Err(error);
-                }
-                Err(error) => failures.push(error),
             }
             match parse_p66_1_1_4_1_2(&input.name, kind) {
                 Ok(result) => parsed.push((

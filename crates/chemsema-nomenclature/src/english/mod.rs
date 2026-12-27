@@ -36,6 +36,7 @@ mod p25_bridges;
 mod p25_fused_parents;
 mod naphthalene;
 pub(crate) mod sulfonanilide;
+pub(crate) mod aryl_amide;
 mod p25_phenalene;
 mod p25_repeated_components;
 mod p25_two_component;
@@ -140,7 +141,7 @@ mod p65_salts;
 mod p66_aldehydes;
 mod p66_amide_prefixes_part1;
 mod p66_amide_prefixes_part2;
-mod p66_amide_substitution;
+pub(crate) mod p66_amide_substitution;
 mod p66_amidines;
 mod p66_chalcogen_amides;
 mod p66_chalcogen_condensed_ureas;
@@ -578,10 +579,6 @@ pub(crate) use p66_amide_prefixes_part1::{
 pub(crate) use p66_amide_prefixes_part2::{
     name_p66_1_1_4_3_5_preferred, name_p66_1_1_4_3_5_systematic, p66_1_1_4_3_5_rejected_name,
     parse_p66_1_1_4_3_5,
-};
-pub(crate) use p66_amide_substitution::{
-    name_p66_1_1_3_3_5_preferred, p66_1_1_3_3_5_rejected_name,
-    parse_p66_1_1_3_3_5,
 };
 pub(crate) use p66_amidines::{
     name_p66_4_preferred, name_p66_4_systematic, p66_4_rejected_name, parse_p66_4,

@@ -36,9 +36,12 @@ fn graph(rows: &[(u8, u8)], edges: &[(usize, usize, BondKind)]) -> ChemicalGraph
     }
 }
 fn check(g: &ChemicalGraphV1, name: &str) {
+    check_kind(g, name, NameKind::Preferred);
+}
+fn check_kind(g: &ChemicalGraphV1, name: &str, kind: NameKind) {
     let opts = NamingOptions {
         language: NamingLanguage::English,
-        kind: NameKind::Preferred,
+        kind,
     };
     assert!(
         english::plan::plan_organic_graph(g).unwrap().is_some()
@@ -63,7 +66,7 @@ fn check(g: &ChemicalGraphV1, name: &str) {
     let input = NameInput {
         name: name.into(),
         language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
+        kind: Some(kind),
     };
     assert!(
         name_to_structure(&input)
@@ -480,7 +483,39 @@ fn the_same_functional_child_composes_under_acid_and_distinguishes_its_oh_site()
             (7, 8, Single),
         ],
     );
-    check(&acid, "3-[(2-hydroxyethyl)amino]propanoic acid");
+    // P-100/P-103.1.1.2 (Table 10.5): the N-substituted beta-alanine
+    // has a complete General construction but no overall selected PIN.
+    let word = "3-[(2-hydroxyethyl)amino]propanoic acid";
+    check_kind(&acid, word, NameKind::Systematic);
+    let preferred = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let input = NameInput {
+        language: preferred.language,
+        name: word.into(),
+        kind: Some(preferred.kind),
+    };
+    let scope = |e: &NamingFailure| matches!(e, NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"));
+    assert!(
+        structure_to_name(&acid, &preferred)
+            .as_ref()
+            .is_err_and(scope)
+    );
+    assert!(
+        EnglishIupac2013GraphV2Engine
+            .name_graph_v2(&ChemicalGraphV2::from_v1(&acid), &preferred)
+            .as_ref()
+            .is_err_and(scope)
+    );
+    assert!(name_to_structure(&input).as_ref().is_err_and(scope));
+    assert!(name_to_structure_v2(&input).as_ref().is_err_and(scope));
+    let info = analyze_name(&input, &Default::default()).unwrap();
+    assert_eq!(
+        info.supplied.designation,
+        Some(english::general::NameDesignation::GeneralSystematic)
+    );
+    assert!(info.parsed.graph.is_isomorphic_to(&acid).unwrap());
     let at_root = graph(
         &[(6, 0), (8, 0), (7, 1), (6, 3), (6, 1), (6, 3), (8, 1)],
         &[

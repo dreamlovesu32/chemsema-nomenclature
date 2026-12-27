@@ -585,3 +585,126 @@ fn nitro_phenyl_amide_keeps_both_oxygens_and_charge_roles() {
         assert!(!structure_to_name(&g, &opts).is_ok_and(|r| r.name == pin));
     }
 }
+
+#[test]
+fn aryl_amide_positions_are_bonds_not_storage_offsets() {
+    use chemsema_nomenclature::{name_to_structure, smiles, structure_to_name};
+    for (sm, pin, alt) in [
+        (
+            "n1ccc(-c2ccc(C(N)=O)cc2)cc1",
+            "4-(pyridin-4-yl)benzamide",
+            "4-(4-pyridyl)benzamide",
+        ),
+        ("n1c(Cl)c(C(N)=O)ccc1", "2-chloropyridine-3-carboxamide", ""),
+        (
+            "NC(=O)c1c(C(N)=O)cc(C)cc1",
+            "4-methylbenzene-1,2-dicarboxamide",
+            "4-methylphthalamide",
+        ),
+        ("NC(=O)c1ccccc1O", "2-hydroxybenzamide", ""),
+        (
+            "n1c(C(N)=O)c(N)nc(N)c1Cl",
+            "3,5-diamino-6-chloropyrazine-2-carboxamide",
+            "",
+        ),
+        (
+            "NC(=O)c1nc(N)nc(N)c1Cl",
+            "2,6-diamino-5-chloropyrimidine-4-carboxamide",
+            "",
+        ),
+        ("NC(=O)c1ccc(Br)nn1", "6-bromopyridazine-3-carboxamide", ""),
+        (
+            "NC(=O)c1cccc(-c2ccccn2)c1",
+            "3-(pyridin-2-yl)benzamide",
+            "3-(2-pyridyl)benzamide",
+        ),
+        (
+            "NC(=O)c1ccc(F)c(C(N)=O)c1",
+            "4-fluorobenzene-1,3-dicarboxamide",
+            "",
+        ),
+        ("NC(=O)c1ccc(Cl)cc1O", "4-chloro-2-hydroxybenzamide", ""),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        target.atoms.swap(2, 6);
+        target.atoms.rotate_left(4);
+        target.bonds.reverse();
+        let opts = NamingOptions {
+            kind: NameKind::Preferred,
+            language: NamingLanguage::English,
+        };
+        let named = structure_to_name(&target, &opts).unwrap_or_else(|e| panic!("{sm} {e:?}"));
+        assert_eq!(named.name, pin, "{sm}");
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|d| d.source_section.contains("P-66.1.1.3.5"))
+        );
+        for word in [pin, alt].into_iter().filter(|x| !x.is_empty()) {
+            let mut input = NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(if word == pin {
+                    NameKind::Preferred
+                } else {
+                    NameKind::Systematic
+                }),
+            };
+            let got = name_to_structure(&input).unwrap_or_else(|e| panic!("{word} {e:?}"));
+            assert_eq!(got.canonical_name, pin);
+            assert!(target.is_isomorphic_to(&got.graph).unwrap(), "{word}");
+            if word != pin {
+                input.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&input).is_err(), "{word}")
+            }
+        }
+    }
+}
+
+#[test]
+fn identical_ring_ports_require_matching_distances() {
+    use chemsema_nomenclature::{smiles, structure_to_name};
+    let opts = NamingOptions {
+        kind: NameKind::Preferred,
+        language: NamingLanguage::English,
+    };
+    for (sm, pin) in [
+        (
+            "NC(=O)C1C(NCCNC2CCCCC2C(N)=O)CCCC1",
+            "2,2′-[ethane-1,2-diylbis(azanediyl)]di(cyclohexane-1-carboxamide)",
+        ),
+        (
+            "NC(=O)C1CC(NCCCNC2CCC(C(N)=O)C2)CC1",
+            "3,3′-[propane-1,3-diylbis(azanediyl)]di(cyclopentane-1-carboxamide)",
+        ),
+        (
+            "NC(=O)C1CCC(NCCCCNC2CCC(C(N)=O)CC2)CC1",
+            "4,4′-[butane-1,4-diylbis(azanediyl)]di(cyclohexane-1-carboxamide)",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        target.atoms.swap(2, 6);
+        target.atoms.rotate_left(4);
+        target.bonds.reverse();
+        let named = structure_to_name(&target, &opts).unwrap_or_else(|e| panic!("{sm} {e:?}"));
+        assert_eq!(named.name, pin);
+        assert!(
+            target
+                .is_isomorphic_to(&graph(pin, NameKind::Preferred))
+                .unwrap()
+        );
+    }
+    for sm in [
+        "NC(=O)C1C(NCCNC2CCCC(C(N)=O)C2)CCCC1",
+        "NC(=O)C1C(NCCNC2CCCC2C(N)=O)CCCC1",
+    ] {
+        let target = smiles::parse_smiles(sm).unwrap();
+        if let Ok(result) = structure_to_name(&target, &opts) {
+            assert!(
+                !result.name.contains("diylbis(azanediyl)]di(cyclo"),
+                "{sm} {result:?}"
+            )
+        }
+    }
+}

@@ -7,6 +7,13 @@ use super::fundamentals::Element;
 use super::parent_graph::{ParentHydrideAtom, ParentHydrideSkeleton};
 use super::parent_hydrides::standard_mononuclear_hydride;
 
+pub(super) const AZINES: &[(&str, &[usize])] = &[
+    ("pyridine", &[0usize]),
+    ("pyridazine", &[0, 1]),
+    ("pyrimidine", &[0, 2]),
+    ("pyrazine", &[0, 3]),
+];
+
 pub fn parse_p52_1_5_general_cyclo_alternative(name: &str) -> Result<ChemicalGraphV1, String> {
     // P-52.1.5.1-.2, PDF pp. 439-440: these cyclo constructions are explicitly general-
     // nomenclature alternatives to the preselected Hantzsch-Widman names. They remain parseable,
@@ -193,12 +200,7 @@ fn retained_specs() -> Vec<RetainedSpec> {
             ],
         );
     }
-    for (name, nitrogens) in [
-        ("pyridine", &[0usize][..]),
-        ("pyridazine", &[0, 1][..]),
-        ("pyrimidine", &[0, 2][..]),
-        ("pyrazine", &[0, 3][..]),
-    ] {
+    for &(name, nitrogens) in AZINES {
         let mut elements = vec![Element::C; 6];
         for index in nitrogens {
             elements[*index] = Element::N;

@@ -1662,17 +1662,17 @@ pub(super) fn diol_path<'a>(
     None
 }
 #[derive(Default)]
-pub(super) struct Builder {
+pub(in crate::english) struct Builder {
     pub(super) atoms: Vec<AtomV1>,
     pub(super) bonds: Vec<BondV1>,
 }
 impl Builder {
-    pub(super) fn add(&mut self, z: u8, h: u8) -> usize {
+    pub(in crate::english) fn add(&mut self, z: u8, h: u8) -> usize {
         let i = self.atoms.len();
         self.atoms.push(atom(i, z, h));
         i
     }
-    pub(super) fn join(&mut self, a: usize, b: usize, kind: BondKind) {
+    pub(in crate::english) fn join(&mut self, a: usize, b: usize, kind: BondKind) {
         self.bonds.push(BondV1 {
             id: format!("b{}", self.bonds.len()),
             atoms: [self.atoms[a].id.clone(), self.atoms[b].id.clone()],
@@ -1694,7 +1694,7 @@ impl Builder {
         }
         Ok(ids)
     }
-    pub(super) fn carbonyl(&mut self) -> usize {
+    pub(in crate::english) fn carbonyl(&mut self) -> usize {
         self.carbonyl_pair().0
     }
     pub(super) fn carbonyl_pair(&mut self) -> (usize, usize) {
@@ -1734,7 +1734,7 @@ impl Builder {
         Ok((carbon, oxo, self.atoms[o].id.clone()))
     }
 
-    pub(super) fn finish(self) -> Result<ChemicalGraphV1, NamingFailure> {
+    pub(in crate::english) fn finish(self) -> Result<ChemicalGraphV1, NamingFailure> {
         let components = vec![ComponentV1 {
             id: "acid".into(),
             atoms: self.atoms.iter().map(|a| a.id.clone()).collect(),
