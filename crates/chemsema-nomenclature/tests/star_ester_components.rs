@@ -296,8 +296,8 @@ fn terminal_alcohol_prefixes_survive_acid_multiplication() {
         let n=structure_to_name(&gold,&pin).unwrap_or_else(|e| panic!("{sm}: {e:?}"));
         assert_eq!(n.name,word);
         for (rule,group) in [("P-63.1.4","hydroxy"),("P-62.2.3","amino"),("P-61.3.1","chloro")] {
-            let terminal=word.split(' ').take_while(|w|!w.ends_with("diyl")).any(|w|w.contains(group));
-            assert_eq!(n.decisions.iter().any(|d|d.source_section.starts_with(&format!("P-41/{rule}/"))),terminal,"{word}");
+            let present=word.contains(group);
+            assert_eq!(n.decisions.iter().any(|d|d.source_section.starts_with(&format!("P-41/{rule}/"))),present,"{word}");
         }
         let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
         let parsed=name_to_structure(&input).unwrap_or_else(|e| panic!("{word}: {e:?}"));
@@ -335,4 +335,62 @@ fn terminal_alcohol_prefixes_preserve_assignment_and_method_boundaries() {
         let g=smiles::parse_smiles(sm).unwrap();
         assert!(structure_to_name(&g,&pin).is_err(),"{sm}");
     }
+}
+
+#[test]
+fn bridge_prefixes_keep_their_mapped_sites_across_acid_selection() {
+    for (word,sm) in [
+        ("dimethyl ethane-1,2-diyl bis(2-methylbenzene-1,3-dicarboxylate)","COC(=O)c1c(C)c(C(=O)OCCOC(=O)c2c(C)c(C(=O)OC)ccc2)ccc1"),
+        ("dimethyl ethane-1,2-diyl bis(2-methylcyclohexane-1,3-dicarboxylate)","COC(=O)C1C(C)C(C(=O)OCCOC(=O)C2C(C)C(C(=O)OC)CCC2)CCC1"),
+        ("dimethyl 2-hydroxypropane-1,3-diyl di(benzene-1,3-dicarboxylate)","COC(=O)c1cccc(C(=O)OCC(O)COC(=O)c2cccc(C(=O)OC)c2)c1"),
+        ("dimethyl 2-chloropropane-1,3-diyl di(benzene-1,3-dicarboxylate)","COC(=O)c1cccc(C(=O)OCC(Cl)COC(=O)c2cccc(C(=O)OC)c2)c1"),
+        ("dimethyl 2-aminopropane-1,3-diyl di(benzene-1,3-dicarboxylate)","COC(=O)c1cccc(C(=O)OCC(N)COC(=O)c2cccc(C(=O)OC)c2)c1"),
+        ("dimethyl 2-chloro-1,4-phenylene di(benzene-1,3-dicarboxylate)","COC(=O)c1cccc(C(=O)Oc3c(Cl)cc(OC(=O)c2cccc(C(=O)OC)c2)cc3)c1"),
+        ("2-hydroxy-3-[(3-methoxy-3-oxopropanoyl)oxy]propyl methyl butanedioate","COC(=O)CC(=O)OCC(O)COC(=O)CCC(=O)OC"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+        for _ in 0..2 {
+            let n=structure_to_name(&gold,&pin).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(n.name,word);
+            gold.atoms.rotate_left(8);
+            gold.bonds.reverse();
+        }
+        let parsed=name_to_structure(&NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}
+
+#[test]
+fn external_monoester_sites_use_the_ring_carrier_locant() {
+    let mut targets=Vec::new();
+    for (word,sm) in [
+        ("ethane-1,2-diyl bis(1-methyl 2-methylbenzene-1,4-dicarboxylate)","COC(=O)c1c(C)cc(C(=O)OCCOC(=O)c2ccc(C(=O)OC)c(C)c2)cc1"),
+        ("ethane-1,2-diyl bis(4-methyl 2-methylbenzene-1,4-dicarboxylate)","COC(=O)c1ccc(C(=O)OCCOC(=O)c2c(C)cc(C(=O)OC)cc2)c(C)c1"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        gold.atoms.rotate_left(7);
+        gold.bonds.reverse();
+        let opt=NamingOptions{language:NamingLanguage::English,kind:NameKind::Systematic};
+        let n=structure_to_name(&gold,&opt).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(n.name,word);
+        let a=analyze_name(&NameInput{name:word.into(),language:opt.language,kind:Some(opt.kind)},
+            &NameAnalysisOptions{context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_ok());
+        assert!(a.requested_output.unwrap().is_err());
+        targets.push(gold);
+    }
+    assert!(!targets[0].is_isomorphic_to(&targets[1]).unwrap());
+    let input=NameInput{name:"ethane-1,2-diyl bis(methyl 2-methylbenzene-1,4-dicarboxylate)".into(),language:NamingLanguage::English,kind:None};
+    assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
+    assert!(name_to_structure(&NameInput{name:input.name.replace("bis(methyl","bis(2-methyl"),..input}).is_err());
+}
+
+#[test]
+fn bridge_prefix_breaks_terminal_symmetry_and_wrong_labels_cannot_borrow_pin() {
+    let source=NameInput{name:"ethyl methyl 2-chloro-1,4-phenylene di(benzene-1,3-dicarboxylate)".into(),language:NamingLanguage::English,kind:None};
+    assert!(matches!(name_to_structure(&source),Err(NamingFailure::Ambiguous{..})));
+    let source=NameInput{name:"dimethyl ethane-1,2-diyl di(2-methylbenzene-1,3-dicarboxylate)".into(),kind:Some(NameKind::Preferred),..source};
+    assert!(name_to_structure(&source).is_err());
 }

@@ -72,10 +72,11 @@ impl EsterNetworkPlan {
         // hydride inside the multiplied anion.
         let grouped = kind == NameKind::Systematic
             && self.terminal_groups.len() == 1
-            && matches!(
-                first.acid.parent_family(),
-                ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
-            );
+            && (self.terminal_locant.is_some()
+                || matches!(
+                    first.acid.parent_family(),
+                    ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
+                ));
         if self.terminal_locant.is_some() && !grouped {
             return Err(unresolved(
                 "oriented acid arms need a proved multiplied parent locant scheme for PIN",
@@ -172,14 +173,14 @@ impl EsterNetworkPlan {
         }
         for rule in self
             .components
-            .terminal_prefix_atoms
+            .alcohol_prefix_atoms
             .values()
             .copied()
             .collect::<BTreeSet<_>>()
         {
             n.decisions.push(trace(
                 &format!("P-41/{rule}/P-65.6.3.3.4.1"),
-                "terminal carbon-bound prefix retained in the complete alcohol arm",
+                "carbon-bound prefix retained on the mapped alcohol component",
             ));
         }
         n.decisions.extend(acid.decisions);
@@ -285,7 +286,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
     let simple_pair = count == 2 && parts.simple_diacid_network(g, central_index)?;
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
-    let mut preferred_issue = None;
+    let mut method_issues = Vec::new();
     let mut terminal_locant = None;
     let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
     let mut fragments = Vec::new();
@@ -324,24 +325,15 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 "actual network acid lacks a complete mapped parent",
             ));
         };
-        if !matches!(
-            acid.parent_family(),
-            ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
-        ) {
-            if !simple_pair
-                || !matches!(
-                    acid.parent_family(),
-                    ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
-                )
-                || !acid.suffix_operation_prefix_records().is_empty()
-            {
-                preferred_issue = Some(unresolved(
-                    "network cyclic acid requires its full parent and higher-method comparison",
-                ));
-            }
-        }
-        if let Some(issue) = acid.preferred_issue() {
-            preferred_issue = Some(issue.clone());
+        // P51.3.1, P16.3.5(e). Substituted cyclic parents may
+        // multiply only after proving identical oriented acid graphs
+        // and equivalent ports below. The bridge may be asymmetric.
+        match acid.parent_family() {
+            ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain => (),
+            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing if simple_pair => (),
+            _ => method_issues.push(unresolved(
+                "network cyclic acid requires its full parent and higher-method comparison",
+            )),
         }
         let actual = acid
             .groups()
@@ -368,25 +360,18 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         if !same_rooted_component(&acid_graph, &inner.carbon, &acid_graph, &outer.carbon)? {
             // P65.6.3.3.2.1: inside a repeated monoester the locant
             // belongs to the acid parent, never the central alcohol.
-            let loc = acid
+            let mapped = acid
                 .numbering()
                 .iter()
-                .find(|a| a.atom == outer.carbon)
-                .and_then(|a| match a.locant {
-                    crate::english::fundamentals::Locant::Arabic(n)
-                        if n == 1 || n == acid.numbering().len() =>
-                    {
-                        Some(n)
-                    }
-                    _ => None,
-                })
-                .ok_or_else(|| unresolved("acid terminal needs an incorporated chain endpoint"))?;
+                .map(|a| a.atom.clone())
+                .collect::<Vec<_>>();
+            let loc = carboxylic_polyester::site_locant(&acid_graph, &mapped, &outer.carbon)?;
             if terminal_locant.replace(loc).is_some_and(|old| old != loc) {
                 return Err(unresolved(
                     "different orientations require separate arm assignments",
                 ));
             }
-            preferred_issue = Some(unresolved(
+            method_issues.push(unresolved(
                 "grouped oriented monoesters establish only a General name",
             ));
         }
@@ -411,7 +396,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         if g.atoms.iter().filter(|a| allowed.contains(&a.id)).any(|a| {
             !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53)
                 && !ester_oxygens.contains(&a.id)
-                && !parts.terminal_prefix_atoms.contains_key(&a.id)
+                && !parts.alcohol_prefix_atoms.contains_key(&a.id)
         }) {
             return Err(unresolved(
                 "terminal network alcohol needs its further functional/replacement operation",
@@ -450,7 +435,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }
             )
         {
-            preferred_issue = Some(unresolved(
+            method_issues.push(unresolved(
                 "cyclic terminal components require the full network higher-method comparison",
             ));
         }
@@ -494,6 +479,18 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             ));
         }
     }
+    // The method and all mapped components must qualify, regardless
+    // of the order in which the arms were encountered.
+    let preferred_issue = crate::english::general::select_preferred_issue(
+        method_issues
+            .into_iter()
+            .chain(alcohol.parent().preferred_issue())
+            .chain(arms.iter().flat_map(|arm| {
+                arm.acid.preferred_issue().into_iter().chain(
+                    crate::english::plan::substituent_preferred_issue(&arm.terminal),
+                )
+            })),
+    );
     Ok(Some(EsterNetworkPlan {
         graph: original.clone(),
         components: parts,
@@ -537,7 +534,7 @@ fn allocate_arms(
 pub(super) struct WrittenAcid {
     pub(super) graph: ChemicalGraphV1,
     pub(super) sites: Vec<(String, String, String)>,
-    incorporated_length: Option<usize>,
+    written_locants: [usize; 2],
     pub(super) qualified: bool,
     general: bool,
     pub(super) substituted: bool,
@@ -550,16 +547,19 @@ pub(super) fn written_acid(word: &str) -> Result<Option<WrittenAcid>, NamingFail
     let Some(ast) = parser::parse_organic_ast(&source_acid)? else {
         return Ok(None);
     };
-    if !matches!(&ast.principal,parser::OrganicPrincipalAst::Polyacid{locants,..} if locants.len()==2)
-    {
+    let parser::OrganicPrincipalAst::Polyacid { locants, .. } = &ast.principal else {
         return Ok(None);
-    }
+    };
+    let [first, last] = locants.as_slice() else {
+        return Ok(None);
+    };
     let (graph, binding) = parser::interpret_suffix_parent_ast(&ast)?;
     let Some(parser::OrganicPrincipalGroupAtoms::Polyacid { sites }) = binding else {
         return Ok(None);
     };
-    let parent = crate::english::plan::plan_organic_graph(&graph)?.and_then(|p| p.structure); // P65.1.1.2.2: the retained General diacid vocabulary allows
-                                                                                              // functionalization, not substitution. Its prefix graph can still be read.
+    let parent = crate::english::plan::plan_organic_graph(&graph)?.and_then(|p| p.structure);
+    // P65.1.1.2.2: retained General diacid vocabulary allows
+    // functionalization, not substitution. Its prefix graph can still be read.
     let retained_substitution =
         parser::retained_diacid_source_parent(&source_acid).is_some() && !ast.prefixes.is_empty();
     let qualified = !ast.unqualified_syntax
@@ -571,14 +571,7 @@ pub(super) fn written_acid(word: &str) -> Result<Option<WrittenAcid>, NamingFail
         graph,
         sites,
         qualified,
-        incorporated_length: matches!(
-            ast.principal,
-            parser::OrganicPrincipalAst::Polyacid {
-                external: false,
-                ..
-            }
-        )
-        .then_some(ast.carbons),
+        written_locants: [*first, *last],
         general: ast.general_form,
         substituted: !ast.prefixes.is_empty(),
     }))
@@ -741,17 +734,13 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                 let loc = digits
                     .parse::<usize>()
                     .map_err(|_| invalid("invalid monoester locant"))?;
-                let Some(last) = acid.incorporated_length else {
-                    return Err(unresolved(
-                        "external acid locants require a separate attachment map",
-                    ));
-                };
-                // The suffix interpreter binds incorporated sites in
-                // written [1,n] order. attach() consumes the second as outer.
-                if loc == 1 {
+                // Interpret the source order before any canonical numbering.
+                // Each external carboxylate follows its carrier on the ring.
+                let [first, last] = acid.written_locants;
+                if loc == first {
                     acid.sites.swap(0, 1);
                 } else if loc != last {
-                    return Err(invalid("monoester locant is not an acid endpoint"));
+                    return Err(invalid("monoester locant is not an acid suffix site"));
                 }
                 spelling = ordinary_locant_spelling(digits, loc);
                 explicit = true;

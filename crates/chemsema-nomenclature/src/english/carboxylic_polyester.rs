@@ -279,7 +279,7 @@ pub(super) fn organyl_word(
 
 // P-65.1.2.2/P-65.6.3.3.2.1: an external carboxyl carbon uses its
 // real numbered carrier; an incorporated endpoint uses its own locant.
-fn site_locant(
+pub(super) fn site_locant(
     g: &ChemicalGraphV1,
     numbering: &[String],
     carbon: &str,

@@ -17,7 +17,7 @@ pub(crate) struct EsterComponents {
     pub components: Vec<BTreeSet<String>>,
     // P41, P62.2.3, P63.1.4. Only monovalent, carbon-bound
     // alcohol-side groups can be prefixes without extending a bridge.
-    pub(super) terminal_prefix_atoms: BTreeMap<String, &'static str>,
+    pub(super) alcohol_prefix_atoms: BTreeMap<String, &'static str>,
 }
 // P-15.3.1.2.2/P-44.3.2. Trace from the alcohol oxygen to
 // the physical ring. The path excludes the ring carbon and is ordered
@@ -276,11 +276,11 @@ impl EsterComponents {
                 organyl,
             })
             .collect();
-        let mut terminal_prefix_atoms = BTreeMap::new();
-        let mut alcohol_counts = vec![0usize; components.len()];
+        let mut alcohol_prefix_atoms = BTreeMap::new();
+        let mut alcohol_sites = vec![false; components.len()];
         let mut acid_sites = vec![false; components.len()];
         for site in &sites {
-            alcohol_counts[site.alcohol_component] += 1;
+            alcohol_sites[site.alcohol_component] = true;
             acid_sites[site.acid_component] = true;
         }
         let carbons = g
@@ -302,17 +302,17 @@ impl EsterComponents {
             };
             let index = owner[carbon];
             if owner[atom] == index
-                && alcohol_counts[index] == 1
+                && alcohol_sites[index]
                 && !acid_sites[index]
                 && carbons.contains(carbon.as_str())
             {
-                terminal_prefix_atoms.insert(atom.clone(), rule);
+                alcohol_prefix_atoms.insert(atom.clone(), rule);
             }
         }
         Ok(Some(Self {
             sites,
             components,
-            terminal_prefix_atoms,
+            alcohol_prefix_atoms,
         }))
     }
     // P65.1/P65.6: a private acid reference restores each actual ester
@@ -733,7 +733,7 @@ impl EsterComponents {
             || !crate::english::plan::p45_5_simple_domain(g)
             || g.atoms.iter().any(|a| {
                 a.atomic_number != 6
-                    && !self.terminal_prefix_atoms.contains_key(&a.id)
+                    && !self.alcohol_prefix_atoms.contains_key(&a.id)
                     && !self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id)
             })
         {
@@ -771,7 +771,14 @@ impl EsterComponents {
                 return Ok(false);
             };
             let core = ring.iter().cloned().collect::<BTreeSet<_>>();
-            if index == center && (core != carbons || ids.len() != core.len() + 2) {
+            if index == center
+                && (core != carbons
+                    || ids
+                        .iter()
+                        .filter(|id| !self.alcohol_prefix_atoms.contains_key(*id))
+                        .count()
+                        != core.len() + 2)
+            {
                 return Ok(false);
             }
             if internal()
