@@ -106,14 +106,19 @@ fn terminal_allocation_depends_on_full_graph_symmetry() {
             assert!(graphs[0].is_isomorphic_to(&graphs[2]).unwrap());
             assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
         }
-        for mut graph in graphs {
+        for (index,mut graph) in graphs.into_iter().enumerate() {
             graph.atoms.rotate_left(7);
             graph.bonds.reverse();
             let result = structure_to_name_with_context(&graph,&options,NameInterpretationContext::Molecular);
             if unique {
                 assert_eq!(result.unwrap().name,name);
             } else {
-                assert!(matches!(result,Err(NamingFailure::Unresolved{..})));
+                let word=if index==1 {"dimethyl 2-[(4-ethoxy-4-oxobutanoyl)oxy]propane-1,3-diyl dibutanedioate"}else{"dimethyl 3-[(4-ethoxy-4-oxobutanoyl)oxy]propane-1,2-diyl dibutanedioate"};
+                let n=result.unwrap();
+                assert_eq!(n.name,word);
+                assert!(n.decisions.iter().any(|d|d.source_section.contains("P-15.3.3.2.1")));
+                let source=name_to_structure(&NameInput{name:word.into(),language:options.language,kind:Some(options.kind)}).unwrap();
+                assert!(source.graph.is_isomorphic_to(&graph).unwrap());
             }
         }
     }
@@ -329,14 +334,8 @@ fn terminal_alcohol_prefixes_preserve_assignment_and_method_boundaries() {
     let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
     let wrong=NameInput{name:"di(2-aminoethyl) ethane-1,2-diyl dibutanedioate".into(),kind:Some(NameKind::Preferred),..input};
     assert!(name_to_structure(&wrong).is_err());
-    for sm in [
-        "NCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OCCO",
-        "COCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OC",
-        "NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC[15NH2]",
-    ] {
-        let g=smiles::parse_smiles(sm).unwrap();
-        assert!(structure_to_name(&g,&pin).is_err(),"{sm}");
-    }
+    let g=smiles::parse_smiles("NCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC[15NH2]").unwrap();
+    assert!(structure_to_name(&g,&pin).is_err());
 }
 
 #[test]
@@ -583,4 +582,63 @@ fn terminal_ether_replacement_competition_is_not_flattened() {
         assert!(a.graph.is_isomorphic_to(&smiles::parse_smiles("COCCOCCOCCOCCOC(=O)CCC(=O)OC").unwrap()).unwrap());
         assert!(name_to_structure(&NameInput{kind:Some(pin.kind),..input}).is_err());
     }
+}
+
+#[test]
+fn asymmetric_centre_requires_two_complete_candidates() {
+    let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("3-[(4-ethoxy-4-oxobutanoyl)oxy]butyl methyl butanedioate","COC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OCC"),
+        ("1-[(4-ethoxy-4-oxobutanoyl)oxy]butan-2-yl methyl butanedioate","CCOC(=O)CCC(=O)OCC(CC)OC(=O)CCC(=O)OC"),
+        ("2-[(4-ethoxy-4-oxobutanoyl)oxy]propyl methyl butanedioate","COC(=O)CCC(=O)OCC(C)OC(=O)CCC(=O)OCC"),
+        ("1-[(4-ethoxy-4-oxobutanoyl)oxy]propan-2-yl methyl butanedioate","CCOC(=O)CCC(=O)OCC(C)OC(=O)CCC(=O)OC"),
+        ("4-{[4-(2-aminoethoxy)-4-oxobutanoyl]oxy}butan-2-yl (2-hydroxyethyl) butanedioate","NCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OCCO"),
+        ("4-{[4-(2-methoxyethoxy)-4-oxobutanoyl]oxy}butan-2-yl methyl butanedioate","COCCOC(=O)CCC(=O)OCCC(C)OC(=O)CCC(=O)OC"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(8);
+        g.bonds.reverse();
+        let n=structure_to_name(&g,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}"));
+        assert_eq!(n.name,word);
+        assert!(n.decisions.iter().any(|d|d.source_section.contains("P-45.5")));
+        let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&g).unwrap());
+    }
+    // A lower-ranked acid candidate preserves the structure but cannot
+    // acquire Preferred status through its own ordinary polyacid spelling.
+    let alternate=NameInput{name:"ethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propyl butanedioate".into(),language:pin.language,kind:None};
+    let other=name_to_structure(&alternate).unwrap();
+    assert!(other.graph.is_isomorphic_to(&smiles::parse_smiles("CCOC(=O)CCC(=O)OCC(C)OC(=O)CCC(=O)OC").unwrap()).unwrap());
+    assert!(name_to_structure(&NameInput{kind:Some(pin.kind),..alternate}).is_err());
+    let input=NameInput{name:"ethyl methyl propane-1,2-diyl dibutanedioate".into(),language:pin.language,kind:None};
+    assert!(matches!(name_to_structure(&input),Err(NamingFailure::Ambiguous{..})));
+}
+
+#[test]
+fn three_arm_partial_multiplication_must_retain_the_selected_pair() {
+    let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("diethyl 3-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,2-diyl dibutanedioate","COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OCC)COC(=O)CCC(=O)OCC"),
+        ("dimethyl 2-[(3-ethoxy-3-oxopropanoyl)oxy]propane-1,3-diyl dipropanedioate","COC(=O)CC(=O)OCC(OC(=O)CC(=O)OCC)COC(=O)CC(=O)OC"),
+        ("ethyl methyl 2-[(4-oxo-4-propoxybutanoyl)oxy]propane-1,3-diyl dibutanedioate","CCOC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OCCC)COC(=O)CCC(=O)OC"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_right(5);
+        g.bonds.reverse();
+        let n=structure_to_name(&g,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}"));
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&g).unwrap());
+    }
+    let input=NameInput{name:"ethyl methyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl dibutanedioate".into(),language:NamingLanguage::English,kind:None};
+    let a=name_to_structure(&input).unwrap();
+    let g=smiles::parse_smiles("CCOC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC").unwrap();
+    assert!(a.graph.is_isomorphic_to(&g).unwrap());
+    assert!(name_to_structure(&NameInput{kind:Some(NameKind::Preferred),..input}).is_err());
+    let lower=NameInput{name:"dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl dibutanedioate".into(),language:NamingLanguage::English,kind:None};
+    let b=name_to_structure(&lower).unwrap();
+    assert!(b.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC").unwrap()).unwrap());
+    assert!(name_to_structure(&NameInput{kind:Some(NameKind::Preferred),..lower}).is_err());
 }

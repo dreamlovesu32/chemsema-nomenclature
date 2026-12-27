@@ -2340,9 +2340,12 @@ fn plan_organic_graph_on_path(
         && (ionic_oxygen.is_none() || acids.len()==1 && ionic_oxygen.is_some_and(|site|acids.iter().any(|f|
             matches!(f,FunctionalOccurrence::Carboxyl {hydroxy,..} if hydroxy==site))));
     // P65.6.3.3.4.2: residual ester sites inside the complete
-    // off-chain substituent of a private alcohol reference only.
+    // substituent of a private alcohol reference only. Its O can
+    // be attached directly to a numbered carbon; the ester carbon
+    // must remain outside the path. The mapped chalcogen operation
+    // below retains the complete acyl branch in both cases.
     let child_esters=acids.is_empty() && matches!(context,ParentRoleContext::FunctionalPrefix(scope) if scope.role==GroupRole::PrincipalAlcohol)
-        && forced_path.is_some_and(|path|esters.iter().all(|f|matches!(f,FunctionalOccurrence::Ester {carbon,organyl,..} if !path.contains(carbon)&&!path.contains(organyl))));
+        && forced_path.is_some_and(|path|esters.iter().all(|f|matches!(f,FunctionalOccurrence::Ester {carbon,..} if !path.contains(carbon))));
     if acids.len() + esters.len() > 1 && !neutral_polyacids && !partial_ester_roles && !child_esters {
         // P-65.6.2.3.1: only the private ionic reference may select one
         // actual charged acid site and keep the remaining neutral acids as

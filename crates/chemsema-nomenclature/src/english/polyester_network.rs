@@ -33,6 +33,7 @@ pub struct EsterNetworkPlan {
     terminal_groups: Vec<(usize, usize)>,
     terminal_locant: Option<usize>,
     compared_adjacent: bool,
+    central_prefix: Option<String>,
     preferred_issue: Option<NamingFailure>,
 }
 impl EsterNetworkPlan {
@@ -114,9 +115,10 @@ impl EsterNetworkPlan {
                         if n == 1 && carboxylic_polyester::has_acyloxy(child) {
                             unit = enclose(&unit);
                         }
-                        let positions = (copy..copy+n)
+                        let positions = (copy..copy + n)
                             .map(|i| format!("{loc}{}", "′".repeat(i)))
-                            .collect::<Vec<_>>().join(",");
+                            .collect::<Vec<_>>()
+                            .join(",");
                         copy += n;
                         unit = format!("{positions}-{unit}");
                     }
@@ -177,7 +179,10 @@ impl EsterNetworkPlan {
         {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","peripheral esters expressed on complete organyl groups attached to repeated diacid parents"));
         }
-        if self.compared_adjacent {
+        if let Some(oxygen) = &self.central_prefix {
+            n.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
+                &format!("three-arm allocation is nonunique; retained two allocatable acids and the complete acyloxy arm at oxygen {oxygen}")));
+        } else if self.compared_adjacent {
             n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "unlike phenylene link positions preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
             n.decisions.push(trace("P-44.3.2/P-51.3.1/P-65.6.3.3.4.1", "multiplied adjacent senior diacids, retaining the shorter diacid and its terminal alcohol on the complete phenyl residue"));
@@ -530,15 +535,8 @@ fn mapped_star(
             terminal,
         });
     }
-    if terminal_groups.len() > 1 {
-        let (_, ambiguous) =
-            allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?;
-        if ambiguous {
-            return Err(unresolved(
-                "network terminal allocations require component locants",
-            ));
-        }
-    }
+    let ambiguous = terminal_groups.len() > 1
+        && allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?.1;
     // The method and all mapped components must qualify, regardless
     // of the order in which the arms were encountered.
     let preferred_issue = crate::english::general::select_preferred_issue(
@@ -551,7 +549,7 @@ fn mapped_star(
                 )
             })),
     );
-    Ok(Some(EsterNetworkPlan {
+    let plan = EsterNetworkPlan {
         graph: original.clone(),
         components: parts,
         central_index,
@@ -561,8 +559,126 @@ fn mapped_star(
         terminal_groups,
         terminal_locant,
         compared_adjacent: false,
+        central_prefix: None,
         preferred_issue,
-    }))
+    };
+    if !ambiguous {
+        return Ok(Some(plan));
+    }
+    if simple_star
+        && count == 3
+        && junior.is_none()
+        && plan.terminal_locant.is_none()
+        && plan.preferred_issue.is_none()
+        && plan.alcohol.compound().is_none()
+        && g.bonds.len() + 1 == g.atoms.len()
+        && g.bonds.iter().all(|b| {
+            b.kind == BondKind::Single
+                || plan
+                    .components
+                    .sites
+                    .iter()
+                    .any(|s| b.atoms.contains(&s.oxo))
+        })
+        && g.atoms.iter().all(|a| {
+            a.atomic_number == 6
+                || plan
+                    .components
+                    .sites
+                    .iter()
+                    .any(|s| s.oxygen == a.id || s.oxo == a.id)
+        })
+    {
+        return partial_star(plan, g, &central_sites, &fragments).map(Some);
+    }
+    Err(unresolved(
+        "network terminal allocations require component locants",
+    ))
+}
+
+// P15.3.3.2.1/P51.3.2.1. Only after the three-way assignment
+// fails uniqueness, test every pair. Keep the third complete ester
+// on the central reference rather than reducing it to a free OH.
+fn partial_star(
+    plan: EsterNetworkPlan,
+    g: &ChemicalGraphV1,
+    sites: &[(String, String, String)],
+    fragments: &[ArmFragment],
+) -> Result<EsterNetworkPlan, NamingFailure> {
+    let mut candidates: Vec<EsterNetworkPlan> = Vec::new();
+    for omit in 0..3 {
+        let keep = [(omit + 1) % 3, (omit + 2) % 3];
+        let oxygen = &sites[omit].2;
+        let mut duplicate = false;
+        for previous in &candidates {
+            if let Some(other) = &previous.central_prefix {
+                duplicate |= same_rooted_component(g, oxygen, g, other)?;
+            }
+        }
+        if duplicate {
+            continue;
+        }
+        let mut ids = plan.components.components[plan.central_index].clone();
+        ids.extend(fragments[omit].0.atoms.iter().map(|a| a.id.clone()));
+        let (mut base, _) = fragment(g, &ids, oxygen);
+        let ports = keep.map(|i| sites[i].clone());
+        let free = ports.iter().map(|s| s.2.clone()).collect::<BTreeSet<_>>();
+        for atom in &mut base.atoms {
+            if free.contains(&atom.id) {
+                atom.implicit_hydrogens += 1;
+            }
+        }
+        base.validate().map_err(|m| invalid(&m))?;
+        let children = keep.map(|i| fragments[i].clone());
+        let groups = if same_rooted_component(
+            &children[0].0,
+            &children[0].1,
+            &children[1].0,
+            &children[1].1,
+        )? {
+            vec![(0, 2)]
+        } else {
+            vec![(0, 1), (1, 1)]
+        };
+        let (assembled, ambiguous) = allocate_arms(&base, &ports, &children, &groups)?;
+        if ambiguous {
+            continue;
+        }
+        if !assembled.is_isomorphic_to(g).map_err(|m| invalid(&m))? {
+            return Err(invalid("partial multiplication changed a complete arm"));
+        }
+        let alcohol = plan_alcohol_organyl(&base, &free)?
+            .ok_or_else(|| unresolved("substituted centre needs a complete acyloxy plan"))?;
+        if let Some(issue) = alcohol.parent().preferred_issue() {
+            return Err(issue);
+        }
+        if alcohol.compound().is_some()
+            || !alcohol
+                .parent()
+                .substituents()
+                .iter()
+                .any(|s| s.attachment_atom == *oxygen && crate::english::plan::is_o_acyl_child(s))
+        {
+            return Err(unresolved(
+                "remaining acid needs its original mapped central oxygen",
+            ));
+        }
+        let mut candidate = plan.clone();
+        candidate.arms = keep.map(|i| plan.arms[i].clone()).to_vec();
+        candidate.terminal_groups = groups;
+        candidate.numbering = alcohol.numbering();
+        candidate.alcohol = alcohol;
+        candidate.central_prefix = Some(oxygen.clone());
+        candidate.render(NameKind::Preferred)?;
+        candidates.push(candidate);
+    }
+    let mut choices = candidates.into_iter();
+    let first = choices
+        .next()
+        .ok_or_else(|| unresolved("no pair uniquely allocates both alcohols"))?;
+    choices.try_fold(first, |a, b| {
+        super::ester_assembly::preferred_finalist(g, a, b, |p| p.render(NameKind::Preferred))
+    })
 }
 type ArmFragment = (ChemicalGraphV1, String);
 fn matching_group(
@@ -671,7 +787,9 @@ fn counted_acid(word: &str, count: usize) -> Result<Option<(WrittenAcid, bool)>,
     }
     Ok(None)
 }
-pub(super) fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, bool, bool)>, NamingFailure> {
+pub(super) fn organyl(
+    word: &str,
+) -> Result<Option<(ArmFragment, usize, String, bool, bool)>, NamingFailure> {
     if let Some(parsed) = super::replacement::written_polyether(word)? {
         return Ok(Some(parsed));
     }
@@ -711,13 +829,7 @@ pub(super) fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, 
     }
     let graph = parser::carbon_child_ast_graph(&unit)?;
     let qualified = qualified && !super::replacement::nested_polyether(&graph.0);
-    Ok(Some((
-        graph,
-        count,
-        word,
-        qualified,
-        general,
-    )))
+    Ok(Some((graph, count, word, qualified, general)))
 }
 // Both the grouped and separate-word grammars bind the terminal
 // alcohol to site 1. Use the written acid numbering before planning.
@@ -751,14 +863,18 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         // ordered set. A locant inside a child must stay with that child.
         explicit = words[..end].iter().any(|w| {
             w.split_once('-').is_some_and(|(head, _)| {
-                head.contains('′') && head.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '′'))
+                head.contains('′')
+                    && head
+                        .chars()
+                        .all(|c| c.is_ascii_digit() || matches!(c, ',' | '′'))
             })
         });
         let mut copies = BTreeSet::new();
         let mut orientation = None;
         for &token in &words[..end] {
             let (positions, body) = if explicit {
-                let (head, rest) = token.split_once('-')
+                let (head, rest) = token
+                    .split_once('-')
                     .ok_or_else(|| invalid("missing multiplied acid positions"))?;
                 (Some(head), rest)
             } else {
@@ -769,18 +885,25 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             };
             if let Some(head) = positions {
                 if head.split(',').count() != n {
-                    return Err(invalid("acid copy positions disagree with terminal multiplicity"));
+                    return Err(invalid(
+                        "acid copy positions disagree with terminal multiplicity",
+                    ));
                 }
                 for (i, raw) in head.split(',').enumerate() {
                     let digits = raw.trim_end_matches('′');
-                    let loc = digits.parse::<usize>().map_err(|_| invalid("invalid acid position"))?;
+                    let loc = digits
+                        .parse::<usize>()
+                        .map_err(|_| invalid("invalid acid position"))?;
                     let copy = raw[digits.len()..].chars().count();
                     if copy >= count || !copies.insert(copy) {
                         return Err(invalid("missing or repeated acid copy position"));
                     }
-                    syntax &= ordinary_locant_spelling(digits, loc) && copy == count - remaining + i;
+                    syntax &=
+                        ordinary_locant_spelling(digits, loc) && copy == count - remaining + i;
                     if orientation.replace(loc).is_some_and(|old| old != loc) {
-                        return Err(unresolved("mixed acid orientations require distinct parent assignments"));
+                        return Err(unresolved(
+                            "mixed acid orientations require distinct parent assignments",
+                        ));
                     }
                 }
             }
@@ -930,12 +1053,39 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let planned = plan_network(&graph);
     let (construction, selected) = match planned {
         Ok(Some(p)) => {
-            syntax &= p.numbering.iter().all(|id| central.numbering.contains(id))
-                && crate::english::rooted_residue::numbered_graph_equivalent(
-                    &central.graph,
-                    &central.numbering,
-                    &p.numbering,
-                );
+            // A lower multiplicity or a different pair can describe
+            // exactly this graph. Verify the ester ports as well as
+            // their carbon numbering on one common isomorphism.
+            let colors = |path: &[String], ports: Vec<&String>| {
+                let mut labels = path
+                    .iter()
+                    .enumerate()
+                    .map(|(i, id)| (id.clone(), i + 1))
+                    .collect::<std::collections::HashMap<_, _>>();
+                for id in ports {
+                    labels.insert(id.clone(), path.len() + 1);
+                }
+                labels
+            };
+            let reference = crate::chemistry::normalized_benzene_representation(&central.graph)
+                .map_err(|m| invalid(&m))?;
+            let present = |id: &String| reference.atoms.iter().any(|a| &a.id == id);
+            syntax &= p.arms.len() == central.sites.len()
+                && p.numbering.iter().all(|id| central.numbering.contains(id))
+                && p.arms.iter().all(|a| present(&a.central_oxygen))
+                && reference
+                    .is_isomorphic_to_with_atom_colors(
+                        &reference,
+                        &colors(
+                            &central.numbering,
+                            central.sites.iter().map(|(_, o)| o).collect(),
+                        ),
+                        &colors(
+                            &p.numbering,
+                            p.arms.iter().map(|a| &a.central_oxygen).collect(),
+                        ),
+                    )
+                    .map_err(|m| invalid(&m))?;
             let selected = p.render(NameKind::Preferred);
             (Some(EsterOwnerConstruction::Network(p)), selected)
         }

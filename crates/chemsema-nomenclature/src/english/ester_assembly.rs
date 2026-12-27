@@ -1031,7 +1031,7 @@ impl EsterComponents {
         // P51.3.1/.3: even isomorphic acids cannot multiply when
         // the bridge occupies inequivalent ports. Compare the whole
         // acid with its actual bridge attachment marked. Equal rooted
-        // references retain their multiplicative allocation obligations.
+        // references still require a unique terminal allocation.
         // Match aromatic and Kekule forms before coloring the port.
         // Only the comparison views change, never the mapped input.
         let normalized =
@@ -1051,6 +1051,47 @@ impl EsterComponents {
             &right,
             bridge_port(b.component)?,
         )? {
+            // P65.6.3.3.4.1 requires a complete allocation. With
+            // two arms there are exactly two permutations. Compare
+            // complete allocations, including any other free OH sites.
+            // Otherwise the leading alcohol list cannot say which
+            // alcohol belongs to which end. P65.6.3.3.4.2 then needs
+            // both full substitutive candidates.
+            let arm = |index: usize| -> Result<_, NamingFailure> {
+                let inner = acids[&index]
+                    .iter()
+                    .find(|s| s.alcohol_component == *center)
+                    .ok_or_else(|| invalid("missing central attachment"))?;
+                let outer = acids[&index]
+                    .iter()
+                    .find(|s| s.alcohol_component != *center)
+                    .ok_or_else(|| invalid("missing terminal attachment"))?;
+                let ids = self.components[index]
+                    .union(&self.components[outer.alcohol_component])
+                    .cloned()
+                    .collect::<BTreeSet<_>>();
+                Ok((
+                    (
+                        inner.organyl.clone(),
+                        inner.organyl.clone(),
+                        inner.oxygen.clone(),
+                    ),
+                    fragment(&normalized, &ids, &inner.carbon),
+                ))
+            };
+            let (site_a, arm_a) = arm(a.component)?;
+            let (site_b, arm_b) = arm(b.component)?;
+            let alcohol = self.alcohol_reference(&normalized, *center)?;
+            let (_, ambiguous) = allocate(
+                &alcohol,
+                &[site_a, site_b],
+                &[0, 0],
+                &[arm_a, arm_b],
+                &[(0, None), (1, None)],
+            )?;
+            if ambiguous {
+                return Ok(Some(DiacidChoice::Finalists(a.component, b.component)));
+            }
             return Ok(None);
         }
         Ok(Some(DiacidChoice::Finalists(a.component, b.component)))
