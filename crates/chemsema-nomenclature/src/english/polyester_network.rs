@@ -173,14 +173,14 @@ impl EsterNetworkPlan {
         }
         for rule in self
             .components
-            .alcohol_prefix_atoms
+            .prefix_atoms
             .values()
             .copied()
             .collect::<BTreeSet<_>>()
         {
             n.decisions.push(trace(
                 &format!("P-41/{rule}/P-65.6.3.3.4.1"),
-                "carbon-bound prefix retained on the mapped alcohol component",
+                "carbon-bound prefix retained on the mapped ester component",
             ));
         }
         n.decisions.extend(acid.decisions);
@@ -396,7 +396,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         if g.atoms.iter().filter(|a| allowed.contains(&a.id)).any(|a| {
             !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53)
                 && !ester_oxygens.contains(&a.id)
-                && !parts.alcohol_prefix_atoms.contains_key(&a.id)
+                && !parts.prefix_atoms.contains_key(&a.id)
         }) {
             return Err(unresolved(
                 "terminal network alcohol needs its further functional/replacement operation",

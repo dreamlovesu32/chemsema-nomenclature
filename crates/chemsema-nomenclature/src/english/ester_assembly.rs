@@ -16,8 +16,8 @@ pub(crate) struct EsterComponents {
     pub sites: Vec<EsterCut>,
     pub components: Vec<BTreeSet<String>>,
     // P41, P62.2.3, P63.1.4. Only monovalent, carbon-bound
-    // alcohol-side groups can be prefixes without extending a bridge.
-    pub(super) alcohol_prefix_atoms: BTreeMap<String, &'static str>,
+    // groups can be prefixes without extending the ester skeleton.
+    pub(super) prefix_atoms: BTreeMap<String, &'static str>,
 }
 // P-15.3.1.2.2/P-44.3.2. Trace from the alcohol oxygen to
 // the physical ring. The path excludes the ring carbon and is ordered
@@ -276,12 +276,12 @@ impl EsterComponents {
                 organyl,
             })
             .collect();
-        let mut alcohol_prefix_atoms = BTreeMap::new();
+        let mut prefix_atoms = BTreeMap::new();
         let mut alcohol_sites = vec![false; components.len()];
-        let mut acid_sites = vec![false; components.len()];
+        let mut acid_ports = vec![0usize; components.len()];
         for site in &sites {
             alcohol_sites[site.alcohol_component] = true;
-            acid_sites[site.acid_component] = true;
+            acid_ports[site.acid_component] += 1;
         }
         let carbons = g
             .atoms
@@ -301,18 +301,22 @@ impl EsterComponents {
                 _ => continue,
             };
             let index = owner[carbon];
-            if owner[atom] == index
-                && alcohol_sites[index]
-                && !acid_sites[index]
-                && carbons.contains(carbon.as_str())
-            {
-                alcohol_prefix_atoms.insert(atom.clone(), rule);
+            // Restrict the acid-side extension to actual diacids.
+            // A monoacid embedded in a terminal acyloxy child retains
+            // its own qualification. Amino acids need the P103 comparison.
+            let eligible = match (alcohol_sites[index], acid_ports[index]) {
+                (true, 0) => true,
+                (false, 2) => !matches!(fact, F::Amino { .. }),
+                _ => false,
+            };
+            if eligible && owner[atom] == index && carbons.contains(carbon.as_str()) {
+                prefix_atoms.insert(atom.clone(), rule);
             }
         }
         Ok(Some(Self {
             sites,
             components,
-            alcohol_prefix_atoms,
+            prefix_atoms,
         }))
     }
     // P65.1/P65.6: a private acid reference restores each actual ester
@@ -733,7 +737,7 @@ impl EsterComponents {
             || !crate::english::plan::p45_5_simple_domain(g)
             || g.atoms.iter().any(|a| {
                 a.atomic_number != 6
-                    && !self.alcohol_prefix_atoms.contains_key(&a.id)
+                    && !self.prefix_atoms.contains_key(&a.id)
                     && !self.sites.iter().any(|s| s.oxo == a.id || s.oxygen == a.id)
             })
         {
@@ -775,7 +779,7 @@ impl EsterComponents {
                 && (core != carbons
                     || ids
                         .iter()
-                        .filter(|id| !self.alcohol_prefix_atoms.contains_key(*id))
+                        .filter(|id| !self.prefix_atoms.contains_key(*id))
                         .count()
                         != core.len() + 2)
             {
@@ -903,7 +907,7 @@ impl EsterComponents {
                 return Ok(None);
             }
             let path = parent.numbering();
-            if path.len() < 3
+            if path.len() < 2
                 || sites[0].carbon == sites[1].carbon
                 || !sites
                     .iter()

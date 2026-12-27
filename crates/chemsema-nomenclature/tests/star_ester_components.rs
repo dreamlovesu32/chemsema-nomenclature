@@ -394,3 +394,42 @@ fn bridge_prefix_breaks_terminal_symmetry_and_wrong_labels_cannot_borrow_pin() {
     let source=NameInput{name:"dimethyl ethane-1,2-diyl di(2-methylbenzene-1,3-dicarboxylate)".into(),kind:Some(NameKind::Preferred),..source};
     assert!(name_to_structure(&source).is_err());
 }
+
+#[test]
+fn acid_side_prefixes_are_real_parent_criteria() {
+    for (word,sm,rule) in [
+        ("1-{2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl} 4-methyl 2-hydroxybutanedioate","COC(=O)CCC(=O)OCCOC(=O)C(O)CC(=O)OC","P-45.2.1"),
+        ("1-{2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl} 4-methyl 2-chlorobutanedioate","COC(=O)CCC(=O)OCCOC(=O)C(Cl)CC(=O)OC","P-45.2.1"),
+        ("2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl methyl 2,3-dihydroxybutanedioate","COC(=O)CCC(=O)OCCOC(=O)C(O)C(O)C(=O)OC","P-45.2.1"),
+        ("dimethyl ethane-1,2-diyl bis(2-hydroxybenzene-1,3-dicarboxylate)","COC(=O)c1c(O)c(C(=O)OCCOC(=O)c2c(O)c(C(=O)OC)ccc2)ccc1",""),
+        ("dimethyl ethane-1,2-diyl bis(2-chlorobenzene-1,3-dicarboxylate)","COC(=O)c1c(Cl)c(C(=O)OCCOC(=O)c2c(Cl)c(C(=O)OC)ccc2)ccc1",""),
+        ("1-{2-[(3-hydroxy-5-methoxy-5-oxopentanoyl)oxy]ethyl} 5-methyl 2-hydroxypentanedioate","COC(=O)CC(O)CC(=O)OCCOC(=O)C(O)CCC(=O)OC","P-45.2.2"),
+        ("1-{2-[(3-chloro-2-hydroxy-6-methoxy-6-oxohexanoyl)oxy]ethyl} 6-methyl 2-chloro-3-hydroxyhexanedioate","COC(=O)CCC(Cl)C(O)C(=O)OCCOC(=O)C(Cl)C(O)CCC(=O)OC","P-45.2.3"),
+        ("2-[(2-hydroxy-4-methoxy-4-oxobutanoyl)oxy]ethyl methyl pentanedioate","COC(=O)CC(O)C(=O)OCCOC(=O)CCCC(=O)OC","P-44.3.2"),
+        ("2-{[methoxy(oxo)acetyl]oxy}ethyl methyl butanedioate","COC(=O)C(=O)OCCOC(=O)CCC(=O)OC","P-44.3.2"),
+        ("2-{[ethoxy(oxo)acetyl]oxy}ethyl methyl benzene-1,4-dicarboxylate","CCOC(=O)C(=O)OCCOC(=O)c1ccc(C(=O)OC)cc1","P-52.2.8"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        let pin=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+        for _ in 0..2 {
+            let n=structure_to_name(&gold,&pin).unwrap_or_else(|e|panic!("{sm}: {e:?}"));
+            assert_eq!(n.name,word);
+            if !rule.is_empty() {assert!(n.decisions.iter().any(|d|d.source_section.ends_with(rule)),"{word}: {rule}");}
+            gold.atoms.rotate_left(9);
+            gold.bonds.reverse();
+        }
+        let parsed=name_to_structure(&NameInput{name:word.into(),language:pin.language,kind:Some(pin.kind)}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&gold).unwrap());
+    }
+}
+
+#[test]
+fn unframed_second_acetyl_prefix_does_not_qualify_as_preferred() {
+    let name="2-[(methoxyoxoacetyl)oxy]ethyl methyl butanedioate";
+    let gold=smiles::parse_smiles("COC(=O)C(=O)OCCOC(=O)CCC(=O)OC").unwrap();
+    let a=analyze_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},
+        &NameAnalysisOptions{context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.requested_output.unwrap().unwrap().name,"2-{[methoxy(oxo)acetyl]oxy}ethyl methyl butanedioate");
+}

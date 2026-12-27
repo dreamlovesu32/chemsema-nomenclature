@@ -550,19 +550,16 @@ impl MappedNamePlan {
     ) -> Result<String, NamingFailure> {
         let groups = group_substituents(&self.prefixes());
         if self.numbering.len() == 1 || complete_uniform_substitution {
-            // P-14.3.4.2(a): all attachments share the single parent atom.
-            return groups
-                .iter()
-                .map(|g| {
-                    let word = self.render_mapped_prefix_groups(std::slice::from_ref(g))?;
-                    Ok(word
-                        .split_once('-')
-                        .expect("mapped prefix has locants")
-                        .1
-                        .to_owned())
-                })
-                .collect::<Result<Vec<_>, NamingFailure>>()
-                .map(|v| v.join(""));
+            // P-14.3.4 and P-16.5.1.3.2. Omitting the only carbon
+            // position (including acetyl C2) still requires the later
+            // simple prefixes to be enclosed. Uniform substitution at
+            // several positions does not establish a sole position.
+            let words=self.substituents.iter().filter(|b|residue_branch_complex(b))
+                .map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+            let simple_locanted=simple_locanted_residue_words(&self.substituents)?;
+            let sole=groups.iter().flat_map(|g|&g.locants).collect::<BTreeSet<_>>().len()==1;
+            return render_unlocanted_residue_groups(&groups,&words,&simple_locanted,sole)
+                .ok_or_else(||unsupported("unlocanted suffix prefix multiplicity or enclosing marks"));
         }
         // P-16.5.4: preserve typed nested branches even when a local
         // locant precedes the first enclosure of a compound group.

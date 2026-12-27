@@ -46,6 +46,7 @@ fn the_same_mapped_acyl_operation_has_distinct_actual_public_roles() {
     for (name, c, ring, extra) in [
         ("formyl", 1, false, vec![]),
         ("acetyl", 2, false, vec![]),
+        ("bromo(chloro)acetyl", 2, false, vec![(1,35),(1,17)]),
         ("hexanoyl", 6, false, vec![]),
         ("benzoyl", 7, true, vec![]),
         ("3-bromopropanoyl", 3, false, vec![(2, 35)]),
