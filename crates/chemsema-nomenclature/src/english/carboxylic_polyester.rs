@@ -42,12 +42,27 @@ impl CarboxylicPolyesterPlan {
         self.locants_required
     }
     pub(super) fn mapping_decision(&self) -> RuleDecision {
-        trace(SECTION, &format!("retained {} original ester C/O/O sites, complete rooted organyl maps and the shared acid-parent numbering", self.sites.len()))
+        trace(
+            SECTION,
+            &format!(
+                "retained {} original ester C/O/O sites, complete rooted organyl maps and the shared acid-parent numbering",
+                self.sites.len()
+            ),
+        )
     }
-    fn has_acylated_organyl(&self) -> bool {
-        self.sites.iter().any(|s| has_acyloxy(&s.organyl))
+    fn has_ester_bearing_organyl(&self) -> bool {
+        self.sites.iter().any(|s| ester_bearing_organyl(&s.organyl))
     }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
+        // A Systematic request can also return a Preferred designation.
+        // Do not lend that status to any unresolved child.
+        if let Some(issue) = super::super::general::select_preferred_issue(
+            self.sites
+                .iter()
+                .filter_map(|s| super::super::plan::substituent_preferred_issue(&s.organyl)),
+        ) {
+            return Err(issue);
+        }
         let acid = self.acid.render()?;
         // P-65.6.3.3.2.1/P-72.2.2.2.1: final anion morphology operates
         // on the selected acid suffix, never on an unanalysed input name.
@@ -119,7 +134,8 @@ impl CarboxylicPolyesterPlan {
             } else {
                 organyl_word(&word, &sites[0].organyl, sites.len())?
             };
-            if self.locants_required && sites.len() == 1 && has_acyloxy(&sites[0].organyl) {
+            if self.locants_required && sites.len() == 1 && ester_bearing_organyl(&sites[0].organyl)
+            {
                 component = enclose(&component);
             }
             words.push(format!("{label}{component}"));
@@ -135,8 +151,8 @@ impl CarboxylicPolyesterPlan {
         );
         if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
-        } else if self.has_acylated_organyl() {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; terminal monoacids remain mapped acyloxy prefixes"));
+        } else if self.has_ester_bearing_organyl() {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }
         named.decisions.extend(acid.decisions);
         named.decisions.push(self.mapping_decision());
@@ -151,7 +167,45 @@ pub(super) fn has_acyloxy(child: &SubstituentAttachment) -> bool {
         matches!(&a.structure,SubstituentStructure::ChalcogenEther{atomic_number:8,child,..}
             if matches!(child.structure,SubstituentStructure::Acyl{..}))))
 }
-pub(super) fn written_acyloxyalkyl(
+// P-65.6.3.2.3: the same ester C/O/O may be exterior
+// (alkoxycarbonyl) or incorporated (coincident oxo and alkoxy).
+fn ester_bearing_organyl(child: &SubstituentAttachment) -> bool {
+    use SubstituentStructure as S;
+    let (S::CarbonRing { branches, .. } | S::Hydrocarbyl { branches, .. }) = &child.structure
+    else {
+        return false;
+    };
+    has_acyloxy(child)
+        || branches.iter().any(|b| {
+            matches!(b.structure, S::Alkoxycarbonyl { .. })
+                || matches!(b.structure, S::Oxo { .. })
+                    && branches.iter().any(|a| {
+                        a.parent_atom == b.parent_atom
+                            && matches!(
+                                a.structure,
+                                S::ChalcogenEther {
+                                    atomic_number: 8,
+                                    ..
+                                } | S::Alkoxy { .. }
+                            )
+                    })
+        })
+}
+fn written_ester_unit(unit: &parser::MononuclearSubstituentAst) -> bool {
+    use parser::{MononuclearSubstituentAst as Unit, OrganicPrefixAst as P};
+    let (Unit::Hydrocarbyl {
+        prefixes,
+        order: FreeValenceOrderV1::Single,
+        ..
+    }
+    | Unit::CarbonRing { prefixes, .. }) = unit
+    else {
+        return false;
+    };
+    prefixes.iter().any(|p|matches!(p,P::Acyloxy{..}|P::Alkoxycarbonyl{..}) ||
+        matches!(p,P::Oxo{locant} if prefixes.iter().any(|a|matches!(a,P::Alkoxy{locant:l,..}|P::ChalcogenEther{locant:l,atomic_number:8,..} if locant==l))))
+}
+pub(super) fn written_ester_organyl(
     word: &str,
 ) -> Result<Option<parser::ParsedCarbonResidueWord>, NamingFailure> {
     // P16.5: an enclosure ending before the final yl belongs to the child.
@@ -164,9 +218,7 @@ pub(super) fn written_acyloxyalkyl(
     let Some(parsed) = parser::parse_carbon_residue_word(word)? else {
         return Ok(None);
     };
-    if matches!(&parsed.unit,parser::MononuclearSubstituentAst::Hydrocarbyl{prefixes,order:FreeValenceOrderV1::Single,..}
-        if prefixes.iter().any(|p|matches!(p,parser::OrganicPrefixAst::Acyloxy{..})))
-    {
+    if written_ester_unit(&parsed.unit) {
         Ok(Some(parsed))
     } else {
         Ok(None)
@@ -180,7 +232,7 @@ pub(super) fn organyl_word(
     child: &SubstituentAttachment,
     count: usize,
 ) -> Result<String, NamingFailure> {
-    if count == 1 && has_acyloxy(child) {
+    if count == 1 && ester_bearing_organyl(child) {
         return Ok(word.into());
     }
     let retained = matches!(
@@ -247,9 +299,6 @@ pub fn plan_carboxylic_polyester(
             return competing_acids(g, &partition, &facts);
         }
     }
-    if !partition.independent_acid_alcohol_tree() {
-        return Ok(None);
-    }
     let ports = partition.polyacid_ports();
     if ports.len() != 1 {
         return Ok(None);
@@ -259,13 +308,32 @@ pub fn plan_carboxylic_polyester(
         .iter()
         .map(|s| s.alcohol_component)
         .collect::<BTreeSet<_>>();
-    if alcohols.len() != main.len()
-        || partition
+    if alcohols.len() != main.len() {
+        return Ok(None);
+    }
+    let direct = partition.independent_acid_alcohol_tree()
+        && partition
             .sites
             .iter()
-            .any(|s| !alcohols.contains(&s.alcohol_component))
-    {
-        return Ok(None);
+            .all(|s| alcohols.contains(&s.alcohol_component));
+    if !direct {
+        if !partition.terminal_hydroxy_acids(principal, &alcohols) {
+            return Ok(None);
+        }
+        // P-51.4.1: defer networks with further hetero-unit or
+        // replacement obligations. Only ester oxygen atoms in this domain.
+        let ester_atoms = partition
+            .sites
+            .iter()
+            .flat_map(|s| [&s.oxygen, &s.oxo])
+            .collect::<BTreeSet<_>>();
+        if main.len() != 2
+            || g.atoms.iter().any(|a| {
+                !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53) && !ester_atoms.contains(&a.id)
+            })
+        {
+            return Ok(None);
+        }
     }
     let sites = main
         .iter()
@@ -609,7 +677,7 @@ pub(super) fn competing_source(name: &str) -> Result<Option<OwnerSource>, Naming
                 selected: Err(e),
                 designation: None,
                 section: "P-65.6.3.3.4.2/P-45.2",
-            }))
+            }));
         }
         Err(e) => return Err(e),
     };
@@ -697,7 +765,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let mut explicit = false;
     let mut all_explicit = true;
     for part in parts {
-        if let Some(parsed) = written_acyloxyalkyl(part)? {
+        if let Some(parsed) = written_ester_organyl(part)? {
             all_explicit = false;
             syntax &= parsed.syntax_qualified;
             general |= parsed.general_form;
@@ -740,6 +808,12 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             return Err(invalid(
                 "ester organyl multiplicity and locants disagree with acid suffix count",
             ));
+        }
+        // P-65.6.3.3.4.2/P-16.5: the local locants belong to
+        // the separate organyl word. Only an external locant or
+        // multiplication introduces a frame around that entire word.
+        if count == 1 && labels.is_none() && written_ester_unit(&unit) {
+            syntax = false;
         }
         let (g, root) = parser::carbon_child_ast_graph(&unit)?;
         let id = fragments.len();

@@ -220,3 +220,49 @@ fn citation_order_breaks_equal_benzoate_prefix_sets() {
     let parsed=name_to_structure(&input("methyl 2-chloro-4-methylbenzoate")).unwrap();
     assert!(chemistry::same_benzene_core_representation(&parsed.graph,&gold).unwrap());
 }
+
+#[test]
+fn dual_role_monoacids_keep_their_ester_on_the_selected_organyl() {
+    for (sm,name) in [
+        ("COC(=O)COC(=O)CCC(=O)Oc1cccc(C(=O)OC)c1","3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate"),
+        ("COC(=O)c1cccc(OC(=O)CCC(=O)Oc2cccc(C(=O)OC)c2)c1","bis[3-(methoxycarbonyl)phenyl] butanedioate"),
+        ("CCOC(=O)c1ccc(OC(=O)CC(=O)OC)cc1","4-(ethoxycarbonyl)phenyl methyl propanedioate"),
+        ("COC(=O)COC(=O)CCC(=O)OCC(=O)OC","bis(2-methoxy-2-oxoethyl) butanedioate"),
+    ] { pair(sm,name,2,false); }
+}
+
+#[test]
+fn dual_role_positions_and_order_remain_local_to_the_written_groups() {
+    let sm="COC(=O)COC(=O)CCC(=O)Oc1cccc(C(=O)OC)c1";
+    let mut g=smiles::parse_smiles(sm).unwrap();
+    for n in [3,7,11] {
+        g.atoms.rotate_left(n);
+        g.bonds.reverse();
+        for b in &mut g.bonds {b.atoms.reverse();}
+        assert_eq!(structure_to_name(&g,&opts()).unwrap().name,"3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate");
+    }
+    for word in [
+        "2-methoxy-2-oxoethyl 3-(methoxycarbonyl)phenyl butanedioate",
+        "5-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate",
+        "3-(methoxycarbonyl)phenyl 2-oxo-2-methoxyethyl butanedioate",
+        "[3-(methoxycarbonyl)phenyl] (2-methoxy-2-oxoethyl) butanedioate",
+    ] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&g).unwrap(),"{word}");
+        assert!(a.input_requirement.is_err(),"{word}");
+    }
+    let split="3-(methoxycarbonyl)phenyl 3-(methoxycarbonyl)phenyl butanedioate";
+    let a=analyze_name(&input(split),&Default::default()).unwrap();
+    assert!(a.input_requirement.is_err());
+    assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&smiles::parse_smiles("COC(=O)c1cccc(OC(=O)CCC(=O)Oc2cccc(C(=O)OC)c2)c1").unwrap()).unwrap());
+}
+
+#[test]
+fn dual_role_external_positions_bind_the_complete_group() {
+    pair("COC(=O)C(Cl)CC(=O)Oc1ccc(C(=O)OC)cc1",
+         "4-[4-(methoxycarbonyl)phenyl] 1-methyl 2-chlorobutanedioate",2,true);
+    let wrong=analyze_name(&input("1-methyl 4-[4-(methoxycarbonyl)phenyl] 2-chlorobutanedioate"),&Default::default()).unwrap();
+    assert!(wrong.input_requirement.is_err());
+    assert!(chemistry::same_benzene_core_representation(&wrong.parsed.graph,&smiles::parse_smiles("COC(=O)C(Cl)CC(=O)Oc1ccc(C(=O)OC)cc1").unwrap()).unwrap());
+    assert!(matches!(name_to_structure(&input("methyl 4-(methoxycarbonyl)phenyl 2-chlorobutanedioate")),Err(NamingFailure::Ambiguous {..})));
+}

@@ -30,6 +30,33 @@ impl EsterComponents {
         ports.retain(|_, sites| sites.len() > 1);
         ports
     }
+    // P-44.1.1/P-65.6.3.3.4.2. A unique senior polyacid may
+    // esterify a hydroxy acid that itself bears a terminal organyl.
+    // The two roles coincide on the intermediate component, never
+    // on the principal acid or a terminal alcohol. Each outer site
+    // must end at its own leaf; deeper networks need method selection.
+    pub(super) fn terminal_hydroxy_acids(
+        &self,
+        principal: usize,
+        alcohols: &BTreeSet<usize>,
+    ) -> bool {
+        if self.components.len() != self.sites.len() + 1 || alcohols.contains(&principal) {
+            return false;
+        }
+        let mut leaves = BTreeSet::new();
+        let mut junctions = BTreeSet::new();
+        for s in self.sites.iter().filter(|s| s.acid_component != principal) {
+            if !alcohols.contains(&s.acid_component)
+                || !junctions.insert(s.acid_component)
+                || alcohols.contains(&s.alcohol_component)
+                || s.alcohol_component == principal
+                || !leaves.insert(s.alcohol_component)
+            {
+                return false;
+            }
+        }
+        !leaves.is_empty() && leaves.len() + alcohols.len() + 1 == self.components.len()
+    }
     // Only a tree with distinct acid and alcohol components can be
     // reduced by folding pendant monoacids into their alcohol-side residue.
     pub(super) fn independent_acid_alcohol_tree(&self) -> bool {

@@ -516,7 +516,7 @@ fn counted_acid(word: &str, count: usize) -> Result<Option<(WrittenAcid, bool)>,
     Ok(None)
 }
 fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, bool, bool)>, NamingFailure> {
-    if let Some(parsed) = carboxylic_polyester::written_acyloxyalkyl(word)? {
+    if let Some(parsed) = carboxylic_polyester::written_ester_organyl(word)? {
         return Ok(Some((
             parser::carbon_child_ast_graph(&parsed.unit)?,
             1,

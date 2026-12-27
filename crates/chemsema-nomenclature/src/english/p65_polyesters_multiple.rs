@@ -33,18 +33,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "general-multiplicative",
     ),
     source(
-        "3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate",
-        NameKind::Preferred,
-        "COC(=O)COC(=O)CCC(=O)Oc1cccc(C(=O)OC)c1",
-        "alphanumerical-organyl",
-    ),
-    source(
-        "bis[3-(methoxycarbonyl)phenyl] butanedioate",
-        NameKind::Preferred,
-        "COC(=O)c1cccc(OC(=O)CCC(=O)Oc2cccc(C(=O)OC)c2)c1",
-        "dicarboxylic-seniority",
-    ),
-    source(
         "1-{2-[2-(acetyloxy)-1-(formyloxy)ethyl]cyclohexyl}ethane-1,2-diyl 1-butanoate 2-propanoate",
         NameKind::Preferred,
         "C1(C(OC(=O)CCC)COC(=O)CC)C(C(OC=O)COC(=O)C)CCCC1",
@@ -143,8 +131,6 @@ const SOURCE_NAMES: &[SourceName] = &[
 
 const REJECTED: &[&str] = &[
     "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
-    "2-methoxy-2-oxoethyl 3-(methoxycarbonyl)phenyl butanedioate",
-    "dimethyl 3,3′-[butanedioylbis(oxy)]dibenzoate",
     "4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate",
     "2-[2-(acetyloxy)phenyl]ethyl acetate",
     "2-{2-[(acetyloxy)ethyl]phenyl}methyl acetate",
@@ -251,12 +237,6 @@ fn result(source: &SourceName) -> NamingResult {
         }
         "complex-ring-chain" => {
             "selected and numbered the senior ring-based alcoholic component before constructing its ester substituents"
-        }
-        "alphanumerical-organyl" => {
-            "placed 3-(methoxycarbonyl)phenyl before 2-methoxy-2-oxoethyl by alphanumerical order"
-        }
-        "dicarboxylic-seniority" => {
-            "selected the dicarboxylic acid component as senior to two monocarboxylic acid components"
         }
         "heterocycle-seniority" => {
             "selected the nitrogen heterocycle as senior to the carbocyclic ring"
