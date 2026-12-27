@@ -11,6 +11,7 @@ use crate::{
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Operation {
     Acid,
+    Ester,
     Acyl,
 }
 fn invalid(m: impl Into<String>) -> Error {
@@ -106,6 +107,8 @@ pub(super) fn word(p: &MappedFunctionalAcyl, op: Operation) -> Result<String, Er
     let hyd = k == K::Hydrazinylidene;
     let ending = match (hyd, op) {
         (true, Operation::Acid) => "hydrazonic acid",
+        (true, Operation::Ester) => "hydrazonate",
+        (false, Operation::Ester) => "imidate",
         (true, Operation::Acyl) => "hydrazonoyl",
         (false, Operation::Acid) => "imidic acid",
         (false, Operation::Acyl) => "imidoyl",
@@ -152,6 +155,7 @@ const STEMS: &[(&str, &str)] = &[
 pub(super) fn parse(name: &str, op: Operation) -> Result<Option<(ParsedCarboacyl, K)>, Error> {
     let endings = match op {
         Operation::Acid => ["imidic acid", "hydrazonic acid", "hydroximic acid"],
+        Operation::Ester => ["imidate", "hydrazonate", "hydroximate"],
         Operation::Acyl => ["imidoyl", "hydrazonoyl", "hydroximoyl"],
     };
     let Some((mut stem, mut kind)) = endings

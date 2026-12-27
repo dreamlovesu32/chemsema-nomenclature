@@ -71,6 +71,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "oxalo",
         "O=C(O)C=O",
@@ -78,6 +79,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.1",
         "retained-prefix",
     ),
+    #[cfg(test)]
     general(
         "carboxycarbonyl",
         "O=C(O)C=O",
@@ -339,6 +341,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "compound-substitutive",
     ),
     // P-65.1.7.2.4, PDF p. 589.
+    #[cfg(test)]
     pref(
         "oxoacetyl",
         "O=CC=O",
@@ -346,6 +349,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "retained-oxoacetic-prefix",
     ),
+    #[cfg(test)]
     pref(
         "chloro(oxo)acetyl",
         "ClC(=O)C=O",
@@ -353,6 +357,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.4",
         "substituted-oxoacetyl",
     ),
+    #[cfg(test)]
     general(
         "chlorooxalyl",
         "ClC(=O)C=O",
@@ -543,6 +548,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "acryloyl",
         "C=CC=O",
@@ -550,6 +556,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "general-retained-acyl",
     ),
+    #[cfg(test)]
     pref(
         "prop-2-enoyl",
         "C=CC=O",
@@ -564,6 +571,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "methacryloyl",
         "C=C(C)C=O",
@@ -571,6 +579,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "general-retained-acyl",
     ),
+    #[cfg(test)]
     pref(
         "2-methylprop-2-enoyl",
         "C=C(C)C=O",
@@ -585,6 +594,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "phthaloyl",
         "O=Cc1ccccc1C=O",
@@ -592,6 +602,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "general-retained-acyl",
     ),
+    #[cfg(test)]
     pref(
         "benzene-1,2-dicarbonyl",
         "O=Cc1ccccc1C=O",
@@ -688,6 +699,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "general-retained-imidoyl",
     ),
+    #[cfg(test)]
     pref(
         "benzene-1,4-dicarboximidoyl",
         "N=Cc1ccc(C=N)cc1",
@@ -773,6 +785,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "butanimidoyl",
         "CCCC=N",
@@ -795,6 +808,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     pref(
         "propanediimidoyl",
         "N=CCC=N",
@@ -850,6 +864,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
     // P-65.1.7.4.2, PDF p. 592: systematic suffix transformations for
     // acids named with carboxylic/carbochalcogenoic/carboximidic/
     // carbohydrazonic acid suffixes.
+    #[cfg(test)]
     pref(
         "cyclohexanecarbonyl",
         "C1CCCCC1C=O",
@@ -1223,41 +1238,38 @@ mod tests {
     #[test]
     fn every_p65_1_7_2_to_5_prefix_has_a_public_typed_free_valence_route() {
         let engine = EnglishIupac2013Engine;
+        // Exercise every independent source even when another family
+        // fails. A matching free-valence count alone does not establish
+        // that the open carbon, ligand, charge and bonds agree.
+        let mut failures = Vec::new();
         for source in SOURCE_PREFIXES {
-            let parsed = engine
-                .parse_name(&NameInput {
+            let check = || -> Result<(), String> {
+                let parsed = engine.parse_name(&NameInput {
                     name: source.name.into(),
                     language: NamingLanguage::English,
                     kind: Some(source.kind),
-                })
-                .unwrap_or_else(|error| panic!("{} parse: {error:?}", source.name));
-            assert_eq!(
-                parsed
-                    .graph
-                    .free_valence_topology()
-                    .expect("acyl topology")
-                    .sites
-                    .len(),
-                source.attachments.len(),
-                "{}",
-                source.name
-            );
-            let named = engine
-                .name_graph(
-                    &parsed.graph,
-                    &NamingOptions {
-                        language: NamingLanguage::English,
-                        kind: source.kind,
-                    },
-                )
-                .unwrap_or_else(|error| panic!("{} name: {error:?}", source.name));
-            assert_eq!(named.name, parsed.canonical_name, "{}", source.name);
-            assert!(
-                named
-                    .decisions
-                    .iter()
-                    .any(|decision| decision.source_section.starts_with("P-65.1.7"))
-            );
+                }).map_err(|e| format!("parse: {e:?}"))?;
+                let expected = source_graph(source).map_err(|e| format!("target: {e:?}"))?;
+                let free = parsed.graph.free_valence_topology()?;
+                if free.sites.len() != source.attachments.len() ||
+                    !parsed.graph.is_isomorphic_to(&expected)? {
+                    return Err("source graph or attachment mismatch".into());
+                }
+                let named = engine.name_graph(&parsed.graph, &NamingOptions {
+                    language: NamingLanguage::English, kind: source.kind,
+                }).map_err(|e| format!("name: {e:?}"))?;
+                if named.name != parsed.canonical_name {
+                    return Err(format!("{} vs {}", named.name, parsed.canonical_name));
+                }
+                if !named.decisions.iter().any(|d| d.source_section.starts_with("P-65.1.7")) {
+                    return Err("missing P-65.1.7 evidence".into());
+                }
+                Ok(())
+            };
+            if let Err(e) = check() {
+                failures.push(format!("{}: {e}", source.name));
+            }
         }
+        assert!(failures.is_empty(), "{}", failures.join("\n"));
     }
 }

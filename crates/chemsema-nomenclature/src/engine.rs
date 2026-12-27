@@ -2628,6 +2628,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // owner domains exclude senior/other ester classes and do not compete
         // with acyl attachments or ionic species. Consume their construction
         // proof before unrelated legacy graph inventories.
+        if let Some(plan)=crate::english::ester_owner::plan_imidate(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         if let Some(plan)=crate::english::ester_owner::plan_carbonic(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }

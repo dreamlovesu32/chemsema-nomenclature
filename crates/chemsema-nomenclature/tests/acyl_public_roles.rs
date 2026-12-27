@@ -344,3 +344,53 @@ fn bare_retained_roots_keep_their_own_preferred_or_general_properties() {
         }
     }
 }
+
+#[test]
+fn partial_oxalyl_sites_preserve_halogen_and_one_open_carbonyl() {
+    use NameInterpretationContext::{Molecular, Substituent};
+    for (z, prefix) in [(9, "fluoro"), (17, "chloro"), (35, "bromo"), (53, "iodo")] {
+        let pin = format!("{prefix}(oxo)acetyl");
+        for context in [Substituent, Molecular] {
+            // Start with X-CH2-CO and replace two H on C2 by a double-bonded O.
+            let mut g = target(2, false, &[(1, z), (1, 8)], context == Molecular);
+            for atom in &mut g.atoms {
+                if atom.id == "a1" || atom.id == "a5" {
+                    atom.implicit_hydrogens = 0;
+                }
+            }
+            g.bonds.iter_mut().find(|b| b.atoms[1] == "a5").unwrap().kind = BondKind::Double;
+            g.atoms.rotate_left(2);
+            g.bonds.reverse();
+            g.validate().unwrap();
+            let named = structure_to_name_with_context(&g, &opts(NameKind::Preferred), context)
+                .unwrap_or_else(|e| panic!("{prefix}/{context:?}: {e:?}"));
+            assert_eq!(named.name, pin);
+            let parsed = name_to_structure_with_context(&input(&pin, Some(NameKind::Preferred)), context).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&g).unwrap(), "{pin}");
+            let alias = format!("{prefix}oxalyl");
+            let a = analyze_name(
+                &input(&alias, Some(NameKind::Preferred)),
+                &NameAnalysisOptions { context, output_request: Some(NameKind::Preferred) },
+            ).unwrap_or_else(|e| panic!("{alias}: {e:?}"));
+            assert!(a.input_requirement.is_err());
+            assert_eq!(a.supplied.general_use, Some(true));
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{alias}");
+            assert_eq!(a.requested_output.unwrap().unwrap().name, pin);
+        }
+    }
+}
+
+#[test]
+fn incorporated_acid_halides_keep_both_oxo_and_halogen() {
+    for (sm,pin) in [
+        ("ClC(=O)C(=O)O","chloro(oxo)acetic acid"),
+        ("ClC(=O)CC(=O)O","3-chloro-3-oxopropanoic acid"),
+        ("BrC(=O)CCC(=O)O","4-bromo-4-oxobutanoic acid"),
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let n=structure_to_name(&g,&opts(NameKind::Preferred)).unwrap_or_else(|e|panic!("{pin}: {e:?}"));
+        assert_eq!(n.name,pin);
+        let a=name_to_structure(&input(pin,Some(NameKind::Preferred))).unwrap_or_else(|e|panic!("{pin}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&g).unwrap(),"{pin}");
+    }
+}

@@ -219,3 +219,61 @@ fn actual_imidic_wrong_sites_do_not_qualify() {
         );
     }
 }
+
+#[test]
+fn oxygen_ester_ports_share_imidic_suffix_and_organyl_roles() {
+    let language = NamingLanguage::English;
+    for (sm, pin, alias) in [
+        ("CC(=N)OC", "methyl ethanimidate", "methyl acetimidate"),
+        (
+            "CCC(=NN)OCC",
+            "ethyl propanehydrazonate",
+            "ethyl propionohydrazonate",
+        ),
+        ("CCCC(=N)OCC", "ethyl butanimidate", "ethyl butyrimidate"),
+        (
+            "CCCC(=NN)OC",
+            "methyl butanehydrazonate",
+            "methyl butyrohydrazonate",
+        ),
+        (
+            "N=C(OCC)c1ccccc1",
+            "ethyl benzenecarboximidate",
+            "ethyl benzimidate",
+        ),
+        ("CC(=N)OC(C)C", "propan-2-yl ethanimidate", ""),
+        ("ClCCC(=N)OC", "methyl 3-chloropropanimidate", ""),
+        ("CC(=NN)Oc1ccccc1", "phenyl ethanehydrazonate", ""),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        let n = structure_to_name(
+            &g,
+            &NamingOptions {
+                language,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap_or_else(|e| panic!("{pin}: {e:?}"));
+        assert_eq!(n.name, pin);
+        assert!(
+            n.decisions
+                .iter()
+                .any(|d| d.source_section == "P-65.6.3.3.7.1")
+        );
+        for word in [pin, alias].into_iter().filter(|s| !s.is_empty()) {
+            let input = NameInput {
+                name: word.into(),
+                language,
+                kind: Some(NameKind::Preferred),
+            };
+            let a = analyze_name(&input, &Default::default())
+                .unwrap_or_else(|e| panic!("{word}: {e:?}"));
+            assert_eq!(a.input_requirement.is_ok(), word == pin, "{word}");
+            assert_eq!(a.supplied.general_use, Some(true), "{word}");
+            assert_eq!(a.parsed.canonical_name, pin);
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+        }
+    }
+}

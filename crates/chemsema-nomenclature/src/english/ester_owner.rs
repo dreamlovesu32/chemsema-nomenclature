@@ -21,6 +21,9 @@ fn result(name:String,kind:NameKind,section:&str)->NamingResult {
         decisions:vec![trace(section,"constructed the name from actual mapped ester-owner atoms and independently qualified source grammar")],warnings:vec![]}
 }
 
+#[path="imidate.rs"]
+mod imidate;
+pub use imidate::{ImidatePlan,plan_imidate};
 #[path="cyclic_ester.rs"]
 mod cyclic;
 pub use cyclic::{CyclicEsterPlan,plan_cyclic};
@@ -63,16 +66,17 @@ pub use polyester_network::EsterNetworkPlan;
 pub(crate) use polyester_network::plan_network;
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
+pub enum EsterOwnerFamily {Imidate,Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
 #[derive(Debug,Clone)]
-pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan),Phane(PhaneEsterPlan),MultipliedBenzoate(MultipliedBenzoatePlan),DioylBridge(DioylBridgePlan),Hydropyridine(HydropyridinePlan)}
+pub enum EsterOwnerConstruction {Imidate(ImidatePlan),Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan),Phane(PhaneEsterPlan),MultipliedBenzoate(MultipliedBenzoatePlan),DioylBridge(DioylBridgePlan),Hydropyridine(HydropyridinePlan)}
 impl EsterOwnerConstruction {
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::Network(p)=>p.render(kind),Self::Heteroaryl(p)=>p.render(kind),Self::Replacement(p)=>p.render(kind),Self::Phane(p)=>p.render(kind),Self::MultipliedBenzoate(p)=>p.render(kind),Self::DioylBridge(p)=>p.render(kind),Self::Hydropyridine(p)=>p.render(kind)}}
-    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::Network(p)=>p.graph(),Self::Heteroaryl(p)=>p.graph(),Self::Replacement(p)=>p.graph(),Self::Phane(p)=>p.graph(),Self::MultipliedBenzoate(p)=>p.graph(),Self::DioylBridge(p)=>p.graph(),Self::Hydropyridine(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Imidate(p)=>p.render(kind),Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind),Self::AlcoholPolyester(p)=>p.render(kind),Self::Network(p)=>p.render(kind),Self::Heteroaryl(p)=>p.render(kind),Self::Replacement(p)=>p.render(kind),Self::Phane(p)=>p.render(kind),Self::MultipliedBenzoate(p)=>p.render(kind),Self::DioylBridge(p)=>p.render(kind),Self::Hydropyridine(p)=>p.render(kind)}}
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Imidate(p)=>p.graph(),Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph(),Self::AlcoholPolyester(p)=>p.graph(),Self::Network(p)=>p.graph(),Self::Heteroaryl(p)=>p.graph(),Self::Replacement(p)=>p.graph(),Self::Phane(p)=>p.graph(),Self::MultipliedBenzoate(p)=>p.graph(),Self::DioylBridge(p)=>p.graph(),Self::Hydropyridine(p)=>p.graph()}}
     fn mapping_evidence(&self)->RuleDecision {
         // P-12.4/P-65: carry the actual construction map into the existing
         // source-evidence consumer; mapping does not itself grant source PIN.
         match self {
+            Self::Imidate(p)=>p.mapping_decision(),
             Self::Carbonic(p)=>trace("P-65.2.1.2/P-65.6.3.3.7.2.1",&format!("mapped carbon {}, double chalcogen {}, and organyl carriers {:?}",p.carbon,p.double_atom,p.arms.iter().map(|a|a.attachment_atom.as_str()).collect::<Vec<_>>())),
             Self::Cyclic(p)=>p.mapping_decision(),
             Self::CarboxylicPolyester(p)=>p.mapping_decision(),
@@ -274,6 +278,7 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    if let Some(source)=imidate::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=hydropyridine::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=dioyl_bridge::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=multiplied_benzoate::analyze_source(name)? {return Ok(Some(source));}

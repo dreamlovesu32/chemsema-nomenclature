@@ -414,14 +414,18 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     .into_iter()
     .find_map(|(end, acid)| word.strip_suffix(end).map(|prefix| (prefix, acid)))
     {
-        // P-65.1.7.2.4: substituted oxalyl words can replace an acid OH
-        // rather than a carbon H (e.g. Cl-CO-CO–). They need partial-acyl
-        // grammar, not this operation restoring/removing every acid OH.
-        // Preserve the existing real-graph route outside this operation's domain.
+        // P-65.1.7.2.4: a halide replaces one oxalic OH. Only
+        // the other carbonyl supplies a free valence. Keep both
+        // prefix atoms on C2 of the monoacid reference.
         if base == "oxalic acid" && !prefix.is_empty() {
-            return Ok(None);
+            let Some(halo) = AcylLeavingClass::from_prefix(prefix).filter(|c| c.is_halide()) else {
+                return Ok(None);
+            };
+            general = true;
+            format!("{}(oxo)acetic acid", halo.prefix())
+        } else {
+            format!("{prefix}{base}")
         }
-        format!("{prefix}{base}")
     } else if let Some((site, _)) = PHTHALOYL_ROOTS.iter().find(|(_, root)| word == *root) {
         general = true;
         format!("benzene-1,{site}-dicarboxylic acid")

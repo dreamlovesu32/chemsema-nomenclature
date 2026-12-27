@@ -3051,8 +3051,16 @@ fn plan_organic_graph_on_path(
                         ||matches!(context,ParentRoleContext::FunctionalPrefix(scope)if scope.role==GroupRole::PrincipalAlcohol)) => {
                 // P-41/P-65.1.2.4/P-66.5.2: lower aldehyde/ketone C=O
                 // retains its real oxygen; principal acid/ester O is excluded.
-                // Heteroatom-bound carbonyls need their own class roles.
-                if neighbors(graph,carbon).iter().any(|(id,_)|*id!=oxygen
+                // P-41/P-65.1.7.2.4: for a senior acid (including a
+                // restored acyl site), an incorporated terminal C(=O)X
+                // contributes separate halo and oxo prefixes. Require the
+                // actual terminal halogen fact and the parent C-C bond.
+                let adjacent = neighbors(graph, carbon);
+                let halo_end = principal_class == Some("acids") && adjacent.len() == 3
+                    && adjacent.iter().any(|(id,k)| *k == BondKind::Single && parent.contains(*id))
+                    && facts.iter().any(|f| matches!(f,
+                        FunctionalOccurrence::Halogen { carbon: c, atomic_number: 9|17|35|53, .. } if c == carbon));
+                if !halo_end && adjacent.iter().any(|(id,_)|*id!=oxygen
                     && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6)))
                     && !chalcogen_residue::aminooxy_carbonyl_site(graph,carbon,oxygen) {return Ok(None);}
                 accounted.insert(oxygen.clone());

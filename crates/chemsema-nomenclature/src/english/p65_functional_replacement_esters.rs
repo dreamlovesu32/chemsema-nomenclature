@@ -14,6 +14,7 @@ pub(crate) struct P656337ParseResult {
 #[derive(Clone, Copy)]
 enum Method {
     AttachmentSymbol,
+    #[cfg(test)]
     RetainedAlternative,
     SeniorSuffixPrefix,
     CarbonicCyanicException,
@@ -29,9 +30,13 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
+    #[cfg(test)]
     source("methyl ethanimidate", "CC(=N)OC"),
+    #[cfg(test)]
     alternative("methyl acetimidate", "CC(=N)OC"),
+    #[cfg(test)]
     source("ethyl propanehydrazonate", "CCC(=NN)OCC"),
+    #[cfg(test)]
     alternative("ethyl propionohydrazonate", "CCC(=NN)OCC"),
     source("methyl benzenecarboximidothioate", "CSC(=N)c1ccccc1"),
     source(
@@ -94,6 +99,7 @@ const fn source(name: &'static str, smiles: &'static str) -> SourceName {
     }
 }
 
+#[cfg(test)]
 const fn alternative(name: &'static str, smiles: &'static str) -> SourceName {
     SourceName {
         name,
@@ -150,6 +156,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     graph.validate().map_err(invalid)?;
     // P-65.2.1.2/P-65.6.3.3.7.2.1: actual three-chalcogen carbonic
     // owner, not membership in a whole-name source table.
+    if let Some(plan)=super::ester_owner::plan_imidate(graph)? {return plan.render(kind);}
     if let Some(plan)=super::ester_owner::plan_carbonic(graph)? {return plan.render(kind);}
     // P-65.6.3.3.7.1: migrated real sites use the common mapped plan.
     // No enumeration of complete linear candidate graphs remains here.
@@ -180,7 +187,7 @@ pub(crate) fn parse_p65_6_3_3_7(
     kind: NameKind,
 ) -> Result<P656337ParseResult, NamingFailure> {
     if let Some(source)=super::ester_owner::analyze_source(name)?
-        && source.family==super::ester_owner::EsterOwnerFamily::Carbonic {
+        && matches!(source.family,super::ester_owner::EsterOwnerFamily::Carbonic|super::ester_owner::EsterOwnerFamily::Imidate) {
         if !source.designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("ester owner source does not satisfy the requested qualification"));}
         let selected=source.selected?;
         return Ok(P656337ParseResult {graph:source.graph,canonical_name:selected.name,decisions:selected.decisions,
@@ -232,6 +239,7 @@ fn result(source: &SourceName) -> NamingResult {
             "P-65.6.3.3.7.1/P-65.1.3-.7",
             "derived the ester from a systematically named functional-replacement acid and used the italic attachment element symbol required by its bonding atom",
         ),
+        #[cfg(test)]
         Method::RetainedAlternative => (
             "en.iupac2013.p65.6.3.3.7.1.retained-alternative",
             "P-65.6.3.3.7.1",
@@ -286,12 +294,18 @@ mod tests {
 
     #[test]
     fn all_source_names_have_valid_graphs_and_routes() {
+        let mut failures = Vec::new();
         for source in SOURCE_NAMES {
-            let parsed = parse_p65_6_3_3_7(source.name, source.kind).unwrap();
-            assert_eq!(
-                name_with_kind(&parsed.graph, source.kind).unwrap().kind,
-                source.kind
-            );
+            let check = || -> Result<(), NamingFailure> {
+                let parsed = parse_p65_6_3_3_7(source.name, source.kind)?;
+                let named = name_with_kind(&parsed.graph, source.kind)?;
+                assert!(crate::engine::public_name_kind_matches(&named.name, named.kind, source.kind), "{}",source.name);
+                assert!(parsed.graph.is_isomorphic_to(&source_graph(source)?).unwrap(), "{}",source.name);
+                Ok(())
+            };
+            if let Err(e) = check() {
+                failures.push(format!("{}: {e:?}", source.name));
+            }
         }
         for rejected in REJECTED {
             assert!(matches!(
@@ -299,6 +313,7 @@ mod tests {
                 Err(NamingFailure::InvalidInput { .. })
             ));
         }
+        assert!(failures.is_empty(), "{}", failures.join("\n"));
     }
 
     #[test]
