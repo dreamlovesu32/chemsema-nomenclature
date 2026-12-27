@@ -1,0 +1,2510 @@
+{
+  "recorded_at": "2026-10-29T08:07:02.034422+08:00",
+  "rdkit": "2026.03.4",
+  "source_basis": "Frozen P65.6.3.3.4.1 organyl citation; P65.6.3.3.2.2.1 multiplied acid/organyl placement, P14.3 essential locants. Manual structures independent of product name parser. These are proposed expectations, not completed kernel behavior.",
+  "groups": [
+    {
+      "name": "ethyl methyl ethane-1,2-diyl dibutanedioate",
+      "expected_source": "unique",
+      "expected_classes": 1,
+      "smiles": [
+        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCC",
+        "CCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC"
+      ],
+      "graphs": [
+        {
+          "schema": "chemsema-nomenclature/chemical-graph/1",
+          "atoms": [
+            {
+              "id": "independent-0",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-1",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-2",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-3",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-4",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-5",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-6",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-7",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-8",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-9",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-10",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-11",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-12",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-13",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-14",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-15",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-16",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-17",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-18",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-19",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-20",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            }
+          ],
+          "bonds": [
+            {
+              "id": "b-0",
+              "atoms": [
+                "independent-0",
+                "independent-1"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-1",
+              "atoms": [
+                "independent-1",
+                "independent-2"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-2",
+              "atoms": [
+                "independent-2",
+                "independent-3"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-3",
+              "atoms": [
+                "independent-2",
+                "independent-4"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-4",
+              "atoms": [
+                "independent-4",
+                "independent-5"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-5",
+              "atoms": [
+                "independent-5",
+                "independent-6"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-6",
+              "atoms": [
+                "independent-6",
+                "independent-7"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-7",
+              "atoms": [
+                "independent-6",
+                "independent-8"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-8",
+              "atoms": [
+                "independent-8",
+                "independent-9"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-9",
+              "atoms": [
+                "independent-9",
+                "independent-10"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-10",
+              "atoms": [
+                "independent-10",
+                "independent-11"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-11",
+              "atoms": [
+                "independent-11",
+                "independent-12"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-12",
+              "atoms": [
+                "independent-12",
+                "independent-13"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-13",
+              "atoms": [
+                "independent-12",
+                "independent-14"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-14",
+              "atoms": [
+                "independent-14",
+                "independent-15"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-15",
+              "atoms": [
+                "independent-15",
+                "independent-16"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-16",
+              "atoms": [
+                "independent-16",
+                "independent-17"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-17",
+              "atoms": [
+                "independent-16",
+                "independent-18"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-18",
+              "atoms": [
+                "independent-18",
+                "independent-19"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-19",
+              "atoms": [
+                "independent-19",
+                "independent-20"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            }
+          ],
+          "components": [
+            {
+              "id": "m",
+              "atoms": [
+                "independent-0",
+                "independent-1",
+                "independent-2",
+                "independent-3",
+                "independent-4",
+                "independent-5",
+                "independent-6",
+                "independent-7",
+                "independent-8",
+                "independent-9",
+                "independent-10",
+                "independent-11",
+                "independent-12",
+                "independent-13",
+                "independent-14",
+                "independent-15",
+                "independent-16",
+                "independent-17",
+                "independent-18",
+                "independent-19",
+                "independent-20"
+              ],
+              "count": 1
+            }
+          ],
+          "stereo": [],
+          "assumptions": []
+        },
+        {
+          "schema": "chemsema-nomenclature/chemical-graph/1",
+          "atoms": [
+            {
+              "id": "independent-0",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-1",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-2",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-3",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-4",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-5",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-6",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-7",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-8",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-9",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-10",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-11",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-12",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-13",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-14",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-15",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-16",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-17",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-18",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-19",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-20",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            }
+          ],
+          "bonds": [
+            {
+              "id": "b-0",
+              "atoms": [
+                "independent-0",
+                "independent-1"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-1",
+              "atoms": [
+                "independent-1",
+                "independent-2"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-2",
+              "atoms": [
+                "independent-2",
+                "independent-3"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-3",
+              "atoms": [
+                "independent-3",
+                "independent-4"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-4",
+              "atoms": [
+                "independent-3",
+                "independent-5"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-5",
+              "atoms": [
+                "independent-5",
+                "independent-6"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-6",
+              "atoms": [
+                "independent-6",
+                "independent-7"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-7",
+              "atoms": [
+                "independent-7",
+                "independent-8"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-8",
+              "atoms": [
+                "independent-7",
+                "independent-9"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-9",
+              "atoms": [
+                "independent-9",
+                "independent-10"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-10",
+              "atoms": [
+                "independent-10",
+                "independent-11"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-11",
+              "atoms": [
+                "independent-11",
+                "independent-12"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-12",
+              "atoms": [
+                "independent-12",
+                "independent-13"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-13",
+              "atoms": [
+                "independent-13",
+                "independent-14"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-14",
+              "atoms": [
+                "independent-13",
+                "independent-15"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-15",
+              "atoms": [
+                "independent-15",
+                "independent-16"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-16",
+              "atoms": [
+                "independent-16",
+                "independent-17"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-17",
+              "atoms": [
+                "independent-17",
+                "independent-18"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-18",
+              "atoms": [
+                "independent-17",
+                "independent-19"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-19",
+              "atoms": [
+                "independent-19",
+                "independent-20"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            }
+          ],
+          "components": [
+            {
+              "id": "m",
+              "atoms": [
+                "independent-0",
+                "independent-1",
+                "independent-2",
+                "independent-3",
+                "independent-4",
+                "independent-5",
+                "independent-6",
+                "independent-7",
+                "independent-8",
+                "independent-9",
+                "independent-10",
+                "independent-11",
+                "independent-12",
+                "independent-13",
+                "independent-14",
+                "independent-15",
+                "independent-16",
+                "independent-17",
+                "independent-18",
+                "independent-19",
+                "independent-20"
+              ],
+              "count": 1
+            }
+          ],
+          "stereo": [],
+          "assumptions": []
+        }
+      ],
+      "canonical_classes": [
+        "CCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
+        "CCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC"
+      ]
+    },
+    {
+      "name": "ethyl dimethyl propane-1,2,3-triyl tributanedioate",
+      "expected_source": "ambiguous",
+      "expected_classes": 2,
+      "smiles": [
+        "CCOC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC",
+        "COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OCC)COC(=O)CCC(=O)OC",
+        "COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CCC(=O)OCC"
+      ],
+      "graphs": [
+        {
+          "schema": "chemsema-nomenclature/chemical-graph/1",
+          "atoms": [
+            {
+              "id": "independent-0",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-1",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-2",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-3",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-4",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-5",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-6",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-7",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-8",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-9",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-10",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-11",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 1
+            },
+            {
+              "id": "independent-12",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-13",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-14",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-15",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-16",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-17",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-18",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-19",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-20",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-21",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-22",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-23",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-24",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-25",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-26",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-27",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-28",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-29",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-30",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            }
+          ],
+          "bonds": [
+            {
+              "id": "b-0",
+              "atoms": [
+                "independent-0",
+                "independent-1"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-1",
+              "atoms": [
+                "independent-1",
+                "independent-2"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-2",
+              "atoms": [
+                "independent-2",
+                "independent-3"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-3",
+              "atoms": [
+                "independent-3",
+                "independent-4"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-4",
+              "atoms": [
+                "independent-3",
+                "independent-5"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-5",
+              "atoms": [
+                "independent-5",
+                "independent-6"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-6",
+              "atoms": [
+                "independent-6",
+                "independent-7"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-7",
+              "atoms": [
+                "independent-7",
+                "independent-8"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-8",
+              "atoms": [
+                "independent-7",
+                "independent-9"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-9",
+              "atoms": [
+                "independent-9",
+                "independent-10"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-10",
+              "atoms": [
+                "independent-10",
+                "independent-11"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-11",
+              "atoms": [
+                "independent-11",
+                "independent-12"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-12",
+              "atoms": [
+                "independent-12",
+                "independent-13"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-13",
+              "atoms": [
+                "independent-13",
+                "independent-14"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-14",
+              "atoms": [
+                "independent-13",
+                "independent-15"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-15",
+              "atoms": [
+                "independent-15",
+                "independent-16"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-16",
+              "atoms": [
+                "independent-16",
+                "independent-17"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-17",
+              "atoms": [
+                "independent-17",
+                "independent-18"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-18",
+              "atoms": [
+                "independent-17",
+                "independent-19"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-19",
+              "atoms": [
+                "independent-19",
+                "independent-20"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-20",
+              "atoms": [
+                "independent-11",
+                "independent-21"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-21",
+              "atoms": [
+                "independent-21",
+                "independent-22"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-22",
+              "atoms": [
+                "independent-22",
+                "independent-23"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-23",
+              "atoms": [
+                "independent-23",
+                "independent-24"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-24",
+              "atoms": [
+                "independent-23",
+                "independent-25"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-25",
+              "atoms": [
+                "independent-25",
+                "independent-26"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-26",
+              "atoms": [
+                "independent-26",
+                "independent-27"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-27",
+              "atoms": [
+                "independent-27",
+                "independent-28"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-28",
+              "atoms": [
+                "independent-27",
+                "independent-29"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-29",
+              "atoms": [
+                "independent-29",
+                "independent-30"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            }
+          ],
+          "components": [
+            {
+              "id": "m",
+              "atoms": [
+                "independent-0",
+                "independent-1",
+                "independent-2",
+                "independent-3",
+                "independent-4",
+                "independent-5",
+                "independent-6",
+                "independent-7",
+                "independent-8",
+                "independent-9",
+                "independent-10",
+                "independent-11",
+                "independent-12",
+                "independent-13",
+                "independent-14",
+                "independent-15",
+                "independent-16",
+                "independent-17",
+                "independent-18",
+                "independent-19",
+                "independent-20",
+                "independent-21",
+                "independent-22",
+                "independent-23",
+                "independent-24",
+                "independent-25",
+                "independent-26",
+                "independent-27",
+                "independent-28",
+                "independent-29",
+                "independent-30"
+              ],
+              "count": 1
+            }
+          ],
+          "stereo": [],
+          "assumptions": []
+        },
+        {
+          "schema": "chemsema-nomenclature/chemical-graph/1",
+          "atoms": [
+            {
+              "id": "independent-0",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-1",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-2",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-3",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-4",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-5",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-6",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-7",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-8",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-9",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-10",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 1
+            },
+            {
+              "id": "independent-11",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-12",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-13",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-14",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-15",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-16",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-17",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-18",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-19",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-20",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-21",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-22",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-23",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-24",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-25",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-26",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-27",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-28",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-29",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-30",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            }
+          ],
+          "bonds": [
+            {
+              "id": "b-0",
+              "atoms": [
+                "independent-0",
+                "independent-1"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-1",
+              "atoms": [
+                "independent-1",
+                "independent-2"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-2",
+              "atoms": [
+                "independent-2",
+                "independent-3"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-3",
+              "atoms": [
+                "independent-2",
+                "independent-4"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-4",
+              "atoms": [
+                "independent-4",
+                "independent-5"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-5",
+              "atoms": [
+                "independent-5",
+                "independent-6"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-6",
+              "atoms": [
+                "independent-6",
+                "independent-7"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-7",
+              "atoms": [
+                "independent-6",
+                "independent-8"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-8",
+              "atoms": [
+                "independent-8",
+                "independent-9"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-9",
+              "atoms": [
+                "independent-9",
+                "independent-10"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-10",
+              "atoms": [
+                "independent-10",
+                "independent-11"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-11",
+              "atoms": [
+                "independent-11",
+                "independent-12"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-12",
+              "atoms": [
+                "independent-12",
+                "independent-13"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-13",
+              "atoms": [
+                "independent-12",
+                "independent-14"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-14",
+              "atoms": [
+                "independent-14",
+                "independent-15"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-15",
+              "atoms": [
+                "independent-15",
+                "independent-16"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-16",
+              "atoms": [
+                "independent-16",
+                "independent-17"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-17",
+              "atoms": [
+                "independent-16",
+                "independent-18"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-18",
+              "atoms": [
+                "independent-18",
+                "independent-19"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-19",
+              "atoms": [
+                "independent-19",
+                "independent-20"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-20",
+              "atoms": [
+                "independent-10",
+                "independent-21"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-21",
+              "atoms": [
+                "independent-21",
+                "independent-22"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-22",
+              "atoms": [
+                "independent-22",
+                "independent-23"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-23",
+              "atoms": [
+                "independent-23",
+                "independent-24"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-24",
+              "atoms": [
+                "independent-23",
+                "independent-25"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-25",
+              "atoms": [
+                "independent-25",
+                "independent-26"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-26",
+              "atoms": [
+                "independent-26",
+                "independent-27"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-27",
+              "atoms": [
+                "independent-27",
+                "independent-28"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-28",
+              "atoms": [
+                "independent-27",
+                "independent-29"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-29",
+              "atoms": [
+                "independent-29",
+                "independent-30"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            }
+          ],
+          "components": [
+            {
+              "id": "m",
+              "atoms": [
+                "independent-0",
+                "independent-1",
+                "independent-2",
+                "independent-3",
+                "independent-4",
+                "independent-5",
+                "independent-6",
+                "independent-7",
+                "independent-8",
+                "independent-9",
+                "independent-10",
+                "independent-11",
+                "independent-12",
+                "independent-13",
+                "independent-14",
+                "independent-15",
+                "independent-16",
+                "independent-17",
+                "independent-18",
+                "independent-19",
+                "independent-20",
+                "independent-21",
+                "independent-22",
+                "independent-23",
+                "independent-24",
+                "independent-25",
+                "independent-26",
+                "independent-27",
+                "independent-28",
+                "independent-29",
+                "independent-30"
+              ],
+              "count": 1
+            }
+          ],
+          "stereo": [],
+          "assumptions": []
+        },
+        {
+          "schema": "chemsema-nomenclature/chemical-graph/1",
+          "atoms": [
+            {
+              "id": "independent-0",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-1",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-2",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-3",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-4",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-5",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-6",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-7",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-8",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-9",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-10",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 1
+            },
+            {
+              "id": "independent-11",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-12",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-13",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-14",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-15",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-16",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-17",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-18",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-19",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            },
+            {
+              "id": "independent-20",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-21",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-22",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-23",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-24",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-25",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-26",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-27",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-28",
+              "atomicNumber": 8,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 0
+            },
+            {
+              "id": "independent-29",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 2
+            },
+            {
+              "id": "independent-30",
+              "atomicNumber": 6,
+              "isotope": null,
+              "formalCharge": 0,
+              "radical": "none",
+              "implicitHydrogens": 3
+            }
+          ],
+          "bonds": [
+            {
+              "id": "b-0",
+              "atoms": [
+                "independent-0",
+                "independent-1"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-1",
+              "atoms": [
+                "independent-1",
+                "independent-2"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-2",
+              "atoms": [
+                "independent-2",
+                "independent-3"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-3",
+              "atoms": [
+                "independent-2",
+                "independent-4"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-4",
+              "atoms": [
+                "independent-4",
+                "independent-5"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-5",
+              "atoms": [
+                "independent-5",
+                "independent-6"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-6",
+              "atoms": [
+                "independent-6",
+                "independent-7"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-7",
+              "atoms": [
+                "independent-6",
+                "independent-8"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-8",
+              "atoms": [
+                "independent-8",
+                "independent-9"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-9",
+              "atoms": [
+                "independent-9",
+                "independent-10"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-10",
+              "atoms": [
+                "independent-10",
+                "independent-11"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-11",
+              "atoms": [
+                "independent-11",
+                "independent-12"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-12",
+              "atoms": [
+                "independent-12",
+                "independent-13"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-13",
+              "atoms": [
+                "independent-12",
+                "independent-14"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-14",
+              "atoms": [
+                "independent-14",
+                "independent-15"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-15",
+              "atoms": [
+                "independent-15",
+                "independent-16"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-16",
+              "atoms": [
+                "independent-16",
+                "independent-17"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-17",
+              "atoms": [
+                "independent-16",
+                "independent-18"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-18",
+              "atoms": [
+                "independent-18",
+                "independent-19"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-19",
+              "atoms": [
+                "independent-10",
+                "independent-20"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-20",
+              "atoms": [
+                "independent-20",
+                "independent-21"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-21",
+              "atoms": [
+                "independent-21",
+                "independent-22"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-22",
+              "atoms": [
+                "independent-22",
+                "independent-23"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-23",
+              "atoms": [
+                "independent-22",
+                "independent-24"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-24",
+              "atoms": [
+                "independent-24",
+                "independent-25"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-25",
+              "atoms": [
+                "independent-25",
+                "independent-26"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-26",
+              "atoms": [
+                "independent-26",
+                "independent-27"
+              ],
+              "kind": "double",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-27",
+              "atoms": [
+                "independent-26",
+                "independent-28"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-28",
+              "atoms": [
+                "independent-28",
+                "independent-29"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            },
+            {
+              "id": "b-29",
+              "atoms": [
+                "independent-29",
+                "independent-30"
+              ],
+              "kind": "single",
+              "dativeDirection": null
+            }
+          ],
+          "components": [
+            {
+              "id": "m",
+              "atoms": [
+                "independent-0",
+                "independent-1",
+                "independent-2",
+                "independent-3",
+                "independent-4",
+                "independent-5",
+                "independent-6",
+                "independent-7",
+                "independent-8",
+                "independent-9",
+                "independent-10",
+                "independent-11",
+                "independent-12",
+                "independent-13",
+                "independent-14",
+                "independent-15",
+                "independent-16",
+                "independent-17",
+                "independent-18",
+                "independent-19",
+                "independent-20",
+                "independent-21",
+                "independent-22",
+                "independent-23",
+                "independent-24",
+                "independent-25",
+                "independent-26",
+                "independent-27",
+                "independent-28",
+                "independent-29",
+                "independent-30"
+              ],
+              "count": 1
+            }
+          ],
+          "stereo": [],
+          "assumptions": []
+        }
+      ],
+      "canonical_classes": [
+        "CCOC(=O)CCC(=O)OCC(COC(=O)CCC(=O)OC)OC(=O)CCC(=O)OC",
+        "CCOC(=O)CCC(=O)OC(COC(=O)CCC(=O)OC)COC(=O)CCC(=O)OC",
+        "CCOC(=O)CCC(=O)OCC(COC(=O)CCC(=O)OC)OC(=O)CCC(=O)OC"
+      ]
+    }
+  ],
+  "full_E_complete": false
+}
