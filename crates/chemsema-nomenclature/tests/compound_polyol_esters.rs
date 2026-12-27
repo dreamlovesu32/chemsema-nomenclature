@@ -728,3 +728,59 @@ fn polyvalent_alcohol_arms_keep_ambiguous_sites_and_wrong_direction_distinct() {
         );
     }
 }
+
+#[test]
+fn repeated_arm_local_positions_distinguish_equal_formula_allocations() {
+    let mut targets = Vec::new();
+    for (sm, word) in [
+        ("CC(=O)OCC(OC(C)=O)COCC(OC(=O)CC)COC(=O)CC",
+         "oxydi(propane-3,1,2-triyl) 1,2-diacetate 1′,2′-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)COCC(OC(C)=O)COC(=O)CC",
+         "oxydi(propane-3,1,2-triyl) 1,2′-diacetate 1′,2-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)COCC(OC(=O)CC)COC(C)=O",
+         "oxydi(propane-3,1,2-triyl) 1,1′-diacetate 2,2′-dipropanoate"),
+        ("CCC(=O)OCC(OC(C)=O)COCC(OC(C)=O)COC(=O)CC",
+         "oxydi(propane-3,1,2-triyl) 2,2′-diacetate 1,1′-dipropanoate"),
+        ("CC(=O)OCCC(OC(=O)CC)COCC(OC(C)=O)CCOC(=O)CC",
+         "oxydi(butane-1,2,4-triyl) 2,4′-diacetate 2′,4-dipropanoate"),
+        ("CC(=O)OCC(OC(=O)CC)CN(C)CC(OC(C)=O)COC(=O)CC",
+         "(methylazanediyl)di(propane-3,1,2-triyl) 1,2′-diacetate 1′,2-dipropanoate"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for other in &targets {
+            assert!(!g.is_isomorphic_to(other).unwrap());
+        }
+        let input = NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+        };
+        let a = analyze_name(&input, &Default::default()).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.input_requirement.is_ok(), "{word} {:?}", a.input_requirement);
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+        for _ in 0..3 {
+            let n = structure_to_name(&g, &NamingOptions {
+                language: NamingLanguage::English, kind: NameKind::Preferred,
+            }).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(n.name, word);
+            g.atoms.rotate_left(9);
+            g.bonds.reverse();
+        }
+        targets.push(g);
+    }
+    for suffix in [
+        "1,2-diacetate 1,2-dipropanoate",
+        "1,2-diacetate 1′,3′-dipropanoate",
+        "1,2-diacetate 1′,2′′-dipropanoate",
+        "1,2-diacetate 4,5-dipropanoate",
+    ] {
+        assert!(name_to_structure(&NameInput {
+            name: format!("oxydi(propane-3,1,2-triyl) {suffix}"),
+            language: NamingLanguage::English, kind: None,
+        }).is_err(), "{suffix}");
+    }
+    let a = analyze_name(&NameInput {
+        name: "oxydi(propane-3,1,2-triyl) 1′,2-diacetate 1,2′-dipropanoate".into(),
+        language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+    }, &Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&targets[1]).unwrap());
+    assert!(a.input_requirement.is_err());
+}

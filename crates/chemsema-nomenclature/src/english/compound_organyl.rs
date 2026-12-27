@@ -14,7 +14,59 @@ enum Central {
     Carbon(MappedNamePlan),
     Bridge { atom: String, group: Bridge },
 }
+// P-14.3, P-15.3.1.2.2.4, P-65.6.3.3.3.2. The central atom is
+// outside both local numberings. Its index never appears in a name.
+#[derive(Debug, Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
+pub(super) struct ArmPosition {
+    local: usize,
+    primed: bool,
+}
+
+impl ArmPosition {
+    pub(super) fn from_index(index: usize, length: usize) -> Result<Self, NamingFailure> {
+        if length == 0 || index <= 1 || index - 2 >= 2 * length {
+            return Err(invalid("ester attachment is outside the two arms"));
+        }
+        Ok(Self { local: (index - 2) % length + 1, primed: index - 2 >= length })
+    }
+
+    pub(super) fn key(self) -> (usize, bool) {
+        (self.local, self.primed)
+    }
+
+    pub(super) fn spelling(self) -> String {
+        format!("{}{}", self.local, if self.primed { "′" } else { "" })
+    }
+
+    pub(super) fn read_group(text: &str, length: usize) -> Result<(Vec<usize>, bool), NamingFailure> {
+        let mut previous = None;
+        let mut qualified = true;
+        let mut indices = Vec::new();
+        for s in text.split(',') {
+            let n = s.strip_suffix('′').unwrap_or(s);
+            let local = n.parse::<usize>().map_err(|_|invalid("invalid local arm locant"))?;
+            if local == 0 || local > length {
+                return Err(invalid("ester locant outside repeated arm"));
+            }
+            let label = Self { local, primed: s != n };
+            qualified &= previous.is_none_or(|p|p < label) && label.spelling() == s;
+            previous = Some(label);
+            indices.push(1 + local + if label.primed { length } else { 0 });
+        }
+        Ok((indices, qualified))
+    }
+}
+
 impl CompoundOrganyl {
+    pub(super) fn paired_length(&self) -> Option<usize> {
+        if !self.extra.is_empty() && matches!(self.central, Central::Bridge { .. })
+            && !self.dioxy_chain() && self.arms.len() == 2
+        {
+            Some(self.arms[0].path.len())
+        } else {
+            None
+        }
+    }
     pub(super) fn carbon_parent(&self) -> Option<&MappedNamePlan> {
         match &self.central {
             Central::Carbon(p) => Some(p),
@@ -815,6 +867,9 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
     let Some(mut base) = base else {
         return Ok(None);
     };
+    if base.numbering.len() == 1 + 2 * n && base.sites.len() == 2 {
+        base.positions = AlcoholPositions::Paired(n);
+    }
     let num = base.sites.len();
     let graph = &mut base.graph;
     crate::english::plan::check_mapped_atom_budget(graph.atoms.len() + num * (sites.len() - 1))?;

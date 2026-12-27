@@ -76,7 +76,13 @@ impl AlcoholPolyesterPlan {
         let mut words=Vec::new();
         for (word,indices) in groups {
             let mut ls=indices.iter().map(|i|locant(&self.numbering,&self.arms[*i].carrier)).collect::<Result<Vec<_>,_>>()?;ls.sort_unstable();
-            let label=if self.locants_required {format!("{}-",ls.iter().map(usize::to_string).collect::<Vec<_>>().join(","))}else{String::new()};
+            let label=if !self.locants_required {
+                String::new()
+            } else if let Some(length)=self.alcohol.compound().and_then(compound::CompoundOrganyl::paired_length) {
+                let mut labels=ls.iter().map(|&i|compound::ArmPosition::from_index(i,length)).collect::<Result<Vec<_>,_>>()?;
+                labels.sort_unstable();
+                format!("{}-",labels.into_iter().map(|l|l.spelling()).collect::<Vec<_>>().join(","))
+            } else {format!("{}-",ls.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
             let multiplied=if indices.len()==1 {
                 if let Some((_,d))=self.geometry.as_ref().filter(|(carbon,_)|carbon==self.arms[indices[0]].acyl.carbon()){
                     let part=d.word(&word);
@@ -91,6 +97,9 @@ impl AlcoholPolyesterPlan {
         // marker can mask it. Components have now all been realized.
         if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let mut named=result(format!("{organyl} {}",words.join(" ")),if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},SECTION);
+        if self.locants_required && self.alcohol.compound().is_some() {
+            named.decisions.push(trace("P-14.3/P-15.3.1.2.2.4/P-65.6.3.3.3.2","distinguished equivalent arms by local locants and primes in anion citation order"));
+        }
         if let Some(decision)=self.alcohol.bridge_decision() {
             named.decisions.push(decision);
         } else if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
@@ -151,7 +160,14 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     // locants. The full allocation test below proves whether all
     // assignments to a concatenated group give the same graph.
     let selected=alcohol.numbering();let mut numberings=Vec::new();
-    if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().map(MappedNamePlan::parent_family),Some(ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
+    let pair=alcohol.compound().and_then(compound::CompoundOrganyl::paired_length);
+    if let Some(length)=pair {
+        // Only switch two whole equivalent arms. The local free-valence
+        // directions and the common bridge remain fixed.
+        let mut swapped=selected.clone();
+        swapped[1..].rotate_left(length);
+        numberings.extend([selected.clone(),swapped]);
+    }else if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().map(MappedNamePlan::parent_family),Some(ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
     // P-29.3.2/P-14.4 precedes acid citation order. Hydrolysis can
     // make a free OH and an ester-derived OH chemically equal; only maps
     // preserving the already selected actual free-valence locant set remain.
@@ -162,20 +178,36 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     }}
     let numberings=equivalent;
     let anions=arms.iter().map(|a|anion(&a.acyl)).collect::<Result<Vec<_>,_>>()?;let mut words=anions.iter().map(|a|a.word.clone()).collect::<Vec<_>>();words.sort_by(|a,b|super::super::preferred::compare_iupac_alphanumerical_names(a,b));words.dedup();
-    let key=|n:&[String]|->Result<Vec<Vec<usize>>,NamingFailure>{words.iter().map(|word|{let mut labels=arms.iter().enumerate().filter(|(i,_)|anions[*i].word==*word).map(|(_,a)|locant(n,&a.carrier)).collect::<Result<Vec<_>,_>>()?;labels.sort_unstable();Ok(labels)}).collect()};
+    // P-14.3.5/P-65.6.3.3.3.2: compare the actual cited local
+    // numbers, placing a prime immediately after its unprimed locant.
+    let key=|n:&[String]|->Result<Vec<Vec<(usize,bool)>>,NamingFailure>{
+        words.iter().map(|word|{
+            let mut labels=Vec::new();
+            for (a,anion) in arms.iter().zip(&anions) {
+                if anion.word != *word {continue;}
+                let index=locant(n,&a.carrier)?;
+                labels.push(match pair {
+                    Some(length)=>compound::ArmPosition::from_index(index,length)?.key(),
+                    None=>(index,false),
+                });
+            }
+            labels.sort_unstable();
+            Ok(labels)
+        }).collect()
+    };
     let mut keyed=numberings.into_iter().map(|n|Ok((key(&n)?,n))).collect::<Result<Vec<_>,NamingFailure>>()?;keyed.sort_by(|a,b|a.0.cmp(&b.0));let (best,numbering)=keyed.first().ok_or_else(||pending("no equivalent alcohol numbering remains"))?.clone();
     for (_,other) in keyed.iter().filter(|(k,_)|*k==best){if !super::super::rooted_residue::numbered_graph_equivalent(g,&numbering,other){return Err(pending("acid citation criteria leave nonequivalent whole-ester numberings"));}}
     let sites=arms.iter().map(|a|(a.carrier.clone(),a.carrier.clone(),a.oxygen.clone())).collect::<Vec<_>>();
     let fragments=parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)).map(|s|fragment(g,&parts.components[s.acid_component],&s.carbon)).collect::<Vec<_>>();let bindings=(0..arms.len()).map(|i|(i,None)).collect::<Vec<_>>();
     let (_,ambiguous)=allocate(&reference,&sites,&positions(&numbering,&arms)?,&fragments,&bindings)?;
-    if ambiguous && alcohol.compound().is_some(){
+    if ambiguous && alcohol.compound().is_some() && pair.is_none(){
         return Err(pending("nonequivalent compound alcohol sites require composite attachment locants"));
     }
     Ok(Some(AlcoholPolyesterPlan {geometry:None,chain_rule:None,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub(crate) enum AlcoholPositions { Parent, Compound }
+pub(crate) enum AlcoholPositions { Parent, Compound, Paired(usize) }
 pub(crate) struct WrittenAlcohol {pub(crate) positions:AlcoholPositions,pub(crate) graph:ChemicalGraphV1,pub(crate) sites:Vec<(String,String)>,pub(crate) numbering:Vec<String>,pub(crate) qualified:bool}
 pub(crate) fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
     if let Some(compound)=compound::parse(word)? {return Ok(Some(compound));}
@@ -244,12 +276,21 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
     for &part in &words[1..] {
         let (labels,parsed)=if let Some(a)=counted_anion(part)?{all_explicit=false;(None,a)}else{
-            let Some((labels,body))=part.split_once('-')else{return Ok(None);};let written=labels.split(',').collect::<Vec<_>>();let labels=written.iter().map(|s|s.parse::<usize>()).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("invalid alcohol ester anion locants"))?;
-            syntax &= written.iter().zip(&labels).all(|(s,n)|ordinary_locant_spelling(s,*n));
+            let Some((labels,body))=part.split_once('-')else{return Ok(None);};
+            let labels=if let AlcoholPositions::Paired(length)=alcohol.positions {
+                let (indices,qualified)=compound::ArmPosition::read_group(labels,length)?;
+                syntax &= qualified;
+                indices
+            }else{
+                let written=labels.split(',').collect::<Vec<_>>();
+                let labels=written.iter().map(|s|s.parse::<usize>()).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("invalid alcohol ester anion locants"))?;
+                syntax &= written.iter().zip(&labels).all(|(s,n)|ordinary_locant_spelling(s,*n));
+                syntax &= labels.windows(2).all(|w|w[0]<=w[1]);
+                labels
+            };
             let Some(a)=counted_anion(body)?else{return Ok(None);};explicit=true;(Some(labels),a)
         };
         let (acid,count,q)=parsed;if count>alcohol.sites.len(){return Err(invalid("anion multiplicity exceeds actual organyl free valences"));}if labels.as_ref().is_some_and(|l|l.len()!=count){return Err(invalid("anion multiplicity and alcohol positions disagree"));}
-        if let Some(labels)=&labels {syntax &= labels.windows(2).all(|w|w[0]<=w[1]);}
         if !acid.graph.stereo.is_empty(){
             syntax &= if labels.is_some(){part.split_once('-').is_some_and(|(_,s)|s.starts_with('['))}else{part.starts_with('(')};
         }
