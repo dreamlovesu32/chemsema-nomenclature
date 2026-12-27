@@ -26,7 +26,13 @@ fn general_grouped_arms_have_their_own_source_designation() {
 }
 #[test]
 fn nonequivalent_acid_ports_and_unequal_arms_do_not_borrow_pin() {
- for sm in ["COC(=O)CCC(=O)OCCOC(=O)CCCC(=O)OC","COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"] {let g=smiles::parse_smiles(sm).unwrap();assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular),Err(NamingFailure::Unresolved {..})));}
+ // Different chain lengths now have a rule-proved winner. The
+ // symmetric multiplicative name still cannot be borrowed.
+ let g=smiles::parse_smiles("COC(=O)CCC(=O)OCCOC(=O)CCCC(=O)OC").unwrap();
+ let pin=structure_to_name_with_context(&g,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular).unwrap();
+ assert_eq!(pin.name,"2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl methyl pentanedioate");
+ assert!(pin.decisions.iter().any(|d|d.source_section.contains("P-44.3.2")));
+ for sm in ["COC(=O)C(C)CC(=O)OCCOC(=O)CCCC(=O)OC","COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"] {let g=smiles::parse_smiles(sm).unwrap();assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular),Err(NamingFailure::Unresolved {..})));}
  let source=name_to_structure(&NameInput {name:"dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)".into(),language:NamingLanguage::English,kind:None});assert!(matches!(source,Err(NamingFailure::Ambiguous {..})));
 }
 #[test]

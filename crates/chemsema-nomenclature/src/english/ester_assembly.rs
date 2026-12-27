@@ -556,7 +556,7 @@ pub(super) fn allocate(
 }
 
 // P-65.6.3.3.2.1, P-44.1.1, P-44.3.2. Two different straight
-// diacids share a benzene diol. Each remaining end bears one alkyl
+// diacids share a benzenediol or a linear alpha,omega-diol. Each remaining end bears one alkyl
 // group. Multiplication cannot represent both nonidentical parents.
 impl EsterComponents {
     pub(super) fn senior_linear_diacid(
@@ -565,7 +565,7 @@ impl EsterComponents {
     ) -> Result<Option<usize>, NamingFailure> {
         if self.sites.len() != 4
             || self.components.len() != 5
-            || g.bonds.len() != g.atoms.len()
+            || !(g.bonds.len() == g.atoms.len() || g.bonds.len() + 1 == g.atoms.len())
             || !self.independent_acid_alcohol_tree()
             || !crate::english::plan::p45_5_simple_domain(g)
         {
@@ -588,12 +588,32 @@ impl EsterComponents {
             return Ok(None);
         };
         let ids = &self.components[*center];
-        let ring = crate::chemistry::benzene_core_atoms(g).map_err(|m| invalid(&m))?;
-        let Some(ring) = ring else {
-            return Ok(None);
-        };
-        if ids.len() != 8 || !ring.is_subset(ids) || ring.len() != 6 {
-            return Ok(None);
+        if g.bonds.len() + 1 == g.atoms.len() {
+            // P51.4.1: only two internal oxygen heterounits remain
+            // after excluding the two terminal ester suffix groups.
+            let Some(port) = self.sites.iter().find(|s| s.alcohol_component == *center) else {
+                return Ok(None);
+            };
+            let Some(path) = alcohol_path(g, self, port) else {
+                return Ok(None);
+            };
+            if path.len() < 2
+                || !self.sites.iter().any(|s| {
+                    s.alcohol_component == *center
+                        && s.oxygen != port.oxygen
+                        && path.last() == Some(&s.organyl)
+                })
+            {
+                return Ok(None);
+            }
+        } else {
+            let ring = crate::chemistry::benzene_core_atoms(g).map_err(|m| invalid(&m))?;
+            let Some(ring) = ring else {
+                return Ok(None);
+            };
+            if ids.len() != 8 || !ring.is_subset(ids) || ring.len() != 6 {
+                return Ok(None);
+            }
         }
         for (index, ids) in self.components.iter().enumerate() {
             if index == *center {

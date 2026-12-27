@@ -109,10 +109,9 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     if alcohol.parent().groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAlcohol){return Err(pending("alcoholic component has another principal suffix operation"));}
     let mut arms=Vec::new();
     for site in parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)) {let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Err(pending("actual acid component lacks its complete carboxylate parent"));};arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});}
-    // P15.3/P29.4: the complete concatenated map includes every arm.
-    // Different acid allocations need their own composite source-locant rule;
-    // do not grant PIN by flattening local component locants into integers.
-    if alcohol.compound().is_some() {for arm in &arms[1..] {if !same_rooted_component(arms[0].acyl.fragment(),arms[0].acyl.carbon(),arm.acyl.fragment(),arm.acyl.carbon())? {return Err(pending("different acid arms on a concatenated organyl need composite attachment locants"));}}}
+    // P65.6.3.3.3.2: different anions do not by themselves require
+    // locants. The full allocation test below proves whether all
+    // assignments to a concatenated group give the same graph.
     let selected=alcohol.numbering();let mut numberings=Vec::new();
     if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
     // P-29.3.2/P-14.4 precedes acid citation order. Hydrolysis can
@@ -131,10 +130,15 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     let sites=arms.iter().map(|a|(a.carrier.clone(),a.carrier.clone(),a.oxygen.clone())).collect::<Vec<_>>();
     let fragments=parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)).map(|s|fragment(g,&parts.components[s.acid_component],&s.carbon)).collect::<Vec<_>>();let bindings=(0..arms.len()).map(|i|(i,None)).collect::<Vec<_>>();
     let (_,ambiguous)=allocate(&reference,&sites,&positions(&numbering,&arms)?,&fragments,&bindings)?;
+    if ambiguous && alcohol.compound().is_some(){
+        return Err(pending("nonequivalent compound alcohol sites require composite attachment locants"));
+    }
     Ok(Some(AlcoholPolyesterPlan {competing_chains:false,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
-pub(crate) struct WrittenAlcohol {pub(crate) graph:ChemicalGraphV1,pub(crate) sites:Vec<(String,String)>,pub(crate) numbering:Vec<String>,pub(crate) qualified:bool}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub(crate) enum AlcoholPositions { Parent, Compound }
+pub(crate) struct WrittenAlcohol {pub(crate) positions:AlcoholPositions,pub(crate) graph:ChemicalGraphV1,pub(crate) sites:Vec<(String,String)>,pub(crate) numbering:Vec<String>,pub(crate) qualified:bool}
 pub(crate) fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
     if let Some(compound)=compound::parse(word)? {return Ok(Some(compound));}
     let mononuclear=matches!(word,"methylene"|"methanetriyl"|"methanetetrayl");
@@ -151,7 +155,7 @@ pub(crate) fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFa
     let Some(ast)=parser::parse_organic_ast(&text)?else{return Ok(None);};
     if !mononuclear{qualified &= !ast.unqualified_syntax&&!ast.general_form;}
     let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;let Some(parser::OrganicPrincipalGroupAtoms::Polyol {sites})=binding else{return Ok(None);};
-    let numbering=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect();Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified}))
+    let numbering=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect();Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified,positions:AlcoholPositions::Parent}))
 }
 struct WrittenAnion {graph:ChemicalGraphV1,root:String,word:String,substituted:bool,qualified:bool,general:bool}
 fn written_anion(word:&str)->Result<Option<WrittenAnion>,NamingFailure> {
@@ -209,7 +213,9 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     // component even if the source splits them under lexical aliases.
     syntax &= super::ester_assembly::distinct_written_groups(&fragments)?;
     syntax &= acid_words.windows(2).all(|w|super::super::preferred::compare_iupac_alphanumerical_names(&w[0],&w[1]).is_lt());
-    if is_dioyl && explicit {return Err(pending("diacyl assembly locants require a specific component, not flattened arm positions"));}
+    if explicit && alcohol.positions==AlcoholPositions::Compound{
+        return Err(pending("compound alcohol positions require local component locants, not flattened arm positions"));
+    }
     let sites=alcohol.sites.iter().map(|(c,o)|(c.clone(),c.clone(),o.clone())).collect::<Vec<_>>();let pos=alcohol.sites.iter().map(|(c,_)|locant(&alcohol.numbering,c)).collect::<Result<Vec<_>,_>>()?;
     let (graph,ambiguous)=allocate(&alcohol.graph,&sites,&pos,&fragments,&bindings)?;if ambiguous{return Err(NamingFailure::Ambiguous {message:"polyol ester source omits acid positions distinguishing different structures".into()});}
     if is_dioyl {

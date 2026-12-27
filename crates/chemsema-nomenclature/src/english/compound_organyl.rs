@@ -151,7 +151,7 @@ fn append_arms(mut graph:ChemicalGraphV1,roots:Vec<String>,mut numbering:Vec<Str
   let oxygen=loop{let s=format!("compound-source-O-{serial}");serial+=1;if !graph.atoms.iter().any(|a|a.id==s){break s;}};graph.atoms.push(AtomV1 {id:oxygen.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});let bid=next_bond_id(&graph);graph.bonds.push(BondV1 {id:bid,atoms:[previous.clone(),oxygen.clone()],kind:BondKind::Single,dative_direction:None});sites.push((previous,oxygen));numbering.extend(arm.iter().rev().cloned());
  }
  graph.components[0].atoms=graph.atoms.iter().map(|a|a.id.clone()).collect();crate::engine::validate_public_graph_semantics(&graph)?;
- Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified}))
+ Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified,positions:AlcoholPositions::Compound}))
 }
 fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bonds.iter().any(|b|b.id==format!("compound-source-b-{n}")){n+=1;}format!("compound-source-b-{n}")}
 

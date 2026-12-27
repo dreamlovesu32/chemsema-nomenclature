@@ -163,7 +163,7 @@ impl CarboxylicPolyesterPlan {
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.selection == Selection::LongerDiacid {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.1/P-44.3.2","same number of suffix sites on two saturated linear diacids; longer chain is senior; retained the complete other acid on the phenyl group"));
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.1/P-44.3.2","same number of suffix sites on two saturated linear diacids; longer chain is senior; retained the complete other acid and terminal alcohol on the bridging diol"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }

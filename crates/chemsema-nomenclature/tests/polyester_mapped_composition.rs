@@ -721,3 +721,17 @@ fn hydrogenated_pyridine_preserves_local_charges_and_ring_assignment(){
  assert!(!matches!(structure_to_name(&other,&opts()),Ok(n) if n.name==pin),"{bad}");
  }
 }
+
+#[test]
+fn unequal_linear_acids_on_alkylene_diols_retain_both_ends(){
+ for (sm,name,other) in [
+ ("COC(=O)CCC(=O)OCCOC(=O)CCCC(=O)OC","2-[(4-methoxy-4-oxobutanoyl)oxy]ethyl methyl pentanedioate","2-[(5-methoxy-5-oxopentanoyl)oxy]ethyl methyl butanedioate"),
+ ("CCOC(=O)CC(=O)OCCCOC(=O)CCC(=O)OC","3-[(3-ethoxy-3-oxopropanoyl)oxy]propyl methyl butanedioate","ethyl 3-[(4-methoxy-4-oxobutanoyl)oxy]propyl propanedioate"),
+ ]{
+ pair(sm,name,2,false);
+ let mut g=smiles::parse_smiles(sm).unwrap();g.atoms.rotate_left(7);g.bonds.reverse();
+ assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+ let a=analyze_name(&input(other),&Default::default()).unwrap();
+ assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());assert!(a.input_requirement.is_err());assert_eq!(a.supplied.designation,None);
+ }
+}
