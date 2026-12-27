@@ -836,3 +836,31 @@ fn diacid_comparison_does_not_borrow_the_alcohol_ring() {
         assert!(!n.decisions.iter().any(|d|d.source_section.ends_with("P-52.2.8")));
     }
 }
+
+#[test]
+fn distinct_ring_acids_use_size_unsaturation_and_actual_suffix_positions() {
+    for (sm,name,rule) in [
+        ("COC(=O)C1CC(C(=O)OCCOC(=O)C2CCC(C(=O)OC)CC2)C1",
+         "2-{[3-(methoxycarbonyl)cyclobutane-1-carbonyl]oxy}ethyl methyl cyclohexane-1,4-dicarboxylate","P-44.2.1.6"),
+        ("COC(=O)C1CCC(C(=O)OCCOC(=O)c2ccc(C(=O)OC)cc2)CC1",
+         "2-{[4-(methoxycarbonyl)cyclohexane-1-carbonyl]oxy}ethyl methyl benzene-1,4-dicarboxylate","P-44.4.1.1"),
+        ("COC(=O)c1ccc(C(=O)OCCOC(=O)c2cccc(C(=O)OC)c2)cc1",
+         "2-{[4-(methoxycarbonyl)benzoyl]oxy}ethyl methyl benzene-1,3-dicarboxylate","P-44.4.1.8"),
+    ] {
+        pair(sm,name,2,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(5);g.bonds.reverse();
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert_eq!(n.name,name);
+        assert!(n.decisions.iter().any(|d|d.source_section.ends_with(rule)));
+    }
+}
+
+#[test]
+fn substituted_ring_acyl_requires_its_own_locant() {
+    let omitted="2-{[3-(methoxycarbonyl)cyclobutanecarbonyl]oxy}ethyl methyl cyclohexane-1,4-dicarboxylate";
+    assert!(name_to_structure(&input(omitted)).is_err());
+    let g=smiles::parse_smiles("COC(=O)C1CCC(C(=O)OCCOC(=O)C2=CC=C(C(=O)OC)C=C2)CC1").unwrap();
+    let n=structure_to_name(&g,&opts()).unwrap();
+    assert_eq!(n.name,"2-{[4-(methoxycarbonyl)cyclohexane-1-carbonyl]oxy}ethyl methyl benzene-1,4-dicarboxylate");
+}

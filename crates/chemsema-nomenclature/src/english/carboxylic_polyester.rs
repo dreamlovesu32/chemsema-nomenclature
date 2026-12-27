@@ -168,7 +168,7 @@ impl CarboxylicPolyesterPlan {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-45.5","compared both fully rendered diacid candidates after tied parent and prefix criteria"));
         } else if let Selection::CompetingDiacid(rule) = self.selection {
             named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
-                "compared mapped diacid chains by length, multiple-bond and double-bond counts, their locants and prefix criteria until decided; retained the complete other acid and terminal alcohol on the bridging diol"));
+                "compared two mapped acid parents by applicable skeleton, unsaturation, suffix or prefix criteria; retained both terminal alcohols"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
         }

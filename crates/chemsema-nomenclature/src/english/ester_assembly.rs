@@ -580,8 +580,8 @@ pub(super) fn allocate(
     ))
 }
 
-// P44.1.1 is already tied on two incorporated acid endpoints. Only
-// compare prefixes after the full carbon-chain criteria. If two capped
+// P44.1.1 is already tied on two mapped carboxyl sites. Only
+// compare prefixes after the applicable carbon-parent criteria. If two capped
 // acid parents are identical, all keys tie and P51.3 stays with network.
 pub(super) enum DiacidChoice {
     Selected(usize, &'static str),
@@ -589,6 +589,9 @@ pub(super) enum DiacidChoice {
 }
 struct DiacidCandidate {
     component: usize,
+    ring: bool,
+    ring_double_bonds: usize,
+    suffixes: Vec<usize>,
     length: usize,
     multiple: Vec<usize>,
     double: Vec<usize>,
@@ -597,18 +600,41 @@ struct DiacidCandidate {
 }
 fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>, NamingFailure> {
     use crate::rules::{rule_record, run_decision_program, DecisionCriterion};
-    let criteria: [DecisionCriterion<DiacidCandidate>; 7] = [
+    let criteria: [DecisionCriterion<DiacidCandidate>; 9] = [
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p-44.2.1.6",
+            compare: |a, b| {
+                if a.ring {
+                    b.length.cmp(&a.length)
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            },
+        },
         DecisionCriterion {
             rule_id: "en.iupac2013.p44.3.2",
-            compare: |a, b| b.length.cmp(&a.length),
+            compare: |a, b| {
+                if a.ring {
+                    std::cmp::Ordering::Equal
+                } else {
+                    b.length.cmp(&a.length)
+                }
+            },
         },
         DecisionCriterion {
             rule_id: "en.iupac2013.p44.4.1.1",
-            compare: |a, b| b.multiple.len().cmp(&a.multiple.len()),
+            compare: |a, b| {
+                (b.multiple.len() + b.ring_double_bonds)
+                    .cmp(&(a.multiple.len() + a.ring_double_bonds))
+            },
         },
         DecisionCriterion {
             rule_id: "en.iupac2013.p44.4.1.2",
             compare: |a, b| b.double.len().cmp(&a.double.len()),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p-44.4.1.8",
+            compare: |a, b| a.suffixes.cmp(&b.suffixes),
         },
         DecisionCriterion {
             rule_id: "en.iupac2013.p-44.4.1.10",
@@ -651,8 +677,8 @@ fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>,
 }
 
 // P-65.6.3.3.2.1, P-44.1.1, P-52.2.8. Two acid components share a
-// diol. Permit a single carbon cycle in either acid, bridge or terminal
-// alcohol. Only the two acid maps participate in parent selection.
+// diol. Permit two separate acid rings or a single cycle on an acid,
+// the bridge or a terminal alcohol. Only the two acid maps participate in parent selection.
 impl EsterComponents {
     pub(super) fn senior_diacid(
         &self,
@@ -660,7 +686,7 @@ impl EsterComponents {
     ) -> Result<Option<DiacidChoice>, NamingFailure> {
         if self.sites.len() != 4
             || self.components.len() != 5
-            || !(g.bonds.len() == g.atoms.len() || g.bonds.len() + 1 == g.atoms.len())
+            || g.bonds.len() > g.atoms.len() + 1
             || !self.independent_acid_alcohol_tree()
             || !crate::english::plan::p45_5_simple_domain(g)
         {
@@ -742,7 +768,7 @@ impl EsterComponents {
             }
         }
         let mut candidates = Vec::new();
-        let mut ring_parent = None;
+
         for (&i, sites) in &acids {
             if sites
                 .iter()
@@ -782,10 +808,41 @@ impl EsterComponents {
                 if actual.len() != 2
                     || !sites.iter().all(|s| actual.contains(s.carbon.as_str()))
                     || parent.preferred_issue().is_some()
-                    || ring_parent.replace(i).is_some()
                 {
                     return Ok(None);
                 }
+                let mut positions = Vec::new();
+                for group in parent
+                    .groups()
+                    .iter()
+                    .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
+                {
+                    let Some(l) = parent
+                        .numbering()
+                        .iter()
+                        .position(|a| a.atom == group.parent_atom)
+                    else {
+                        return Ok(None);
+                    };
+                    positions.push(l + 1);
+                }
+                positions.sort_unstable();
+                let benzene =
+                    parent.parent_family() == crate::english::plan::ParentFamily::BenzeneParent;
+                let (prefixes, cited) = parent.prefix_locant_key();
+                candidates.push(DiacidCandidate {
+                    component: i,
+                    ring: true,
+                    length: parent.numbering().len(),
+                    // Benzene has three formal double bonds regardless of
+                    // Kekule phase. They carry no ene ending locants.
+                    ring_double_bonds: if benzene { 3 } else { 0 },
+                    suffixes: positions,
+                    multiple: vec![],
+                    double: vec![],
+                    prefixes,
+                    cited,
+                });
                 continue;
             }
             if !matches!(
@@ -809,6 +866,9 @@ impl EsterComponents {
             let (prefixes, cited) = parent.prefix_locant_key();
             candidates.push(DiacidCandidate {
                 component: i,
+                ring: false,
+                ring_double_bonds: 0,
+                suffixes: vec![1, path.len()],
                 length: path.len(),
                 multiple: bonds.iter().map(|(l, _)| *l).collect(),
                 double: bonds
@@ -820,17 +880,24 @@ impl EsterComponents {
                 cited,
             });
         }
-        if let Some(index) = ring_parent {
-            // P52.2.8: both parents are carbon hydrides with two
-            // principal groups. A longer or unsaturated chain cannot win.
-            return Ok(Some(DiacidChoice::Selected(index, "P-52.2.8")));
+        // A second cycle is admitted here only for two separate simple
+        // acid rings. Phanes, fused systems and cyclic bridges stay outside.
+        let [a, b] = candidates.as_slice() else {
+            return Ok(None);
+        };
+        if g.bonds.len() > g.atoms.len() && !(a.ring && b.ring) {
+            return Ok(None);
+        }
+        if a.ring != b.ring {
+            // P52.2.8 precedes the separate ring and chain criteria.
+            return Ok(Some(DiacidChoice::Selected(
+                if a.ring { a.component } else { b.component },
+                "P-52.2.8",
+            )));
         }
         if let Some(selected) = decide_diacid(&candidates)? {
             return Ok(Some(selected));
         }
-        let [a, b] = candidates.as_slice() else {
-            return Ok(None);
-        };
         // Identical acids retain their multiplicative and allocation
         // obligations, even when they present different attachment ends.
         let left = self.acid_reference(g, a.component)?;
