@@ -441,14 +441,14 @@ fn allocate_arms(
         .collect::<Vec<_>>();
     allocate(base, sites, &vec![0; sites.len()], fragments, &bindings)
 }
-struct WrittenAcid {
-    graph: ChemicalGraphV1,
-    sites: Vec<(String, String, String)>,
-    qualified: bool,
+pub(super) struct WrittenAcid {
+    pub(super) graph: ChemicalGraphV1,
+    pub(super) sites: Vec<(String, String, String)>,
+    pub(super) qualified: bool,
     general: bool,
-    substituted: bool,
+    pub(super) substituted: bool,
 }
-fn written_acid(word: &str) -> Result<Option<WrittenAcid>, NamingFailure> {
+pub(super) fn written_acid(word: &str) -> Result<Option<WrittenAcid>, NamingFailure> {
     let Some(stem) = word.strip_suffix("ate") else {
         return Ok(None);
     };

@@ -185,7 +185,7 @@ fn p6563343_skeletal_replacement_names_are_publicly_graph_backed() {
             NameKind::Systematic,
         ),
         (
-            "dimethyl 4,9,12,17-tetraoxo-5,8,13,16-tetraoxaeicosane-1,20-dioate",
+            "dimethyl 4,9,12,17-tetraoxo-5,8,13,16-tetraoxaicosane-1,20-dioate",
             NameKind::Preferred,
         ),
         (
@@ -193,7 +193,7 @@ fn p6563343_skeletal_replacement_names_are_publicly_graph_backed() {
             NameKind::Systematic,
         ),
         (
-            "dimethyl 3,10,12,19-tetraoxo-4,6,9,13,16,18-hexaoxaheneicosane-1,21-dioate",
+            "dimethyl 3,10,12,19-tetraoxo-4,6,9,13,16,18-hexaoxahenicosane-1,21-dioate",
             NameKind::Preferred,
         ),
         (

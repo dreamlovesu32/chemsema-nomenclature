@@ -2671,6 +2671,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // atoms and share actual acid-parent selection before legacy rows.
         // P-65.6.3.3.3: a unique alcoholic component with independent
         // acid arms is a physical method domain, not a source-example lookup.
+        // P51.4.1: actual internal heterounits, excluding suffix ports,
+        // determine whether replacement is required.
+        if let Some(plan)=crate::english::ester_owner::plan_replacement_ester(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         // P65.6.3.3.4.1: a proved actual ester-component star owns
         // this network; source rows and dispatch order do not select it.
         if let Some(plan)=crate::english::ester_owner::plan_network(graph)? {return finish_verified_name_result(plan.render(options.kind)?);}

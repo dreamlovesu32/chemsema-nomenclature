@@ -20,63 +20,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    // P-65.6.3.3.4.3: the PIN treats the complete ester skeleton by
-    // skeletal-replacement nomenclature; the alternatives retain functional
-    // class multiplicative segmentation of the same constitution.
-    source(
-        "dimethyl 3,8,10,15-tetraoxo-4,7,11,14-tetraoxaheptadecane-1,17-dioate",
-        NameKind::Preferred,
-        "COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OC",
-        "skeletal-pin",
-    ),
-    source(
-        "dimethyl methylenebis(carbonyloxyethane-2,1-diyl) dipropanedioate",
-        NameKind::Systematic,
-        "COC(=O)CC(=O)OCCOC(=O)CC(=O)OCCOC(=O)CC(=O)OC",
-        "skeletal-multiplicative",
-    ),
-    source(
-        "dimethyl 4,9,12,17-tetraoxo-5,8,13,16-tetraoxaeicosane-1,20-dioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
-        "skeletal-pin",
-    ),
-    source(
-        "dimethyl ethane-1,2-diylbis(carbonyloxyethane-2,1-diyl) dibutanedioate",
-        NameKind::Systematic,
-        "COC(=O)CCC(=O)OCCOC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC",
-        "skeletal-multiplicative",
-    ),
-    source(
-        "dimethyl 3,10,12,19-tetraoxo-4,6,9,13,16,18-hexaoxaheneicosane-1,21-dioate",
-        NameKind::Preferred,
-        "COC(=O)CC(=O)OCOCCOC(=O)CC(=O)OCCOCOC(=O)CC(=O)OC",
-        "skeletal-pin",
-    ),
-    source(
-        "dimethyl 6,8-dioxo-2,5,9,12-tetraoxatridecane-1,13-diyl dipropanedioate",
-        NameKind::Systematic,
-        "COC(=O)CC(=O)OCOCCOC(=O)CC(=O)OCCOCOC(=O)CC(=O)OC",
-        "skeletal-functional",
-    ),
-    source(
-        "dimethyl propanedioylbis(oxyethane-2,1-diyloxymethylene) dipropanedioate",
-        NameKind::Systematic,
-        "COC(=O)CC(=O)OCOCCOC(=O)CC(=O)OCCOCOC(=O)CC(=O)OC",
-        "skeletal-multiplicative",
-    ),
-    source(
-        "dimethyl 3,7,9,13,16,21-hexaoxo-4,6,10,12,17,20-hexaoxatricosane-1,23-dioate",
-        NameKind::Preferred,
-        "COC(=O)CC(=O)OCOC(=O)CC(=O)OCOC(=O)CCC(=O)OCCOC(=O)CC(=O)OC",
-        "skeletal-pin",
-    ),
-    source(
-        "2-{[(methoxycarbonyl)acetyl]oxy}ethyl 3,5,9,11-tetraoxo-2,6,8,12-tetraoxatridecan-1-yl butanedioate",
-        NameKind::Systematic,
-        "COC(=O)CC(=O)OCOC(=O)CC(=O)OCOC(=O)CCC(=O)OCCOC(=O)CC(=O)OC",
-        "skeletal-functional",
-    ),
     // P-65.6.3.3.4.4: the acid component is a phane parent; functional
     // class ester assembly supplies the terminal phenyl or methyl components.
     source(
@@ -188,20 +131,10 @@ fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
 
 fn result(source: &SourceName) -> NamingResult {
     let subsection = match source.method {
-        "skeletal-pin" | "skeletal-functional" | "skeletal-multiplicative" => "P-65.6.3.3.4.3",
         "phane-pin" => "P-65.6.3.3.4.4",
         _ => "P-65.6.3.3.4.2",
     };
     let summary = match source.method {
-        "skeletal-pin" => {
-            "named the complete polyester skeleton by skeletal replacement nomenclature to form the preferred name"
-        }
-        "skeletal-functional" => {
-            "retained the printed functional-class construction whose alcoholic segment is named by skeletal replacement nomenclature"
-        }
-        "skeletal-multiplicative" => {
-            "retained the printed functional-class multiplicative construction of the same polyester graph"
-        }
         "phane-pin" => {
             "formed the ester by functional-class nomenclature and named its polycyclic acid component by phane nomenclature"
         }
