@@ -960,11 +960,29 @@ impl EsterComponents {
         if let Some(selected) = decide_diacid(&candidates)? {
             return Ok(Some(selected));
         }
-        // Identical acids retain their multiplicative and allocation
-        // obligations, even when they present different attachment ends.
-        let left = self.acid_reference(g, a.component)?;
-        let right = self.acid_reference(g, b.component)?;
-        if left.is_isomorphic_to(&right).map_err(|m| invalid(&m))? {
+        // P51.3.1/.3: even isomorphic acids cannot multiply when
+        // the bridge occupies inequivalent ports. Compare the whole
+        // acid with its actual bridge attachment marked. Equal rooted
+        // references retain their multiplicative allocation obligations.
+        // Match aromatic and Kekule forms before coloring the port.
+        // Only the comparison views change, never the mapped input.
+        let normalized =
+            crate::chemistry::normalized_benzene_representation(g).map_err(|m| invalid(&m))?;
+        let left = self.acid_reference(&normalized, a.component)?;
+        let right = self.acid_reference(&normalized, b.component)?;
+        let bridge_port = |index: usize| {
+            acids[&index]
+                .iter()
+                .find(|site| site.alcohol_component == *center)
+                .map(|site| site.carbon.as_str())
+                .ok_or_else(|| invalid("diacid candidate lost its bridge port"))
+        };
+        if same_rooted_component(
+            &left,
+            bridge_port(a.component)?,
+            &right,
+            bridge_port(b.component)?,
+        )? {
             return Ok(None);
         }
         Ok(Some(DiacidChoice::Finalists(a.component, b.component)))

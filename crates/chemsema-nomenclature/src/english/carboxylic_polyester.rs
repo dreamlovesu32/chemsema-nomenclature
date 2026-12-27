@@ -165,7 +165,7 @@ impl CarboxylicPolyesterPlan {
         } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-52.2.8","two mapped carboxyl sites per carbon parent; ring preferred over chain"));
         } else if self.selection == Selection::CompetingDiacid("P-45.5") {
-            named.decisions.push(trace("P-65.6.3.3.4.2/P-45.5","compared both fully rendered diacid candidates after tied parent and prefix criteria"));
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-51.3.1/P-51.3.3/P-45.5","different rooted acid attachments preclude multiplication; compared both complete names after tied parent and prefix criteria"));
         } else if let Selection::CompetingDiacid(rule) = self.selection {
             named.decisions.push(trace(&format!("P-65.6.3.3.4.2/P-65.6.3.3.2.1/{rule}"),
                 "compared two mapped acid parents by applicable skeleton, unsaturation, suffix or prefix criteria; retained both terminal alcohols"));

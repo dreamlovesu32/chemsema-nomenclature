@@ -37,7 +37,9 @@ fn nonequivalent_acid_ports_and_unequal_arms_do_not_borrow_pin() {
  assert_eq!(n.name,"2-[(4-methoxy-3-methyl-4-oxobutanoyl)oxy]ethyl methyl pentanedioate");
  let parsed=name_to_structure(&NameInput{name:n.name,language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
  assert!(parsed.graph.is_isomorphic_to(&branched).unwrap());
- for sm in ["COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC","COC(=O)C(C)CC(=O)OCCOC(=O)C(C)CC(=O)OC"] {let g=smiles::parse_smiles(sm).unwrap();assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular),Err(NamingFailure::Unresolved {..})));}
+ // Same bridge-facing port on both acids still requires multiplication.
+ let g=smiles::parse_smiles("COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC").unwrap();
+ assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular),Err(NamingFailure::Unresolved {..})));
  let source=name_to_structure(&NameInput {name:"dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)".into(),language:NamingLanguage::English,kind:None});assert!(matches!(source,Err(NamingFailure::Ambiguous {..})));
 }
 #[test]
@@ -452,4 +454,36 @@ fn three_arm_stars_keep_ring_acids_and_terminal_rings_on_their_actual_arms() {
         let parsed=name_to_structure(&source).unwrap();
         assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
     }
+}
+
+#[test]
+fn opposite_acid_ports_require_both_substitutive_candidates() {
+    for (word,sm) in [
+        ("1-{2-[(4-methoxy-3-methyl-4-oxobutanoyl)oxy]ethyl} 4-methyl 2-methylbutanedioate","COC(=O)C(C)CC(=O)OCCOC(=O)C(C)CC(=O)OC"),
+        ("1-{2-[(4-ethoxy-3-methyl-4-oxobutanoyl)oxy]ethyl} 4-methyl 2-methylbutanedioate","CCOC(=O)C(C)CC(=O)OCCOC(=O)C(C)CC(=O)OC"),
+        ("4-{2-[(4-ethoxy-2-methyl-4-oxobutanoyl)oxy]ethyl} 1-methyl 2-methylbutanedioate","COC(=O)C(C)CC(=O)OCCOC(=O)C(C)CC(=O)OCC"),
+        ("1-(2-{[4-(methoxycarbonyl)-3-methylbenzoyl]oxy}ethyl) 4-methyl 2-methylbenzene-1,4-dicarboxylate","COC(=O)c1c(C)cc(C(=O)OCCOC(=O)c2c(C)cc(C(=O)OC)cc2)cc1"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        for offset in [0,7] {
+            graph.atoms.rotate_left(offset);
+            graph.bonds.reverse();
+            let pin=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+            assert_eq!(pin.name,word);
+            assert!(pin.decisions.iter().any(|d|d.source_section.contains("P-45.5")));
+            let source=NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+            assert!(name_to_structure(&source).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        }
+    }
+    let other=NameInput{name:"4-{2-[(4-methoxy-2-methyl-4-oxobutanoyl)oxy]ethyl} 1-methyl 2-methylbutanedioate".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+    let gold=smiles::parse_smiles("COC(=O)C(C)CC(=O)OCCOC(=O)C(C)CC(=O)OC").unwrap();
+    let a=analyze_name(&other,&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+    assert!(a.input_requirement.is_err(),"{:?}",a.supplied);
+    let mixed=smiles::parse_smiles("COC(=O)C1=C(C)C=C(C(=O)OCCOC(=O)c2c(C)cc(C(=O)OC)cc2)C=C1").unwrap();
+    let plan=english::ester_owner::plan_carboxylic_polyester(&mixed).unwrap().unwrap();
+    assert_eq!(plan.graph(),&mixed);
+    assert_eq!(plan.render(NameKind::Preferred).unwrap().name,"1-(2-{[4-(methoxycarbonyl)-3-methylbenzoyl]oxy}ethyl) 4-methyl 2-methylbenzene-1,4-dicarboxylate");
+    let equal=smiles::parse_smiles("COC(=O)C1=C(C)C=C(C(=O)OCCOC(=O)c2ccc(C(=O)OC)c(C)c2)C=C1").unwrap();
+    assert!(english::ester_owner::plan_carboxylic_polyester(&equal).unwrap().is_none());
 }
