@@ -440,9 +440,34 @@ pub(super) fn attach_fragments(
             map.insert(a.id.clone(), id.clone());
             g.atoms.push(AtomV1 { id, ..a.clone() });
         }
+        if !f.stereo.is_empty() {
+            f.validate().map_err(|m| invalid(&m))?;
+        }
         for b in &f.bonds {
+            let new_id = next_bond();
+            for element in &f.stereo {
+                let StereoElementV1::DoubleBond {
+                    bond,
+                    left_reference,
+                    right_reference,
+                    relation,
+                    ..
+                } = element
+                else {
+                    return Err(failure("unmapped stereochemistry on ester child"));
+                };
+                if bond == &b.id {
+                    g.stereo.push(StereoElementV1::DoubleBond {
+                        id: format!("ester-geometry-{}", g.stereo.len()),
+                        bond: new_id.clone(),
+                        left_reference: map[left_reference].clone(),
+                        right_reference: map[right_reference].clone(),
+                        relation: *relation,
+                    });
+                }
+            }
             g.bonds.push(BondV1 {
-                id: next_bond(),
+                id: new_id,
                 atoms: b.atoms.clone().map(|a| map[&a].clone()),
                 ..b.clone()
             });

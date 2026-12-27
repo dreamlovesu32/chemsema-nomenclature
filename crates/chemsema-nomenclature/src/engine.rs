@@ -99,7 +99,7 @@ use crate::english::{
     name_p65_5_4_halide_substituent_preferred, name_p65_5_4_halide_substituent_systematic,
     name_p65_6_2_salt_preferred, name_p65_6_2_salt_retained, name_p65_6_2_salt_systematic,
     name_p65_6_3_2_ester_preferred, name_p65_6_3_2_ester_retained, name_p65_6_3_2_ester_systematic,
-    name_p65_6_3_3_3_preferred, name_p65_6_3_3_3_systematic, name_p65_6_3_3_4_preferred,
+    name_p65_6_3_3_4_preferred,
     name_p65_6_3_3_4_systematic, name_p65_6_3_3_5_preferred, name_p65_6_3_3_5_retained,
     name_p65_6_3_3_5_systematic, name_p65_6_3_3_6_preferred, name_p65_6_3_3_6_systematic,
     name_p65_6_3_3_7_preferred, name_p65_6_3_3_7_systematic, name_p65_6_3_4_preferred,
@@ -191,7 +191,7 @@ use crate::english::{
     parse_p65_3_3_polyfunctional, parse_p65_3_source_systematic, parse_p65_4_1_acyl_substituent,
     parse_p65_5_1_acyl_halide, parse_p65_5_2_acyl_pseudohalide, parse_p65_5_3_carbonic_halide,
     parse_p65_5_4_halide_substituent, parse_p65_6_2_salt, parse_p65_6_3_2_ester,
-    parse_p65_6_3_3_3, parse_p65_6_3_3_4, parse_p65_6_3_3_5, parse_p65_6_3_3_6, parse_p65_6_3_3_7,
+    parse_p65_6_3_3_4, parse_p65_6_3_3_5, parse_p65_6_3_3_6, parse_p65_6_3_3_7,
     parse_p65_6_3_4, parse_p65_6_3_5, parse_p65_6_3_6, parse_p65_7_0_2, parse_p65_7_3_5,
     parse_p65_7_6, parse_p65_7_7, parse_p66_1_1_1_2, parse_p66_1_1_3, parse_p66_1_1_3_3_5,
     parse_p66_1_1_4_1_2, parse_p66_1_1_4_3_5, parse_p66_1_2_3, parse_p66_1_4, parse_p66_1_5,
@@ -858,16 +858,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p65-multiple-component-polyester-systematic",
         "P-65.6.3.3.4 general multiple-component polyester names",
         name_p65_6_3_3_4_systematic,
-    ),
-    route(
-        "p65-single-alcohol-polyester-preferred",
-        "P-65.6.3.3.3 preferred single-alcohol polyesters",
-        name_p65_6_3_3_3_preferred,
-    ),
-    route(
-        "p65-single-alcohol-polyester-systematic",
-        "P-65.6.3.3.3 general principal-anion method",
-        name_p65_6_3_3_3_systematic,
     ),
     route(
         "p65-ester-general-preferred",
@@ -6649,15 +6639,6 @@ impl EnglishIupac2013Engine {
                 {
                     return Err(error);
                 }
-                Err(error) => failures.push(error),
-            }
-            match parse_p65_6_3_3_3(&input.name, kind) {
-                Ok(result) => parsed.push((
-                    result.graph,
-                    result.canonical_name,
-                    result.decisions,
-                    result.kind,
-                )),
                 Err(error) => failures.push(error),
             }
             match parse_p65_6_3_3_4(&input.name, kind) {

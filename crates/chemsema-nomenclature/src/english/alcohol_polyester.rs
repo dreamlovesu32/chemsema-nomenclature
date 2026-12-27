@@ -5,6 +5,8 @@ use super::ester_assembly::{EsterComponents,allocate,fragment,same_rooted_compon
 use std::collections::BTreeMap;
 #[path="compound_organyl.rs"]
 mod compound;
+#[path="polyol_geometry.rs"]
+mod geometry;
 #[path="heteroaryl_ester.rs"]
 pub(super) mod heteroaryl;
 const SECTION:&str="P-65.6.3.3.3/P-14.3/P-14.5/P-16";
@@ -30,7 +32,7 @@ pub(crate) fn plan_alcohol_organyl(reference:&ChemicalGraphV1,oxygens:&BTreeSet<
 #[derive(Debug,Clone)]
 pub struct PolyolAcidArm {pub oxygen:String,pub carrier:String,pub acyl:AcylSubstituentPlan}
 #[derive(Debug,Clone)]
-pub struct AlcoholPolyesterPlan {competing_chains:bool,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
+pub struct AlcoholPolyesterPlan {geometry:Option<(String,geometry::Descriptor)>,competing_chains:bool,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
 struct Anion {word:String,substituted:bool}
 fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
     let acid=acyl.acid_reference_parent();
@@ -60,7 +62,12 @@ impl AlcoholPolyesterPlan {
         for (word,indices) in groups {
             let mut ls=indices.iter().map(|i|locant(&self.numbering,&self.arms[*i].carrier)).collect::<Result<Vec<_>,_>>()?;ls.sort_unstable();
             let label=if self.locants_required {format!("{}-",ls.iter().map(usize::to_string).collect::<Vec<_>>().join(","))}else{String::new()};
-            let multiplied=if indices.len()==1 {word}
+            let multiplied=if indices.len()==1 {
+                if let Some((_,d))=self.geometry.as_ref().filter(|(carbon,_)|carbon==self.arms[indices[0]].acyl.carbon()){
+                    let part=d.word(&word);
+                    if self.locants_required {enclose(&part)} else {part}
+                } else {word}
+            }
                 else if anions[indices[0]].substituted {format!("{}{}",super::super::fundamentals::complex_numerical_term(indices.len()).map_err(|m|invalid(&m))?,enclose(&word))}
                 else {let word=if word.chars().any(|c|c.is_ascii_digit())||multiplied_simple_enclosure(&word){enclose(&word)}else{word};format!("{}{word}",super::super::fundamentals::basic_numerical_term(indices.len()).map_err(|m|invalid(&m))?)};
             words.push(format!("{label}{multiplied}"));
@@ -72,6 +79,9 @@ impl AlcoholPolyesterPlan {
         if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.1.2.2","multiplied two equivalent terminal arms on the same ring atom and preserved the other ester as a mapped acyloxyalkyl prefix"));
         }
+        if self.geometry.is_some() {
+            named.decisions.push(trace("P-92.2.1/P-92.4.1/P-93.4.2.1.1","the two carbon references on CH=CH outrank hydrogen; mapped onto the acid chain"));
+        }
         if self.competing_chains {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44/P-45.2","two equal-length fully esterified chains with equal suffix and ring-prefix locants"));
             named.decisions.push(trace("P-45.5","compared both complete functional class names after the parent criteria tied"));
@@ -82,6 +92,7 @@ impl AlcoholPolyesterPlan {
     }
 }
 pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyesterPlan>,NamingFailure> {
+    if !g.stereo.is_empty(){return geometry::plan(g);}
     if !closed(g){return Ok(None);}
     let facts=crate::chemistry::functional_occurrences(g).map_err(|m|invalid(&m))?;
     if super::super::plan::principal_functional_class(g,&facts)!=Some("esters")||!super::super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty(){return Ok(None);}
@@ -133,7 +144,7 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     if ambiguous && alcohol.compound().is_some(){
         return Err(pending("nonequivalent compound alcohol sites require composite attachment locants"));
     }
-    Ok(Some(AlcoholPolyesterPlan {competing_chains:false,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
+    Ok(Some(AlcoholPolyesterPlan {geometry:None,competing_chains:false,graph:g.clone(),alcohol,arms,numbering,locants_required:ambiguous}))
 }
 pub(crate) fn top_words(text:&str)->Result<Vec<&str>,NamingFailure> {let mut depth=0usize;let mut parts=Vec::new();let mut start=0;for(i,c)in text.char_indices(){match c {'('| '['|'{'=>depth+=1,')'|']'|'}'=>depth=depth.checked_sub(1).ok_or_else(||invalid("unbalanced ester component"))?,' ' if depth==0=>{parts.push(&text[start..i]);start=i+1;},_=>()}}if depth!=0{return Err(invalid("unclosed ester component"));}parts.push(&text[start..]);Ok(parts)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
@@ -179,6 +190,13 @@ fn written_anion(word:&str)->Result<Option<WrittenAnion>,NamingFailure> {
 }
 fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFailure> {
     // An acid's own di-/tri- substitution is not an ester multiplicity.
+    let naked=word.strip_prefix('[').and_then(|w|w.strip_suffix(']')).unwrap_or(word);
+    if let Some((d,unit))=geometry::split(naked)? {
+        let Some(mut a)=written_anion(unit)? else{return Ok(None)};
+        let count=a.graph.atoms.iter().filter(|a|a.atomic_number==6).count();
+        geometry::insert(&mut a.graph,count,d)?;
+        return Ok(Some((a,1,true)));
+    }
     if let Some(a)=written_anion(word)?{return Ok(Some((a,1,true)));}
     for (count,term) in super::super::orthography::source_multipliers(word).into_iter().filter(|(n,_)|*n>=2) {
         let Some(rest)=word.strip_prefix(term)else{continue;};
@@ -205,6 +223,9 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
         };
         let (acid,count,q)=parsed;if count>alcohol.sites.len(){return Err(invalid("anion multiplicity exceeds actual organyl free valences"));}if labels.as_ref().is_some_and(|l|l.len()!=count){return Err(invalid("anion multiplicity and alcohol positions disagree"));}
         if let Some(labels)=&labels {syntax &= labels.windows(2).all(|w|w[0]<=w[1]);}
+        if !acid.graph.stereo.is_empty(){
+            syntax &= if labels.is_some(){part.split_once('-').is_some_and(|(_,s)|s.starts_with('['))}else{part.starts_with('(')};
+        }
         syntax &= acid.qualified&&q;general |= acid.general;
         let i=fragments.len();fragments.push((acid.graph,acid.root));for j in 0..count{bindings.push((i,labels.as_ref().map(|l|l[j])));}acid_words.push(acid.word);
     }
@@ -246,13 +267,19 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
 pub(super) fn analyze_substitutive_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     let Some((organyl,anion_word))=name.rsplit_once(' ')else{return Ok(None);};
     if !anion_word.ends_with("ate")||!name.contains("oxy")||top_words(organyl)?.len()!=1{return Ok(None);}
-    let ast=match parser::parse_organic_ast(name) {Ok(Some(a))=>a,Ok(None)|Err(NamingFailure::InvalidInput {..})=>return Ok(None),Err(e)=>return Err(e)};
+    let descriptor=geometry::split(anion_word)?;
+    let plain=descriptor.map(|(_,word)|format!("{organyl} {word}"));
+    let ast=match parser::parse_organic_ast(plain.as_deref().unwrap_or(name)) {Ok(Some(a))=>a,Ok(None)|Err(NamingFailure::InvalidInput {..})=>return Ok(None),Err(e)=>return Err(e)};
     if !matches!(ast.principal,parser::OrganicPrincipalAst::Ester {double_chalcogen:8,carrier:8,..}){return Ok(None);}
-    let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;
+    let (mut graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;
+    if let Some((d,_))=descriptor {
+        if !organyl.contains("oxy"){return Ok(None);}
+        geometry::insert(&mut graph,ast.carbons,d)?;
+    }
     let Some(parser::OrganicPrincipalGroupAtoms::Ester {carbon,..})=binding else{return Ok(None);};
     // Interpret once. Equal acid or alcohol candidates keep the
     // original source binding; method 2 applies to unlike anions only.
-    if let Some(source)=super::carboxylic_polyester::competing_source(&ast,&graph,&carbon)? {return Ok(Some(source));}
+    if descriptor.is_none(){if let Some(source)=super::carboxylic_polyester::competing_source(&ast,&graph,&carbon)? {return Ok(Some(source));}}
     if !organyl.contains("oxy"){return Ok(None);}
     let Some(plan)=plan_alcohol_polyester(&graph)?else{return Ok(None);};
     // P-65.6.3.3.3.2 explicitly qualifies this General method for

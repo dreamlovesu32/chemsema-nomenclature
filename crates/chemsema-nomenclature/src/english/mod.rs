@@ -557,9 +557,6 @@ pub(crate) use p65_polyesters_multiple::{
     name_p65_6_3_3_4_preferred, name_p65_6_3_3_4_systematic,
     parse_p65_6_3_3_4,
 };
-pub(crate) use p65_polyesters_single_alcohol::{
-    name_p65_6_3_3_3_preferred, name_p65_6_3_3_3_systematic, parse_p65_6_3_3_3,
-};
 pub(crate) use p65_polyfunctional::{
     name_p65_3_3_polyfunctional, name_p65_3_source_systematic, p65_3_rejected_source_name,
     parse_p65_3_3_polyfunctional, parse_p65_3_source_systematic,

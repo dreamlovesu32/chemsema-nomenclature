@@ -90,7 +90,7 @@ pub(super) fn repeated_pair(g:&ChemicalGraphV1,parts:&EsterComponents,index:usiz
     if plan.central.parent_family()!=ParentFamily::SaturatedCarbonRing
         || !plan.central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
     let numbering=plan.numbering();
-    Ok(Some(AlcoholPolyesterPlan {competing_chains:false,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
+    Ok(Some(AlcoholPolyesterPlan {geometry:None,competing_chains:false,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
 }
 // P15/P29/P65: direct composition AST. Central and arm source syntax are
 // interpreted independently; no generated full name is compared for admission.
