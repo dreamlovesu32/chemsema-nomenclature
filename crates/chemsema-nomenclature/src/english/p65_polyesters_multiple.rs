@@ -44,18 +44,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "CC(=O)Oc1ccc(-c2ncc(OC(=O)C)cc2)cc1",
         "heterocycle-seniority",
     ),
-    source(
-        "2-[2-(acetyloxy)ethyl]phenyl acetate",
-        NameKind::Preferred,
-        "CC(=O)Oc1ccccc1CCOC(=O)C",
-        "ring-over-chain",
-    ),
-    source(
-        "2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate",
-        NameKind::Preferred,
-        "CC(=O)OCc1ccccc1CCOC(=O)C",
-        "longer-chain",
-    ),
     // P-65.6.3.3.4.3: the PIN treats the complete ester skeleton by
     // skeletal-replacement nomenclature; the alternatives retain functional
     // class multiplicative segmentation of the same constitution.
@@ -132,8 +120,6 @@ const SOURCE_NAMES: &[SourceName] = &[
 const REJECTED: &[&str] = &[
     "ethyl 4-[(4-methoxy-4-oxobutanoyl)oxy]phenyl propanedioate",
     "4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate",
-    "2-[2-(acetyloxy)phenyl]ethyl acetate",
-    "2-{2-[(acetyloxy)ethyl]phenyl}methyl acetate",
 ];
 
 const fn source(
@@ -241,10 +227,6 @@ fn result(source: &SourceName) -> NamingResult {
         "heterocycle-seniority" => {
             "selected the nitrogen heterocycle as senior to the carbocyclic ring"
         }
-        "ring-over-chain" => {
-            "selected the ring as senior to the competing chain alcoholic component"
-        }
-        "longer-chain" => "selected the ethyl chain as senior to the competing methyl chain",
         "skeletal-pin" => {
             "named the complete polyester skeleton by skeletal replacement nomenclature to form the preferred name"
         }

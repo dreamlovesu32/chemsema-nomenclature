@@ -266,3 +266,33 @@ fn dual_role_external_positions_bind_the_complete_group() {
     assert!(chemistry::same_benzene_core_representation(&wrong.parsed.graph,&smiles::parse_smiles("COC(=O)C(Cl)CC(=O)Oc1ccc(C(=O)OC)cc1").unwrap()).unwrap());
     assert!(matches!(name_to_structure(&input("methyl 4-(methoxycarbonyl)phenyl 2-chlorobutanedioate")),Err(NamingFailure::Ambiguous {..})));
 }
+
+#[test]
+fn ring_chain_ester_parent_uses_attachment_and_length() {
+    for (sm,name) in [
+        ("CC(=O)Oc1ccccc1CCOC(=O)C","2-[2-(acetyloxy)ethyl]phenyl acetate"),
+        ("CC(=O)OCc1ccccc1CCOC(=O)C","2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate"),
+        ("CC(=O)OCCc1ccccc1CCCOC(=O)C","3-{2-[2-(acetyloxy)ethyl]phenyl}propyl acetate"),
+        ("CCC(=O)Oc1ccc(CCOC(=O)CC)cc1","4-[2-(propanoyloxy)ethyl]phenyl propanoate"),
+        ("CC(=O)OC1CCC(CCOC(=O)C)CC1","4-[2-(acetyloxy)ethyl]cyclohexyl acetate"),
+    ] {
+        pair(sm,name,1,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.bonds.reverse();g.atoms.rotate_left(5);
+        for b in &mut g.bonds {b.atoms.reverse();}
+        assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+    }
+}
+
+#[test]
+fn ring_chain_source_does_not_borrow_the_preferred_attachment() {
+    for (sm,wrong) in [
+        ("CC(=O)Oc1ccccc1CCOC(=O)C","2-[2-(acetyloxy)phenyl]ethyl acetate"),
+        ("CC(=O)OCc1ccccc1CCOC(=O)C","{2-[2-(acetyloxy)ethyl]phenyl}methyl acetate"),
+    ] {
+        let gold=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&input(wrong),&Default::default()).unwrap_or_else(|e|panic!("{wrong} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&gold).unwrap());
+        assert!(a.input_requirement.is_err(),"{wrong}");
+    }
+}

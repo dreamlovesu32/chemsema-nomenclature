@@ -86,6 +86,8 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     // proves this single-alcohol and independent monoacid method applicable.
     if alcohols.len()!=1||acids.len()!=parts.sites.len()||!acids.is_disjoint(&alcohols)||parts.components.len()!=parts.sites.len()+1{return Ok(None);}
     super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+    // One ester remains a prefix in the competing ring/chain domain.
+    if parts.senior_alcohol_site(g)?.is_some(){return Ok(None);}
     let index=*alcohols.first().unwrap();
     if let Some(plan)=compound::repeated_pair(g,&parts,index)? {return Ok(Some(plan));}
     let reference=parts.alcohol_reference(g,index)?;
@@ -218,11 +220,15 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
 // that the supplied substitutive method is General rather than PIN.
 pub(super) fn analyze_substitutive_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     let Some((organyl,anion_word))=name.rsplit_once(' ')else{return Ok(None);};
-    if !anion_word.ends_with("ate")||!organyl.contains("oxy")||top_words(organyl)?.len()!=1{return Ok(None);}
+    if !anion_word.ends_with("ate")||!name.contains("oxy")||top_words(organyl)?.len()!=1{return Ok(None);}
     let ast=match parser::parse_organic_ast(name) {Ok(Some(a))=>a,Ok(None)|Err(NamingFailure::InvalidInput {..})=>return Ok(None),Err(e)=>return Err(e)};
     if !matches!(ast.principal,parser::OrganicPrincipalAst::Ester {double_chalcogen:8,carrier:8,..}){return Ok(None);}
     let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;
     let Some(parser::OrganicPrincipalGroupAtoms::Ester {carbon,..})=binding else{return Ok(None);};
+    // Interpret once. Equal acid or alcohol candidates keep the
+    // original source binding; method 2 applies to unlike anions only.
+    if let Some(source)=super::carboxylic_polyester::competing_source(&ast,&graph,&carbon)? {return Ok(Some(source));}
+    if !organyl.contains("oxy"){return Ok(None);}
     let Some(plan)=plan_alcohol_polyester(&graph)?else{return Ok(None);};
     // P-65.6.3.3.3.2 explicitly qualifies this General method for
     // different anions. Other substitutive General forms keep their own

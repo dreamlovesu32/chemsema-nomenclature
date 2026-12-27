@@ -24,6 +24,7 @@ pub struct CarboxylicPolyesterPlan {
     sites: Vec<EsterSite>,
     numbering: Vec<String>,
     locants_required: bool,
+    alcohol_competition: bool,
 }
 impl CarboxylicPolyesterPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -149,7 +150,9 @@ impl CarboxylicPolyesterPlan {
             },
             SECTION,
         );
-        if self.sites.len() == 1 {
+        if self.alcohol_competition {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
+        } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.has_ester_bearing_organyl() {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","unique polyacid expresses the most ester suffix sites; retained complete ester-bearing organyl groups on the selected acid"));
@@ -298,6 +301,27 @@ pub fn plan_carboxylic_polyester(
         {
             return competing_acids(g, &partition, &facts);
         }
+    }
+    if let Some(site) = partition.senior_alcohol_site(g)? {
+        if super::super::plan::principal_functional_class(g, &facts) != Some("esters")
+            || !super::super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty()
+        {
+            return Ok(None);
+        }
+        super::super::plan::check_mapped_atom_budget(g.atoms.len())?;
+        let acid_graph = partition.acid_reference(g, site.acid_component)?;
+        let Some(acid) =
+            super::super::plan::plan_organic_graph(&acid_graph)?.and_then(|p| p.structure)
+        else {
+            return Ok(None);
+        };
+        if !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid&&matches!(&a.occurrence,crate::chemistry::FunctionalOccurrence::Carboxyl{carbon,..}if carbon==&site.carbon)){return Ok(None);}
+        let all = g.atoms.iter().map(|a| a.id.clone()).collect();
+        let ids = super::super::rooted_residue::component(g, &site.organyl, &site.oxygen, &all);
+        if ids.len() + acid_graph.atoms.len() != g.atoms.len() {
+            return Ok(None);
+        }
+        return single_site(g, g, acid, site, ids, true);
     }
     let ports = partition.polyacid_ports();
     if ports.len() != 1 {
@@ -512,6 +536,7 @@ pub fn plan_carboxylic_polyester(
         sites: mapped,
         numbering,
         locants_required: ambiguous,
+        alcohol_competition: false,
     }))
 }
 
@@ -609,6 +634,16 @@ fn competing_acids(
     }
     let index = usize::from(candidates[1].0 < candidates[0].0);
     let (_, acid, site, ids) = candidates.swap_remove(index);
+    single_site(original, g, acid, site, ids, false)
+}
+fn single_site(
+    original: &ChemicalGraphV1,
+    g: &ChemicalGraphV1,
+    acid: MappedNamePlan,
+    site: &super::ester_assembly::EsterCut,
+    ids: BTreeSet<String>,
+    alcohol_competition: bool,
+) -> Result<Option<CarboxylicPolyesterPlan>, NamingFailure> {
     let Some(organyl) =
         super::super::rooted_residue::carbon_child(g, &site.oxygen, &site.organyl, &ids, 0)?
     else {
@@ -638,45 +673,37 @@ fn competing_acids(
         sites: vec![mapped],
         numbering,
         locants_required: false,
+        alcohol_competition,
     }))
 }
 
 // P-12.4/P45: preserve the graph even when the source named the
 // subordinate acid. Only the selected suffix and numbering prove priority.
-pub(super) fn competing_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    if !name.ends_with("benzoate") || !name.contains("oxy") || top_words(name)?.len() != 2 {
-        return Ok(None);
-    }
-    let Some(ast) = parser::parse_organic_ast(name)? else {
-        return Ok(None);
-    };
-    if ast.family != ParentFamily::BenzoicParent
-        || !matches!(
-            ast.principal,
-            parser::OrganicPrincipalAst::Ester {
-                carrier: 8,
-                double_chalcogen: 8,
-                ..
-            }
-        )
+pub(super) fn competing_source(
+    ast: &parser::OrganicNameAst,
+    graph: &ChemicalGraphV1,
+    carbon: &str,
+) -> Result<Option<OwnerSource>, NamingFailure> {
+    let facts = crate::chemistry::functional_occurrences(graph).map_err(|m| invalid(&m))?;
+    if facts
+        .iter()
+        .filter(|f| matches!(f, crate::chemistry::FunctionalOccurrence::Ester { .. }))
+        .count()
+        != 2
     {
         return Ok(None);
     }
-    let (graph, binding) = parser::interpret_suffix_parent_ast(&ast)?;
-    let Some(parser::OrganicPrincipalGroupAtoms::Ester { carbon, .. }) = binding else {
-        return Ok(None);
-    };
-    let plan = match plan_carboxylic_polyester(&graph) {
+    let plan = match plan_carboxylic_polyester(graph) {
         Ok(Some(plan)) => plan,
         Ok(None) => return Ok(None),
         Err(e @ NamingFailure::Unresolved { .. }) => {
             return Ok(Some(OwnerSource {
-                graph,
+                graph: graph.clone(),
                 construction: None,
                 family: EsterOwnerFamily::CarboxylicPolyester,
                 selected: Err(e),
                 designation: None,
-                section: "P-65.6.3.3.4.2/P-45.2",
+                section: "P-65.6.3.3.4.2/P-44/P-45",
             }));
         }
         Err(e) => return Err(e),
@@ -704,12 +731,12 @@ pub(super) fn competing_source(name: &str) -> Result<Option<OwnerSource>, Naming
         D::Preferred
     });
     Ok(Some(OwnerSource {
-        graph,
+        graph: graph.clone(),
         construction: Some(EsterOwnerConstruction::CarboxylicPolyester(plan)),
         family: EsterOwnerFamily::CarboxylicPolyester,
         selected,
         designation,
-        section: "P-65.6.3.3.4.2/P-45.2.1",
+        section: "P-65.6.3.3.4.2/P-44/P-45",
     }))
 }
 

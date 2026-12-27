@@ -16,7 +16,104 @@ pub(crate) struct EsterComponents {
     pub sites: Vec<EsterCut>,
     pub components: Vec<BTreeSet<String>>,
 }
+// P-15.3.1.2.2/P-44.3.2. Trace from the alcohol oxygen to
+// the physical ring. The path excludes the ring carbon and is ordered
+// outwards. An empty path means direct attachment to the ring.
+pub(super) fn alcohol_arm(
+    g: &ChemicalGraphV1,
+    oxygen: &str,
+    end: &str,
+    core: &BTreeSet<String>,
+    outside: &mut BTreeSet<String>,
+) -> Option<(String, Vec<String>)> {
+    let mut previous = oxygen;
+    let mut current = end;
+    let mut path = Vec::new();
+    while !core.contains(current) {
+        let atom = g.atoms.iter().find(|a| a.id == current)?;
+        if atom.atomic_number != 6
+            || atom.implicit_hydrogens != 2
+            || !outside.insert(current.to_owned())
+        {
+            return None;
+        }
+        let mut next = adjacent(g, current)
+            .into_iter()
+            .filter(|(a, _)| a.id != previous);
+        let (n, BondKind::Single) = next.next()? else {
+            return None;
+        };
+        if next.next().is_some() {
+            return None;
+        }
+        path.push(current.to_owned());
+        previous = current;
+        current = &n.id;
+    }
+    path.reverse();
+    Some((current.to_owned(), path))
+}
 impl EsterComponents {
+    // P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2. Two identical monoacids
+    // on a single hydrocarbon ring with unequal unbranched alcohol arms.
+    // A direct ring attachment outranks a chain. For two chains the
+    // longer one wins; equal chains remain in the concatenated method.
+    pub(super) fn senior_alcohol_site(
+        &self,
+        g: &ChemicalGraphV1,
+    ) -> Result<Option<&EsterCut>, NamingFailure> {
+        let [a, b] = self.sites.as_slice() else {
+            return Ok(None);
+        };
+        if self.components.len() != 3
+            || a.alcohol_component != b.alcohol_component
+            || a.acid_component == b.acid_component
+            || !self.independent_acid_alcohol_tree()
+            || g.bonds.len() != g.atoms.len()
+        {
+            return Ok(None);
+        }
+        let ids = &self.components[a.alcohol_component];
+        let carbons = g
+            .atoms
+            .iter()
+            .filter(|x| ids.contains(&x.id) && x.atomic_number == 6)
+            .map(|x| x.id.clone())
+            .collect::<BTreeSet<_>>();
+        if carbons.len() + 2 != ids.len() {
+            return Ok(None);
+        }
+        let Some(ring) =
+            crate::chemistry::simple_carbon_cycle(g, &carbons).map_err(|m| invalid(&m))?
+        else {
+            return Ok(None);
+        };
+        let core = ring.iter().cloned().collect::<BTreeSet<_>>();
+        if super::super::plan::benzene_cycle(g, &core, &ring[0]).is_none()
+            && g.bonds.iter().any(|bond| {
+                bond.atoms.iter().all(|id| core.contains(id)) && bond.kind != BondKind::Single
+            })
+        {
+            return Ok(None);
+        }
+        let mut outside = BTreeSet::new();
+        let Some((_, x)) = alcohol_arm(g, &a.oxygen, &a.organyl, &core, &mut outside) else {
+            return Ok(None);
+        };
+        let Some((_, y)) = alcohol_arm(g, &b.oxygen, &b.organyl, &core, &mut outside) else {
+            return Ok(None);
+        };
+        let (x, y) = (x.len(), y.len());
+        if x == y || outside.len() + core.len() != carbons.len() {
+            return Ok(None);
+        }
+        let (left, l) = fragment(g, &self.components[a.acid_component], &a.carbon);
+        let (right, r) = fragment(g, &self.components[b.acid_component], &b.carbon);
+        if !same_rooted_component(&left, &l, &right, &r)? {
+            return Ok(None);
+        }
+        Ok(Some(if x == 0 || y != 0 && x > y { a } else { b }))
+    }
     // P44.1.1/P65.6.3.3.4.2: distinguish the actual multiport acid
     // candidates from peripheral monoacids. Keep every original cut.
     pub(super) fn polyacid_ports(&self) -> BTreeMap<usize, Vec<&EsterCut>> {

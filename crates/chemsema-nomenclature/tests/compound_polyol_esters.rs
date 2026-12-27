@@ -38,8 +38,14 @@ fn reversed_local_arm_locants_keep_structure_without_preferred_qualification() {
  assert!(name_to_structure(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
 }
 #[test]
-fn asymmetric_arms_and_unimplemented_acid_allocation_do_not_borrow_pin() {
- for sm in ["CC(=O)OCCc1ccccc1CCCOC(=O)C","CC(=O)OCCCc1ccccc1CCCOC(=O)CC"] {
+fn asymmetric_alcohol_arms_select_by_length_but_different_acids_still_need_allocation() {
+ let gold=smiles::parse_smiles("CC(=O)OCCc1ccccc1CCCOC(=O)C").unwrap();
+ let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+ let n=structure_to_name_with_context(&gold,&opts,NameInterpretationContext::Molecular).unwrap();
+ assert_eq!(n.name,"3-{2-[2-(acetyloxy)ethyl]phenyl}propyl acetate");
+ let p=name_to_structure(&NameInput {name:n.name,language:opts.language,kind:Some(opts.kind)}).unwrap();
+ assert!(chemistry::same_benzene_core_representation(&p.graph,&gold).unwrap());
+ for sm in ["CC(=O)OCCc1ccccc1CCCOC(=O)CC","CC(=O)OCCCc1ccccc1CCCOC(=O)CC"] {
   let g=smiles::parse_smiles(sm).unwrap();let e=structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular).unwrap_err();assert!(matches!(e,NamingFailure::Unresolved {..}|NamingFailure::Unsupported {..}));
  }
 }

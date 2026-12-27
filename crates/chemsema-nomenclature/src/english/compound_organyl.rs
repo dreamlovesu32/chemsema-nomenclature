@@ -29,14 +29,8 @@ fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)-
  let mut arms=Vec::new();let mut outside=BTreeSet::new();
  for oxygen in oxygens {
   let os=adjacent(g,oxygen);let [(end,BondKind::Single)]=os.as_slice()else{return Ok(None);};if end.atomic_number!=6||core.contains(&end.id){return Ok(None);}
-  let mut previous=oxygen.clone();let mut current=end.id.clone();let mut path=Vec::new();
-  let central=loop {
-   if core.contains(&current){break current;}
-   let atom=g.atoms.iter().find(|a|a.id==current).unwrap();if atom.atomic_number!=6||atom.implicit_hydrogens!=2||!outside.insert(current.clone()){return Ok(None);}
-   let next=adjacent(g,&current).into_iter().filter(|(a,_)|a.id!=previous).collect::<Vec<_>>();let [(next,BondKind::Single)]=next.as_slice()else{return Ok(None);};
-   path.push(current.clone());previous=current;current=next.id.clone();
-  };
-  path.reverse();arms.push(CompoundArm {central,path,oxygen:oxygen.clone()});
+  let Some((central,path))=super::super::ester_assembly::alcohol_arm(g,oxygen,&end.id,&core,&mut outside) else{return Ok(None);};
+  arms.push(CompoundArm {central,path,oxygen:oxygen.clone()});
  }
  if arms.len()<2||arms.iter().any(|a|a.path.len()!=arms[0].path.len()){return Ok(None);}
  let distinct=arms.iter().map(|a|&a.central).collect::<BTreeSet<_>>().len();
