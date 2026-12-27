@@ -239,3 +239,227 @@ fn nitroso_without_a_senior_group_keeps_the_amide_parent() {
     let g=smiles::parse_smiles("CNN=O").unwrap();
     assert_eq!(structure_to_name(&g,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,"methylnitrous amide");
 }
+
+#[test]
+fn equivalent_alcohol_arms_keep_the_bridge_and_substitution() {
+    for (sm, name) in [
+        (
+            "CC(=O)OCCOCCOCCOC(C)=O",
+            "ethane-1,2-diylbis(oxyethane-2,1-diyl) diacetate",
+        ),
+        (
+            "CC(=O)OCCCOCCCOCCCOC(=O)CC",
+            "propane-1,3-diylbis(oxypropane-3,1-diyl) acetate propanoate",
+        ),
+        (
+            "CC(=O)OCOCOCOC(=O)C",
+            "methylenebis(oxymethylene) diacetate",
+        ),
+        (
+            "COC(=O)CCC(=O)OCCOCCOC(=O)CCC(=O)OC",
+            "dimethyl oxydi(ethane-2,1-diyl) dibutanedioate",
+        ),
+        (
+            "CCOC(=O)CCC(=O)OCCN(C)CCOC(=O)CCC(=O)OC",
+            "ethyl methyl (methylazanediyl)di(ethane-2,1-diyl) dibutanedioate",
+        ),
+        ("CC(=O)OCOCOC(C)=O", "oxybis(methylene) diacetate"),
+        ("CC(=O)OCCOCCOC(C)=O", "oxydi(ethane-2,1-diyl) diacetate"),
+        (
+            "CC(=O)OCCNCCOC(=O)CC",
+            "azanediyldi(ethane-2,1-diyl) acetate propanoate",
+        ),
+        (
+            "CC(=O)OCN(C)COC(=O)C",
+            "(methylazanediyl)bis(methylene) diacetate",
+        ),
+        (
+            "CC(=O)OCCN(N=O)CCOC(=O)C",
+            "(nitrosoazanediyl)di(ethane-2,1-diyl) diacetate",
+        ),
+        (
+            "CCC(=O)OCCCN(CC)CCCOC(C)=O",
+            "(ethylazanediyl)di(propane-3,1-diyl) acetate propanoate",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &target,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm}: {e:?}"));
+            assert_eq!(
+                n.decisions
+                    .iter()
+                    .any(|d| d.source_section.contains("P-62.2.5.1")),
+                sm.contains('N'),
+                "{sm}"
+            );
+            assert_eq!(n.name, name);
+            assert!(
+                n.decisions
+                    .iter()
+                    .any(|d| d.source_section.contains("P-15.3.1.2.2"))
+            );
+            target.atoms.rotate_left(5);
+            target.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{name} {:?}",
+            a.input_requirement
+        );
+    }
+}
+#[test]
+fn unequal_alcohol_arms_rank_across_the_same_bridge() {
+    for (sm, name) in [
+        (
+            "CC(=O)OCCCOCCOC(=O)C",
+            "3-[2-(acetyloxy)ethoxy]propyl acetate",
+        ),
+        (
+            "CC(=O)OCCCNCCOC(=O)C",
+            "3-{[2-(acetyloxy)ethyl]amino}propyl acetate",
+        ),
+        (
+            "CCC(=O)OCCCN(C)CCOC(=O)C",
+            "3-{[2-(acetyloxy)ethyl](methyl)amino}propyl propanoate",
+        ),
+    ] {
+        let mut target = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &target,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm}: {e:?}"));
+            assert_eq!(n.name, name);
+            assert!(
+                n.decisions
+                    .iter()
+                    .any(|d| d.source_section.contains("P-44.3.2"))
+            );
+            target.atoms.rotate_left(5);
+            target.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{name} {:?}",
+            a.input_requirement
+        );
+    }
+}
+
+#[test]
+fn alcohol_bridge_preserves_written_direction_and_rejects_other_topologies() {
+    let target = smiles::parse_smiles("CC(=O)OCCOCCOC(C)=O").unwrap();
+    for word in [
+        "oxybis(ethane-2,1-diyl) diacetate",
+        "oxydi(ethane-1,2-diyl) diacetate",
+    ] {
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert!(a.input_requirement.is_err(), "{word}");
+    }
+    for word in [
+        "oxydi(propane-2,1-diyl) diacetate",
+        "oxydi(ethane-2,1-diyl) acetate",
+    ] {
+        assert!(
+            name_to_structure(&NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred)
+            })
+            .is_err()
+        );
+    }
+    for sm in [
+        "CC(=O)OCCOOCCOC(C)=O",
+        "CC(=O)OCC[18O]CCOC(C)=O",
+        "CC(=O)OCC(C)OCCOC(C)=O",
+    ] {
+        let g = smiles::parse_smiles(sm).unwrap();
+        if let Ok(n) = structure_to_name(
+            &g,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        ) {
+            assert_ne!(n.name, "oxydi(ethane-2,1-diyl) diacetate");
+            let a = name_to_structure(&NameInput {
+                name: n.name,
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            })
+            .unwrap();
+            assert!(a.graph.is_isomorphic_to(&g).unwrap());
+        }
+    }
+}
+
+#[test]
+fn oxyalkylene_arms_in_a_network_yield_to_the_four_heterounit_parent() {
+    let gold = smiles::parse_smiles("COC(=O)CC(=O)OCCOCCOCCOC(=O)CC(=O)OC").unwrap();
+    let source = NameInput {
+        name: "dimethyl ethane-1,2-diylbis(oxyethane-2,1-diyl) dipropanedioate".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    let a = analyze_name(&source, &Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+    assert_eq!(
+        a.supplied.designation,
+        Some(english::general::NameDesignation::GeneralSystematic)
+    );
+    assert!(a.input_requirement.is_err());
+    let pin = structure_to_name(
+        &gold,
+        &NamingOptions {
+            language: source.language,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        pin.name,
+        "dimethyl 3,14-dioxo-4,7,10,13-tetraoxahexadecane-1,16-dioate"
+    );
+}

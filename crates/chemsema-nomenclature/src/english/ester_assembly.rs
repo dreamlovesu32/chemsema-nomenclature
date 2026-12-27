@@ -80,9 +80,161 @@ pub(super) fn preferred_finalist<T>(
     })
 }
 
+#[derive(Debug, Clone)]
+pub(crate) struct CompoundArm {
+    pub central: String,
+    pub path: Vec<String>,
+    pub oxygen: String,
+}
+#[derive(Debug, Clone)]
+pub(crate) enum Bridge {
+    Oxy,
+    DioxyChain(Vec<String>),
+    Azanediyl,
+    Alkyl(Vec<String>),
+    Nitroso { nitrogen: String, oxygen: String },
+}
+// Shared by multiplication and parent selection. Both paths must terminate
+// on one heteroatom, and every remaining atom must belong to its modifier.
+pub(super) fn alcohol_bridge(
+    g: &ChemicalGraphV1,
+    oxygens: &BTreeSet<String>,
+) -> Result<Option<(Bridge, [CompoundArm; 2])>, NamingFailure> {
+    if oxygens.len() != 2 || g.bonds.len() + 1 != g.atoms.len() {
+        return Ok(None);
+    }
+    let mut core = BTreeSet::new();
+    for atom in &g.atoms {
+        if !oxygens.contains(&atom.id) && matches!(atom.atomic_number, 7 | 8) {
+            core.insert(atom.id.clone());
+        }
+    }
+    if core.is_empty() {
+        return Ok(None);
+    }
+    let mut seen = oxygens.clone();
+    let mut arms = Vec::new();
+    for o in oxygens {
+        let links = adjacent(g, o);
+        let [(end, BondKind::Single)] = links.as_slice() else {
+            return Ok(None);
+        };
+        let Some((central, path)) = alcohol_arm(g, o, &end.id, &core, &mut seen) else {
+            return Ok(None);
+        };
+        if path.is_empty() {
+            return Ok(None);
+        }
+        arms.push(CompoundArm {
+            central,
+            path,
+            oxygen: o.clone(),
+        });
+    }
+    if arms[0].central != arms[1].central {
+        // P-15.3.1.2.2.4: two equivalent oxyalkylene arms can
+        // flank a saturated central chain. No O-O bond or extra unit.
+        let left = &arms[0].central;
+        let right = &arms[1].central;
+        if core.len() != 2
+            || arms[0].path.len() != arms[1].path.len()
+            || g.atoms
+                .iter()
+                .filter(|a| core.contains(&a.id))
+                .any(|a| a.atomic_number != 8 || a.implicit_hydrogens != 0)
+        {
+            return Ok(None);
+        }
+        let Some((first, BondKind::Single)) = adjacent(g, left)
+            .into_iter()
+            .find(|(a, _)| !seen.contains(&a.id))
+        else {
+            return Ok(None);
+        };
+        seen.extend(core);
+        let Some((_, mut middle)) = alcohol_arm(
+            g,
+            left,
+            &first.id,
+            &BTreeSet::from([right.clone()]),
+            &mut seen,
+        ) else {
+            return Ok(None);
+        };
+        if middle.is_empty() || seen.len() != g.atoms.len() {
+            return Ok(None);
+        }
+        middle.reverse();
+        return Ok(Some((
+            Bridge::DioxyChain(middle),
+            arms.try_into()
+                .map_err(|_| invalid("expected two ether arms"))?,
+        )));
+    }
+    let atom = arms[0].central.clone();
+    seen.insert(atom.clone());
+    let bridge = g
+        .atoms
+        .iter()
+        .find(|a| a.id == atom)
+        .ok_or_else(|| invalid("missing bridge atom"))?;
+    let rest = adjacent(g, &atom)
+        .into_iter()
+        .filter(|(a, _)| !seen.contains(&a.id))
+        .collect::<Vec<_>>();
+    let group = match (
+        bridge.atomic_number,
+        bridge.implicit_hydrogens,
+        rest.as_slice(),
+    ) {
+        (8, 0, []) => Bridge::Oxy,
+        (7, 1, []) => Bridge::Azanediyl,
+        (7, 0, [(n, BondKind::Single)]) if n.atomic_number == 7 => {
+            let Some(o) = crate::chemistry::nitroso_oxygen(g, &atom, &n.id) else {
+                return Ok(None);
+            };
+            seen.extend([n.id.clone(), o.into()]);
+            Bridge::Nitroso {
+                nitrogen: n.id.clone(),
+                oxygen: o.into(),
+            }
+        }
+        (7, 0, [(c, BondKind::Single)]) if c.atomic_number == 6 => {
+            let mut path = Vec::new();
+            let mut current = *c;
+            loop {
+                if current.atomic_number != 6 || !seen.insert(current.id.clone()) {
+                    return Ok(None);
+                }
+                path.push(current.id.clone());
+                let next = adjacent(g, &current.id)
+                    .into_iter()
+                    .filter(|(n, _)| !seen.contains(&n.id))
+                    .collect::<Vec<_>>();
+                match next.as_slice() {
+                    [] if current.implicit_hydrogens == 3 => break,
+                    [(child, BondKind::Single)] if current.implicit_hydrogens == 2 => {
+                        current = *child
+                    }
+                    _ => return Ok(None),
+                }
+            }
+            Bridge::Alkyl(path)
+        }
+        _ => return Ok(None),
+    };
+    if seen.len() != g.atoms.len() {
+        return Ok(None);
+    }
+    Ok(Some((
+        group,
+        arms.try_into()
+            .map_err(|_| invalid("expected two alcohol arms"))?,
+    )))
+}
 pub(super) enum AlcoholChoice<'a> {
     Selected(&'a EsterCut),
-    AcrossNitrogen(&'a EsterCut),
+    AcrossBridge(&'a EsterCut, &'static str),
     Finalists(&'a EsterCut, &'a EsterCut),
 }
 impl EsterComponents {
@@ -105,27 +257,29 @@ impl EsterComponents {
             return Ok(None);
         }
         let ids = &self.components[a.alcohol_component];
-        // P-61.5.2/P-65.6.3.3.4.2: the ester is senior to
-        // nitrous amide. Compare the actual unbranched alcohol chains
-        // across a trivalent nitrogen. The N=O child is not a chain atom.
-        if g.bonds.len()+1==g.atoms.len() {
-            let mut bridges=g.atoms.iter().filter(|n|ids.contains(&n.id)&&n.atomic_number==7
-                && n.implicit_hydrogens==0 && n.formal_charge==0 && adjacent(g,&n.id).len()==3);
-            let Some(bridge)=bridges.next() else{return Ok(None);};
-            if bridges.next().is_some(){return Ok(None);}
-            let core=BTreeSet::from([bridge.id.clone()]);
-            let mut seen=core.clone();
-            let Some((_,x))=alcohol_arm(g,&a.oxygen,&a.organyl,&core,&mut seen) else{return Ok(None);};
-            let Some((_,y))=alcohol_arm(g,&b.oxygen,&b.organyl,&core,&mut seen) else{return Ok(None);};
-            if x.len()==y.len() || x.is_empty() || y.is_empty(){return Ok(None);}
-            seen.extend([a.oxygen.clone(),b.oxygen.clone()]);
-            for (n,_) in adjacent(g,&bridge.id) {
-                if let Some(o)=crate::chemistry::nitroso_oxygen(g,&bridge.id,&n.id) {
-                    seen.extend([n.id.clone(),o.into()]);
-                }
-            }
-            if &seen!=ids {return Ok(None);}
-            return Ok(Some(AlcoholChoice::AcrossNitrogen(if x.len()>y.len(){a}else{b})));
+        // P-44.1.1 then P-44.3.2. Both candidate chains carry one
+        // alcohol attachment. An alkyl on N carries none.
+        if g.bonds.len() + 1 == g.atoms.len() {
+            let oxygens = BTreeSet::from([a.oxygen.clone(), b.oxygen.clone()]);
+            let reference = self.alcohol_reference(g, a.alcohol_component)?;
+            let Some((group, [x, y])) = alcohol_bridge(&reference, &oxygens)? else {
+                return Ok(None);
+            };
+            let longer = match x.path.len().cmp(&y.path.len()) {
+                std::cmp::Ordering::Equal => return Ok(None),
+                std::cmp::Ordering::Greater => x,
+                std::cmp::Ordering::Less => y,
+            };
+            let rule = match group {
+                Bridge::DioxyChain(_) => return Ok(None),
+                Bridge::Oxy => "P-65.6.3.3.4.2/P-44.3.2/P-63.2.2",
+                Bridge::Nitroso { .. } => "P-65.6.3.3.4.2/P-44.3.2/P-61.5.2",
+                _ => "P-65.6.3.3.4.2/P-44.3.2/P-62.2",
+            };
+            return Ok(Some(AlcoholChoice::AcrossBridge(
+                if longer.oxygen == a.oxygen { a } else { b },
+                rule,
+            )));
         }
         if g.bonds.len()!=g.atoms.len(){return Ok(None);}
         let carbons = g

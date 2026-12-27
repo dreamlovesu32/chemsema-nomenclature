@@ -219,6 +219,7 @@ impl EsterNetworkPlan {
                 "carbon-bound prefix retained on the mapped ester component",
             ));
         }
+        n.decisions.extend(self.alcohol.bridge_decision());
         n.decisions.extend(acid.decisions);
         n.decisions.push(self.mapping_decision());
         Ok(n)
@@ -356,6 +357,11 @@ fn mapped_star(
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
     let mut method_issues = Vec::new();
+    // Two ether oxygens plus two internal ester oxygens may require
+    // a replacement parent. Leave the PIN to the physical path plan.
+    if alcohol.compound().is_some_and(|c| c.dioxy_chain()) {
+        method_issues.push(unresolved("P-51.4.1: two ether bridges require full replacement comparison"));
+    }
     let mut terminal_locant = None;
     let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
     let mut fragments = Vec::new();
@@ -556,7 +562,7 @@ fn mapped_star(
     let preferred_issue = crate::english::general::select_preferred_issue(
         method_issues
             .into_iter()
-            .chain(alcohol.parent().preferred_issue())
+            .chain(alcohol.parent().and_then(MappedNamePlan::preferred_issue))
             .chain(arms.iter().flat_map(|arm| {
                 arm.acid.preferred_issue().into_iter().chain(
                     crate::english::plan::substituent_preferred_issue(&arm.terminal),
@@ -663,12 +669,12 @@ fn partial_star(
         }
         let alcohol = plan_alcohol_organyl(&base, &free)?
             .ok_or_else(|| unresolved("substituted centre needs a complete acyloxy plan"))?;
-        if let Some(issue) = alcohol.parent().preferred_issue() {
+        if let Some(issue) = alcohol.parent().and_then(MappedNamePlan::preferred_issue) {
             return Err(issue);
         }
         if alcohol.compound().is_some()
             || !alcohol
-                .parent()
+                .parent().ok_or_else(||unresolved("partial multiplication requires a carbon parent"))?
                 .substituents()
                 .iter()
                 .any(|s| s.attachment_atom == *oxygen && crate::english::plan::is_o_acyl_child(s))
@@ -1098,7 +1104,15 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                         ),
                     )
                     .map_err(|m| invalid(&m))?;
-            let selected = p.render(NameKind::Preferred);
+            let selected = if p.alcohol.compound().is_some_and(|c| c.dioxy_chain()) {
+                match super::plan_replacement_ester(&graph) {
+                    Ok(Some(physical)) => physical.render(NameKind::Preferred),
+                    Ok(None) => p.render(NameKind::Preferred),
+                    Err(e) => Err(e),
+                }
+            } else {
+                p.render(NameKind::Preferred)
+            };
             (Some(EsterOwnerConstruction::Network(p)), selected)
         }
         Ok(None) => (
@@ -1112,7 +1126,9 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let available = construction
         .as_ref()
         .is_some_and(|p| p.render(NameKind::Systematic).is_ok());
-    let designation = (syntax && available).then_some(if general || selected.is_err() {
+    let replacement_competes = matches!(&construction, Some(EsterOwnerConstruction::Network(p))
+        if p.alcohol.compound().is_some_and(|c| c.dioxy_chain()));
+    let designation = (syntax && available).then_some(if general || replacement_competes || selected.is_err() {
         D::GeneralSystematic
     } else {
         D::Preferred

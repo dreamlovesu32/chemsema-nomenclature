@@ -1,27 +1,174 @@
-//! P15.3.1.2.2/P29.4.2/P65.6.3.3.3: real central/terminal carbon domains.
+//! P15.3.1.2.2/P29.4.2/P65.6.3.3.3: mapped central groups and terminal carbon arms.
+use super::super::ester_assembly::{Bridge, CompoundArm, alcohol_bridge};
 use super::*;
-#[derive(Debug,Clone)]
-pub(crate) struct CompoundArm {pub central:String,pub path:Vec<String>,pub oxygen:String}
-#[derive(Debug,Clone)]
-pub(crate) struct CompoundOrganyl {pub central:MappedNamePlan,pub arms:Vec<CompoundArm>}
-impl CompoundOrganyl {
- pub fn numbering(&self)->Vec<String> {self.central.numbering().iter().map(|a|a.atom.clone()).chain(self.arms.iter().flat_map(|a|a.path.iter().rev().cloned())).collect()}
- pub fn word(&self)->Result<String,NamingFailure> {
-  let mut sites=self.arms.iter().map(|a|locant(&self.central.numbering().iter().map(|a|a.atom.clone()).collect::<Vec<_>>(),&a.central)).collect::<Result<Vec<_>,_>>()?;sites.sort_unstable();
-  let labels=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
-  let root=if self.central.parent_family()==ParentFamily::BenzeneParent&&sites.len()==2 {format!("{labels}-phenylene")}else {format!("{}-{labels}-{}yl",self.central.carbon_parent_hydride_word()?,multiplier(sites.len())?)};
-  let prefixes=self.central.suffix_operation_prefixes(false)?;let join=if !prefixes.is_empty()&&root.starts_with(|c:char|c.is_ascii_digit()){ "-" }else{""};
-  // P15.3.1.2.2.4 and frozen24June2020 P65 erratum: terminal
-  // component's low locant faces the multiplied ester; cite that end last.
-  let n=self.arms[0].path.len();let arm=if n==1 {"methylene".into()}else{format!("{}ane-{n},1-diyl",crate::english::plan::carbon_root(n)?)};
-  let term=if n==1 {crate::english::fundamentals::complex_numerical_term(sites.len())}else{crate::english::fundamentals::basic_numerical_term(sites.len())}.map_err(|m|invalid(&m))?;
-  Ok(format!("{prefixes}{join}{root}{term}({arm})"))
- }
+#[derive(Debug, Clone)]
+pub(crate) struct CompoundOrganyl {
+    central: Central,
+    pub arms: Vec<CompoundArm>,
 }
-// Applicability is a graph certificate: one real carbon cycle and identical
-// unbranched saturated terminal arms. No molecule/name pattern table.
-pub(super) fn plan(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>)->Result<Option<CompoundOrganyl>,NamingFailure> {
- plan_with_pendant(g,oxygens,false)
+#[derive(Debug, Clone)]
+enum Central {
+    Carbon(MappedNamePlan),
+    Bridge { atom: String, group: Bridge },
+}
+impl CompoundOrganyl {
+    pub(super) fn carbon_parent(&self) -> Option<&MappedNamePlan> {
+        match &self.central {
+            Central::Carbon(p) => Some(p),
+            Central::Bridge { .. } => None,
+        }
+    }
+
+    pub(crate) fn dioxy_chain(&self) -> bool {
+        matches!(
+            &self.central,
+            Central::Bridge {
+                group: Bridge::DioxyChain(_),
+                ..
+            }
+        )
+    }
+    pub(super) fn bridge_decision(&self) -> Option<RuleDecision> {
+        let Central::Bridge { atom, group } = &self.central else {
+            return None;
+        };
+        let (section, modifier) = match group {
+            Bridge::DioxyChain(path) => (
+                "P-15.3.1.2.2.4/P-16.3.6",
+                format!(
+                    "bridging chain {path:?} between {} and {}",
+                    self.arms[0].central, self.arms[1].central
+                ),
+            ),
+            Bridge::Oxy => ("P-15.3.1.2.2/P-16.3.6", "oxy".to_owned()),
+            Bridge::Azanediyl => ("P-15.3.1.2.2/P-62.2.5.1", "azanediyl".to_owned()),
+            Bridge::Alkyl(path) => (
+                "P-15.3.1.2.2/P-29.1.3/P-62.2.5.1",
+                format!("N-alkyl {path:?}"),
+            ),
+            Bridge::Nitroso { nitrogen, oxygen } => (
+                "P-15.3.1.2.2/P-61.5.2/P-62.2.5.1",
+                format!("nitroso {nitrogen}={oxygen}"),
+            ),
+        };
+        Some(trace(
+            section,
+            &format!("equivalent linear arms share bridge atom {atom} with {modifier}"),
+        ))
+    }
+
+    pub fn numbering(&self) -> Vec<String> {
+        let mut ids = match &self.central {
+            Central::Carbon(p) => p
+                .numbering()
+                .iter()
+                .map(|a| a.atom.clone())
+                .collect::<Vec<_>>(),
+            Central::Bridge {
+                group: Bridge::DioxyChain(path),
+                ..
+            } => path.clone(),
+            Central::Bridge { atom, .. } => vec![atom.clone()],
+        };
+        ids.extend(self.arms.iter().flat_map(|a| a.path.iter().rev().cloned()));
+        ids
+    }
+    pub fn word(&self) -> Result<String, NamingFailure> {
+        let head = match &self.central {
+            Central::Carbon(central) => {
+                let mut sites = self
+                    .arms
+                    .iter()
+                    .map(|a| {
+                        locant(
+                            &central
+                                .numbering()
+                                .iter()
+                                .map(|a| a.atom.clone())
+                                .collect::<Vec<_>>(),
+                            &a.central,
+                        )
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                sites.sort_unstable();
+                let labels = sites
+                    .iter()
+                    .map(usize::to_string)
+                    .collect::<Vec<_>>()
+                    .join(",");
+                let root =
+                    if central.parent_family() == ParentFamily::BenzeneParent && sites.len() == 2 {
+                        format!("{labels}-phenylene")
+                    } else {
+                        format!(
+                            "{}-{labels}-{}yl",
+                            central.carbon_parent_hydride_word()?,
+                            multiplier(sites.len())?
+                        )
+                    };
+                let prefixes = central.suffix_operation_prefixes(false)?;
+                let join = if !prefixes.is_empty() && root.starts_with(|c: char| c.is_ascii_digit())
+                {
+                    "-"
+                } else {
+                    ""
+                };
+                format!("{prefixes}{join}{root}")
+            }
+            Central::Bridge { group, .. } => match group {
+                Bridge::DioxyChain(path) if path.len() == 1 => "methylene".into(),
+                Bridge::DioxyChain(path) => format!(
+                    "{}ane-1,{}-diyl",
+                    crate::english::plan::carbon_root(path.len())?,
+                    path.len()
+                ),
+                Bridge::Oxy => "oxy".into(),
+                Bridge::Azanediyl => "azanediyl".into(),
+                Bridge::Alkyl(path) => format!(
+                    "({}ylazanediyl)",
+                    crate::english::plan::carbon_root(path.len())?
+                ),
+                Bridge::Nitroso { .. } => "(nitrosoazanediyl)".into(),
+            },
+        };
+        // P15.3.1.2.2.4 and frozen24June2020 P65 erratum: terminal
+        // component's low locant faces the multiplied ester; cite that end last.
+        let n = self.arms[0].path.len();
+        let arm = if n == 1 {
+            "methylene".into()
+        } else {
+            format!("{}ane-{n},1-diyl", crate::english::plan::carbon_root(n)?)
+        };
+        if self.dioxy_chain() {
+            return Ok(format!("{head}bis(oxy{arm})"));
+        }
+        let term = if n == 1 {
+            crate::english::fundamentals::complex_numerical_term(self.arms.len())
+        } else {
+            crate::english::fundamentals::basic_numerical_term(self.arms.len())
+        }
+        .map_err(|m| invalid(&m))?;
+        Ok(format!("{head}{term}({arm})"))
+    }
+}
+// A single bridge atom or a carbon ring connects equal terminal arms.
+pub(super) fn plan(
+    g: &ChemicalGraphV1,
+    oxygens: &BTreeSet<String>,
+) -> Result<Option<CompoundOrganyl>, NamingFailure> {
+    if let Some((group, [x, y])) = alcohol_bridge(g, oxygens)? {
+        if x.path.len() != y.path.len() {
+            return Ok(None);
+        }
+        return Ok(Some(CompoundOrganyl {
+            central: Central::Bridge {
+                atom: x.central.clone(),
+                group,
+            },
+            arms: vec![x, y],
+        }));
+    }
+    plan_with_pendant(g, oxygens, false)
 }
 fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)->Result<Option<CompoundOrganyl>,NamingFailure> {
  let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
@@ -49,7 +196,7 @@ fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)-
  let Some(central)=crate::english::plan::plan_alcohol_attachment_reference(&reference,&sites)?.and_then(|p|p.structure)else{return Ok(None);};
  if !matches!(central.parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing){return Ok(None);}
  arms.sort_by_key(|a|central.numbering().iter().position(|n|n.atom==a.central).unwrap());
- Ok(Some(CompoundOrganyl {central,arms}))
+ Ok(Some(CompoundOrganyl {central:Central::Carbon(central),arms}))
 }
 // P-65.6.3.3.4.2 (PDF619), P-15.3.1.2.2. In a three-arm
 // saturated ring assembly two equal terminal groups on a single carbon
@@ -87,8 +234,9 @@ pub(super) fn repeated_pair(g:&ChemicalGraphV1,parts:&EsterComponents,index:usiz
     reference.assumptions.clear();
     crate::engine::validate_public_graph_semantics(&reference)?;
     let Some(plan)=plan_with_pendant(&reference,&oxygens,true)? else{return Ok(None);};
-    if plan.central.parent_family()!=ParentFamily::SaturatedCarbonRing
-        || !plan.central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
+    let Some(central)=plan.carbon_parent() else{return Ok(None);};
+    if central.parent_family()!=ParentFamily::SaturatedCarbonRing
+        || !central.substituents().iter().any(super::super::carboxylic_polyester::has_acyloxy) {return Ok(None);}
     let numbering=plan.numbering();
     Ok(Some(AlcoholPolyesterPlan {geometry:None,chain_rule:None,graph:g.clone(),alcohol:AlcoholOrganylPlan::Compound(plan),arms,numbering,locants_required:false}))
 }
@@ -98,6 +246,7 @@ pub(super) fn parse(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure> {
  // The terminal unbranched arm is the last framed component;
  // earlier frames remain owned by the central substituent AST.
  let Some((head,inside))=word.rsplit_once('(')else{return Ok(None);};let Some(inside)=inside.strip_suffix(')')else{return Ok(None);};
+ if let Some(bridge)=written_bridge(head,inside)?{return Ok(Some(bridge));}
  let mut central=None;
  for (i,_) in head.char_indices().skip(1) {if let Ok(n)=crate::english::fundamentals::parse_basic_numerical_term(&head[i..]).or_else(|_|crate::english::fundamentals::parse_complex_numerical_term(&head[i..])) {if n>=2 {if let Some(c)=written_alcohol(&head[..i])? {if c.sites.len()==n {central=Some((c,n,&head[i..]));break;}}}}}
  let Some((mut central,n,term))=central else{return Ok(None);};
@@ -234,8 +383,8 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
             let (a,b)=(candidate(left)?,candidate(right)?);
             // Both paths have exactly one ring prefix. With no other
             // substituent, citation order cannot distinguish equal locants.
-            let key=|p:&AlcoholPolyesterPlan|p.alcohol.parent().prefix_locant_key().0;
-            let (x,y)=(key(&a),key(&b));
+            let key=|p:&AlcoholPolyesterPlan|p.alcohol.parent().map(|m|m.prefix_locant_key().0).ok_or_else(||pending("missing pendant parent"));
+            let (x,y)=(key(&a)?,key(&b)?);
             if x.len()!=1||y.len()!=1{return Err(pending("expected a single mapped ring prefix per pendant chain"));}
             match x.cmp(&y){
                 std::cmp::Ordering::Less=>(a,"P-45.2.2"),
@@ -247,4 +396,108 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
     };
     selected.chain_rule=Some(rule);
     Ok(Some(selected))
+}
+
+// P15.3.1.2.2: a single oxygen or trivalent nitrogen may be
+// the common atom. Test the whole reference, including any N child.
+fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, NamingFailure> {
+    let Some((centre, term)) = head
+        .strip_suffix("bis")
+        .map(|s| (s, "bis"))
+        .or_else(|| head.strip_suffix("di").map(|s| (s, "di")))
+    else {
+        return Ok(None);
+    };
+    if let Some(arm) = inside
+        .strip_prefix("oxy")
+        .filter(|_| centre.ends_with("-diyl") || centre == "methylene")
+    {
+        let Some((length, direction)) = linear_arm(arm)? else {
+            return Ok(None);
+        };
+        let Some(central) = written_alcohol(centre)? else {
+            return Ok(None);
+        };
+        if central.sites.len() != 2 || central.positions != AlcoholPositions::Parent {
+            return Ok(None);
+        }
+        let mut graph = central.graph;
+        let mut roots = Vec::new();
+        for (_, oxygen) in central.sites {
+            graph
+                .atoms
+                .iter_mut()
+                .find(|a| a.id == oxygen)
+                .ok_or_else(|| invalid("missing central ether oxygen"))?
+                .implicit_hydrogens = 0;
+            roots.push(oxygen);
+        }
+        return append_arms(
+            graph,
+            roots,
+            central.numbering,
+            length,
+            central.qualified && direction && term == "bis",
+        );
+    }
+    let (z, h, modifier) = match centre {
+        "oxy" => (8, 0, None),
+        "azanediyl" => (7, 1, None),
+        _ => {
+            let Some(child) = centre
+                .strip_prefix('(')
+                .and_then(|s| s.strip_suffix("azanediyl)"))
+            else {
+                return Ok(None);
+            };
+            let node = if child == "nitroso" {
+                crate::english::amine_parser::AmineNSubstituentAst::Nitroso
+            } else {
+                let Some(n) = child
+                    .strip_suffix("yl")
+                    .and_then(crate::english::alkane::parse_alkane_root)
+                else {
+                    return Ok(None);
+                };
+                crate::english::amine_parser::AmineNSubstituentAst::Alkyl { carbons: n }
+            };
+            (7, 0, Some(node))
+        }
+    };
+    let Some((length, direction)) = linear_arm(inside)? else {
+        return Ok(None);
+    };
+    let id = String::from("bridge-centre");
+    let mut graph = ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        stereo: vec![],
+        assumptions: vec![],
+        bonds: vec![],
+        atoms: vec![AtomV1 {
+            id: id.clone(),
+            atomic_number: z,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: h,
+        }],
+        components: vec![ComponentV1 {
+            id: "bridge".into(),
+            count: 1,
+            atoms: vec![id.clone()],
+        }],
+    };
+    if let Some(child) = modifier {
+        crate::english::amine_plan::append_n_children(&mut graph, &id, &[child], 0)?;
+        // Reserve the two N valences for the arms before final validation.
+        graph.atoms[0].implicit_hydrogens = 0;
+    }
+    let qualified = direction && term == if length == 1 { "bis" } else { "di" };
+    append_arms(
+        graph,
+        vec![id.clone(), id.clone()],
+        vec![id],
+        length,
+        qualified,
+    )
 }

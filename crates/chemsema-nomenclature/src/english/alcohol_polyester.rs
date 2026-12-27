@@ -16,11 +16,14 @@ fn pending(message:&str)->NamingFailure {NamingFailure::Unresolved {message:mess
 #[derive(Debug,Clone)]
 pub(crate) enum AlcoholOrganylPlan {Simple(MappedNamePlan),Compound(compound::CompoundOrganyl)}
 impl AlcoholOrganylPlan {
- pub(crate) fn parent(&self)->&MappedNamePlan {match self{Self::Simple(p)=>p,Self::Compound(p)=>&p.central}}
+ pub(super) fn bridge_decision(&self)->Option<RuleDecision> {
+    self.compound()?.bridge_decision()
+ }
+ pub(crate) fn parent(&self)->Option<&MappedNamePlan> {match self{Self::Simple(p)=>Some(p),Self::Compound(p)=>p.carbon_parent()}}
  pub(crate) fn compound(&self)->Option<&compound::CompoundOrganyl>{match self{Self::Compound(p)=>Some(p),_=>None}}
  pub(crate) fn numbering(&self)->Vec<String>{match self{Self::Simple(p)=>p.numbering().iter().map(|a|a.atom.clone()).collect(),Self::Compound(p)=>p.numbering()}}
  pub(crate) fn word(&self,numbering:&[String],carriers:&[String])->Result<String,NamingFailure>{
-  if let Self::Compound(p)=self{return p.word();}let p=self.parent();let mut sites=carriers.iter().map(|a|locant(numbering,a)).collect::<Result<Vec<_>,_>>()?;sites.sort_unstable();let labels=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+  if let Self::Compound(p)=self{return p.word();}let p=self.parent().ok_or_else(||pending("missing carbon parent"))?;let mut sites=carriers.iter().map(|a|locant(numbering,a)).collect::<Result<Vec<_>,_>>()?;sites.sort_unstable();let labels=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
   let root=if p.numbering().len()==1{if sites.len()==2{"methylene".into()}else{format!("methane{}yl",multiplier(sites.len())?)}}else if p.parent_family()==ParentFamily::BenzeneParent&&sites.len()==2{format!("{labels}-phenylene")}else{format!("{}-{labels}-{}yl",p.carbon_parent_hydride_word()?,multiplier(sites.len())?)};
   let prefix=p.suffix_operation_prefixes(false)?;let boundary=if !prefix.is_empty()&&root.starts_with(|c:char|c.is_ascii_digit())&&!prefix.ends_with('-'){"-"}else{""};Ok(format!("{prefix}{boundary}{root}"))
  }
@@ -48,8 +51,8 @@ fn multiplier(n:usize)->Result<String,NamingFailure> {super::super::fundamentals
 fn positions(numbering:&[String],arms:&[PolyolAcidArm])->Result<Vec<usize>,NamingFailure> {arms.iter().map(|a|locant(numbering,&a.carrier)).collect()}
 impl AlcoholPolyesterPlan {
     pub fn graph(&self)->&ChemicalGraphV1 {&self.graph}
-    fn issue(&self)->Option<NamingFailure> {super::super::general::select_preferred_issue(self.alcohol.parent().preferred_issue().into_iter().chain(self.arms.iter().filter_map(|a|a.acyl.preferred_issue().cloned())))}
-    pub(super) fn mapping_decision(&self)->RuleDecision {if let Some(c)=self.alcohol.compound() {trace("P-15.3.1.2.2/P-29.4.2/P-65.6.3.3.3",&format!("retained central carbon map and terminal arm maps {:?}; each tuple binds central atom, ordered arm carbons and original ester oxygen",c.arms.iter().map(|a|(&a.central,&a.path,&a.oxygen)).collect::<Vec<_>>()))}else{trace(SECTION,&format!("retained {} actual ester C/O/O ports, one hydrolytic alcohol parent and its original atom numbering",self.arms.len()))}}
+    fn issue(&self)->Option<NamingFailure> {super::super::general::select_preferred_issue(self.alcohol.parent().and_then(MappedNamePlan::preferred_issue).into_iter().chain(self.arms.iter().filter_map(|a|a.acyl.preferred_issue().cloned())))}
+    pub(super) fn mapping_decision(&self)->RuleDecision {if let Some(c)=self.alcohol.compound() {trace("P-15.3.1.2.2/P-29.4.2/P-65.6.3.3.3",&format!("retained central atom map and terminal arm maps {:?}; each tuple binds central atom, ordered arm carbons and original ester oxygen",c.arms.iter().map(|a|(&a.central,&a.path,&a.oxygen)).collect::<Vec<_>>()))}else{trace(SECTION,&format!("retained {} actual ester C/O/O ports, one hydrolytic alcohol parent and its original atom numbering",self.arms.len()))}}
     pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {
         if kind==NameKind::Retained{return Err(failure("a complete polyvalent functional-class ester name is not a retained parent"));}
         let issue=self.issue();
@@ -76,7 +79,9 @@ impl AlcoholPolyesterPlan {
         // marker can mask it. Components have now all been realized.
         if kind==NameKind::Preferred {if let Some(e)=&issue{return Err(e.clone());}}
         let mut named=result(format!("{organyl} {}",words.join(" ")),if issue.is_some(){NameKind::Systematic}else{NameKind::Preferred},SECTION);
-        if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
+        if let Some(decision)=self.alcohol.bridge_decision() {
+            named.decisions.push(decision);
+        } else if self.alcohol.compound().is_some_and(|c|c.arms.len()==2&&c.arms[0].central==c.arms[1].central) {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.1.2.2","multiplied two equivalent terminal arms on the same ring atom and preserved the other ester as a mapped acyloxyalkyl prefix"));
         }
         if self.geometry.is_some() {
@@ -93,7 +98,7 @@ impl AlcoholPolyesterPlan {
             };
             named.decisions.push(trace(rule,detail));
         }
-        named.decisions.push(self.mapping_decision());if self.alcohol.compound().is_none(){named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));}named.decisions.extend(self.alcohol.parent().parent_selection_steps().iter().map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
+        named.decisions.push(self.mapping_decision());if self.alcohol.compound().is_none(){named.decisions.push(trace("P-14.4/P-65.6.3.3.3",&format!("compared equivalent physical alcohol maps and acid citation locants; selected ester positions {sites:?}; acid-component locants required {}",self.locants_required)));}named.decisions.extend(self.alcohol.parent().into_iter().flat_map(MappedNamePlan::parent_selection_steps).map(|_|trace("P-44/P-45","used the shared mapped alcohol-parent comparison" )).take(1));
         if let Some(e)=issue {named.warnings.push(format!("General construction; complete Preferred qualification unavailable: {e:?}"));}
         Ok(named)
     }
@@ -124,14 +129,14 @@ fn finish_alcohol_plan(g:&ChemicalGraphV1,parts:&EsterComponents,reference:Chemi
     let reference_facts=crate::chemistry::functional_occurrences(&reference).map_err(|m|invalid(&m))?;
     let hydroxyls=reference_facts.iter().filter_map(|a|match a {crate::chemistry::FunctionalOccurrence::Hydroxy {oxygen,..}=>Some(oxygen.clone()),_=>None}).collect::<BTreeSet<_>>();
     if !recovered.is_subset(&hydroxyls){return Err(pending("actual ester oxygen is absent from its hydrolytic alcohol reference"));}
-    if alcohol.parent().groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAlcohol){return Err(pending("alcoholic component has another principal suffix operation"));}
+    if alcohol.parent().is_some_and(|p|p.groups().iter().any(|g|g.role.is_principal()&&g.role!=GroupRole::PrincipalAlcohol)){return Err(pending("alcoholic component has another principal suffix operation"));}
     let mut arms=Vec::new();
     for site in parts.sites.iter().filter(|s|recovered.contains(&s.oxygen)) {let Some(acyl)=plan_acyl_substituent_with_status(g,&site.carbon,&parts.components[site.acid_component])? else{return Err(pending("actual acid component lacks its complete carboxylate parent"));};arms.push(PolyolAcidArm {oxygen:site.oxygen.clone(),carrier:site.organyl.clone(),acyl});}
     // P65.6.3.3.3.2: different anions do not by themselves require
     // locants. The full allocation test below proves whether all
     // assignments to a concatenated group give the same graph.
     let selected=alcohol.numbering();let mut numberings=Vec::new();
-    if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().parent_family(),ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
+    if alcohol.compound().is_some(){numberings.push(selected.clone());}else if matches!(alcohol.parent().map(MappedNamePlan::parent_family),Some(ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing)) {for reverse in [false,true]{let mut n=selected.clone();if reverse{n.reverse();}for _ in 0..n.len(){numberings.push(n.clone());n.rotate_left(1);}}}else{numberings.push(selected.clone());numberings.push(selected.iter().rev().cloned().collect());}
     // P-29.3.2/P-14.4 precedes acid citation order. Hydrolysis can
     // make a free OH and an ester-derived OH chemically equal; only maps
     // preserving the already selected actual free-valence locant set remain.
