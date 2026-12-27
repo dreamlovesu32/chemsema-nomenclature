@@ -78,11 +78,6 @@ impl EsterNetworkPlan {
                     first.acid.parent_family(),
                     ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
                 ));
-        if self.terminal_locant.is_some() && !grouped {
-            return Err(unresolved(
-                "oriented acid arms need a proved multiplied parent locant scheme for PIN",
-            ));
-        }
         let name = if grouped {
             let word = crate::english::plan::residue_branch_word(&first.terminal)?;
             let unit = multiplied_organyl_word(&word, &first.terminal, 1)?;
@@ -108,9 +103,25 @@ impl EsterNetworkPlan {
             groups.sort_by(|a, b| {
                 crate::english::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0)
             });
+            // P15.3.2.1: number copies in citation order only after
+            // allocate_arms has proved the allocation unique up to symmetry.
+            let mut copy = 0;
             let terminal = groups
                 .into_iter()
-                .map(|(word, child, n)| multiplied_organyl_word(&word, child, n))
+                .map(|(word, child, n)| {
+                    let mut unit = multiplied_organyl_word(&word, child, n)?;
+                    if let Some(loc) = self.terminal_locant {
+                        if n == 1 && carboxylic_polyester::has_acyloxy(child) {
+                            unit = enclose(&unit);
+                        }
+                        let positions = (copy..copy+n)
+                            .map(|i| format!("{loc}{}", "′".repeat(i)))
+                            .collect::<Vec<_>>().join(",");
+                        copy += n;
+                        unit = format!("{positions}-{unit}");
+                    }
+                    Ok::<_, NamingFailure>(unit)
+                })
                 .collect::<Result<Vec<_>, _>>()?
                 .join(" ");
             let substituted = !first.acid.suffix_operation_prefix_records().is_empty();
@@ -173,7 +184,7 @@ impl EsterNetworkPlan {
         }
         if let Some(loc) = self.terminal_locant {
             n.decisions.push(trace(
-                "P-65.6.3.3.2.1/P-65.6.3.3.4.1",
+                "P-65.6.3.3.2.1/P-65.6.3.3.4.1/P-15.3.2.1/P-51.3.1",
                 &format!("each repeated monoester bears its terminal organyl at acid locant {loc}"),
             ));
         }
@@ -366,7 +377,7 @@ fn mapped_star(
         };
         // P51.3.1, P16.3.5(e). Substituted cyclic parents may
         // multiply only after proving identical oriented acid graphs
-        // and equivalent ports below. The bridge may be asymmetric.
+        // and mapped ports below. The bridge may be asymmetric.
         match acid.parent_family() {
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain => (),
             ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing if simple_star => (),
@@ -410,9 +421,11 @@ fn mapped_star(
                     "different orientations require separate arm assignments",
                 ));
             }
-            method_issues.push(unresolved(
-                "grouped oriented monoesters establish only a General name",
-            ));
+            if !simple_star {
+                method_issues.push(unresolved(
+                    "oriented arms outside the simple star require a higher-method comparison",
+                ));
+            }
         }
         if let Some((other, root)) = &acid_reference {
             if !same_rooted_component(&acid_graph, &inner.carbon, other, root)? {
@@ -516,11 +529,6 @@ fn mapped_star(
             acid,
             terminal,
         });
-    }
-    if terminal_groups.len() > 1 && terminal_locant.is_some() {
-        return Err(unresolved(
-            "unlike oriented monoesters cannot share a local locant",
-        ));
     }
     if terminal_groups.len() > 1 {
         let (_, ambiguous) =
@@ -706,6 +714,17 @@ pub(super) fn organyl(word: &str) -> Result<Option<(ArmFragment, usize, String, 
         general,
     )))
 }
+// Both the grouped and separate-word grammars bind the terminal
+// alcohol to site 1. Use the written acid numbering before planning.
+fn orient_terminal(acid: &mut WrittenAcid, loc: usize) -> Result<(), NamingFailure> {
+    let [first, last] = acid.written_locants;
+    if loc == first {
+        acid.sites.swap(0, 1);
+    } else if loc != last {
+        return Err(invalid("terminal locant is not an acid suffix site"));
+    }
+    Ok(())
+}
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
     let words = top_words(name)?;
     let mut explicit = false;
@@ -715,7 +734,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             return Ok(None);
         };
         let count = central.sites.len();
-        let Some((acid, aq)) = counted_acid(words[end + 1], count)? else {
+        let Some((mut acid, aq)) = counted_acid(words[end + 1], count)? else {
             return Ok(None);
         };
         let mut general = acid.general;
@@ -723,10 +742,43 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         let mut remaining = count;
         let mut previous: Option<String> = None;
         let mut terminals = Vec::new();
-        for token in &words[..end] {
-            let Some((terminal, n, word, tq, tg)) = organyl(token)? else {
+        // External positions on a multiplied acid form one complete
+        // ordered set. A locant inside a child must stay with that child.
+        explicit = words[..end].iter().any(|w| {
+            w.split_once('-').is_some_and(|(head, _)| {
+                head.contains('′') && head.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '′'))
+            })
+        });
+        let mut copies = BTreeSet::new();
+        let mut orientation = None;
+        for &token in &words[..end] {
+            let (positions, body) = if explicit {
+                let (head, rest) = token.split_once('-')
+                    .ok_or_else(|| invalid("missing multiplied acid positions"))?;
+                (Some(head), rest)
+            } else {
+                (None, token)
+            };
+            let Some((terminal, n, word, tq, tg)) = organyl(body)? else {
                 return Ok(None);
             };
+            if let Some(head) = positions {
+                if head.split(',').count() != n {
+                    return Err(invalid("acid copy positions disagree with terminal multiplicity"));
+                }
+                for (i, raw) in head.split(',').enumerate() {
+                    let digits = raw.trim_end_matches('′');
+                    let loc = digits.parse::<usize>().map_err(|_| invalid("invalid acid position"))?;
+                    let copy = raw[digits.len()..].chars().count();
+                    if copy >= count || !copies.insert(copy) {
+                        return Err(invalid("missing or repeated acid copy position"));
+                    }
+                    syntax &= ordinary_locant_spelling(digits, loc) && copy == count - remaining + i;
+                    if orientation.replace(loc).is_some_and(|old| old != loc) {
+                        return Err(unresolved("mixed acid orientations require distinct parent assignments"));
+                    }
+                }
+            }
             remaining = remaining
                 .checked_sub(n)
                 .ok_or_else(|| invalid("excess network terminal multiplicity"))?;
@@ -742,6 +794,9 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         }
         if remaining != 0 {
             return Err(invalid("missing network terminal components"));
+        }
+        if let Some(loc) = orientation {
+            orient_terminal(&mut acid, loc)?;
         }
         (central, acid, terminals, syntax, general)
     } else if words.len() == 2 {
@@ -787,14 +842,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
                 let loc = digits
                     .parse::<usize>()
                     .map_err(|_| invalid("invalid monoester locant"))?;
-                // Interpret the source order before any canonical numbering.
-                // Each external carboxylate follows its carrier on the ring.
-                let [first, last] = acid.written_locants;
-                if loc == first {
-                    acid.sites.swap(0, 1);
-                } else if loc != last {
-                    return Err(invalid("monoester locant is not an acid suffix site"));
-                }
+                orient_terminal(&mut acid, loc)?;
                 spelling = ordinary_locant_spelling(digits, loc);
                 explicit = true;
                 token = rest;

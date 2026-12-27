@@ -39,7 +39,7 @@ fn nonequivalent_acid_ports_and_unequal_arms_do_not_borrow_pin() {
  assert!(parsed.graph.is_isomorphic_to(&branched).unwrap());
  // Same bridge-facing port on both acids still requires multiplication.
  let g=smiles::parse_smiles("COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC").unwrap();
- assert!(matches!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular),Err(NamingFailure::Unresolved {..})));
+ assert_eq!(structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular).unwrap().name,"1,1′-dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)");
  let source=name_to_structure(&NameInput {name:"dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)".into(),language:NamingLanguage::English,kind:None});assert!(matches!(source,Err(NamingFailure::Ambiguous {..})));
 }
 #[test]
@@ -206,7 +206,7 @@ fn grouped_monoester_locant_selects_the_actual_terminal_acid_site() {
         }).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
         assert!(a.input_requirement.is_ok());
-        assert!(matches!(a.requested_output.unwrap(), Err(NamingFailure::Unresolved { .. })));
+        assert_eq!(a.requested_output.unwrap().unwrap().name,format!("{loc},{loc}′-dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)"));
         assert!(name_to_structure(&NameInput {kind: Some(NameKind::Preferred), ..input}).is_err());
         targets.push(gold);
     }
@@ -380,7 +380,8 @@ fn external_monoester_sites_use_the_ring_carrier_locant() {
             &NameAnalysisOptions{context:NameInterpretationContext::Molecular,output_request:Some(NameKind::Preferred)}).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
         assert!(a.input_requirement.is_ok());
-        assert!(a.requested_output.unwrap().is_err());
+        let loc=if word.contains("bis(1-"){1}else{4};
+        assert_eq!(a.requested_output.unwrap().unwrap().name,format!("{loc},{loc}′-dimethyl ethane-1,2-diyl bis(2-methylbenzene-1,4-dicarboxylate)"));
         targets.push(gold);
     }
     assert!(!targets[0].is_isomorphic_to(&targets[1]).unwrap());
@@ -486,4 +487,40 @@ fn opposite_acid_ports_require_both_substitutive_candidates() {
     assert_eq!(plan.render(NameKind::Preferred).unwrap().name,"1-(2-{[4-(methoxycarbonyl)-3-methylbenzoyl]oxy}ethyl) 4-methyl 2-methylbenzene-1,4-dicarboxylate");
     let equal=smiles::parse_smiles("COC(=O)C1=C(C)C=C(C(=O)OCCOC(=O)c2ccc(C(=O)OC)c(C)c2)C=C1").unwrap();
     assert!(english::ester_owner::plan_carboxylic_polyester(&equal).unwrap().is_none());
+}
+
+#[test]
+fn oriented_ports_keep_each_acid_copy_and_the_terminal_alcohol() {
+    let opt=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,sm) in [
+        ("1,1′-dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)","COC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"),
+        ("1-ethyl 1′-methyl ethane-1,2-diyl bis(2-methylbutanedioate)","CCOC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC"),
+        ("4,4′-dimethyl ethane-1,2-diyl bis(2-methylbutanedioate)","COC(=O)CC(C)C(=O)OCCOC(=O)C(C)CC(=O)OC"),
+        ("4-ethyl 4′-methyl ethane-1,2-diyl bis(2-methylbutanedioate)","CCOC(=O)CC(C)C(=O)OCCOC(=O)C(C)CC(=O)OC"),
+        ("1,1′-dimethyl ethane-1,2-diyl bis(2-methylbenzene-1,4-dicarboxylate)","COC(=O)c1c(C)cc(C(=O)OCCOC(=O)c2ccc(C(=O)OC)c(C)c2)cc1"),
+        ("1-ethyl 1′-methyl ethane-1,2-diyl bis(2-methylbenzene-1,4-dicarboxylate)","CCOC(=O)c1c(C)cc(C(=O)OCCOC(=O)c2ccc(C(=O)OC)c(C)c2)cc1"),
+        ("4,4′-dimethyl ethane-1,2-diyl bis(2-methylbenzene-1,4-dicarboxylate)","COC(=O)c1ccc(C(=O)OCCOC(=O)c2c(C)cc(C(=O)OC)cc2)c(C)c1"),
+        ("4-ethyl 4′-methyl ethane-1,2-diyl bis(2-methylbenzene-1,4-dicarboxylate)","CCOC(=O)c1ccc(C(=O)OCCOC(=O)c2c(C)cc(C(=O)OC)cc2)c(C)c1"),
+        ("1-ethyl 1′,1′′-dimethyl methanetriyl tris(2-methylbutanedioate)","CCOC(=O)C(C)CC(=O)OC(OC(=O)CC(C)C(=O)OC)OC(=O)CC(C)C(=O)OC"),
+        ("4,4′,4′′-trimethyl propane-1,2,3-triyl tris(2-methylbutanedioate)","COC(=O)CC(C)C(=O)OCC(OC(=O)C(C)CC(=O)OC)COC(=O)C(C)CC(=O)OC"),
+    ] {
+        let mut gold=smiles::parse_smiles(sm).unwrap();
+        gold.atoms.rotate_left(5);
+        gold.bonds.reverse();
+        let n=structure_to_name(&gold,&opt).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(n.name,word);
+        let input=NameInput{name:word.into(),language:opt.language,kind:Some(opt.kind)};
+        let a=name_to_structure(&input).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert!(a.graph.is_isomorphic_to(&gold).unwrap());
+    }
+    let ambiguous=NameInput{name:"1-ethyl 1′,1′′-dimethyl propane-1,2,3-triyl tris(2-methylbutanedioate)".into(),language:opt.language,kind:None};
+    assert!(matches!(name_to_structure(&ambiguous),Err(NamingFailure::Ambiguous{..})));
+    let reversed=NameInput{name:"1′-ethyl 1-methyl ethane-1,2-diyl bis(2-methylbutanedioate)".into(),language:opt.language,kind:None};
+    let g=name_to_structure(&reversed).unwrap().graph;
+    assert!(g.is_isomorphic_to(&smiles::parse_smiles("CCOC(=O)C(C)CC(=O)OCCOC(=O)CC(C)C(=O)OC").unwrap()).unwrap());
+    assert!(name_to_structure(&NameInput{kind:Some(opt.kind),..reversed}).is_err());
+    for token in ["1,1-dimethyl","1,4′-dimethyl","2,2′-dimethyl","1,1′′-dimethyl","1-ethyl 1-methyl","1-ethyl methyl","1,1′-ethyl methyl","01,01′-dimethyl"] {
+        let input=NameInput{name:format!("{token} ethane-1,2-diyl bis(2-methylbutanedioate)"),language:opt.language,kind:Some(opt.kind)};
+        assert!(name_to_structure(&input).is_err(),"{token}");
+    }
 }
