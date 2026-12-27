@@ -46,7 +46,7 @@ fn the_same_mapped_acyl_operation_has_distinct_actual_public_roles() {
     for (name, c, ring, extra) in [
         ("formyl", 1, false, vec![]),
         ("acetyl", 2, false, vec![]),
-        ("bromo(chloro)acetyl", 2, false, vec![(1,35),(1,17)]),
+        ("bromo(chloro)acetyl", 2, false, vec![(1, 35), (1, 17)]),
         ("hexanoyl", 6, false, vec![]),
         ("benzoyl", 7, true, vec![]),
         ("3-bromopropanoyl", 3, false, vec![(2, 35)]),
@@ -211,7 +211,10 @@ fn unresolved_amino_acyl_preference_keeps_general_name_and_real_structure() {
         );
         let n = structure_to_name_with_context(&g, &opts(NameKind::Systematic), context).unwrap();
         assert_eq!(n.name, "2-aminopropanoyl");
-        assert_eq!(n.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
+        assert_eq!(
+            n.iupac_designation(),
+            Some(english::general::NameDesignation::GeneralSystematic)
+        );
         assert!(matches!(
             structure_to_name_with_context(&g, &opts(NameKind::Preferred), context),
             Err(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
@@ -226,9 +229,15 @@ fn unresolved_amino_acyl_preference_keeps_general_name_and_real_structure() {
         .unwrap();
         assert!(a.input_requirement.is_ok());
         assert_eq!(a.supplied.general_use, Some(true));
-        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
+        assert_eq!(
+            a.supplied.designation,
+            Some(english::general::NameDesignation::GeneralSystematic)
+        );
         assert_eq!(a.canonical.general_use, Some(true));
-        assert_eq!(a.canonical.designation,Some(english::general::NameDesignation::GeneralSystematic));
+        assert_eq!(
+            a.canonical.designation,
+            Some(english::general::NameDesignation::GeneralSystematic)
+        );
         assert!(matches!(
             a.supplied.qualification_issue,
             Some(NamingFailure::Unsupported {rule_area,..}) if rule_area.contains("P-100")
@@ -458,4 +467,119 @@ fn heteroatom_ports_keep_the_site_and_distinguish_an_open_valence_from_spin() {
             );
         }
     }
+}
+
+#[test]
+fn substitutive_acyl_names_place_every_double_bond_on_the_written_open_sites() {
+    use NameInterpretationContext::Substituent;
+    for (sm, indices, alias, pin) in [
+        ("CCCCC=O", vec![4], "1-oxopentyl", "pentanoyl"),
+        ("CCCCCC=N", vec![5], "1-iminohexyl", "hexanimidoyl"),
+        (
+            "CCCC=NN",
+            vec![3],
+            "1-hydrazinylidenebutyl",
+            "butanehydrazonoyl",
+        ),
+        (
+            "C=CC=NN",
+            vec![2],
+            "1-hydrazinylideneprop-2-en-1-yl",
+            "prop-2-enehydrazonoyl",
+        ),
+        (
+            "C=C(C)C=O",
+            vec![3],
+            "2-methyl-1-oxoprop-2-en-1-yl",
+            "2-methylprop-2-enoyl",
+        ),
+        (
+            "O=CCCCCC=O",
+            vec![1, 6],
+            "1,6-dioxohexane-1,6-diyl",
+            "hexanedioyl",
+        ),
+        (
+            "N=CCCCC=N",
+            vec![1, 5],
+            "1,5-diiminopentane-1,5-diyl",
+            "pentanediimidoyl",
+        ),
+        (
+            "O=Cc1cccc(C=O)c1",
+            vec![1, 7],
+            "1,3-phenylenebis(oxomethylene)",
+            "benzene-1,3-dicarbonyl",
+        ),
+        (
+            "C1CCCCCC1C=O",
+            vec![7],
+            "cycloheptylcarbonyl",
+            "cycloheptanecarbonyl",
+        ),
+        (
+            "C1CCCCC1C=N",
+            vec![6],
+            "cyclohexyl(imino)methyl",
+            "cyclohexanecarboximidoyl",
+        ),
+        (
+            "CC(C=O)C(C=O)CC(C=O)C",
+            vec![2, 5, 9],
+            "hexane-2,3,5-triyltris(carbonyl)",
+            "hexane-2,3,5-tricarbonyl",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        let sites = indices
+            .into_iter()
+            .map(|i| {
+                let a = &mut g.atoms[i];
+                assert_eq!(a.atomic_number, 6);
+                a.implicit_hydrogens -= 1;
+                FreeValenceSiteV1 {
+                    atom: a.id.clone(),
+                    order: FreeValenceOrderV1::Single,
+                }
+            })
+            .collect();
+        g.set_free_valence_topology(FreeValenceTopologyV1 { sites })
+            .unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        let a = analyze_name(
+            &input(alias, Some(NameKind::Preferred)),
+            &NameAnalysisOptions {
+                context: Substituent,
+                output_request: Some(NameKind::Preferred),
+            },
+        )
+        .unwrap_or_else(|e| panic!("{alias}: {e:?}"));
+        assert!(a.input_requirement.is_err(), "{alias}");
+        assert_eq!(a.supplied.general_use, Some(true), "{alias}");
+        assert_eq!(a.parsed.canonical_name, pin, "{alias}");
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{alias}");
+        assert_eq!(
+            structure_to_name_with_context(&g, &opts(NameKind::Preferred), Substituent)
+                .unwrap()
+                .name,
+            pin
+        );
+    }
+    for word in ["2-oxopropyl", "2-iminobutyl", "1,4-dioxohexane-1,6-diyl"] {
+        assert!(
+            english::functional_acyl::parse_functional_acyl_structure(word)
+                .unwrap()
+                .is_none(),
+            "{word}"
+        );
+    }
+    let one = english::functional_acyl::parse_functional_acyl_structure("1-oxopropyl")
+        .unwrap()
+        .unwrap();
+    assert!(
+        one.graph()
+            .is_isomorphic_to(&target(3, false, &[], false))
+            .unwrap()
+    );
 }

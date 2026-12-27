@@ -1,5 +1,7 @@
 //! P-65.1.7/P-71.3.1: actual functional acyl sites over one mapped oxide reference.
-use super::alkane::{ALKANE_ROOTS, Substituent, group_substituents, render_prefix_groups};
+#[path="acyl_substitutive.rs"]
+mod substitutive;
+use super::alkane::{ Substituent, group_substituents, render_prefix_groups};
 use super::p65_acyl_classes::{
     MappedCarboacyl, ParsedCarboacyl, parse_carboacyl_reference, parse_mapped_carboacyl,
     plan_mapped_carboacyl,
@@ -407,6 +409,7 @@ impl ParsedFunctionalAcyl {
 pub fn parse_functional_acyl_structure(
     word: &str,
 ) -> Result<Option<ParsedFunctionalAcyl>, NamingFailure> {
+    if let Some(parsed)=substitutive::parse(word)? {return Ok(Some(parsed));}
     if let Some((reference, kind)) = super::imidic_site::parse(word, super::imidic_site::Operation::Acyl)? {
         let kinds = vec![kind;reference.sites.len()];
         return Ok(Some(qualify_reference(reference,kinds)));
@@ -497,6 +500,10 @@ fn apply_kinds(
 ) -> Result<(), NamingFailure> {
     // P-65.1.7: modify the exact double-bond atom bindings, never atom storage positions.
     for ((_, hetero), kind) in reference.sites.iter().zip(kinds) {
+        if *kind==FunctionalAcylKind::Hydrazinylidene {
+            super::imidic_site::install_ligand(&mut reference.fragment,hetero,*kind)?;
+            continue;
+        }
         let atom = reference
             .fragment
             .atoms
@@ -551,12 +558,13 @@ fn parse_mixed(word: &str) -> Result<Option<ParsedFunctionalAcyl>, NamingFailure
     let Some((head, locants)) = before.rsplit_once('-') else {
         return Ok(None);
     };
-    let mut roots = (2..=20).collect::<Vec<_>>();
-    roots.sort_by_key(|&n| std::cmp::Reverse(ALKANE_ROOTS[n].len()));
-    for n in roots {
-        let Some(source_prefix) = head.strip_suffix(&format!("{}ane", ALKANE_ROOTS[n])) else {
-            continue;
-        };
+    // P-21.2.1/P-65.1.7.5: decode the root present after the
+    // second terminal prefix, including numerical stems beyond icos.
+    let Some(stem)=head.strip_suffix("ane") else{return Ok(None);};
+    for (i, _) in stem.char_indices() {
+        let (source_prefix,root)=stem.split_at(i);
+        if !source_prefix.contains('-') {continue;}
+        let Some(n) = super::alkane::parse_alkane_root(root).filter(|&n| n >= 2) else {continue;};
         let units = top_level_units(source_prefix)?;
         let mut ordinary = Vec::new();
         let mut functional = Vec::new();
@@ -593,7 +601,7 @@ fn parse_mixed(word: &str) -> Result<Option<ParsedFunctionalAcyl>, NamingFailure
                 "mixed acyl groups must bind both actual suffix endpoints",
             ));
         }
-        let normal = format!("{}{}anedioyl", ordinary.join("-"), ALKANE_ROOTS[n]);
+        let normal = format!("{}{}anedioyl", ordinary.join("-"), root);
         let Some(mut reference) = parse_carboacyl_reference(&normal, false)? else {
             return Ok(None);
         };

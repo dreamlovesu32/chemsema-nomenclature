@@ -413,7 +413,7 @@ pub(crate) fn parse_acid(
     )
 }
 
-fn install_ligand(g: &mut ChemicalGraphV1, id: &str, kind: K) -> Result<(), Error> {
+pub(super) fn install_ligand(g: &mut ChemicalGraphV1, id: &str, kind: K) -> Result<(), Error> {
     let n = g
         .atoms
         .iter_mut()

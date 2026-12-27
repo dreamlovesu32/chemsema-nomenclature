@@ -25,6 +25,7 @@ struct SourcePrefix {
 
 const SOURCE_PREFIXES: &[SourcePrefix] = &[
     // P-65.1.7.2.1, PDF p. 588.
+    #[cfg(test)]
     general(
         "1-oxoethyl",
         "CC=O",
@@ -32,6 +33,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "oxomethyl",
         "C=O",
@@ -39,6 +41,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "oxo(phenyl)methyl",
         "c1ccccc1C=O",
@@ -64,6 +67,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.1",
         "systematic-alternative",
     ),
+    #[cfg(test)]
     general(
         "dioxoethanediyl",
         "O=CC=O",
@@ -105,6 +109,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "1-iminoethyl",
         "CC=N",
@@ -129,6 +134,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "iminomethyl",
         "C=N",
@@ -153,6 +159,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "imino(phenyl)methyl",
         "c1ccccc1C=N",
@@ -177,6 +184,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "diiminoethanediyl",
         "N=CC=N",
@@ -200,6 +208,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "hydrazinylidenemethyl",
         "C=NN",
@@ -223,6 +232,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.2.2",
         "retained-alternative",
     ),
+    #[cfg(test)]
     general(
         "1-hydrazinylideneethyl",
         "CC=NN",
@@ -463,6 +473,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
     // P-65.1.7.3.1, PDF p. 590: traditional acyl names from acid names
     // retained only in general nomenclature remain general names. The
     // systematic substitutive forms are the preferred prefixes.
+    #[cfg(test)]
     general(
         "1-oxobutyl",
         "CCCC=O",
@@ -470,6 +481,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "1-oxopropyl",
         "CCC=O",
@@ -495,6 +507,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "1,3-dioxopropane-1,3-diyl",
         "O=CCC=O",
@@ -520,6 +533,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "1,4-dioxobutane-1,4-diyl",
         "O=CCCC=O",
@@ -545,6 +559,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "1,5-dioxopentane-1,5-diyl",
         "O=CCCCC=O",
@@ -568,6 +583,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "1-oxoprop-2-en-1-yl",
         "C=CC=O",
@@ -591,6 +607,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "2-methyl-1-oxoprop-2-en-1-yl",
         "C=C(C)C=O",
@@ -614,6 +631,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.1",
         "preferred-systematic-acyl",
     ),
+    #[cfg(test)]
     general(
         "1,2-phenylenebis(oxomethylene)",
         "O=Cc1ccccc1C=O",
@@ -641,6 +659,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "preferred-systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "1-iminopropyl",
         "CCC=N",
@@ -664,6 +683,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "preferred-systematic-hydrazonoyl",
     ),
+    #[cfg(test)]
     general(
         "1-hydrazinylideneprop-2-en-1-yl",
         "C=CC=NN",
@@ -688,6 +708,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "preferred-systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "1,4-diiminobutane-1,4-diyl",
         "N=CCCC=N",
@@ -711,6 +732,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.2",
         "preferred-systematic-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "1,4-phenylenebis(iminomethylene)",
         "N=Cc1ccc(C=N)cc1",
@@ -782,6 +804,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "oic-acid-to-oyl",
     ),
+    #[cfg(test)]
     general(
         "1,10-dioxodecane-1,10-diyl",
         "O=CCCCCCCCCC=O",
@@ -805,6 +828,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "general-retained-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "1-iminobutyl",
         "CCCC=N",
@@ -828,6 +852,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.1",
         "general-retained-imidoyl",
     ),
+    #[cfg(test)]
     general(
         "1,3-diiminopropane-1,3-diyl",
         "N=CCC=N",
@@ -876,6 +901,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "carboxylic-acid-to-carbonyl",
     ),
+    #[cfg(test)]
     general(
         "cyclohexylcarbonyl",
         "C1CCCCC1C=O",
@@ -883,6 +909,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "cyclohexyl(oxo)methyl",
         "C1CCCCC1C=O",
@@ -898,6 +925,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "carboximidic-acid-to-carboximidoyl",
     ),
+    #[cfg(test)]
     general(
         "cyclopentylcarbonimidoyl",
         "C1CCCC1C=N",
@@ -905,6 +933,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "cyclopentyl(imino)methyl",
         "C1CCCC1C=N",
@@ -927,6 +956,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "carbohydrazonic-acid-to-carbohydrazonoyl",
     ),
+    #[cfg(test)]
     general(
         "hydrazinylidene(1-methylcyclopentyl)methyl",
         "C1(C)(C=NN)CCCC1",
@@ -943,6 +973,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "carboxylic-acid-to-carbonyl",
     ),
+    #[cfg(test)]
     general(
         "hexane-2,3,5-triyltris(oxomethylene)",
         "CC(C=O)C(C=O)CC(C=O)C",
@@ -950,6 +981,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.4.2",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "hexane-2,3,5-triyltris(carbonyl)",
         "CC(C=O)C(C=O)CC(C=O)C",

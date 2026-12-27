@@ -59,6 +59,14 @@ fn input(name: &str, kind: Option<NameKind>) -> NameInput {
 #[test]
 fn functional_and_mixed_sites_compose_through_actual_public_roles() {
     for (name, n, sites, external, extra, kinds) in [
+        (
+            "1-imino-22-oxodocosane-1,22-diyl",
+            22,
+            vec![1, 22],
+            false,
+            vec![],
+            vec![7, 8],
+        ),
         ("methanethioyl", 1, vec![1], false, vec![], vec![16]),
         ("ethaneselenoyl", 2, vec![1], false, vec![], vec![34]),
         ("propanetelluroyl", 3, vec![1], false, vec![], vec![52]),
