@@ -947,3 +947,21 @@ fn dual_role_hydroxy_acids_keep_free_prefixes_and_all_principal_ports() {
         assert!(matches!(name_to_structure(&input(omitted)),Err(NamingFailure::Ambiguous {..})),"{omitted}");
     }
 }
+
+#[test]
+fn mixed_junctions_preserve_acyl_and_alcohol_leaf_directions() {
+    for (sm,word,n,locants) in [
+        ("CC(=O)OCCOC(=O)CCC(=O)OCC(=O)OC","2-(acetyloxy)ethyl 2-methoxy-2-oxoethyl butanedioate",2,false),
+        ("CC(=O)OCCOC(=O)CCC(=O)Oc1cccc(C(=O)OC)c1","2-(acetyloxy)ethyl 3-(methoxycarbonyl)phenyl butanedioate",2,false),
+        ("CC(=O)OCCOC(=O)C(Cl)CC(=O)OCC(=O)OC","1-[2-(acetyloxy)ethyl] 4-(2-methoxy-2-oxoethyl) 2-chlorobutanedioate",2,true),
+        ("CC(=O)OCCOC(=O)CC(Cl)C(=O)OCC(=O)OC","4-[2-(acetyloxy)ethyl] 1-(2-methoxy-2-oxoethyl) 2-chlorobutanedioate",2,true),
+        ("COC(=O)COC(=O)CC(O)(C(=O)OCCOC(=O)C)CC(=O)OCC(=O)OC","2-[2-(acetyloxy)ethyl] 1,3-bis(2-methoxy-2-oxoethyl) 2-hydroxypropane-1,2,3-tricarboxylate",3,true),
+        ("COC(=O)C(OC(=O)C)COC(=O)CCC(=O)OC","2-(acetyloxy)-3-methoxy-3-oxopropyl methyl butanedioate",2,false),
+        ("COC(=O)C(OC(=O)C)COC(=O)CCC(=O)OCC(OC(=O)C)C(=O)OC","bis[2-(acetyloxy)-3-methoxy-3-oxopropyl] butanedioate",2,false),
+    ] {
+        pair(sm,word,n,locants);
+    }
+    assert!(matches!(name_to_structure(&input(
+        "2-(acetyloxy)ethyl 2-methoxy-2-oxoethyl 2-chlorobutanedioate"
+    )),Err(NamingFailure::Ambiguous {..})));
+}

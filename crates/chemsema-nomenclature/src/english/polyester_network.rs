@@ -151,7 +151,7 @@ impl EsterNetworkPlan {
                 ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
             )
         {
-            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and only two internal oxygens; neither a linear phane nor a replacement chain"));
+            n.decisions.push(trace("P-65.6.3.3.4.1/P-51.3.1/P-52.2.5.1/P-51.4.1/P-15.3.3.1","equivalent oriented ring acids, fewer than four isolated rings and at most two internal oxygens per path; neither a linear phane nor a replacement chain"));
         }
         if let Some(e) = &self.preferred_issue {
             n.warnings.push(format!(
@@ -283,7 +283,12 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
             "actual network centre lacks its complete alcohol organyl operation",
         ));
     };
-    let simple_pair = count == 2 && parts.simple_diacid_network(g, central_index)?;
+    // P51.4.1: in a star without peripheral monoacids, a path
+    // visits at most two arms. Only their inner ester oxygens can be
+    // internal heterounits. Apply the ring and bridge checks to the
+    // whole star, including arms outside that path (P52.2.5.1).
+    let simple_star = parts.sites.len() == 2 * count
+        && parts.simple_carbon_components(g, Some(central_index))?;
     let numbering = alcohol.numbering();
     let mut arms = Vec::new();
     let mut method_issues = Vec::new();
@@ -330,7 +335,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
         // and equivalent ports below. The bridge may be asymmetric.
         match acid.parent_family() {
             ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain => (),
-            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing if simple_pair => (),
+            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing if simple_star => (),
             _ => method_issues.push(unresolved(
                 "network cyclic acid requires its full parent and higher-method comparison",
             )),
@@ -429,7 +434,7 @@ pub(crate) fn plan_network(g: &ChemicalGraphV1) -> Result<Option<EsterNetworkPla
                 "terminal components lack their complete carbon organyl operation",
             ));
         }
-        if !simple_pair
+        if !simple_star
             && matches!(
                 terminal.structure,
                 SubstituentStructure::Phenyl { .. } | SubstituentStructure::CarbonRing { .. }

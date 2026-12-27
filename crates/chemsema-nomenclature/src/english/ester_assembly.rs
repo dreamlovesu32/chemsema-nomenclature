@@ -154,12 +154,11 @@ impl EsterComponents {
         ports.retain(|_, sites| sites.len() > 1);
         ports
     }
-    // P-44.1.1/P-65.6.3.3.4.2. A unique senior polyacid may
-    // esterify a hydroxy acid that itself bears a terminal organyl.
-    // The two roles coincide on the intermediate component, never
-    // on the principal acid or a terminal alcohol. Each outer site
-    // must end at its own leaf; deeper networks need method selection.
-    pub(super) fn terminal_hydroxy_acids(
+    // P-44.1.1/P-65.6.3.3.4.2. Each extra ester cut must join
+    // a main alcohol to its own terminal component. Its direction
+    // determines whether it contributes acyloxy or an esterified
+    // carboxyl group. No extra acid can be another polyacid.
+    pub(super) fn terminal_ester_branches(
         &self,
         principal: usize,
         alcohols: &BTreeSet<usize>,
@@ -170,16 +169,19 @@ impl EsterComponents {
         let mut leaves = BTreeSet::new();
         let mut junctions = BTreeSet::new();
         for s in self.sites.iter().filter(|s| s.acid_component != principal) {
-            if !alcohols.contains(&s.acid_component)
-                || !junctions.insert(s.acid_component)
-                || alcohols.contains(&s.alcohol_component)
-                || s.alcohol_component == principal
-                || !leaves.insert(s.alcohol_component)
-            {
+            let leaf = match (
+                alcohols.contains(&s.acid_component),
+                alcohols.contains(&s.alcohol_component),
+            ) {
+                (true, false) if junctions.insert(s.acid_component) => s.alcohol_component,
+                (false, true) => s.acid_component,
+                _ => return false,
+            };
+            if leaf == principal || !leaves.insert(leaf) {
                 return false;
             }
         }
-        !leaves.is_empty() && leaves.len() + alcohols.len() + 1 == self.components.len()
+        !junctions.is_empty() && leaves.len() + alcohols.len() + 1 == self.components.len()
     }
     // Only a tree with distinct acid and alcohol components can be
     // reduced by folding pendant monoacids into their alcohol-side residue.
@@ -792,7 +794,8 @@ impl EsterComponents {
                         .iter()
                         .filter(|id| !self.prefix_atoms.contains_key(*id))
                         .count()
-                        != core.len() + 2)
+                        != core.len()
+                            + self.sites.iter().filter(|s| s.alcohol_component == index).count())
             {
                 return Ok(false);
             }

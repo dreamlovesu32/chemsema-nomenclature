@@ -436,12 +436,12 @@ fn map_polyacid(
             .iter()
             .all(|s| alcohols.contains(&s.alcohol_component));
     if !direct && competing.is_none() {
-        if !partition.terminal_hydroxy_acids(principal, &alcohols) {
+        if !partition.terminal_ester_branches(principal, &alcohols) {
             return Ok(None);
         }
         // P-51.4.1: each arm has at most one hydroxy-acid junction.
-        // Any path between terminal alcohols has at most two internal
-        // carrier oxygens even when the principal acid has more ports.
+        // Any path has at most two ester cuts beyond the two principal
+        // ports, even when the principal acid has more branches.
         if !partition.simple_carbon_components(g, None)?
             || g.atoms.iter().any(|a| a.atomic_number == 7)
         {

@@ -433,3 +433,23 @@ fn unframed_second_acetyl_prefix_does_not_qualify_as_preferred() {
     assert!(a.input_requirement.is_err());
     assert_eq!(a.requested_output.unwrap().unwrap().name,"2-{[methoxy(oxo)acetyl]oxy}ethyl methyl butanedioate");
 }
+
+#[test]
+fn three_arm_stars_keep_ring_acids_and_terminal_rings_on_their_actual_arms() {
+    for (word,sm) in [
+        ("trimethyl propane-1,2,3-triyl tri(benzene-1,4-dicarboxylate)","COC(=O)c1ccc(C(=O)OCC(OC(=O)c2ccc(C(=O)OC)cc2)COC(=O)c3ccc(C(=O)OC)cc3)cc1"),
+        ("trimethyl propane-1,2,3-triyl tri(cyclohexane-1,4-dicarboxylate)","COC(=O)C1CCC(C(=O)OCC(OC(=O)C2CCC(C(=O)OC)CC2)COC(=O)C3CCC(C(=O)OC)CC3)CC1"),
+        ("triphenyl propane-1,2,3-triyl tributanedioate","O=C(Oc1ccccc1)CCC(=O)OCC(OC(=O)CCC(=O)Oc2ccccc2)COC(=O)CCC(=O)Oc3ccccc3"),
+        ("ethyl dimethyl methanetriyl tri(benzene-1,3-dicarboxylate)","CCOC(=O)c1cccc(C(=O)OC(OC(=O)c2cccc(C(=O)OC)c2)OC(=O)c3cccc(C(=O)OC)c3)c1"),
+        ("methyl diphenyl benzene-1,3,5-triyl tributanedioate","COC(=O)CCC(=O)Oc1cc(OC(=O)CCC(=O)Oc2ccccc2)cc(OC(=O)CCC(=O)Oc3ccccc3)c1"),
+    ] {
+        let mut graph=smiles::parse_smiles(sm).unwrap();
+        graph.atoms.rotate_left(7);
+        graph.bonds.reverse();
+        let pin=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+        assert_eq!(pin.name,word);
+        let source=NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)};
+        let parsed=name_to_structure(&source).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+    }
+}
