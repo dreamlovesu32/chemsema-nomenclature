@@ -78,6 +78,7 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    if let Some(d)=super::plan::repeated_alcohol::designation(name){return d;}
     if super::silicon_amine::preselected(name) {return Some(NameDesignation::Preselected);}
     if super::p67_derivatives::neutral_bridge_conflict(name) {return Some(NameDesignation::GeneralSystematic);}
     match super::ester_owner::cyclic_acid_links::nitrile_read(name) {

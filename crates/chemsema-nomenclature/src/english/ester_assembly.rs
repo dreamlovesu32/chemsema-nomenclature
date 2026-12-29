@@ -1818,7 +1818,7 @@ impl Builder {
             dative_direction: None,
         });
     }
-    pub(super) fn saturated_ring(
+    pub(in crate::english) fn saturated_ring(
         &mut self,
         size: usize,
         sites: &[usize],

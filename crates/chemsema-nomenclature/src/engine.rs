@@ -3380,9 +3380,20 @@ impl EnglishIupac2013Engine {
         // share one consumer for analysis and strict input requirements.
         if let Some(parsed)=crate::english::heteroaryl_amine::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::silicon_amine::parse_public(input,evidence)? {return Ok(parsed);}
+        if let Some(mut parsed)=crate::english::plan::repeated_alcohol::parse_public(input,evidence)? {
+            append_public_name_writing_decisions(&parsed.canonical_name,parsed.kind,&mut parsed.decisions);
+            return Ok(parsed);
+        }
         if let Some(parsed)=crate::english::linear_polyamine::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::p61_aci_nitro::parse_public(input,evidence)? {return Ok(parsed);}
-        if let Some(parsed)=crate::english::ester_owner::parse_public(input,evidence)? {return Ok(parsed);}
+        if let Some(mut parsed)=crate::english::ester_owner::parse_public(input,evidence)? {
+            // Include the common writing decisions only for a realized
+            // selection. A graph with unresolved preference has no such proof.
+            if !parsed.decisions.is_empty() {
+                append_public_name_writing_decisions(&parsed.canonical_name,parsed.kind,&mut parsed.decisions);
+            }
+            return Ok(parsed);
+        }
         // P-65.5/P-12.4: independent acyl/class AST precedes optional
         // preferred selection and cannot be replaced by a stored answer.
         if let Some(parsed)=crate::english::acyl_class_plan::parse_public(input,context,evidence)? {return Ok(parsed);}

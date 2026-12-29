@@ -411,7 +411,11 @@ fn interpret_mapped_organic_ast_in_context(
         // another neutral OH cannot preselect this ionic source parent.
         let mut general_parent_alternative=false;
         let parent_qualified=match context {
-            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if hydroxy=>hydroxy_parent_map_qualified(&graph,&principal_group,&ast),
+            OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if hydroxy=>{
+                // P-59.2.1.3: a valid single-chain construction remains
+                // General when P-51.3 selects several equal chains.
+                hydroxy_parent_map_qualified(&graph,&principal_group,&ast,&mut general_parent_alternative)
+            },
             OrganicParentContext::Neutral|OrganicParentContext::MultiplicativeParent if terminal=>match terminal_parent_map_qualification(&graph,&principal_group,&ast) {
                 ParentMapQualification::Preferred=>true,
                 ParentMapQualification::GeneralAlternative=>{general_parent_alternative=true;false},
@@ -692,6 +696,12 @@ fn external_suffix_tokens_with_substitution(body:&str,suffix:&str,extra_atoms:us
 
 // P-63.1.2/P-14.2/P-14.3: suffix morphology binds written OH sites.
 // Parent hydride AST provides bonds; no complete graph/namer is consulted.
+pub(super) fn repeated_alcohol_tokens(word:&str)->Result<Option<(usize,Vec<usize>,bool)>,NamingFailure>{
+    let Some((prefix,ParentFamily::SaturatedCarbonChain,n,sites,bonds,valid))=
+        hydroxy_parent_tokens(word,OrganicParentContext::MultiplicativeParent)? else{return Ok(None)};
+    if !prefix.is_empty()||!bonds.is_empty(){return Ok(None);}
+    Ok(Some((n,sites,valid && !(n==2&&word=="ethanol"))))
+}
 fn hydroxy_parent_tokens(body:&str,context:OrganicParentContext)->Result<Option<(String,ParentFamily,usize,Vec<usize>,Vec<(usize,BondKind)>,bool)>,NamingFailure> {
     fn count(term:&str)->Option<usize> {suffix_multiplier_count(term)}
     let Some(word)=body.strip_suffix("ol") else {return Ok(None);};
@@ -3141,13 +3151,21 @@ fn general_chain_alternative_qualified(graph:&ChemicalGraphV1,ast:&OrganicNameAs
 
 // P-63.1.2/P-44/P-14: exact actual OH atoms and a complete numbered
 // graph prove the source parent; no generated word/string is an admission gate.
-fn hydroxy_parent_map_qualified(graph:&ChemicalGraphV1,group:&Option<OrganicPrincipalGroupAtoms>,ast:&OrganicNameAst)->bool {
+fn hydroxy_parent_map_qualified(graph:&ChemicalGraphV1,group:&Option<OrganicPrincipalGroupAtoms>,ast:&OrganicNameAst,general:&mut bool)->bool {
     let expected=match group {
         Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>std::collections::BTreeSet::from([oxygen.clone()]),
         Some(OrganicPrincipalGroupAtoms::Polyol {sites})=>sites.iter().map(|(_,o)|o.clone()).collect(),
         _=>return false,
     };
     let Ok(Some(plan))=plan_organic_graph(graph) else{return false;};let Some(p)=plan.structure else{return false;};
+    if let Some(mut arms)=p.repeated_alcohol_arms(){
+        let path=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+        *general=arms.any(|(ids,_)|ids==path && expected==p.groups().iter().filter_map(|g|{
+            if let crate::chemistry::FunctionalOccurrence::Hydroxy {carbon,oxygen}=&g.occurrence
+                && ids.contains(carbon){Some(oxygen.clone())}else{None}
+        }).collect());
+        return false;
+    }
     if p.groups().iter().any(|g|g.role.is_principal()&&g.role!=super::plan::GroupRole::PrincipalAlcohol) {return false;}
     let selected=p.groups().iter().filter(|g|g.role==super::plan::GroupRole::PrincipalAlcohol).filter_map(|g|
         if let crate::chemistry::FunctionalOccurrence::Hydroxy {oxygen,..}=&g.occurrence {Some(oxygen.clone())}else{None}).collect::<std::collections::BTreeSet<_>>();

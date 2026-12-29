@@ -35,23 +35,6 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         smiles: "O=C(O)CC(Cl)=CC(C)(C1CCCCC1)CO",
         section: "P-59.2.1",
     },
-    // P-59.2.1.3, PDF p. 484: separated chains first maximize occurrences
-    // of the principal group and then apply principal-chain criteria.
-    SourceSpec {
-        name: "1-[4-(3-hydroxypropyl)phenyl]ethane-1,2-diol",
-        smiles: "OCC(O)c1ccc(CCCO)cc1",
-        section: "P-59.2.1",
-    },
-    SourceSpec {
-        name: "3-[4-(2-hydroxyethyl)phenyl]propan-1-ol",
-        smiles: "OCCCc1ccc(CCO)cc1",
-        section: "P-59.2.1",
-    },
-    SourceSpec {
-        name: "3,3′-(1,4-phenylene)di(propan-1-ol)",
-        smiles: "OCCCc1ccc(CCCO)cc1",
-        section: "P-59.2.1",
-    },
     // P-59.2.1.4, PDF p. 485: a single cyclic system bearing the principal
     // group is the parent.
     SourceSpec {

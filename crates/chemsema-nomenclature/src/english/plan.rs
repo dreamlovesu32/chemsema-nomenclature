@@ -118,6 +118,8 @@ pub(crate) use carbon_parent::p45_5_simple_domain;
 mod carbon_cycle_parent;
 #[path="hydroxy_parent.rs"]
 mod hydroxy_parent;
+#[path="repeated_alcohol.rs"]
+pub(crate) mod repeated_alcohol;
 #[path="aldehyde_parent.rs"]
 mod aldehyde_parent;
 #[path="terminal_suffix_parent.rs"]
@@ -304,6 +306,7 @@ pub struct MappedNamePlan {
     // P-45.5: valid original-graph maps surviving every earlier criterion
     // remain General source alternatives; these are atom maps, not answers.
     p45_general_maps: Vec<GeneralParentMap>,
+    repeated_alcohol: Option<repeated_alcohol::Repeat>,
 }
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub(super) struct GeneralParentMap {family:ParentFamily,path:Vec<String>,principals:Vec<GroupAssignment>}
@@ -1169,7 +1172,12 @@ impl MappedNamePlan {
         }
         None
     }
+    /// Each repeated parent has its own numbering and actual attachment.
+    pub fn repeated_alcohol_arms(&self) -> Option<impl Iterator<Item=(&[String],usize)> + '_> {
+        self.repeated_alcohol.as_ref().map(|r|r.arm_maps())
+    }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if let Some(r)=&self.repeated_alcohol {return r.render(self);}
         let explicit=amido_prefix::explicit_free_amino_pin(self);
         if let Some(issue)=self.selection_issue(!explicit&&amido_prefix::amino_parent_without_selected_pin(self)){return Err(issue);}
         let mut named=self.render_with_n_substituents(&[])?;
@@ -2518,6 +2526,9 @@ fn plan_organic_graph_on_path(
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     crate::engine::validate_public_graph_semantics(graph)?;
+    if ionic_oxygen.is_none() && ionic_nitrogens.is_none() && forced_path.is_none()
+        && matches!(context, ParentRoleContext::CompleteMolecule)
+        && let Some(p)=repeated_alcohol::select(graph)? {return Ok(Some(p));}
     if has_noncarbon_oxoacid(graph) {return Ok(None);}
     // P-12.4/P-29.2/P-56.4: a typed open attachment belongs to a
     // substituent graph, not the closed molecular plan migrated here.
@@ -3458,7 +3469,7 @@ fn plan_organic_graph_on_path(
         selection: SelectionState::Unique,
         parent_steps:vec![],
             preferred_issues:vec![],
-            p45_general_maps:vec![],
+            p45_general_maps:vec![],repeated_alcohol:None,
     };
     // P-62.2.3/P-16: validate each typed child realization before the
     // otherwise infallible numbering-key construction uses its citation word.
@@ -3686,7 +3697,7 @@ fn plan_acyclic_ether(
                 selection: SelectionState::Unique,
                 parent_steps:outcome.steps.clone(),
             preferred_issues:vec![],
-            p45_general_maps:vec![],
+            p45_general_maps:vec![],repeated_alcohol:None,
             });
         }
     }
@@ -3975,7 +3986,7 @@ pub(crate) fn plan_mononuclear_halogen_graph(
             selection: SelectionState::Unique,
         parent_steps:vec![],
             preferred_issues:vec![],
-            p45_general_maps:vec![],
+            p45_general_maps:vec![],repeated_alcohol:None,
         }),
         stereodescriptors: vec![],
         prefixes: vec![],
@@ -4220,7 +4231,7 @@ pub(crate) fn plan_homogeneous_halogen_graph(
             selection,
             parent_steps:vec![],
             preferred_issues:vec![],
-            p45_general_maps:vec![],
+            p45_general_maps:vec![],repeated_alcohol:None,
         }),
         stereodescriptors: vec![],
         prefixes: vec![],
