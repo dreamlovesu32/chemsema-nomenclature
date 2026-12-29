@@ -227,20 +227,8 @@ pub(crate) fn plan_amine_site(
     selected.render()?;
     Ok(Some(selected))
 }
-// P-62.2.2/P-44.3.2: classify every actual N-separated residue before
-// selection. Detachable halo atoms remain in the reference and typed children.
-fn select_amine_residues(
-    g: &ChemicalGraphV1,
-    nitrogen: &str,
-) -> Result<
-    Option<(
-        ChemicalGraphV1,
-        Vec<SubstituentAttachment>,
-        Vec<crate::rules::DecisionStep>,
-    )>,
-    NamingFailure,
-> {
-    use super::plan::ParentFamily;
+// Cut at actual N bonds. A reconnecting arm is not a separate parent.
+pub(super) fn primary_references(g:&ChemicalGraphV1,nitrogen:&str)->Option<Vec<ChemicalGraphV1>> {
     use std::collections::BTreeSet;
     let starts = g
         .bonds
@@ -264,7 +252,7 @@ fn select_amine_residues(
                 continue;
             }
             if !seen.insert(id.clone()) {
-                return Ok(None);
+                return None;
             }
             for b in g.bonds.iter().filter(|b| b.atoms.contains(&id)) {
                 for other in &b.atoms {
@@ -286,8 +274,25 @@ fn select_amine_residues(
         residues.push(sub);
     }
     if seen.len() + 1 != g.atoms.len() {
-        return Ok(None);
+        return None;
     }
+    Some(residues)
+}
+// P-62.2.2/P-44.3.2: classify every actual N-separated residue before
+// selection. Detachable halo atoms remain in the reference and typed children.
+fn select_amine_residues(
+    g: &ChemicalGraphV1,
+    nitrogen: &str,
+) -> Result<
+    Option<(
+        ChemicalGraphV1,
+        Vec<SubstituentAttachment>,
+        Vec<crate::rules::DecisionStep>,
+    )>,
+    NamingFailure,
+> {
+    use super::plan::ParentFamily;
+    let Some(mut residues)=primary_references(g,nitrogen) else{return Ok(None)};
     let mut plans = Vec::new();
     let ionic = g.atoms.iter().any(|a| a.id == nitrogen && a.formal_charge == 1);
     for sub in &residues {

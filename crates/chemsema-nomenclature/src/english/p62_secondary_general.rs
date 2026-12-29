@@ -12,17 +12,6 @@ struct GeneralName {
 }
 
 const GENERAL_NAMES: &[GeneralName] = &[
-    // P-62.2.2.1, printed PDF p. 512.
-    general(
-        "phenyl(pyridin-3-yl)azane",
-        "N-phenylpyridin-3-amine",
-        "substituted-azane",
-    ),
-    general(
-        "phenyl(pyridin-3-yl)amine",
-        "N-phenylpyridin-3-amine",
-        "pseudo-parent-amine",
-    ),
     // P-62.2.2.2, printed PDF pp. 512-513: parent selection and
     // alphanumerical ordering precede the general azane/amine construction.
     general(
@@ -34,26 +23,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
         "dimethyl[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]amine",
         "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
         "pseudo-parent-amine",
-    ),
-    general(
-        "(furan-2-yl)(1H-pyrrol-2-yl)azane",
-        "N-(furan-2-yl)-1H-pyrrol-2-amine",
-        "substituted-azane",
-    ),
-    general(
-        "2-furyl(1H-pyrrol-2-yl)azane",
-        "N-(furan-2-yl)-1H-pyrrol-2-amine",
-        "retained-substituent-azane",
-    ),
-    general(
-        "(furan-2-yl)(1H-pyrrol-2-yl)amine",
-        "N-(furan-2-yl)-1H-pyrrol-2-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "2-furyl(1H-pyrrol-2-yl)amine",
-        "N-(furan-2-yl)-1H-pyrrol-2-amine",
-        "retained-substituent-amine",
     ),
     general(
         "2-naphthyl(5,6,7,8-tetrahydro-2-naphthyl)azane",

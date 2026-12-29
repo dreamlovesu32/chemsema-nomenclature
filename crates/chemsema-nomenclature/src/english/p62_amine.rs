@@ -45,6 +45,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
     // P-41/P-62.2.1/.3: consume the same mapped authority as the public
     // engine when real primary amino occurrences are in its migrated domain.
+    if let Some(n)=super::heteroaryl_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::silicon_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::linear_polyamine::name(graph)?{return Ok(n);}
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? { return plan.render(); }
@@ -167,6 +168,9 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         ));
     }
     let input=crate::NameInput{name:name.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English};
+    if let Some(parsed)=super::heteroaryl_amine::parse_public(&input,&mut None)?{
+        return Ok(P62AmineParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions});
+    }
     let mut silicon_input=input.clone();
     if super::silicon_amine::preselected(name){silicon_input.kind=Some(NameKind::Systematic)}
     if let Some(parsed)=super::silicon_amine::parse_public(&silicon_input,&mut None)?{
@@ -1267,9 +1271,7 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
 // than molecular graphs. Retain explicit failure until the real grammar and
 // parent/substituent algorithms support them; this is not an answer table.
 const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
-    "N-phenylpyridin-3-amine",
     "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-    "N-(furan-2-yl)-1H-pyrrol-2-amine",
     "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
 ];
 
