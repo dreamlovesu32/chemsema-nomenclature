@@ -204,6 +204,7 @@ mod stereo;
 pub use alkane::name_alkane;
 pub use appendix_reference::*;
 pub(crate) use cross_chapter::{
+    p2474_layered_source,
     name_advanced_parent_modification, name_p24_component_spiro_parent,
     name_p24_nonstandard_spiro_parent, name_p24_simple_heterospiro,
     name_p28_generated_ring_assembly_parent, name_p31_basic_parent_unsaturation,

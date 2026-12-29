@@ -1616,6 +1616,25 @@ pub(super) fn map_ring(
     }
     Some((ids, distance.min(cycle.len() - distance) + 1))
 }
+// The isolated component must be the entire cycle. A side chain
+// pruned by simple_carbon_cycle must never disappear in a ring node.
+pub(super) fn carbon_ring(
+    g: &ChemicalGraphV1,
+    ids: &BTreeSet<String>,
+) -> Option<(Vec<String>, bool)> {
+    if let Some(ring) = physical_ring(g, ids) {
+        return Some((ring, true));
+    }
+    let ring = crate::chemistry::simple_carbon_cycle(g, ids).ok()??;
+    if ring.len() != ids.len()
+        || g.bonds.iter().any(|b| {
+            b.atoms.iter().all(|id| ids.contains(id)) && b.kind != BondKind::Single
+        })
+    {
+        return None;
+    }
+    Some((ring, false))
+}
 pub(super) fn physical_ring(g: &ChemicalGraphV1, ids: &BTreeSet<String>) -> Option<Vec<String>> {
     if ids.len() != 6 {
         return None;
@@ -1697,6 +1716,20 @@ impl Builder {
             kind,
             dative_direction: None,
         });
+    }
+    pub(super) fn saturated_ring(&mut self, size: usize, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
+        if size < 3 || sites.iter().any(|i| !(1..=size).contains(i))
+            || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
+        {
+            return Err(invalid("invalid or repeated cycloalkane attachment"));
+        }
+        let ids = (1..=size)
+            .map(|i| self.add(6, 2 - u8::from(sites.contains(&i))))
+            .collect::<Vec<_>>();
+        for i in 0..size {
+            self.join(ids[i], ids[(i + 1) % size], BondKind::Single);
+        }
+        Ok(ids)
     }
     pub(in crate::english) fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
         if sites.iter().any(|i| !(1..=6).contains(i))

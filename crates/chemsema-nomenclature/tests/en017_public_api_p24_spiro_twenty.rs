@@ -925,7 +925,7 @@ fn evidence_v2_p_24_7_4() {
     for printed in [
         "trispiro{bis(cyclohexane)-1,4′:1′′,6′-furo[3,4-d][1,3]oxathiole-2′,14′′′-[7]oxadispiro[5.1.5⁸.2⁶]pentadecane}",
         "trispiro{1-oxaspiro[2.3]hexane-2,3′:4,3′′:5,3′′′-tris(tetracyclo[3.2.0.0²,⁷.0⁴,⁶]heptane)}",
-        "1λ5,3λ5,5λ5,7λ5-tetraspiro{tetraspiro[2,4,6,8,9,10-hexathia-1,3,5,7-tetraphosphaadamantane-1,2′:3,2′′:5,2′′′:7,2′′′ ′-tetrakis([1,3,2]oxathiaphosphetane)-4′,7′′′ ′′:4′′,7′′′ ′′′:4′′′,7′′′ ′′′ ′:4′′′ ′,7′′′ ′′′ ′′-tetrakis(pyrano[2,3-c]acridine)}",
+        "1λ5,3λ5,5λ5,7λ5-tetraspiro{tetraspiro[2,4,6,8,9,10-hexathia-1,3,5,7-tetraphosphaadamantane-1,2′:3,2′′:5,2′′′:7,2′′′ ′-tetrakis([1,3,2]oxathiaphosphetane)]-4′,7′′′ ′′:4′′,7′′′ ′′′:4′′′,7′′′ ′′′ ′:4′′′ ′,7′′′ ′′′ ′′-tetrakis(pyrano[2,3-c]acridine)}",
     ] {
         let parsed = name_to_structure(&NameInput {
             name: printed.into(),
@@ -938,7 +938,22 @@ fn evidence_v2_p_24_7_4() {
             printed
         );
         if printed.starts_with("1λ5") {
+            // P-24.7.4.1, example 2, p.194 erratum: the inner unit ends here.
+            let unclosed = printed.replace("oxathiaphosphetane)]-", "oxathiaphosphetane)-");
+            assert_ne!(unclosed, printed);
+            assert!(name_to_structure(&NameInput {
+                name: unclosed, language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+            }).is_err());
             assert_eq!(parsed.graph.atoms.len(), 90);
+            for atom in parsed.graph.atoms.iter().filter(|a| matches!(a.atomic_number, 8 | 16)) {
+                let bonds = parsed.graph.bonds.iter().filter(|b| b.atoms.contains(&atom.id)).collect::<Vec<_>>();
+                assert_eq!(bonds.len(), 2);
+                assert!(bonds.iter().all(|b| b.kind == chemsema_nomenclature::graph::BondKind::Single));
+            }
+            let analysis = chemsema_nomenclature::analyze_name(&NameInput {
+                name: printed.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+            }, &Default::default()).unwrap();
+            analysis.input_requirement.unwrap();
             for (atomic_number, expected) in [(6, 64), (7, 4), (8, 8), (15, 4), (16, 10)] {
                 assert_eq!(
                     parsed

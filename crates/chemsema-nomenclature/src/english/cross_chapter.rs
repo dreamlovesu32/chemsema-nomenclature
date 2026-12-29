@@ -5604,84 +5604,7 @@ fn von_baeyer_spiro_block_numberings(
     }
 }
 
-fn biconnected_atom_blocks(graph: &ChemicalGraphV1) -> Result<Vec<Vec<usize>>, String> {
-    // P-24.4 graph fact: linear dispiro systems are chains of biconnected
-    // components sharing exactly one articulation atom with each neighbour.
-    let id_to_index = graph
-        .atoms
-        .iter()
-        .enumerate()
-        .map(|(index, atom)| (atom.id.as_str(), index))
-        .collect::<HashMap<_, _>>();
-    let mut adjacency = vec![Vec::<(usize, usize)>::new(); graph.atoms.len()];
-    for (edge, bond) in graph.bonds.iter().enumerate() {
-        let left = id_to_index[bond.atoms[0].as_str()];
-        let right = id_to_index[bond.atoms[1].as_str()];
-        adjacency[left].push((right, edge));
-        adjacency[right].push((left, edge));
-    }
-    struct Search<'a> {
-        graph: &'a ChemicalGraphV1,
-        id_to_index: &'a HashMap<&'a str, usize>,
-        adjacency: &'a [Vec<(usize, usize)>],
-        time: usize,
-        discovery: Vec<usize>,
-        low: Vec<usize>,
-        edge_stack: Vec<usize>,
-        blocks: Vec<Vec<usize>>,
-    }
-    impl Search<'_> {
-        fn visit(&mut self, atom: usize, parent_edge: Option<usize>) {
-            self.time += 1;
-            self.discovery[atom] = self.time;
-            self.low[atom] = self.time;
-            for &(next, edge) in &self.adjacency[atom] {
-                if Some(edge) == parent_edge {
-                    continue;
-                }
-                if self.discovery[next] == 0 {
-                    self.edge_stack.push(edge);
-                    self.visit(next, Some(edge));
-                    self.low[atom] = self.low[atom].min(self.low[next]);
-                    if self.low[next] >= self.discovery[atom] {
-                        let mut atoms = HashSet::new();
-                        while let Some(popped) = self.edge_stack.pop() {
-                            let bond = &self.graph.bonds[popped];
-                            atoms.insert(self.id_to_index[bond.atoms[0].as_str()]);
-                            atoms.insert(self.id_to_index[bond.atoms[1].as_str()]);
-                            if popped == edge {
-                                break;
-                            }
-                        }
-                        let mut atoms = atoms.into_iter().collect::<Vec<_>>();
-                        atoms.sort_unstable();
-                        self.blocks.push(atoms);
-                    }
-                } else if self.discovery[next] < self.discovery[atom] {
-                    self.edge_stack.push(edge);
-                    self.low[atom] = self.low[atom].min(self.discovery[next]);
-                }
-            }
-        }
-    }
-    let mut search = Search {
-        graph,
-        id_to_index: &id_to_index,
-        adjacency: &adjacency,
-        time: 0,
-        discovery: vec![0; graph.atoms.len()],
-        low: vec![0; graph.atoms.len()],
-        edge_stack: Vec::new(),
-        blocks: Vec::new(),
-    };
-    for atom in 0..graph.atoms.len() {
-        if search.discovery[atom] == 0 {
-            search.visit(atom, None);
-        }
-    }
-    search.blocks.retain(|block| block.len() >= 3);
-    Ok(search.blocks)
-}
+use crate::chemistry::biconnected_atom_blocks;
 
 fn shared_block_atom(left: &[usize], right: &[usize]) -> Option<usize> {
     let shared = left
@@ -7179,7 +7102,7 @@ fn p247_component_graph(name: &str, junction_locants: &[usize]) -> Result<Chemic
             // site.  This is needed for 3H-[1,4]benzodioxine, imidazole and
             // indene terminals rather than treating their registry resonance
             // form as part of the name.
-            let unavailable = junction_locants
+            let mut unavailable = junction_locants
                 .iter()
                 .chain(source.indicated)
                 .map(|locant| {
@@ -7190,6 +7113,13 @@ fn p247_component_graph(name: &str, junction_locants: &[usize]) -> Result<Chemic
                         .ok_or_else(|| format!("P-24.7 component {name} has no locant {locant}"))
                 })
                 .collect::<Result<BTreeSet<_>, _>>()?;
+            // P-24.7: a neutral divalent ring chalcogen is
+            // saturated by its two skeletal neighbours. An additional
+            // pi bond here would require a different valence state.
+            unavailable.extend(graph.atoms.iter().enumerate().filter_map(|(i, atom)| {
+                (matches!(atom.atomic_number, 8 | 16 | 34 | 52)
+                    && atom.formal_charge == 0).then_some(i)
+            }));
             let ids = graph
                 .atoms
                 .iter()
@@ -7866,7 +7796,91 @@ fn p247_fuse_star(
 const P2474_SMALL_COMPOSITE_NAME: &str =
     "trispiro{1-oxaspiro[2.3]hexane-2,3′:4,3′′:5,3′′′-tris(tetracyclo[3.2.0.0²,⁷.0⁴,⁶]heptane)}";
 const P2474_MONOCYCLIC_CLUSTER_NAME: &str = "trispiro{bis(cyclohexane)-1,4′:1′′,6′-furo[3,4-d][1,3]oxathiole-2′,14′′′-[7]oxadispiro[5.1.5⁸.2⁶]pentadecane}";
-const P2474_LARGEST_SPIRO_UNIT_NAME: &str = "1λ5,3λ5,5λ5,7λ5-tetraspiro{tetraspiro[2,4,6,8,9,10-hexathia-1,3,5,7-tetraphosphaadamantane-1,2′:3,2′′:5,2′′′:7,2′′′ ′-tetrakis([1,3,2]oxathiaphosphetane)-4′,7′′′ ′′:4′′,7′′′ ′′′:4′′′,7′′′ ′′′ ′:4′′′ ′,7′′′ ′′′ ′′-tetrakis(pyrano[2,3-c]acridine)}";
+// P-24.7.4.1 example 2, BBerrors p.194 (27 May 2020):
+// close the inner spiro unit before the outer junction locants.
+const INNER_CORE: &str = "2,4,6,8,9,10-hexathia-1,3,5,7-tetraphosphaadamantane";
+const INNER_ARM: &str = "[1,3,2]oxathiaphosphetane";
+const OUTER_ARM: &str = "pyrano[2,3-c]acridine";
+const CORE_SITES: [usize; 4] = [1, 3, 5, 7];
+
+fn p2474_layered_name() -> Result<String, String> {
+    let arms = CORE_SITES.map(|central_locant| P247Terminal {
+        name: INNER_ARM.into(),
+        central_locant,
+        terminal_locant: 2,
+        indicated: vec![],
+    });
+    let (inner, junctions) = render_p247_branched_name(INNER_CORE, &[], &arms)?;
+    let count = junctions.len();
+    let operation = basic_numerical_term(count)?;
+    let states = junctions
+        .iter()
+        .map(|(site, _)| format!("{site}λ5"))
+        .collect::<Vec<_>>()
+        .join(",");
+    let marks = super::orthography::render_primes;
+    let inner = inner.replace(&"′".repeat(count), &marks(count)?);
+    let pairs = (1..=count)
+        .map(|i| Ok(format!("4{},7{}", marks(i)?, marks(i + count)?)))
+        .collect::<Result<Vec<_>, String>>()?
+        .join(":");
+    let outer = p247_group_name(OUTER_ARM, count)?;
+    Ok(format!(
+        "{states}-{operation}spiro{{{inner}-{pairs}-{outer}}}"
+    ))
+}
+
+// Read each spiro junction independently of preferred-name generation.
+// The supported layered family has one repeated terminal at each level.
+pub(crate) fn p2474_layered_source(name: &str) -> Option<()> {
+    fn site(word: &str) -> Option<(usize, usize)> {
+        let end = word.bytes().take_while(u8::is_ascii_digit).count();
+        let (n, marks) = word.split_at(end);
+        if n.starts_with('0') {
+            return None;
+        }
+        Some((
+            n.parse().ok()?,
+            super::orthography::parse_primes(marks).ok()?,
+        ))
+    }
+    fn links(text: &str) -> Option<Vec<((usize, usize), (usize, usize))>> {
+        text.split(':')
+            .map(|pair| {
+                let (a, b) = pair.split_once(',')?;
+                Some((site(a)?, site(b)?))
+            })
+            .collect()
+    }
+    let (lambda, body) = name.split_once("-tetraspiro{tetraspiro[")?;
+    let states = lambda
+        .split(',')
+        .map(|w| site(w.strip_suffix("λ5")?))
+        .collect::<Option<Vec<_>>>()?;
+    let (inner, outer) = body.strip_suffix('}')?.split_once(")]-")?;
+    let (first, arm) = inner
+        .strip_prefix(INNER_CORE)?
+        .strip_prefix('-')?
+        .split_once("-tetrakis(")?;
+    let (second, last) = outer.strip_suffix(')')?.split_once("-tetrakis(")?;
+    if arm != INNER_ARM || last != OUTER_ARM {
+        return None;
+    }
+    let (a, b) = (links(first)?, links(second)?);
+    let count = CORE_SITES.len();
+    if states.len() != count || a.len() != count || b.len() != count {
+        return None;
+    }
+    for (i, &locant) in CORE_SITES.iter().enumerate() {
+        if states[i] != (locant, 0)
+            || a[i] != ((locant, 0), (2, i + 1))
+            || b[i] != ((4, i + 1), (7, count + i + 1))
+        {
+            return None;
+        }
+    }
+    Some(())
+}
 
 fn p2474_tetraphosphaadamantane_graph() -> Result<ChemicalGraphV1, String> {
     // P-24.7.4(b), PDF p. 185: fixed numbering of the retained
@@ -7970,23 +7984,16 @@ fn p2474_largest_spiro_unit_graph() -> Result<ChemicalGraphV1, String> {
     // Four oxathiaphosphetane rings share their P-2 atoms with the four core
     // phosphorus atoms; their C-4 atoms then share with C-7 of four
     // pyrano[2,3-c]acridine terminals.
-    let mut graph = p247_fuse_star(
-        "2,4,6,8,9,10-hexathia-1,3,5,7-tetraphosphaadamantane",
-        &[1, 3, 5, 7],
-        &[
-            ("[1,3,2]oxathiaphosphetane".to_owned(), 2),
-            ("[1,3,2]oxathiaphosphetane".to_owned(), 2),
-            ("[1,3,2]oxathiaphosphetane".to_owned(), 2),
-            ("[1,3,2]oxathiaphosphetane".to_owned(), 2),
-        ],
-    )?;
-    let terminal = p247_component_graph("pyrano[2,3-c]acridine", &[7])?;
-    for index in 0..4 {
+    let arms = CORE_SITES.map(|_| (INNER_ARM.to_owned(), 2));
+    let mut graph = p247_fuse_star(INNER_CORE, &CORE_SITES, &arms)?;
+    let terminal = p247_component_graph(OUTER_ARM, &[7])?;
+    let outer_id = p247_component_atom_id(OUTER_ARM, 7)?;
+    for index in 0..arms.len() {
         p2474_fuse_at_ids(
             &mut graph,
             &terminal,
             &format!("t{index}-a4"),
-            "a9",
+            &outer_id,
             &format!("u{index}"),
         )?;
     }
@@ -8039,16 +8046,17 @@ fn name_p2474_composite_polyspiro(
     // The three source structures have distinct skeletal-atom counts. This
     // structural prefilter avoids rebuilding and matching the 90-atom layered
     // example while unrelated P-24 candidates are being considered.
+    let layered;
     let candidates = match graph.atoms.len() {
         24 => vec![(P2474_SMALL_COMPOSITE_NAME, p2474_small_composite_graph()?)],
         32 => vec![(
             P2474_MONOCYCLIC_CLUSTER_NAME,
             p2474_monocyclic_cluster_graph()?,
         )],
-        90 => vec![(
-            P2474_LARGEST_SPIRO_UNIT_NAME,
-            p2474_largest_spiro_unit_graph()?,
-        )],
+        90 => {
+            layered = p2474_layered_name()?;
+            vec![(layered.as_str(), p2474_largest_spiro_unit_graph()?)]
+        }
         _ => {
             return Err("graph is not an implemented P-24.7.4 composite polyspiro system".into());
         }
@@ -8062,8 +8070,8 @@ fn name_p2474_composite_polyspiro(
                 name.into(),
                 vec![
                     decision(
-                        "P-24.7.4(a)",
-                        "formed the maximum normally nameable monocyclic-spiro unit before further spirofusion",
+                        if graph.atoms.len() == 90 { "P-24.7.4(b)" } else { "P-24.7.4(a)" },
+                        "formed the inner spiro unit before further spirofusion",
                     ),
                     decision(
                         "P-24.7.4.1",
@@ -8080,7 +8088,7 @@ fn parse_p2474_composite_polyspiro(name: &str) -> Result<AdvancedParentParse, St
     let graph = match name {
         P2474_SMALL_COMPOSITE_NAME => p2474_small_composite_graph()?,
         P2474_MONOCYCLIC_CLUSTER_NAME => p2474_monocyclic_cluster_graph()?,
-        P2474_LARGEST_SPIRO_UNIT_NAME => p2474_largest_spiro_unit_graph()?,
+        _ if p2474_layered_source(name).is_some() => p2474_largest_spiro_unit_graph()?,
         _ => {
             return Err(
                 "P-24.7.4 composite polyspiro name is outside the implemented grammar".into(),
@@ -10250,10 +10258,20 @@ mod direct_advanced_spiro_tests {
             name_p2474_composite_polyspiro(&parsed.graph).unwrap().0,
             P2474_MONOCYCLIC_CLUSTER_NAME
         );
-        let parsed = parse_p2474_composite_polyspiro(P2474_LARGEST_SPIRO_UNIT_NAME).unwrap();
+        let layered = p2474_layered_name().unwrap();
+        for invalid in [
+            layered.replace("4′,7′", "3′,7′"),
+            layered.replace("1,2′:", "1,3′:"),
+            layered.replace("7λ5-", "7λ4-"),
+            layered.replace("′ ′", "′′"),
+        ] {
+            assert_ne!(invalid, layered);
+            assert!(p2474_layered_source(&invalid).is_none());
+        }
+        let parsed = parse_p2474_composite_polyspiro(&layered).unwrap();
         assert_eq!(
             name_p2474_composite_polyspiro(&parsed.graph).unwrap().0,
-            P2474_LARGEST_SPIRO_UNIT_NAME
+            p2474_layered_name().unwrap()
         );
     }
 

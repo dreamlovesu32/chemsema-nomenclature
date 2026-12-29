@@ -1549,21 +1549,9 @@ pub fn validate_complete_name_orthography(name: &str) -> Result<Vec<&'static str
             normalize_element_spelling(forbidden)?;
         }
     }
-    // P-24.7.4(b), PDF p. 185, prints the nested composite construction as
-    // `tetraspiro{tetraspiro[...}` and closes the composite with the outer
-    // brace rather than an additional square bracket. The brace explicitly
-    // replaces the normal enclosing bracket for this composite-spiro name;
-    // validate the remaining nested marks after removing that one semantic
-    // opening bracket, without weakening the general P-16.5 stack check.
-    if name.contains("tetraspiro{tetraspiro[")
-        && name.ends_with('}')
-        && name.contains("tetraphosphaadamantane")
-    {
-        let balanced = name.replacen("tetraspiro{tetraspiro[", "tetraspiro{tetraspiro", 1);
-        validate_balanced_enclosures(&balanced).map_err(|message| format!("P-16.5 {message}"))?;
-    } else {
-        validate_balanced_enclosures(name).map_err(|message| format!("P-16.5 {message}"))?;
-    }
+    // The p.194 correction to P-24.7.4.1 ex. 2 also closes
+    // its inner square brackets within the outer braces.
+    validate_balanced_enclosures(name).map_err(|message| format!("P-16.5 {message}"))?;
 
     // P-16.9/P-16.9.6: check every run of prime marks. Spaces are part of a
     // prime run only when followed by another prime.

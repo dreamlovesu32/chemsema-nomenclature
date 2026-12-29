@@ -1,7 +1,7 @@
-//! P-26, P-52.2.5.1, P-65.6.3.3.4.4. Linear benzena phanes.
-//! Each physical six-cycle is a node. Bridges retain their atom IDs.
+//! P-26, P-52.2.5.1, P-65.6.3.3.4.4. Linear carbocyclic phanes.
+//! Each isolated carbon cycle is a node. Bridges retain their atom IDs.
 use super::ester_assembly::{
-    diol_path, map_ring, neighbours, physical_ring, EsterComponents, EsterCut,
+    carbon_ring, diol_path, map_ring, neighbours, EsterComponents, EsterCut,
 };
 use super::*;
 use crate::english::{
@@ -11,7 +11,7 @@ use crate::english::{
     alkane, orthography, plan, preferred as pref,
 };
 use std::collections::BTreeMap;
-const SECTION: &str = "P-65.6.3.3.4.4/P-26/P-52.2.5.1";
+const SECTION: &str = "P-65.6.3.3.4.4/P-26/P-52.2.5.1/P-52.2.5.3";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Node {
@@ -26,9 +26,14 @@ enum Term {
     Diester,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
+struct Ring {
+    prefix: String,
+    sites: Vec<usize>,
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
 struct Parent {
     length: usize,
-    rings: BTreeMap<usize, Vec<usize>>,
+    rings: BTreeMap<usize, Ring>,
     oxa: Vec<usize>,
     oxo: Vec<usize>,
     suffix: Vec<(usize, usize)>,
@@ -63,7 +68,7 @@ fn composite((i, k): (usize, usize)) -> String {
     format!("{i}{}", orthography::superscript_number(k))
 }
 impl Parent {
-    // In the isolated benzena path domain the full parent map
+    // In the isolated monocyclic path domain the full parent map
     // (including local acid sites) determines reflection symmetry.
     fn reflected(&self) -> Self {
         let mirror = |i: usize| self.length + 1 - i;
@@ -92,30 +97,32 @@ impl Parent {
     fn hydride(&self) -> PhaneParentName {
         // P26.3.2.1: collect all equal attachment sets, including
         // nonconsecutive terminal rings, before applying the multiplier.
-        let mut grouped = Vec::<(Vec<usize>, Vec<usize>)>::new();
-        for (&n, values) in &self.rings {
-            if let Some((_, v)) = grouped.iter_mut().find(|(k, _)| k == values) {
-                v.push(n);
-            } else {
-                grouped.push((values.clone(), vec![n]));
-            }
-        }
-        let mut attachments = Vec::new();
-        let mut superatoms = Vec::new();
-        for (a, indices) in grouped {
-            for i in indices {
-                superatoms.push(i);
-                attachments.push(a.clone());
-            }
+        let mut amplificants: Vec<Amplificant> = Vec::new();
+        for (&n, ring) in &self.rings {
+            let index = amplificants
+                .iter()
+                .position(|a| a.prefix == ring.prefix)
+                .unwrap_or_else(|| {
+                    amplificants.push(Amplificant {
+                        prefix: ring.prefix.clone(),
+                        superatoms: vec![],
+                        attachments: vec![],
+                        seniority: 0,
+                    });
+                    amplificants.len() - 1
+                });
+            let amp = &mut amplificants[index];
+            let offset = amp
+                .attachments
+                .iter()
+                .rposition(|a| a == &ring.sites)
+                .map_or(amp.attachments.len(), |i| i + 1);
+            amp.superatoms.insert(offset, n);
+            amp.attachments.insert(offset, ring.sites.clone());
         }
         PhaneParentName {
             skeleton: SimplifiedPhaneSkeleton::Acyclic(self.length),
-            amplificants: vec![Amplificant {
-                prefix: "benzena".into(),
-                superatoms,
-                attachments,
-                seniority: 0,
-            }],
+            amplificants,
             replacements: self
                 .oxa
                 .iter()
@@ -194,7 +201,7 @@ fn component_ring(
     g: &ChemicalGraphV1,
     parts: &EsterComponents,
     index: usize,
-) -> Option<Vec<String>> {
+) -> Option<(Vec<String>, String)> {
     let mut ids = parts.components[index].clone();
     for s in &parts.sites {
         if s.acid_component == index {
@@ -205,23 +212,42 @@ fn component_ring(
             ids.remove(&s.oxygen);
         }
     }
-    physical_ring(g, &ids)
+    let (ids, aromatic) = carbon_ring(g, &ids)?;
+    let prefix = if aromatic {
+        "benzena".into()
+    } else {
+        format!("cyclo{}ana", alkane::alkane_root(ids.len())?)
+    };
+    Some((ids, prefix))
 }
 // P26.4.1.1, P26.4.2.2 and P26.5.4.1. Superatom positions precede
-// local benzene attachment sets, which precede skeletal oxygen positions.
+// amplificant seniority and attachment sets, which precede skeletal oxygen positions.
 // Compare the carboxylate suffix before the remaining oxo prefixes.
 fn order_key(
     p: &Parent,
 ) -> (
     Vec<usize>,
     Vec<Vec<usize>>,
+    Vec<Vec<usize>>,
     Vec<usize>,
     Vec<(usize, usize)>,
     Vec<usize>,
 ) {
+    // P26.4.1.3: minimize positions by senior amplificant first,
+    // keeping all occurrences together before considering the next.
+    let mut groups: Vec<(&str, Vec<usize>)> = Vec::new();
+    for (&n, ring) in &p.rings {
+        if let Some((_, sites)) = groups.iter_mut().find(|(s, _)| *s == ring.prefix) {
+            sites.push(n);
+        } else {
+            groups.push((&ring.prefix, vec![n]));
+        }
+    }
+    groups.sort_by(|a, b| crate::english::advanced::compare_phane_amplificant_prefixes(a.0, b.0));
     (
         p.rings.keys().copied().collect(),
-        p.rings.values().cloned().collect(),
+        groups.into_iter().map(|(_, sites)| sites).collect(),
+        p.rings.values().map(|r| r.sites.clone()).collect(),
         p.oxa.clone(),
         p.suffix.clone(),
         p.oxo.clone(),
@@ -244,7 +270,7 @@ fn candidate(
         if !seen.insert(index) {
             return None;
         }
-        let cycle = component_ring(g, parts, index)?;
+        let (cycle, prefix) = component_ring(g, parts, index)?;
         let via = &neighbours(g, &incoming.carbon, &incoming.oxygen)?.id;
         let i = nodes.len() + 1;
         let first = i == 1;
@@ -261,10 +287,13 @@ fn candidate(
                 }
                 rings.insert(
                     i,
-                    if first || next.is_none() {
-                        vec![1]
-                    } else {
-                        vec![1, locant]
+                    Ring {
+                        prefix,
+                        sites: if first || next.is_none() {
+                            vec![1]
+                        } else {
+                            vec![1, locant]
+                        },
                     },
                 );
                 nodes.push(Node::Ring(ids));
@@ -297,10 +326,13 @@ fn candidate(
                 };
                 rings.insert(
                     i,
-                    if first || other.is_none() {
-                        vec![1]
-                    } else {
-                        vec![1, locant]
+                    Ring {
+                        prefix,
+                        sites: if first || other.is_none() {
+                            vec![1]
+                        } else {
+                            vec![1, locant]
+                        },
                     },
                 );
                 nodes.push(Node::Ring(ids));
@@ -316,11 +348,17 @@ fn candidate(
                     Node::Oxygen(next.oxygen.clone()),
                 ]);
                 // Each diol has exactly two oriented ester connections.
-                // A phenylene bridge contributes one superatom and two
+                // A ring bridge contributes one superatom and two
                 // local attachment positions to the simplified skeleton.
-                if let Some(cycle) = component_ring(g, parts, next.alcohol_component) {
+                if let Some((cycle, prefix)) = component_ring(g, parts, next.alcohol_component) {
                     let (ids, local) = map_ring(&cycle, &next.organyl, Some(&other.organyl))?;
-                    rings.insert(nodes.len() + 1, vec![1, local]);
+                    rings.insert(
+                        nodes.len() + 1,
+                        Ring {
+                            prefix,
+                            sites: vec![1, local],
+                        },
+                    );
                     nodes.push(Node::Ring(ids));
                 } else {
                     let path = diol_path(g, parts, next, other)?;
@@ -380,7 +418,7 @@ fn orient_monoester(parent: &mut Parent, path: &mut [Node]) -> Option<()> {
     let reverse = parent.reflected();
     if order_key(&reverse) < order_key(parent) {
         for (&i, locants) in &parent.rings {
-            if let [1, k] = locants.as_slice() {
+            if let [1, k] = locants.sites.as_slice() {
                 let Node::Ring(ids) = &mut path[i - 1] else {
                     return None;
                 };
@@ -391,6 +429,52 @@ fn orient_monoester(parent: &mut Parent, path: &mut [Node]) -> Option<()> {
         *parent = reverse;
     }
     Some(())
+}
+
+// P52.2.5.3. For a linear chain of cyclic dicarboxylates,
+// an unhandled ring system inside a diol still contributes at
+// least one ring. A fused system is counted once. Do not fall
+// through to a lower method when the linear threshold is proved.
+fn requires_phane(g: &ChemicalGraphV1, parts: &EsterComponents) -> bool {
+    let acids = parts.polyacid_ports();
+    if acids.len() < 2 || acids.keys().any(|&i| component_ring(g, parts, i).is_none()) {
+        return false;
+    }
+    let mut alcohols = BTreeMap::<usize, Vec<&String>>::new();
+    for site in &parts.sites {
+        alcohols
+            .entry(site.alcohol_component)
+            .or_default()
+            .push(&site.organyl);
+    }
+    if alcohols.values().any(|ends| ends.len() > 2) {
+        return false;
+    }
+    let mut rings = acids.len();
+    let Ok(blocks) = crate::chemistry::biconnected_atom_blocks(g) else {
+        return false;
+    };
+    for (index, ends) in &alcohols {
+        if let [from, to] = ends.as_slice() {
+            // A pendant ring or a substituted bridge also requires
+            // prefix analysis. Restrict this guard to a whole block
+            // between the two terminal ester oxygens.
+            let ids = &parts.components[*index];
+            if from != to
+                && blocks.iter().any(|block| {
+                    block.len() + 2 == ids.len()
+                        && block.iter().all(|&i| ids.contains(&g.atoms[i].id))
+                        && block.iter().any(|&i| &g.atoms[i].id == *from)
+                        && block.iter().any(|&i| &g.atoms[i].id == *to)
+                })
+            {
+                rings += 1;
+            }
+        }
+    }
+    // Each connection between consecutive acid rings has at least
+    // two ester oxygens and two carbonyl carbons.
+    eligible(rings + 4 * (acids.len() - 1), rings)
 }
 
 pub fn plan_phane_ester(
@@ -433,7 +517,8 @@ pub fn plan_phane_ester(
     let chosen = match leaves.as_slice() {
         [start]
             if parts.polyacid_ports().is_empty()
-                && component_ring(g, &parts, start.alcohol_component).is_some() =>
+                && component_ring(g, &parts, start.alcohol_component)
+                    .is_some_and(|(_, p)| p == "benzena") =>
         {
             candidate(g, &parts, start, Term::Phenyl)
         }
@@ -446,6 +531,15 @@ pub fn plan_phane_ester(
                 candidate(g, &parts, a, Term::Diester),
                 candidate(g, &parts, b, Term::Diester),
             ) else {
+                if requires_phane(g, &parts) {
+                    return Err(NamingFailure::Unresolved {
+                        message:
+                            "linear phane ester requires an additional ring or bridge operation"
+                                .into(),
+                        rule_area: SECTION.into(),
+                        causes: vec![],
+                    });
+                }
                 return Ok(None);
             };
             if order_key(&left.0) <= order_key(&right.0) {
@@ -473,8 +567,12 @@ pub fn plan_phane_ester(
             return Ok(None);
         }
         let Some(pair) = super::ester_assembly::TerminalPair::on_linear_phane(
-            g, &parts, &ends, parent.rings.len(),
-        )? else {
+            g,
+            &parts,
+            &ends,
+            parent.rings.len(),
+        )?
+        else {
             return Ok(None);
         };
         Some(pair)

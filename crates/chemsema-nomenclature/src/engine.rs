@@ -7638,7 +7638,23 @@ impl EnglishIupac2013Engine {
                 });
             }
         }
-        if let Some(kind) = input.kind
+        // The two-level spiro grammar checks the actual lambda and
+        // junction locants, prime groups and enclosing marks. Untyped
+        // legacy parses cannot supply this proof.
+        if crate::english::p2474_layered_source(&input.name).is_some()
+            && parsed_kind == NameKind::Preferred && input.name == canonical_name
+        {
+            let selected = Ok(NamingResult {
+                name: canonical_name.clone(), kind: parsed_kind,
+                language: NamingLanguage::English, rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: decisions.clone(), warnings: vec![],
+            });
+            let proof = crate::name_analysis::NameEvidence::from_selection(
+                &input.name, Some(crate::english::general::NameDesignation::Preferred),
+                Some(false), &selected, "P-24.7.4.1/P-16.9.6");
+            proof.supplied.check(input.kind)?;
+            *evidence = Some(proof);
+        } else if let Some(kind) = input.kind
             && !public_name_kind_matches(&canonical_name, parsed_kind, kind)
         {
             return Err(NamingFailure::InvalidInput {

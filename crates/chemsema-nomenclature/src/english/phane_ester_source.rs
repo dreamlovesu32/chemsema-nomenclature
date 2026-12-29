@@ -1,11 +1,25 @@
 //! P26 phane locants bind expanded atoms, not string examples.
 use super::super::ester_assembly::Builder;
 use super::*;
+fn ring_size(prefix: &str) -> Option<usize> {
+    if prefix == "benzena" {
+        return Some(6);
+    }
+    alkane::parse_alkane_root(prefix.strip_prefix("cyclo")?.strip_suffix("ana")?)
+        .filter(|n| *n >= 3)
+}
 impl Parent {
     fn build(&self) -> Result<(ChemicalGraphV1, Vec<(String, String, String)>), NamingFailure> {
+        let extra = self
+            .rings
+            .values()
+            .try_fold(0usize, |sum, r| {
+                ring_size(&r.prefix).map(|size| sum + size - 1)
+            })
+            .ok_or_else(|| invalid("unknown carbon ring"))?;
         plan::check_mapped_atom_budget(
             self.length
-                + 5 * self.rings.len()
+                + extra
                 + self.oxo.len()
                 + match self.term {
                     Term::Phenyl => 9,
@@ -19,7 +33,8 @@ impl Parent {
         let mut previous = None;
         let mut ports = Vec::new();
         for i in 1..=self.length {
-            let (start, end) = if let Some(labels) = self.rings.get(&i) {
+            let (start, end) = if let Some(ring) = self.rings.get(&i) {
+                let labels = &ring.sites;
                 let extra = self
                     .suffix
                     .iter()
@@ -27,7 +42,14 @@ impl Parent {
                     .map(|(_, k)| *k);
                 let mut sites = labels.clone();
                 sites.extend(extra);
-                let ids = g.benzene(&sites)?;
+                let ids = if ring.prefix == "benzena" {
+                    g.benzene(&sites)?
+                } else {
+                    g.saturated_ring(
+                        ring_size(&ring.prefix).ok_or_else(|| invalid("unknown carbon ring"))?,
+                        &sites,
+                    )?
+                };
                 if let Some(k) = extra {
                     let (c, oxo) = g.carbonyl_pair();
                     let o = g.add(8, 0);
@@ -125,7 +147,7 @@ fn mapped_head(
 }
 
 pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    if !name.contains("benzen") || !name.contains("phane-") || !name.ends_with("carboxylate") {
+    if !name.contains("phane-") || !name.ends_with("carboxylate") {
         return Ok(None);
     }
     let Some((head, body)) = name.rsplit_once(' ') else {
@@ -173,20 +195,30 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         return Ok(None);
     };
     plan::check_mapped_atom_budget(length)?;
-    let [amp] = hydride.amplificants.as_slice() else {
-        return Ok(None);
-    };
-    if amp.prefix != "benzena" || !eligible(length, amp.superatoms.len()) {
-        return Ok(None);
-    }
     let mut rings = BTreeMap::new();
-    for (&i, a) in amp.superatoms.iter().zip(&amp.attachments) {
-        if !(1..=length).contains(&i)
-            || a.len() != if i == 1 || i == length { 1 } else { 2 }
-            || rings.insert(i, a.clone()).is_some()
-        {
-            return Err(invalid("inconsistent benzena attachment positions"));
+    for amp in &hydride.amplificants {
+        if ring_size(&amp.prefix).is_none() {
+            return Ok(None);
         }
+        for (&i, a) in amp.superatoms.iter().zip(&amp.attachments) {
+            if !(1..=length).contains(&i)
+                || a.len() != if i == 1 || i == length { 1 } else { 2 }
+                || rings
+                    .insert(
+                        i,
+                        Ring {
+                            prefix: amp.prefix.clone(),
+                            sites: a.clone(),
+                        },
+                    )
+                    .is_some()
+            {
+                return Err(invalid("inconsistent ring attachment positions"));
+            }
+        }
+    }
+    if !eligible(length, rings.len()) {
+        return Ok(None);
     }
     if !rings.contains_key(&1) || !rings.contains_key(&length) {
         return Err(invalid("missing terminal ring"));
@@ -265,7 +297,7 @@ pub(crate) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         syntax &= explicit == (!pair.identical && !plan.parent.symmetric_acid());
     }
     syntax &= written == plan.parent
-        && amp.superatoms == written.hydride().amplificants[0].superatoms
+        && written.hydride().render().map_err(|m| invalid(&m))? == parent
         && hydride.render().map_err(|m| invalid(&m))? == parent;
     let selected = plan.render(NameKind::Preferred);
     Ok(Some(OwnerSource {

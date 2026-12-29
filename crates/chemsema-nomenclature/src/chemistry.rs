@@ -519,3 +519,84 @@ pub(crate) fn nitroso_amino_bridges(graph: &ChemicalGraphV1) -> Vec<FunctionalOc
     }
     groups
 }
+
+/// Maximal biconnected atom sets containing a cycle. Bridges and
+/// single atoms are excluded. Used by spiro and phane topology.
+pub(crate) fn biconnected_atom_blocks(graph: &ChemicalGraphV1) -> Result<Vec<Vec<usize>>, String> {
+    use std::collections::{HashMap, HashSet};
+    graph.validate()?;
+    let id_to_index = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (atom.id.as_str(), index))
+        .collect::<HashMap<_, _>>();
+    let mut adjacency = vec![Vec::<(usize, usize)>::new(); graph.atoms.len()];
+    for (edge, bond) in graph.bonds.iter().enumerate() {
+        let left = id_to_index[bond.atoms[0].as_str()];
+        let right = id_to_index[bond.atoms[1].as_str()];
+        adjacency[left].push((right, edge));
+        adjacency[right].push((left, edge));
+    }
+    struct Search<'a> {
+        graph: &'a ChemicalGraphV1,
+        id_to_index: &'a HashMap<&'a str, usize>,
+        adjacency: &'a [Vec<(usize, usize)>],
+        time: usize,
+        discovery: Vec<usize>,
+        low: Vec<usize>,
+        edge_stack: Vec<usize>,
+        blocks: Vec<Vec<usize>>,
+    }
+    impl Search<'_> {
+        fn visit(&mut self, atom: usize, parent_edge: Option<usize>) {
+            self.time += 1;
+            self.discovery[atom] = self.time;
+            self.low[atom] = self.time;
+            for &(next, edge) in &self.adjacency[atom] {
+                if Some(edge) == parent_edge {
+                    continue;
+                }
+                if self.discovery[next] == 0 {
+                    self.edge_stack.push(edge);
+                    self.visit(next, Some(edge));
+                    self.low[atom] = self.low[atom].min(self.low[next]);
+                    if self.low[next] >= self.discovery[atom] {
+                        let mut atoms = HashSet::new();
+                        while let Some(popped) = self.edge_stack.pop() {
+                            let bond = &self.graph.bonds[popped];
+                            atoms.insert(self.id_to_index[bond.atoms[0].as_str()]);
+                            atoms.insert(self.id_to_index[bond.atoms[1].as_str()]);
+                            if popped == edge {
+                                break;
+                            }
+                        }
+                        let mut atoms = atoms.into_iter().collect::<Vec<_>>();
+                        atoms.sort_unstable();
+                        self.blocks.push(atoms);
+                    }
+                } else if self.discovery[next] < self.discovery[atom] {
+                    self.edge_stack.push(edge);
+                    self.low[atom] = self.low[atom].min(self.discovery[next]);
+                }
+            }
+        }
+    }
+    let mut search = Search {
+        graph,
+        id_to_index: &id_to_index,
+        adjacency: &adjacency,
+        time: 0,
+        discovery: vec![0; graph.atoms.len()],
+        low: vec![0; graph.atoms.len()],
+        edge_stack: Vec::new(),
+        blocks: Vec::new(),
+    };
+    for atom in 0..graph.atoms.len() {
+        if search.discovery[atom] == 0 {
+            search.visit(atom, None);
+        }
+    }
+    search.blocks.retain(|block| block.len() >= 3);
+    Ok(search.blocks)
+}

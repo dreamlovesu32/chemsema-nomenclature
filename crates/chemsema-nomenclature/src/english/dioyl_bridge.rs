@@ -2,7 +2,7 @@
 //! joins two outer diacids via ring units. Select the senior paths
 //! before choosing the multiplicative or substitutive construction.
 use super::ester_assembly::{
-    map_ring, physical_ring, Builder, EsterComponents, EsterCut, TerminalPair,
+    carbon_ring, map_ring, Builder, EsterComponents, EsterCut, TerminalPair,
 };
 use super::*;
 use crate::english::{alkane, plan};
@@ -73,19 +73,7 @@ fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Opti
     let mut ids = parts.components[center.alcohol_component].clone();
     ids.remove(&center.oxygen);
     ids.remove(&inner.oxygen);
-    let (cycle, aromatic) = if let Some(ring) = physical_ring(g, &ids) {
-        (ring, true)
-    } else {
-        let ring = crate::chemistry::simple_carbon_cycle(g, &ids).ok()??;
-        if ring.len() != ids.len()
-            || g.bonds
-                .iter()
-                .any(|b| b.atoms.iter().all(|id| ids.contains(id)) && b.kind != BondKind::Single)
-        {
-            return None;
-        }
-        (ring, false)
-    };
+    let (cycle, aromatic) = carbon_ring(g, &ids)?;
     let (ring, link) = map_ring(&cycle, &inner.organyl, Some(&center.organyl))?;
     let acid = acid_path(g, parts, inner, terminal)?;
     Some(Side {
@@ -355,13 +343,7 @@ impl Written {
         let core = g.diacid_chain(self.center);
         for end in core {
             let ring = if let Some(size) = self.saturated {
-                let ids = (1..=size)
-                    .map(|i| g.add(6, if i == 1 || i == self.link { 1 } else { 2 }))
-                    .collect::<Vec<_>>();
-                for i in 0..size {
-                    g.join(ids[i], ids[(i + 1) % size], BondKind::Single);
-                }
-                ids
+                g.saturated_ring(size, &[1, self.link])?
             } else {
                 g.benzene(&[1, self.link])?
             };

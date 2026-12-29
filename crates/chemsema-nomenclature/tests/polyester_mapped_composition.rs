@@ -1419,3 +1419,69 @@ fn established_linear_phane_keeps_cyclic_ester_alcohols_outside_the_parent() {
         assert!(chemistry::same_benzene_core_representation(&g, &a.parsed.graph).unwrap());
     }
 }
+
+#[test]
+fn phane_mixed_carbon_rings_rank_after_superatom_positions() {
+    for (name, sm) in [
+        ("dimethyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),4,7(1,2)-tetracyclohexanatetradecaphane-1²,14²-dicarboxylate",
+         "COC(=O)C1CCCCC1C(=O)OC1CCCCC1OC(=O)C1CCCCC1C(=O)OCCOC(=O)C1CCCCC1C(=O)OC"),
+        ("dimethyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),4,7(1,2)-tetracyclopentanatetradecaphane-1²,14²-dicarboxylate",
+         "COC(=O)C1CCCC1C(=O)OC1CCCC1OC(=O)C1CCCC1C(=O)OCCOC(=O)C1CCCC1C(=O)OC"),
+        ("dimethyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-1,14(1),7(1,2)-tribenzena-4(1,2)-cyclohexanatetradecaphane-1²,14²-dicarboxylate",
+         "COC(=O)c1ccccc1C(=O)OC1CCCCC1OC(=O)c1ccccc1C(=O)OCCOC(=O)c1ccccc1C(=O)OC"),
+        ("dimethyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-4(1,2),14(1)-dibenzena-7(1,2)-cyclohexana-1(1)-cyclopentanatetradecaphane-1²,14²-dicarboxylate",
+         "COC(=O)C1CCCC1C(=O)Oc1ccccc1OC(=O)C1CCCCC1C(=O)OCCOC(=O)c1ccccc1C(=O)OC"),
+        ("14²-ethyl 1²-methyl 2,6,8,13-tetraoxo-3,5,9,12-tetraoxa-4(1,2),14(1)-dibenzena-1(1),7(1,2)-dicyclohexanatetradecaphane-1²,14²-dicarboxylate",
+         "COC(=O)C1CCCCC1C(=O)Oc1ccccc1OC(=O)C1CCCCC1C(=O)OCCOC(=O)c1ccccc1C(=O)OCC"),
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-1(1),7(1,2)-dibenzena-4(1,2),10(1)-dicyclohexanadecaphane-1²-carboxylate",
+         "O=C(Oc1ccccc1)c1ccccc1OC(=O)C1CCCCC1OC(=O)c1ccccc1OC(=O)C1CCCCC1"),
+        ("phenyl 2,5,8-trioxo-3,6,9-trioxa-1(1)-cycloheptana-4(1,2)-benzena-7(1,2)-cyclohexana-10(1)-cyclopentanadecaphane-10²-carboxylate",
+         "O=C(Oc1ccccc1)C1CCCC1OC(=O)C1CCCCC1OC(=O)c1ccccc1OC(=O)C1CCCCCC1"),
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-4(1,2)-benzena-1,10(1),7(1,2)-tricyclohexanadecaphane-1²-carboxylate",
+         "O=C(Oc1ccccc1)C1CCCCC1OC(=O)c1ccccc1OC(=O)C1CCCCC1OC(=O)C1CCCCC1"),
+        ("phenyl 3,6,9-trioxo-2,5,8-trioxa-4(1,2)-cycloheptana-1,10(1)-dicyclohexana-7(1,2)-cyclopentanadecaphane-1²-carboxylate",
+         "O=C(Oc1ccccc1)C1CCCCC1OC(=O)C1CCCCCC1OC(=O)C1CCCC1OC(=O)C1CCCCC1"),
+    ]{
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2{
+            let p=english::ester_owner::plan_phane_ester(&g).unwrap().unwrap_or_else(||panic!("missing plan for {name}"));
+            assert_eq!(p.graph(),&g);
+            assert_eq!(p.render(NameKind::Preferred).unwrap().name,name);
+            assert_eq!(structure_to_name(&g,&opts()).unwrap().name,name);
+            g.atoms.sort_by_key(|a| a.id.clone());g.atoms.rotate_left(9);g.bonds.reverse();
+        }
+        let a=analyze_name(&input(name),&Default::default()).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        a.input_requirement.unwrap();
+    }
+}
+
+#[test]
+fn linear_phane_requires_a_ring_on_the_path_not_a_pendant_cycle() {
+    for bridge in ["C1C=CCCC1", "C1CCC2CCCCC2C1", "CC(C1CCCCC1)C"] {
+        let sm = format!("COC(=O)C1CCCCC1C(=O)O{bridge}OC(=O)c1ccccc1C(=O)OCCOC(=O)c1ccccc1C(=O)OC");
+        let g = smiles::parse_smiles(&sm).unwrap();
+        if bridge.starts_with("CC(") {
+            assert!(english::ester_owner::plan_phane_ester(&g).unwrap().is_none());
+        } else {
+            assert!(matches!(structure_to_name(&g, &opts()),
+                Err(NamingFailure::Unresolved {rule_area,..}) if rule_area.contains("P-52.2.5")));
+        }
+    }
+}
+
+#[test]
+fn mixed_phane_sources_keep_ring_sizes_and_reject_false_locants() {
+    let name = "phenyl 3,6,9-trioxo-2,5,8-trioxa-1(1),7(1,2)-dibenzena-4(1,2),10(1)-dicyclohexanadecaphane-1²-carboxylate";
+    let g = smiles::parse_smiles("O=C(Oc1ccccc1)c1ccccc1OC(=O)C1CCCCC1OC(=O)c1ccccc1OC(=O)C1CCCCC1").unwrap();
+    for altered in [name.replace("4(1,2)", "4(1,6)"),
+        name.replace("1(1),7(1,2)-dibenzena-4(1,2),10(1)-dicyclohexana",
+                     "4(1,2),10(1)-dicyclohexana-1(1),7(1,2)-dibenzena")] {
+        let a = analyze_name(&input(&altered), &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    for bad in ["4(1,7)", "4(2,2)", "4(0,2)", "7(1,2)"] {
+        assert!(english::ester_owner::analyze_source(&name.replace("4(1,2)", bad)).is_err());
+    }
+}
