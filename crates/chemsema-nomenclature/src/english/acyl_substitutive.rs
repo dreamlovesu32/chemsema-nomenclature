@@ -118,14 +118,17 @@ pub(super) fn parse(word: &str) -> Result<Option<ParsedFunctionalAcyl>, NamingFa
         && !word.contains("imino")
         && !word.contains("hydrazinylidene")
         && !word.contains("carbon")
+        && ![K::Thio,K::Seleno,K::Telluro].iter().any(|k|word.contains(k.prefix()))
     {
         return Ok(None);
     }
     if !word.ends_with("yl") && !word.ends_with(')') {
         return Ok(None);
     }
-    for k in [K::Oxo, K::Imino, K::Hydrazinylidene] {
-        let basis = if let Some(r) = word
+    for k in [K::Oxo, K::Imino, K::Hydrazinylidene,K::Thio,K::Seleno,K::Telluro] {
+        let basis = if matches!(k,K::Thio|K::Seleno|K::Telluro) {
+            single_site(word,k)
+        } else if let Some(r) = word
             .strip_suffix(match k {
                 K::Oxo => "carbonyl",
                 K::Imino => "carbonimidoyl",

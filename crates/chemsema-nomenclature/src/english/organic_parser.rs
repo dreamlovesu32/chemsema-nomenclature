@@ -63,6 +63,10 @@ pub enum OrganicPrefixAst {
     Oxo {locant:usize},
     /// P-65.6.3.3.7.1: localized double-chalcogen prefix below a senior suffix.
     Chalcogenylidene {locant:usize,atomic_number:u8},
+    ChalcogenHydride {locant:usize,atomic_number:u8},
+    PeroxyArm {locant:usize,proximal:u8},
+    PeroxyAcyl {locant:usize,elements:[u8;3],word:String},
+    ChalcogenCarboxy {locant:usize,double:u8,single:u8,word:String},
     Cyano {locant:usize},
     ChalcogenEther {locant:usize,atomic_number:u8,unit:Box<MononuclearSubstituentAst>,citation_word:String},
     /// P-68.3.1.1.1.5/P-66: actual C-O-N interface and complete
@@ -390,7 +394,7 @@ fn interpret_mapped_organic_ast_in_context(
     let terminal=ast.principal.external_terminal_role().is_some()
         ||matches!(ast.family,ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing) && matches!(ast.principal,OrganicPrincipalAst::Ester {..})
         ||matches!(ast.principal,OrganicPrincipalAst::Amide {..})&&!ast.nitrogen_children.is_empty()
-        ||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Carboxy {..}))
+        ||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::PeroxyAcyl {..}|OrganicPrefixAst::ChalcogenCarboxy {..}))
         ||matches!(ast.principal,OrganicPrincipalAst::Ester {..})&&ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Alkoxycarbonyloxy {..}))
         ||ester_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile);
     let terminal=terminal||amide_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Ester {..});
@@ -1508,7 +1512,8 @@ fn finish_selected_organic_ast(
         // P-16.5.1.3.2: the source grouping depends on the selected
         // parent's actual substitutable positions, not its generated spelling.
         let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons,family).is_some();
-        let later_simple=unlocanted && !citation_words.is_empty();
+        let first_simple_after_peroxy=matches!(prefixes.as_slice(),[OrganicPrefixAst::PeroxyArm {..}])&&citation_words.len()==1;
+        let later_simple=unlocanted && !citation_words.is_empty() && !first_simple_after_peroxy;
         // P-66.1.1.4.3: a complete amido source is the same actual
         // substituted N node with an acid-derived carbonyl child.
         if let Some(token)=super::plan::amido_prefix::parse_token(word,unlocanted)? {
@@ -1539,6 +1544,39 @@ fn finish_selected_organic_ast(
                 super::plan::ester_prefix::SourceUnit::Acyloxy(source)=>OrganicPrefixAst::Acyloxy {locant,source:Box::new(source.clone()),citation_word:token.word.clone()},
             });}
             rest=token.tail.strip_prefix('-').unwrap_or(token.tail);continue;
+        }
+        // P-65.1.5.1/P-65.2.1.6: a localized compound prefix
+        // carries both atoms, including which one holds the hydrogen.
+        if matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}) {
+            let mut localized=None;
+            for (count,m) in super::orthography::source_multipliers(word) {
+                let Some(text)=word.strip_prefix(m) else{continue;};
+                let Some((inner,tail,mark))=super::orthography::split_source_enclosure(text).map_err(|m|invalid(&m))? else{continue;};
+                if matches!(inner,"sulfanyloxy"|"hydroxysulfanyl"){
+                    let p=if inner=="sulfanyloxy"{8}else{16};
+                    localized=Some((count,m,inner,tail,mark,0,p,None,false));break;
+                }
+                if let Some((d,s,t,general))=super::p65_carbonic::peroxy_source(inner) {
+                    localized=Some((count,m,inner,tail,mark,d,s,Some(t),general));break;
+                }
+                if let Some((d,s,general))=super::p65_carbonic::localized_source(inner) {
+                    localized=Some((count,m,inner,tail,mark,d,s,None,general));break;
+                }
+            }
+            if let Some((count,m,inner,tail,mark,double,single,distal,general))=localized {
+                let positions=if let Some(ls)=locants {ls}
+                    else if let Some(l)=sole_parent_prefix_position(&principal,carbons,family) {vec![l;count]}
+                    else{return Err(unsupported("compound carboxy prefix requires a locant"));};
+                if positions.len()!=count{return Err(invalid("compound carboxy locant count"));}
+                syntax_qualified&=mark==super::plan::derived_residue_marks(inner).0&&super::alkane::prefix_multiplier(count,true).as_deref()==Some(m);
+                general_form|=general;
+                citation_words.push(inner.to_owned());
+                for locant in positions {prefixes.push(if double==0 {OrganicPrefixAst::PeroxyArm{locant,proximal:single}}
+                else if let Some(t)=distal {
+                    OrganicPrefixAst::PeroxyAcyl{locant,elements:[double,single,t],word:inner.into()}
+                }else{OrganicPrefixAst::ChalcogenCarboxy{locant,double,single,word:inner.into()}});}
+                rest=tail.strip_prefix('-').unwrap_or(tail);continue;
+            }
         }
         // P-64.5.1/P-65.1.7/P-16: reuse the independently interpreted
         // acid-reference/free-valence child, never an enumerated whole graph.
@@ -1732,6 +1770,7 @@ fn finish_selected_organic_ast(
             ("sulfanylidene",16,None), // P-65.6.3.3.7.1: actual C=S.
             ("selanylidene",34,None),
             ("tellanylidene",52,None),
+            ("sulfanyl",16,None),("selanyl",34,None),("tellanyl",52,None),
             ("nitro", 7, None),
             ("amino", 7, None),   // P-62.2.3: subordinate NH2 attachment.
             ("carboxy", 6, None), // P-65.6.2.3.1: complete free COOH prefix.
@@ -1746,6 +1785,7 @@ fn finish_selected_organic_ast(
                 break;
             }
             if base=="hydroxyimino" && !matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Ester {..}) {continue;}
+            if matches!(base,"sulfanyl"|"selanyl"|"tellanyl")&&!matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}) {continue;}
             if base=="nitro" {
                 let aryl=family==ParentFamily::BenzeneParent && removed_h_sites.is_some();
                 let acid=family==ParentFamily::BenzoicParent && matches!(principal,
@@ -2004,6 +2044,8 @@ fn finish_selected_organic_ast(
                 OrganicPrefixAst::Carboxy { locant }
             } else if z == 7 {
                 OrganicPrefixAst::Amino { locant }
+            } else if matches!(z,16|34|52) {
+                OrganicPrefixAst::ChalcogenHydride {locant,atomic_number:z}
             } else if z == 8 {
                 OrganicPrefixAst::Hydroxy { locant }
             } else {
@@ -2590,7 +2632,7 @@ fn interpret_organic_ast_with_group(
             // P-65.1.7.1/P-64.5.1: bind the actual carbonyl free valence.
             if *locant==0 || *locant>ast.carbons {return Err(invalid("acyl parent locant outside skeleton"));}
             let fragment=source.graph();let sites=source.sites();
-            if sites.len()!=1 || !(matches!(prefix,OrganicPrefixAst::Acyl {..})&&source.methanechalcogenoyl())&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo)
+            if sites.len()!=1 || !(matches!(prefix,OrganicPrefixAst::Acyl {..})&&source.chalcogen_acyl())&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo)
                 || !fragment.stereo.is_empty() || fragment.atoms.iter().any(|a|a.isotope.is_some()||a.formal_charge!=0||a.radical!=RadicalState::None) {return Err(unsupported("nonordinary acyl child requires its own composition"));}
             let mut ids=std::collections::HashMap::new();
             for a in &fragment.atoms {let i=add(&mut g,a.atomic_number);let id=g.atoms[i].id.clone();g.atoms[i]=a.clone();g.atoms[i].id=id;ids.insert(a.id.clone(),i);}
@@ -2618,6 +2660,10 @@ fn interpret_organic_ast_with_group(
             if locant==0 || locant>ast.carbons {return Err(invalid("oxo locant outside parent"));}
             let oxygen=add(&mut g,8);bond(&mut g,locant-1,oxygen,BondKind::Double);
             continue;
+        }
+        if let OrganicPrefixAst::ChalcogenHydride {locant,atomic_number}=*prefix {
+            if locant==0||locant>ast.carbons||!matches!(atomic_number,16|34|52) {return Err(invalid("single chalcogen outside parent"));}
+            let atom=add(&mut g,atomic_number);bond(&mut g,locant-1,atom,BondKind::Single);continue;
         }
         if let OrganicPrefixAst::Chalcogenylidene {locant,atomic_number}=*prefix {
             // P-65.6.3.3.7.1/P-65.1.5.1: the localized prefix creates
@@ -2673,6 +2719,24 @@ fn interpret_organic_ast_with_group(
         }
         // P-65.6.2.3.1: construct all three carboxy atoms at their real
         // attachment; suffix-group mapping stays distinct from these prefixes.
+        if let OrganicPrefixAst::PeroxyArm{locant,proximal}=*prefix {
+            if locant==0||locant>ast.carbons||!matches!(proximal,8|16){return Err(invalid("peroxy arm outside parent"));}
+            let p=add(&mut g,proximal);bond(&mut g,locant-1,p,BondKind::Single);
+            let t=add(&mut g,if proximal==8{16}else{8});bond(&mut g,p,t,BondKind::Single);continue;
+        }
+        if let OrganicPrefixAst::PeroxyAcyl{locant,elements:[d,p,t],..}=*prefix {
+            if locant==0||locant>ast.carbons||!matches!(d,8|16|34|52)||!matches!((p,t),(16,8)|(8,16)){return Err(invalid("peroxyacyl outside parent"));}
+            let c=add(&mut g,6);bond(&mut g,locant-1,c,BondKind::Single);
+            let double=add(&mut g,d);bond(&mut g,c,double,BondKind::Double);
+            let proximal=add(&mut g,p);bond(&mut g,c,proximal,BondKind::Single);
+            let distal=add(&mut g,t);bond(&mut g,proximal,distal,BondKind::Single);continue;
+        }
+        if let OrganicPrefixAst::ChalcogenCarboxy{locant,double,single,..}=*prefix {
+            if locant==0||locant>ast.carbons||![double,single].iter().all(|z|matches!(z,8|16|34|52)){return Err(invalid("localized carboxy prefix outside domain"));}
+            let c=add(&mut g,6);bond(&mut g,locant-1,c,BondKind::Single);
+            let d=add(&mut g,double);bond(&mut g,c,d,BondKind::Double);
+            let s=add(&mut g,single);bond(&mut g,c,s,BondKind::Single);continue;
+        }
         if let OrganicPrefixAst::Carboxy { locant } = *prefix {
             if locant == 0 || locant > ast.carbons {
                 return Err(invalid("carboxy locant outside parent"));
@@ -2826,10 +2890,13 @@ match p {
                     OrganicPrefixAst::Hydroxyimino {locant} => ("hydroxyimino".into(),*locant),
                     OrganicPrefixAst::Nitro {locant} => ("nitro".into(),*locant),
                     OrganicPrefixAst::Oxo {locant} => ("oxo".into(),*locant),
+                    OrganicPrefixAst::ChalcogenHydride {locant,atomic_number} => (super::plan::chalcogen_hydride(*atomic_number).into(),*locant),
                     OrganicPrefixAst::Chalcogenylidene {locant,atomic_number} => (match atomic_number {16=>"sulfanylidene",34=>"selanylidene",52=>"tellanylidene",_=>unreachable!()}.into(),*locant),
                     OrganicPrefixAst::Hydroxy { locant } => ("hydroxy".to_string(), *locant),
                     OrganicPrefixAst::Amino { locant } => ("amino".to_string(), *locant),
                     OrganicPrefixAst::SubstitutedAmino { locant, citation_word, .. } => (citation_word.clone(), *locant),
+                    OrganicPrefixAst::PeroxyArm{locant,proximal}=>((if *proximal==8{"sulfanyloxy"}else{"hydroxysulfanyl"}).into(),*locant),
+                    OrganicPrefixAst::PeroxyAcyl{locant,word,..}|OrganicPrefixAst::ChalcogenCarboxy{locant,word,..}=>(word.clone(),*locant),
                     OrganicPrefixAst::Carboxy { locant } => ("carboxy".to_string(), *locant),
                     OrganicPrefixAst::Cyano {locant} => ("cyano".into(),*locant),
                     OrganicPrefixAst::ChalcogenEther {locant,citation_word,..}|OrganicPrefixAst::AminoOxy {locant,citation_word,..} => (citation_word.clone(),*locant),
@@ -3121,6 +3188,25 @@ fn general_chain_alternative_qualified(graph:&ChemicalGraphV1,ast:&OrganicNameAs
         (OrganicPrincipalAst::Hydride,None)=>(None,std::collections::BTreeSet::new()),
         _=>return false,
     };
+    // P-65.1.5.1: a terminal compound prefix on a shorter
+    // acyclic acid is General. Verify the same suffix, entire written
+    // path and actual localized final site in the longer parent.
+    if role==Some(R::PrincipalAcid)&&ast.family==ParentFamily::SaturatedCarbonChain
+        &&ast.carbons>=2&&let [OrganicPrefixAst::ChalcogenCarboxy{locant,..}|OrganicPrefixAst::PeroxyAcyl{locant,..}]=ast.prefixes.as_slice()
+        &&*locant==ast.carbons&&let Ok(Some(plan))=plan_organic_graph(graph)&&let Some(p)=plan.structure
+        &&p.parent_family()==ParentFamily::SaturatedCarbonChain&&p.numbering().len()==ast.carbons+1
+        &&p.numbering().iter().take(ast.carbons).zip(&graph.atoms).all(|(n,a)|n.atom==a.id)
+        &&sites.len()==1&&sites.contains(&p.numbering()[0].atom)
+        &&let Some(end)=p.numbering().last()
+    {
+        return match &ast.prefixes[0] {
+            OrganicPrefixAst::ChalcogenCarboxy{double,single,..}=>crate::chemistry::terminal_chalcogens(graph,&end.atom)
+                .is_some_and(|pair|(pair.double.atomic_number,pair.single.atomic_number)==(*double,*single)),
+            OrganicPrefixAst::PeroxyAcyl{elements,..}=>crate::chemistry::peroxy_chalcogens(graph,&end.atom)
+                .is_some_and(|atoms|atoms.map(|a|a.atomic_number)==*elements),
+            _=>false,
+        };
+    }
     // P-65.1.6.3: a terminal formyl on an unbranched acid may
     // describe the same chain with one fewer numbered carbon. Require
     // the exact suffix atom, the complete written path and a final CHO.
@@ -3359,17 +3445,11 @@ fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option
             (&text[..i],&text[i..])
         };
         if !tail.is_empty()&&!tail.starts_with('-')&&!unlocanted {continue;}
-        // Table 6.4: contracted chalcogen formyl prefixes are
-        // general alternatives, with the same actual chalcogen site.
-        let expanded=match inner {
-            "thioformyl"=>"methanethioyl","selenoformyl"=>"methaneselenoyl","telluroformyl"=>"methanetelluroyl",_=>inner
-        };
-        let Some(mut source)=super::functional_acyl::parse_functional_acyl_structure(expanded)? else {continue;};
-        if expanded!=inner {source.reference.general=true;}
-        if source.sites().len()!=1 || !source.methanechalcogenoyl()&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
+        let Some(source)=super::functional_acyl::parse_functional_acyl_structure(inner)? else {continue;};
+        if source.sites().len()!=1 || !source.chalcogen_acyl()&&!source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
         // P-16.5.1.1/.2: retained acryloyl has no internal locant;
         // a systematic prop-2-enoyl does, even for the same actual fragment.
-        let complex=source.methanechalcogenoyl()||source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
+        let complex=source.chalcogen_acyl()||source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple)&&b.atoms.iter().all(|id|source.graph().atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)));
         let marks=super::plan::derived_residue_marks(inner);
         let qualified=source.source_qualified() && framed==(complex||later_simple) && (!framed||text.starts_with(marks.0))
@@ -3515,7 +3595,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     let Some(ast)=finish_selected_organic_ast(parent,prefix,None,Vec::new(),true,None,false,Some(&sites),0,0)?
         else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
-        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
+        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::PeroxyAcyl {..}|OrganicPrefixAst::ChalcogenCarboxy {..}|OrganicPrefixAst::ChalcogenHydride {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
     // candidates only as a source property; never gate graph construction.
     let (branch_qualified,terminal_general)={
@@ -3987,7 +4067,7 @@ pub(crate) fn carbon_residue_graph_at(
     if attachment_locant == 0 || attachment_locant > carbons { return Err(invalid("carbon residue attachment outside parent")); }
     if prefixes
         .iter()
-        .any(|p| !matches!(p, OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen { .. }|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
+        .any(|p| !matches!(p, OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::PeroxyAcyl {..}|OrganicPrefixAst::ChalcogenCarboxy {..}|OrganicPrefixAst::ChalcogenHydride {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen { .. }|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
     {
         return Err(unsupported(
             "carbon residue prefix class outside migrated attachment grammar",

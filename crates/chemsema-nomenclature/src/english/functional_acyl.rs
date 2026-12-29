@@ -188,10 +188,11 @@ impl MappedFunctionalAcyl {
             .all(|(c, _)| !parent.numbering().iter().any(|p| &p.atom == c));
         let root = if external {
             parent.external_acid_operation(kind.external_suffix())?
-        } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
+        } else if matches!(parent.parent_family(),ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
             && self.sites.len() == 1
         {
-            format!("{}ane{}", super::plan::carbon_root(n)?, kind.suffix())
+            // P-65.1.7.3.3: the unelided ene/yne stem precedes thioyl etc.
+            format!("{}{}", parent.carbon_parent_hydride_word()?, kind.suffix())
         } else if parent.parent_family() == ParentFamily::SaturatedCarbonChain
             && self.sites.len() == 2
         {
@@ -309,14 +310,16 @@ pub(crate) fn plan_functional_acyl(
 /// and the complete original open fragment (no fictitious completed molecule).
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub struct AcylSubstituentPlan { acyl: MappedFunctionalAcyl, preferred_issue:Option<NamingFailure> }
-// P-66.6.3 Table 6.4: a single H-C(=Ch)- port, not a
-// general permission to substitute arbitrary chalcogen acyl groups.
-fn external_chalcogen(g:&ChemicalGraphV1,kinds:&[FunctionalAcylKind])->bool {
+// P-65.1.7.2.3/.4.1: the actual double-bonded chalcogen
+// determines the prefix. This test is never an amide/ester port test.
+fn chalcogen_acyl(kinds:&[FunctionalAcylKind])->bool {
     matches!(kinds,[FunctionalAcylKind::Thio|FunctionalAcylKind::Seleno|FunctionalAcylKind::Telluro])
-        &&g.atoms.len()==2&&g.atoms.iter().any(|a|a.atomic_number==6&&a.implicit_hydrogens==1)
 }
 impl AcylSubstituentPlan {
-    pub(crate) fn methanechalcogenoyl(&self)->bool {external_chalcogen(self.fragment(),&self.acyl.kinds)}
+    pub(crate) fn chalcogen_acyl(&self)->bool {chalcogen_acyl(&self.acyl.kinds)}
+    pub fn double_bonded_atom(&self)->&str {&self.acyl.sites[0].1}
+    pub fn kind(&self)->FunctionalAcylKind {self.acyl.kinds[0]}
+    pub(crate) fn methanechalcogenoyl(&self)->bool {self.chalcogen_acyl()&&self.fragment().atoms.len()==2&&self.fragment().atoms.iter().any(|a|a.id==self.carbon()&&a.implicit_hydrogens==1)}
     pub fn fragment(&self)->&ChemicalGraphV1 {&self.acyl.fragment}
     pub fn carbon(&self)->&str {&self.acyl.sites[0].0}
     pub fn oxygen(&self)->&str {&self.acyl.sites[0].1}
@@ -325,7 +328,7 @@ impl AcylSubstituentPlan {
     pub(crate) fn preferred_issue(&self)->Option<&NamingFailure> {self.preferred_issue.as_ref()}
     pub(crate) fn is_oxalo(&self)->bool {super::p65_acyl_classes::is_oxalo_fragment(self.fragment(),self.carbon())}
     pub(crate) fn complex(&self)->bool {
-        if self.methanechalcogenoyl(){return true;}
+        if self.chalcogen_acyl(){return true;}
         if self.is_oxalo(){return false;}
         // P-66.1.1.4.5.1: intrinsic NH2/oxo does not make bare
         // oxamoyl compound; actual N children do require their enclosure.
@@ -360,7 +363,7 @@ pub(crate) fn plan_acyl_substituent_with_status(g:&ChemicalGraphV1,root:&str,all
     if !acyl.all_oxo() {
         // This operation attaches through a C-C bond. It cannot extend
         // an ester or amide consumer's oxygen-only fragment contract.
-        if !external_chalcogen(&fragment,&acyl.kinds) || !g.bonds.iter().any(|b|
+        if !chalcogen_acyl(&acyl.kinds) || !g.bonds.iter().any(|b|
             b.kind==BondKind::Single&&b.atoms.iter().any(|id|id==root)&&b.atoms.iter().any(|id|
                 !allowed.contains(id)&&g.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6))) {return Ok(None);}
     }
@@ -389,7 +392,7 @@ pub(crate) fn oxo_source_from_acid_ast(ast:&super::organic_parser::OrganicNameAs
         source_issue:None,kinds:vec![FunctionalAcylKind::Oxo]})
 }
 impl ParsedFunctionalAcyl {
-    pub(crate) fn methanechalcogenoyl(&self)->bool {external_chalcogen(self.graph(),&self.kinds)}
+    pub(crate) fn chalcogen_acyl(&self)->bool {chalcogen_acyl(&self.kinds)}
     pub fn kinds(&self) -> &[FunctionalAcylKind] {
         &self.kinds
     }
@@ -422,6 +425,16 @@ pub fn parse_functional_acyl_structure(
         FunctionalAcylKind::Seleno,
         FunctionalAcylKind::Telluro,
     ] {
+        // P-65.1.7.2.3/.3.3: only monocarboxylic retained roots.
+        let modifier=kind.suffix().strip_suffix("yl").unwrap();
+        if let Some(base)=word.strip_prefix(modifier)
+            && matches!(base,"formyl"|"acetyl"|"benzoyl"|"propionyl"|"butyryl"|"acryloyl"|"methacryloyl")
+            && let Some(mut reference)=parse_mapped_carboacyl(base)?
+            && reference.sites.len()==1 {
+            reference.general=true;
+            apply_kinds(&mut reference,&[kind])?;
+            return Ok(Some(qualify_reference(reference,vec![kind])));
+        }
         let normalized = if let Some(stem) = word.strip_suffix(kind.external_suffix()) {
             Some(format!("{stem}carbonyl"))
         } else if let Some(stem) = word

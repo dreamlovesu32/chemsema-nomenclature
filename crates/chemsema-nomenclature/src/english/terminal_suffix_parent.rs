@@ -62,10 +62,51 @@ pub(super) fn candidate_paths_in_component(g:&ChemicalGraphV1,carbons:&BTreeSet<
     let root=*nodes.iter().next().unwrap();let mut reached=HashSet::new();let mut pending=vec![root];
     while let Some(i)=pending.pop(){if !nodes.contains(&i)||!reached.insert(i){continue;}pending.extend(index.adjacency[i].iter().copied());}
     let edges=nodes.iter().map(|i|index.adjacency[*i].iter().filter(|n|nodes.contains(n)).count()).sum::<usize>()/2;
-    if reached!=nodes||edges+1<nodes.len()||edges>nodes.len(){return Ok(None);}
+    if reached!=nodes||edges+1<nodes.len(){return Ok(None);}
     // P-22/P-44: a heteroatom closing this carbon component belongs
     // to its heteroskeletal family, not a cut carbon-parent construction.
     if g.atoms.iter().filter(|a|!carbons.contains(&a.id)).any(|a|neighbors(g,&a.id).iter().filter(|(n,_)|carbons.contains(*n)).count()>1){return Ok(None);}
+    // P-44.1.1/P-52.2.8. A separate cyclic acyl arm does not
+    // disqualify a ring carrying every terminal group. Acyclic paths
+    // cannot incorporate those sites without opening that ring.
+    if edges>nodes.len() {
+        if !matches!(role,GroupRole::PrincipalAcid|GroupRole::PrincipalAmide|GroupRole::PrincipalNitrile)
+            ||include_ordinary {return Ok(None);}
+        check_mapped_atom_budget(g.atoms.len())?;
+        let blocks=crate::chemistry::biconnected_atom_blocks(g)
+            .map_err(|message|NamingFailure::InvalidInput{message})?;
+        let mut rings=Vec::new();
+        let mut seen=BTreeSet::new();
+        for block in blocks {
+            let core=block.iter().map(|&i|g.atoms[i].id.clone()).collect::<BTreeSet<_>>();
+            if !core.is_subset(&carbons)||!seen.is_disjoint(&core){return Ok(None);}
+            seen.extend(core.iter().cloned());
+            let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&core)
+                .map_err(|message|NamingFailure::InvalidInput{message})? else{return Ok(None);};
+            if cycle.len()!=core.len(){return Ok(None);}
+            rings.push(cycle);
+        }
+        let mut candidates=Vec::new();
+        for path in rings {
+            if projection(g,&path,groups).is_none_or(|v|v.len()!=sites.len()){continue;}
+            let core=path.iter().cloned().collect::<BTreeSet<_>>();
+            if benzene_cycle(g,&core,&path[0]).is_none()&&alicyclic_parent(g,&core).is_none(){return Ok(None);}
+            // Limit this expansion to rings wholly owned by a cut
+            // C(=Ch) arm. Other ring assemblies have separate methods.
+            let allowed=g.atoms.iter().filter(|a|!core.contains(&a.id)).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+            let mut covered=core.clone();
+            for parent in &path {
+                for (root,k) in neighbors(g,parent) {
+                    if k!=BondKind::Single||!carbons.contains(root)||core.contains(root) {continue;}
+                    if neighbors(g,root).iter().any(|(id,b)|*b==BondKind::Double&&g.atoms.iter().any(|a|a.id==*id&&matches!(a.atomic_number,8|16|34|52))) {
+                        covered.extend(super::super::rooted_residue::component(g,root,parent,&allowed));
+                    }
+                }
+            }
+            if seen.is_subset(&covered){candidates.push(path);}
+        }
+        return Ok((!candidates.is_empty()).then_some(candidates));
+    }
     // Preserve the established acyclic mono/di incorporated owner.
     if edges+1==nodes.len()&&sites.len()<=2&&!include_ordinary{return Ok(None);}
     let mut paths=Vec::new();let mut core=BTreeSet::new();

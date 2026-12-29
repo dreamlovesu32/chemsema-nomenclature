@@ -677,7 +677,7 @@ const SOURCE_FRAGMENTS: &[SourceFragment] = &[
     // P-65.2.1.7 method (2) is preferred and method (3) is a general
     // thiohydroperoxy alternative for the same source graph.
     source_pref(
-        "(hydroxysulfanyl)carbonselenoyl",
+        "(hydroxysulfanyl)carbonoselenoyl",
         "OSC=[Se]",
         2,
         "P-65.2.1.7",
@@ -836,6 +836,66 @@ const fn fragment_general(
     }
 }
 
+// P-65.2.1.6. The two positions are ordered. A position-free
+// mixed prefix is not evidence for either localized structure.
+const LIGANDS:[(u8,&str,&str);4]=[(8,"","carbonyl"),(16,"thio","carbonothioyl"),
+    (34,"seleno","carbonoselenoyl"),(52,"telluro","carbonotelluroyl")];
+pub(super) fn localized_word(double:u8,single:u8)->String {
+    let (_,modifier,suffix)=LIGANDS.iter().find(|x|x.0==double).unwrap();
+    if double==single {return format!("di{modifier}carboxy");}
+    format!("{}{suffix}",super::plan::chalcogen_hydride(single))
+}
+// P-65.1.5.3/P-65.2.1.7: proximal then distal, from C out.
+pub(super) fn peroxy_word(d:u8,proximal:u8,distal:u8)->String {
+    let root=LIGANDS.iter().find(|x|x.0==d).unwrap().2;
+    let arm=if proximal==8 {format!("{}oxy",super::plan::chalcogen_hydride(distal))}
+        else {format!("{}{}",super::plan::chalcogen_hydride(distal),super::plan::chalcogen_hydride(proximal))};
+    format!("({arm}){root}")
+}
+pub(super) fn peroxy_source(word:&str)->Option<(u8,u8,u8,bool)> {
+    let (unit,tail)=word.strip_prefix('(')?.split_once(')')?;
+    let d=LIGANDS.iter().find(|x|x.2==tail)?.0;
+    let (proximal,distal,general)=match unit {
+        "hydroxysulfanyl"=>(16,8,false),"sulfanyloxy"=>(8,16,false),
+        "OS-thiohydroperoxy"=>(16,8,true),"SO-thiohydroperoxy"=>(8,16,true),
+        _=>return None,
+    };
+    Some((d,proximal,distal,general))
+}
+pub(super) fn localized_source(word:&str)->Option<(u8,u8,bool)> {
+    for (double,modifier,suffix) in LIGANDS {
+        if double!=8&&word.strip_prefix("di").and_then(|v|v.strip_suffix("carboxy"))==Some(modifier) {
+            return Some((double,double,false));
+        }
+        if let Some(prefix)=word.strip_suffix(suffix) {
+            let (single,_,_)=LIGANDS.into_iter().find(|x|super::plan::chalcogen_hydride(x.0)==prefix)?;
+            if double!=8||single!=8{return Some((double,single,double==single));}
+        }
+    }
+    None
+}
+fn localized_result(double:u8,single:u8)->NamingResult {
+    NamingResult{name:localized_word(double,single),language:NamingLanguage::English,
+        kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions:vec![RuleDecision{rule_id:"en.iupac2013.p65.2.1.specified-chalcogen-concatenation".into(),
+        source_section:"P-65.2.1.6".into(),summary:"selected a carbon-bound prefix from the two terminal atoms and their actual bond orders".into()}],warnings:vec![]}
+}
+fn localized_fragment(g:&ChemicalGraphV1)->Option<NamingResult> {
+    if g.atoms.len()!=3||g.bonds.len()!=2||!g.stereo.is_empty()||
+        g.components.len()!=1||g.components[0].count!=1||g.atoms.iter().any(|a|a.isotope.is_some()||a.formal_charge!=0){return None;}
+    let topology=g.free_valence_topology().ok()?;
+    let [site]=topology.sites.as_slice() else{return None;};
+    if site.order!=FreeValenceOrderV1::Single{return None;}
+    let mut reference=g.clone();
+    let c=reference.atoms.iter_mut().find(|a|a.id==site.atom&&a.atomic_number==6)?;
+    if c.implicit_hydrogens!=0||!matches!(c.radical,RadicalState::None|RadicalState::Doublet){return None;}
+    // Legacy P-65 fragments mark the very same open site as doublet.
+    c.radical=RadicalState::None;
+    let pair=crate::chemistry::terminal_chalcogens(&reference,&site.atom)?;
+    let (d,s)=(pair.double.atomic_number,pair.single.atomic_number);
+    (d!=8||s!=8).then(||localized_result(d,s))
+}
+
 pub(crate) fn name_p65_2_1_carbonic_group_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -853,6 +913,7 @@ fn name_p65_2_1_carbonic_group(
     kind: NameKind,
 ) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(result)=localized_fragment(graph){return Ok(result);}
     for row in FRAGMENT_PATTERNS.iter().filter(|row| row.kind == kind) {
         let expected = fragment_graph(row)?;
         if graph.is_isomorphic_to(&expected).map_err(invalid)? {
@@ -882,6 +943,21 @@ fn name_p65_2_1_carbonic_group(
 }
 
 pub(crate) fn parse_p65_2_1_carbonic_group(name: &str) -> Result<P6521ParseResult, NamingFailure> {
+    if let Some((d,s,general))=localized_source(name) {
+        let mut b=Builder::new();
+        let carbon=b.atom(6,0);
+        let double=b.atom(d,0);
+        let single=b.atom(s,1);
+        b.bond(carbon,double,BondKind::Double);
+        b.bond(carbon,single,BondKind::Single);
+        b.atoms[carbon].radical=RadicalState::Doublet;
+        let atom=b.atoms[carbon].id.clone();
+        let mut graph=b.finish()?;
+        graph.set_free_valence_topology(FreeValenceTopologyV1{sites:vec![FreeValenceSiteV1{atom,order:FreeValenceOrderV1::Single}]}).map_err(invalid)?;
+        let result=localized_result(d,s);
+        return Ok(P6521ParseResult{graph,canonical_name:result.name,decisions:result.decisions,
+            kind:if general{NameKind::Systematic}else{NameKind::Preferred},warnings:vec![]});
+    }
     if let Some(source) = SOURCE_FRAGMENTS.iter().find(|source| source.name == name) {
         let graph = source_fragment_graph(source)?;
         let mut named = name_p65_2_1_carbonic_group(&graph, source.kind)?;
@@ -1568,8 +1644,18 @@ mod tests {
                     },
                 )
                 .unwrap_or_else(|error| panic!("{} name: {error:?}", source.name));
-            if !source.method.contains("position-unspecified") {
-                assert_eq!(named.name, source.name);
+            // V3 pp.597–598: a Systematic request permits the preferred
+            // prefix. The supplied General spelling is tested below.
+            let expected=match source.name {
+                "sulfanylcarbonothioyl"=>"dithiocarboxy",
+                "(OS-thiohydroperoxy)carboselenoyl"=>"(hydroxysulfanyl)carbonoselenoyl",
+                "[(SO-thiohydroperoxy)carbonyl]oxy"=>"[(sulfanyloxy)carbonyl]oxy",
+                "[(dithiohydroperoxy)carbonyl]oxy"=>"(disulfanylcarbonyl)oxy",
+                other=>other,
+            };
+            if !source.method.contains("position-unspecified"){
+                assert_eq!(named.name,expected);
+                assert_eq!(named.kind,NameKind::Preferred);
             }
             assert!(
                 named
@@ -1598,6 +1684,11 @@ mod tests {
                 })
                 .unwrap_or_else(|error| panic!("{name} parse: {error:?}"));
             assert_eq!(parsed.kind, source.kind);
+            let expected=source_fragment_graph(source).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&expected).unwrap(),"{name}");
+            if source.kind==NameKind::Systematic {
+                assert!(engine.parse_name(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err(),"{name}");
+            }
         }
     }
 

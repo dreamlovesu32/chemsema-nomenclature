@@ -2581,6 +2581,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::acid_replacement::oxygen_derivative(graph,options.kind)? {
             return finish_public_name_result(named,options.kind);
         }
+        if let Some(named)=crate::english::chalcogen_acid::neutral_acid(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::imidic_site::name_acid(graph,options.kind)? {
             return finish_public_name_result(named,options.kind);
         }
@@ -3363,6 +3366,9 @@ impl EnglishIupac2013Engine {
             return Ok(parsed);
         }
         if let Some(parsed)=crate::english::acid_replacement::parse_oxygen_derivative(input,context,evidence)? {
+            return Ok(parsed);
+        }
+        if let Some(parsed)=crate::english::chalcogen_acid::parse_neutral(input,context,evidence)? {
             return Ok(parsed);
         }
         if let Some(parsed)=crate::english::imidic_site::parse_acid(input,context,evidence)? {

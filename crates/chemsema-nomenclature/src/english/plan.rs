@@ -219,6 +219,11 @@ pub enum SubstituentStructure {
     Oxo {oxygen:String},
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
     Chalcogenylidene {atom:String,kind:super::functional_acyl::FunctionalAcylKind},
+    /// P-65.1.5.1: actual single-bound Ch-H and exterior C(=Ch)Ch'H.
+    ChalcogenHydride {atom:String,atomic_number:u8},
+    PeroxyArm {proximal:String,distal:String,proximal_z:u8},
+    PeroxyAcyl {carbon:String,double:String,proximal:String,distal:String,elements:[u8;3]},
+    ChalcogenCarboxy {carbon:String,double:String,single:String,double_z:u8,single_z:u8},
     Cyano {carbon:String,nitrogen:String},
     Hydroxyimino {nitrogen:String,oxygen:String},
     Nitro {nitrogen:String,oxo:String,anion:String},
@@ -1047,6 +1052,10 @@ impl MappedNamePlan {
                     SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
                     SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
+                    SubstituentStructure::PeroxyArm {proximal_z,..}=>if *proximal_z==8{"sulfanyloxy".into()}else{"hydroxysulfanyl".into()},
+                    SubstituentStructure::PeroxyAcyl {elements:[d,p,t],..}=>super::p65_carbonic::peroxy_word(*d,*p,*t),
+                    SubstituentStructure::ChalcogenCarboxy {double_z,single_z,..}=>super::p65_carbonic::localized_word(*double_z,*single_z),
+                    SubstituentStructure::ChalcogenHydride {atomic_number,..}=>chalcogen_hydride(*atomic_number).into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                     SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
                     SubstituentStructure::Nitro {..} => "nitro".into(),
@@ -1126,7 +1135,11 @@ impl MappedNamePlan {
                             SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
                             SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
-                            SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
+                            SubstituentStructure::PeroxyArm {proximal_z,..}=>if *proximal_z==8{"sulfanyloxy".into()}else{"hydroxysulfanyl".into()},
+                    SubstituentStructure::PeroxyAcyl {elements:[d,p,t],..}=>super::p65_carbonic::peroxy_word(*d,*p,*t),
+                    SubstituentStructure::ChalcogenCarboxy {double_z,single_z,..}=>super::p65_carbonic::localized_word(*double_z,*single_z),
+                    SubstituentStructure::ChalcogenHydride {atomic_number,..}=>chalcogen_hydride(*atomic_number).into(),
+                    SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                             SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
                             SubstituentStructure::Nitro {..} => "nitro".into(),
                     SubstituentStructure::Nitroso {..} => "nitroso".into(),
@@ -1886,6 +1899,13 @@ impl MappedNamePlan {
         if self.substituents.iter().any(has_carbon_acyl) {
             result.decisions.push(decision("P-65.4.1","kept the mapped acyl name unchanged as a substituent prefix"));
         }
+        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::Acyl {plan} if plan.chalcogen_acyl()&&!plan.methanechalcogenoyl())) {
+            result.decisions.push(crate::RuleDecision {
+                rule_id:"en.iupac2013.p65.1.5.preferred-acyl-prefix".into(),
+                source_section:"P-65.1.5.1/P-65.1.7".into(),
+                summary:"retained the actual C=Ch site in the external carbon-bound acyl prefix".into(),
+            });
+        }
         if self.groups.iter().any(|g|g.role==GroupRole::AcylPrefix) {
             result.decisions.push(decision("P-64.5.1","named actual non-incorporated root carbonyl by its mapped preferred acyl prefix"));
         }
@@ -1901,6 +1921,15 @@ impl MappedNamePlan {
             }
         }
         if principal_role==Some(GroupRole::PrincipalAcid) {
+            if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::PeroxyAcyl {..}|SubstituentStructure::PeroxyArm {..})) {
+                result.decisions.push(crate::RuleDecision{rule_id:"en.iupac2013.p65.1.5.compound-prefix".into(),source_section:"P-65.1.5.3/P-65.2.1.7".into(),summary:"localized the two singly bound atoms from the exterior carbon outward".into()});
+            }
+            if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::ChalcogenCarboxy {..})) {
+                result.decisions.push(crate::RuleDecision{rule_id:"en.iupac2013.p65.1.5.compound-prefix".into(),source_section:"P-65.1.5.1/P-65.2.1.6".into(),summary:"cited the complete exterior localized chalcogen carboxy unit on a senior acid".into()});
+            }
+            if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::ChalcogenHydride {..}|SubstituentStructure::Chalcogenylidene {..})&&crate::chemistry::terminal_chalcogens(&self.graph,&s.parent_atom).is_some()) {
+                result.decisions.push(crate::RuleDecision{rule_id:"en.iupac2013.p65.1.5.terminal-simple-prefixes".into(),source_section:"P-65.1.5.1".into(),summary:"kept both localized terminal chalcogens as separate prefixes on the selected acid parent".into()});
+            }
             if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::Acyl {plan} if plan.methanechalcogenoyl())) {
                 result.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p66.6.3.subordinate-methanechalcogenoyl.mapped".into(),source_section:"P-66.6.3/Table 6.4/P-41".into(),summary:"kept the complete external H-C(=Ch) attachment under the senior acid".into()});
             }
@@ -3289,7 +3318,7 @@ fn plan_organic_graph_on_path(
                 let set=super::rooted_residue::component(graph,root,carbon,&allowed);
                 if !accounted.is_disjoint(&set) {return Ok(None);}
                 let Some(child)=super::rooted_residue::mapped_carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};
-                if let SubstituentStructure::Acyl {plan}=&child.structure && !plan.methanechalcogenoyl() {
+                if let SubstituentStructure::Acyl {plan}=&child.structure && !plan.chalcogen_acyl() {
                     groups.push(GroupAssignment {occurrence:FunctionalOccurrence::Carbonyl {carbon:plan.carbon().into(),oxygen:plan.oxygen().into()},role:GroupRole::AcylPrefix,parent_atom:carbon.clone()});
                 }
                 accounted.extend(set);substituents.push(child);
@@ -3317,6 +3346,43 @@ fn plan_organic_graph_on_path(
     // attachments. A remote residue has already claimed its own atoms.
     if family==ParentFamily::BenzoicParent && matches!(principal_class,Some("acids"|"esters"))
         && !nitro_sites.assign(&parent,&mut accounted,&mut substituents) {return Ok(None);}
+    // P-65.1.5.1: localized subordinate acid ends on this
+    // parent split into two independently numbered prefixes. Ordinary
+    // O sites still use the shared hydroxy and carbonyl facts below.
+    let mut terminal_oxo=BTreeSet::new();
+    if principal_class==Some("acids") {
+        for carbon in &path {
+            let site=if let Some([double,single,t])=crate::chemistry::peroxy_chalcogens(graph,carbon)
+                && matches!((single.atomic_number,t.atomic_number),(8,16)|(16,8)) {
+                if [double,single,t].iter().any(|a|accounted.contains(&a.id)){continue;}
+                accounted.insert(t.id.clone());
+                accounted.insert(single.id.clone());
+                substituents.push(SubstituentAttachment{parent_atom:carbon.clone(),attachment_atom:single.id.clone(),
+                    structure:SubstituentStructure::PeroxyArm{proximal:single.id.clone(),distal:t.id.clone(),proximal_z:single.atomic_number}});
+                crate::chemistry::TerminalChalcogens{double,single}
+            }else{
+                let Some(site)=crate::chemistry::terminal_chalcogens(graph,carbon) else {continue;};
+                if site.double.atomic_number==8&&site.single.atomic_number==8 {continue;}
+                if accounted.contains(&site.double.id)||accounted.contains(&site.single.id){continue;}
+                site
+            };
+            if site.double.atomic_number!=8 {
+                let kind=match site.double.atomic_number {
+                    16=>super::functional_acyl::FunctionalAcylKind::Thio,
+                    34=>super::functional_acyl::FunctionalAcylKind::Seleno,
+                    52=>super::functional_acyl::FunctionalAcylKind::Telluro,_=>unreachable!(),
+                };
+                accounted.insert(site.double.id.clone());
+                substituents.push(SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:site.double.id.clone(),
+                    structure:SubstituentStructure::Chalcogenylidene {atom:site.double.id.clone(),kind}});
+            } else {terminal_oxo.insert(site.double.id.clone());}
+            if site.single.atomic_number!=8 && !accounted.contains(&site.single.id) {
+                accounted.insert(site.single.id.clone());
+                substituents.push(SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:site.single.id.clone(),
+                    structure:SubstituentStructure::ChalcogenHydride {atom:site.single.id.clone(),atomic_number:site.single.atomic_number}});
+            }
+        }
+    }
     for fact in &facts {
         match fact {
             FunctionalOccurrence::Carbonyl {carbon,oxygen}
@@ -3337,7 +3403,7 @@ fn plan_organic_graph_on_path(
                     && adjacent.iter().any(|(id,k)| *k == BondKind::Single && parent.contains(*id))
                     && facts.iter().any(|f| matches!(f,
                         FunctionalOccurrence::Halogen { carbon: c, atomic_number: 9|17|35|53, .. } if c == carbon));
-                if !halo_end && adjacent.iter().any(|(id,_)|*id!=oxygen
+                if !halo_end && !terminal_oxo.contains(oxygen) && adjacent.iter().any(|(id,_)|*id!=oxygen
                     && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6)))
                     && !chalcogen_residue::aminooxy_carbonyl_site(graph,carbon,oxygen) {return Ok(None);}
                 accounted.insert(oxygen.clone());
@@ -4658,6 +4724,7 @@ pub(super) fn residue_complex_with_word(b:&SubstituentAttachment,word:&str)->boo
         SubstituentStructure::Carbamoyl {children,..}=>!children.is_empty(),
         SubstituentStructure::Hydroxyimino {..}|SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {..}=>!matches!(word,"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy"),
+        SubstituentStructure::ChalcogenCarboxy {..}|SubstituentStructure::PeroxyAcyl {..}|SubstituentStructure::PeroxyArm {..}=>true,
         SubstituentStructure::Acyl {plan}=>plan.complex(),
         SubstituentStructure::CarbonRing {branches,parent_multiple_bonds,..}=>!branches.is_empty()||!parent_multiple_bonds.is_empty(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
@@ -4669,6 +4736,9 @@ pub(super) fn residue_complex_with_word(b:&SubstituentAttachment,word:&str)->boo
     }
 }
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
+pub(crate) fn chalcogen_hydride(z:u8)->&'static str {
+    match z {8=>"hydroxy",16=>"sulfanyl",34=>"selanyl",52=>"tellanyl",_=>unreachable!("terminal chalcogen")}
+}
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
         SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children)?,
@@ -4683,7 +4753,11 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::Nitro {..}=>"nitro".into(),
         SubstituentStructure::Nitroso {..}=>"nitroso".into(),
         SubstituentStructure::Cyano {..}=>"cyano".into(),
-        SubstituentStructure::Chalcogenylidene {kind,..}=>kind.prefix().into(),
+        SubstituentStructure::PeroxyArm {proximal_z,..}=>if *proximal_z==8{"sulfanyloxy".into()}else{"hydroxysulfanyl".into()},
+                    SubstituentStructure::PeroxyAcyl {elements:[d,p,t],..}=>super::p65_carbonic::peroxy_word(*d,*p,*t),
+                    SubstituentStructure::ChalcogenCarboxy {double_z,single_z,..}=>super::p65_carbonic::localized_word(*double_z,*single_z),
+                    SubstituentStructure::ChalcogenHydride {atomic_number,..}=>chalcogen_hydride(*atomic_number).into(),
+                    SubstituentStructure::Chalcogenylidene {kind,..}=>kind.prefix().into(),
         SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),
         SubstituentStructure::Silyl {..}=>"silyl".into(),
         SubstituentStructure::Hydroxy {..}=>"hydroxy".into(),
@@ -4735,7 +4809,11 @@ pub(super) fn render_unlocanted_residue_groups(
     groups:&[super::alkane::PrefixGroup], words:&BTreeSet<String>, simple_locanted:&BTreeSet<String>, sole_position:bool,
 )->Option<String> {
     groups.iter().enumerate().map(|(index,g)| {
-        if sole_position && index>0 && !g.complex {
+        // P-16.5.1.3.2/P-65.1.5.3: in an acetic acid with a
+        // compound peroxy arm the oxo is the first simple prefix.
+        let first_simple=index==1 && groups[0].complex
+            && matches!(groups[0].base_name.as_str(),"hydroxysulfanyl"|"sulfanyloxy");
+        if sole_position && index>0 && !g.complex && !first_simple {
             let term=super::alkane::prefix_multiplier(g.locants.len(),false)?;
             return Some(format!("{term}{}",enclose_derived_residue(&g.base_name)));
         }

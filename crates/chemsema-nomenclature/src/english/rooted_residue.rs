@@ -152,12 +152,31 @@ fn carbon_child_with_order(
         }
         return Ok(None);
     }
+    // P-65.1.5.3: actual C(=Ch)-X-YH exterior acid derivative.
+    if allowed.len()==4 && order==FreeValenceOrderV1::Single
+        && g.atoms.iter().any(|a|a.id==carrier&&a.atomic_number==6)
+        && let Some([d,p,t])=crate::chemistry::peroxy_chalcogens(g,root)
+        && [d,p,t].iter().all(|a|allowed.contains(&a.id))
+        && matches!((p.atomic_number,t.atomic_number),(8,16)|(16,8)) {
+        return Ok(Some(Attachment{parent_atom:carrier.into(),attachment_atom:root.into(),
+            structure:Structure::PeroxyAcyl{carbon:root.into(),double:d.id.clone(),proximal:p.id.clone(),distal:t.id.clone(),
+                elements:[d.atomic_number,p.atomic_number,t.atomic_number]}}));
+    }
+    // P-65.1.5.1/P-65.2.1.6: the exterior atom is the free carbon,
+    // not an HO or HS site. Require the entire localized component.
+    if allowed.len()==3 && order==FreeValenceOrderV1::Single && g.atoms.iter().any(|a|a.id==carrier&&a.atomic_number==6)
+        && let Some(pair)=crate::chemistry::terminal_chalcogens(g,root)
+        && allowed.contains(&pair.single.id)&&allowed.contains(&pair.double.id)
+        && (pair.single.atomic_number!=8||pair.double.atomic_number!=8) {
+        return Ok(Some(Attachment{parent_atom:carrier.into(),attachment_atom:root.into(),
+            structure:Structure::ChalcogenCarboxy{carbon:root.into(),double:pair.double.id.clone(),single:pair.single.id.clone(),
+                double_z:pair.double.atomic_number,single_z:pair.single.atomic_number}}));
+    }
     // P-64.5.1/P-65.1.7: root C=O is acyl, not a 1-oxoalkyl PIN.
     // Noncarbon carrier families retain their separately owned acyl operations.
     if neighbors(g, root)
         .iter()
-        .any(|(id, k)| *k == BondKind::Double && (atom(id).atomic_number == 8 ||
-            allowed.len()==2&&atom(root).implicit_hydrogens==1&&matches!(atom(id).atomic_number,16|34|52)))
+        .any(|(id, k)| *k == BondKind::Double && matches!(atom(id).atomic_number,8|16|34|52))
     {
         // P-64.5.1: an acyl attachment is Single; a multiply attached
         // carbonyl root is outside this reviewed acyl-child operation.

@@ -231,6 +231,47 @@ pub enum FunctionalOccurrence {
     },
 }
 
+/// Neutral terminal C(=Ch)-Ch'H, including O/O. Both terminal atoms
+/// and their actual bond orders are retained. No acid priority is implied.
+pub(crate) struct TerminalChalcogens<'a> {
+    pub double:&'a crate::graph::AtomV1,
+    pub single:&'a crate::graph::AtomV1,
+}
+pub(crate) fn terminal_chalcogens<'a>(g:&'a ChemicalGraphV1,c:&str)->Option<TerminalChalcogens<'a>> {
+    let carbon=g.atoms.iter().find(|a|a.id==c)?;
+    if carbon.atomic_number!=6||carbon.formal_charge!=0||carbon.radical!=crate::graph::RadicalState::None {return None;}
+    let mut double=None;
+    let mut single=None;
+    for bond in g.bonds.iter().filter(|b|b.atoms.iter().any(|id|id==c)) {
+        let id=bond.atoms.iter().find(|id|*id!=c)?;
+        let a=g.atoms.iter().find(|a|&a.id==id)?;
+        if !matches!(a.atomic_number,8|16|34|52){continue;}
+        if a.formal_charge!=0||a.radical!=crate::graph::RadicalState::None||
+            g.bonds.iter().filter(|b|b.atoms.contains(id)).count()!=1 {return None;}
+        match (bond.kind,a.implicit_hydrogens) {
+            (BondKind::Double,0) if double.is_none()=>double=Some(a),
+            (BondKind::Single,1) if single.is_none()=>single=Some(a),
+            _=>return None,
+        }
+    }
+    Some(TerminalChalcogens{double:double?,single:single?})
+}
+
+/// Local C(=Ch)-X-YH connectivity, preserving which chalcogen is adjacent to C.
+pub(crate) fn peroxy_chalcogens<'a>(g:&'a ChemicalGraphV1,c:&str)->Option<[&'a crate::graph::AtomV1;3]> {
+    let adjacent=|id:&str|g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id))
+        .filter_map(|b|{let other=b.atoms.iter().find(|a|*a!=id)?;Some((g.atoms.iter().find(|a|&a.id==other)?,b.kind))}).collect::<Vec<_>>();
+    let edges=adjacent(c);
+    let (d,_)=edges.iter().find(|(a,k)|*k==BondKind::Double&&matches!(a.atomic_number,8|16|34|52))?;
+    let (p,_)=edges.iter().find(|(a,k)|*k==BondKind::Single&&matches!(a.atomic_number,8|16|34|52))?;
+    let link=adjacent(&p.id);
+    let (t,_)=link.iter().find(|(a,k)|a.id!=c&&*k==BondKind::Single&&matches!(a.atomic_number,8|16|34|52))?;
+    if adjacent(&d.id).len()!=1||link.len()!=2||adjacent(&t.id).len()!=1
+        ||(d.implicit_hydrogens,p.implicit_hydrogens,t.implicit_hydrogens)!=(0,0,1)
+        ||[d,p,t].iter().any(|a|a.formal_charge!=0||a.radical!=crate::graph::RadicalState::None){return None;}
+    Some([d,p,t])
+}
+
 /// Detects local C/N/O/halogen connectivity, including overlapping acid and hydroxy facts.
 /// A consumer must still check valence, account for the whole graph and assign naming roles.
 pub fn functional_occurrences(

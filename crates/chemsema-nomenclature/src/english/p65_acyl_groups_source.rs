@@ -743,6 +743,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
     // P-65.1.7.3.3, PDF p. 591: monocarboxylic retained-general names may
     // carry functional-replacement prefixes; dicarboxylic analogues instead
     // use the systematic P-65.1.7.4 construction.
+    #[cfg(test)]
     general(
         "thiopropionyl",
         "CCC=S",
@@ -750,6 +751,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.3",
         "general-functional-replacement",
     ),
+    #[cfg(test)]
     pref(
         "propanethioyl",
         "CCC=S",
@@ -757,6 +759,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.3",
         "preferred-systematic-thioyl",
     ),
+    #[cfg(test)]
     general(
         "1-sulfanylidenepropyl",
         "CCC=S",
@@ -764,6 +767,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.3",
         "compound-substitutive",
     ),
+    #[cfg(test)]
     general(
         "selenoacryloyl",
         "C=CC=[Se]",
@@ -771,6 +775,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.3",
         "general-functional-replacement",
     ),
+    #[cfg(test)]
     pref(
         "prop-2-eneselenoyl",
         "C=CC=[Se]",
@@ -778,6 +783,7 @@ const SOURCE_PREFIXES: &[SourcePrefix] = &[
         "P-65.1.7.3.3",
         "preferred-systematic-selenoyl",
     ),
+    #[cfg(test)]
     general(
         "1-selanylideneprop-2-en-1-yl",
         "C=CC=[Se]",

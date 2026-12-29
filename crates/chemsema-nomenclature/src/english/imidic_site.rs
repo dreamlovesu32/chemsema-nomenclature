@@ -265,6 +265,50 @@ pub(super) fn parse(name: &str, op: Operation) -> Result<Option<(ParsedCarboacyl
     Ok(Some((p, kind)))
 }
 
+// P-65.1.5.1. A C-bound ChH and N-bound ChH are distinct slots.
+// Reuse the imidic operation on a private oxide projection only after
+// every nonoxygen chalcogen has been assigned to the same acid site.
+const REPLACEMENTS:[(u8,&str);3]=[(16,"thio"),(34,"seleno"),(52,"telluro")];
+fn replaced_acid(g:&ChemicalGraphV1,kind:NameKind)->Result<Option<NamingResult>,Error>{
+    let mut reference=g.clone();
+    let mut carbon=None;
+    let mut n_site=None;
+    let mut c_site=None;
+    for atom in g.atoms.iter().filter(|a|matches!(a.atomic_number,16|34|52)){
+        let edges=neighbors(g,&atom.id);
+        let [(anchor,BondKind::Single)]=edges.as_slice() else{return Ok(None);};
+        if atom.implicit_hydrogens!=1{return Ok(None);}
+        let c=match anchor.atomic_number {
+            6 if c_site.is_none()=>{c_site=Some(atom.atomic_number);*anchor},
+            7 if n_site.is_none()&&anchor.implicit_hydrogens==0=>{
+                n_site=Some(atom.atomic_number);
+                let Some((c,_))=neighbors(g,&anchor.id).into_iter().find(|(a,k)|a.atomic_number==6&&*k==BondKind::Double) else{return Ok(None);};
+                c
+            }
+            _=>return Ok(None),
+        };
+        if carbon.replace(&c.id).is_some_and(|prior|prior!=&c.id){return Ok(None);}
+        reference.atoms.iter_mut().find(|a|a.id==atom.id).unwrap().atomic_number=8;
+    }
+    let Some(c)=carbon else{return Ok(None);};
+    if !neighbors(&reference,c).iter().any(|(n,k)|*k==BondKind::Double&&terminal(&reference,n).is_some())
+        || !neighbors(&reference,c).iter().any(|(o,k)|*k==BondKind::Single&&o.atomic_number==8&&o.implicit_hydrogens==1)
+        ||reference.atoms.iter().filter(|a|a.atomic_number==7&&terminal(&reference,a).is_some()).count()!=1 {return Ok(None);}
+    let Some(mut result)=name_acid(&reference,kind)? else{return Ok(None);};
+    if let Some(z)=n_site {
+        let Some(body)=result.name.strip_prefix("N-hydroxy") else{return Ok(None);};
+        result.name=format!("N-{}{body}",super::plan::chalcogen_hydride(z));
+    }
+    if let Some(z)=c_site {
+        let Some(head)=result.name.strip_suffix("ic acid").filter(|s|s.ends_with("imid")||s.ends_with("hydrazon")) else{return Ok(None);};
+        let modifier=REPLACEMENTS.iter().find(|x|x.0==z).unwrap().1;
+        result.name=format!("{head}o{modifier}ic acid");
+    }
+    result.decisions=vec![crate::RuleDecision{rule_id:"en.iupac2013.p65.1.5.combined-functional-replacement".into(),
+        source_section:"P-65.1.5.1/P-65.1.3".into(),summary:"distinguished a carbon-bound chalcogen acid ending from the actual N-bound chalcogen substituent".into()}];
+    Ok(Some(result))
+}
+
 pub(crate) fn name_acid(
     g: &ChemicalGraphV1,
     kind: NameKind,
@@ -278,12 +322,13 @@ pub(crate) fn name_acid(
             a.formal_charge != 0
                 || a.isotope.is_some()
                 || a.radical != RadicalState::None
-                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 17 | 35 | 53)
+                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
         })
         || !g.free_valence_topology().map_err(invalid)?.sites.is_empty()
     {
         return Ok(None);
     }
+    if g.atoms.iter().any(|a|matches!(a.atomic_number,16|34|52)){return replaced_acid(g,kind);}
     let mut sites = Vec::new();
     let mut covered = std::collections::BTreeSet::new();
     let mut leaving = Vec::new();
@@ -381,11 +426,45 @@ pub(crate) fn name_acid(
         warnings: vec![],
     }))
 }
+fn replaced_source(name:&str)->Result<Option<super::acid_replacement::Source>,Error>{
+    let mut normalized=name.to_owned();
+    let mut carbon=8;
+    let mut nitrogen=8;
+    for (z,modifier) in REPLACEMENTS {
+        if let Some(head)=name.strip_suffix(&format!("o{modifier}ic acid"))
+            .filter(|s|s.ends_with("imid")||s.ends_with("hydrazon")) {
+            normalized=format!("{head}ic acid");carbon=z;
+        }
+    }
+    for (z,_) in REPLACEMENTS {
+        if let Some(body)=normalized.strip_prefix(&format!("N-{}",super::plan::chalcogen_hydride(z))) {
+            normalized=format!("N-hydroxy{body}");nitrogen=z;
+        }
+    }
+    if carbon==8&&nitrogen==8{return Ok(None);}
+    let Some((p,k))=parse(&normalized,Operation::Acid)? else{return Ok(None);};
+    let [(c,n)]=p.sites.as_slice() else{return Ok(None);};
+    let mut g=p.fragment;
+    g.set_free_valence_topology(FreeValenceTopologyV1{sites:vec![]}).map_err(invalid)?;
+    if nitrogen!=8 {
+        if k!=K::Hydroxyimino{return Ok(None);}
+        let Some((o,_))=neighbors(&g,n).into_iter().find(|(a,b)|a.atomic_number==8&&*b==BondKind::Single) else{return Ok(None);};
+        let id=o.id.clone();
+        g.atoms.iter_mut().find(|a|a.id==id).unwrap().atomic_number=nitrogen;
+    }
+    let id=attach(&mut g,c,8);
+    g.atoms.iter_mut().find(|a|a.id==id).unwrap().atomic_number=carbon;
+    Ok(Some(super::acid_replacement::Source{graph:g,qualified:p.qualified,general:p.general}))
+}
+
 pub(crate) fn parse_acid(
     input: &NameInput,
     context: Context,
     evidence: &mut Option<crate::name_analysis::NameEvidence>,
 ) -> Result<Option<NameParseResult>, Error> {
+    if let Some(source)=replaced_source(&input.name)? {
+        return super::acid_replacement::finish(input,context,evidence,source,"P-65.1.5.1",name_acid);
+    }
     let (g, qualified, general) = if let Some(a) = parse_subordinate(&input.name)? {
         a
     } else if let Some((p, _)) = parse(&input.name, Operation::Acid)? {
