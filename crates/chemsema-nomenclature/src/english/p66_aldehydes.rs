@@ -1557,7 +1557,7 @@ pub(super) fn diformic_units(
     ports: &std::collections::BTreeMap<&str, Vec<&str>>,
 ) -> Option<usize> {
     use std::collections::{BTreeMap, BTreeSet};
-    if ports.len() < 2 || g.bonds.len() + 1 != g.atoms.len() {
+    if ports.len() < 2 || g.bonds.len() + 1 != g.atoms.len() || g.atoms.iter().any(|a| !matches!(a.atomic_number,6|8)) {
         return None;
     }
     let mut degree = BTreeMap::<&str, usize>::new();

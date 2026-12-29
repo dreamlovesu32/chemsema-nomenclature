@@ -818,7 +818,7 @@ impl EsterComponents {
     }
 }
 // The marked root is a chemical attachment role, not an external label.
-pub(super) fn same_rooted_component(
+pub(in crate::english) fn same_rooted_component(
     a: &ChemicalGraphV1,
     ar: &str,
     b: &ChemicalGraphV1,
@@ -968,7 +968,7 @@ pub(in crate::english) fn attach_fragments(
 // P-14.3.3/P-65.6.3.3.2.1: omitted positions denote one structure
 // only if all permitted allocations are chemically equivalent. This direct
 // constraint interpreter does not enumerate names or call a name generator.
-pub(super) fn allocate(
+pub(in crate::english) fn allocate(
     base: &ChemicalGraphV1,
     sites: &[(String, String, String)],
     positions: &[usize],
@@ -1063,11 +1063,11 @@ pub(super) fn allocate(
 // P44.1.1 is already tied on two mapped carboxyl sites. Only
 // compare prefixes after the applicable carbon-parent criteria. If two capped
 // acid parents are identical, all keys tie and P51.3 stays with network.
-pub(super) enum DiacidChoice {
+pub(in crate::english) enum DiacidChoice {
     Selected(usize, &'static str),
     Finalists(usize, usize),
 }
-struct DiacidCandidate {
+pub(in crate::english) struct DiacidCandidate {
     component: usize,
     ring: bool,
     ring_double_bonds: usize,
@@ -1078,8 +1078,111 @@ struct DiacidCandidate {
     prefixes: Vec<usize>,
     cited: Vec<usize>,
 }
-fn decide_diacid(candidates: &[DiacidCandidate]) -> Result<Option<DiacidChoice>, NamingFailure> {
-    use crate::rules::{rule_record, run_decision_program, DecisionCriterion};
+// P-44/P-45: acid component ranking is independent of what
+// replaces each OH. No ester or anhydride arm participates here.
+impl DiacidCandidate {
+    pub(in crate::english) fn from_parent(
+        i: usize,
+        parent: &crate::english::plan::MappedNamePlan,
+        sites: [&str; 2],
+    ) -> Result<Option<Self>, NamingFailure> {
+        // P44.1.1: a ring may carry the carboxyl carbons outside
+        // the numbered hydride. Both must be actual suffix sites.
+        if matches!(
+            parent.parent_family(),
+            crate::english::plan::ParentFamily::BenzeneParent
+                | crate::english::plan::ParentFamily::SaturatedCarbonRing
+        ) {
+            let actual = parent
+                .groups()
+                .iter()
+                .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
+                .filter_map(|a| match &a.occurrence {
+                    crate::chemistry::FunctionalOccurrence::Carboxyl { carbon, .. } => {
+                        Some(carbon.as_str())
+                    }
+                    _ => None,
+                })
+                .collect::<BTreeSet<_>>();
+            if actual.len() != 2
+                || !sites.iter().all(|s| actual.contains(*s))
+                || parent.preferred_issue().is_some()
+            {
+                return Ok(None);
+            }
+            let mut positions = Vec::new();
+            for group in parent
+                .groups()
+                .iter()
+                .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
+            {
+                let Some(l) = parent
+                    .numbering()
+                    .iter()
+                    .position(|a| a.atom == group.parent_atom)
+                else {
+                    return Ok(None);
+                };
+                positions.push(l + 1);
+            }
+            positions.sort_unstable();
+            let benzene =
+                parent.parent_family() == crate::english::plan::ParentFamily::BenzeneParent;
+            let (prefixes, cited) = parent.prefix_locant_key();
+            return Ok(Some(DiacidCandidate {
+                component: i,
+                ring: true,
+                length: parent.numbering().len(),
+                // Benzene has three formal double bonds regardless of
+                // Kekule phase. They carry no ene ending locants.
+                ring_double_bonds: if benzene { 3 } else { 0 },
+                suffixes: positions,
+                multiple: vec![],
+                double: vec![],
+                prefixes,
+                cited,
+            }));
+        }
+        if !matches!(
+            parent.parent_family(),
+            crate::english::plan::ParentFamily::SaturatedCarbonChain
+                | crate::english::plan::ParentFamily::UnsaturatedCarbonChain
+        ) || parent.preferred_issue().is_some()
+        {
+            return Ok(None);
+        }
+        let path = parent.numbering();
+        if path.len() < 2
+            || sites[0] == sites[1]
+            || !sites
+                .iter()
+                .all(|s| *s == path[0].atom || *s == path[path.len() - 1].atom)
+        {
+            return Ok(None);
+        }
+        let bonds = parent.parent_multiple_bonds();
+        let (prefixes, cited) = parent.prefix_locant_key();
+        return Ok(Some(DiacidCandidate {
+            component: i,
+            ring: false,
+            ring_double_bonds: 0,
+            suffixes: vec![1, path.len()],
+            length: path.len(),
+            multiple: bonds.iter().map(|(l, _)| *l).collect(),
+            double: bonds
+                .iter()
+                .filter(|(_, k)| *k == BondKind::Double)
+                .map(|(l, _)| *l)
+                .collect(),
+            prefixes,
+            cited,
+        }));
+    }
+}
+pub(in crate::english) fn decide_diacid(
+    candidates: &[DiacidCandidate],
+) -> Result<Option<DiacidChoice>, NamingFailure> {
+    use crate::rules::{DecisionCriterion, rule_record, run_decision_program};
     let criteria: [DecisionCriterion<DiacidCandidate>; 9] = [
         DecisionCriterion {
             rule_id: "en.iupac2013.p-44.2.1.6",
@@ -1324,98 +1427,12 @@ impl EsterComponents {
             else {
                 return Ok(None);
             };
-            // P44.1.1: a ring may carry the carboxyl carbons outside
-            // the numbered hydride. Both must be actual suffix sites.
-            if matches!(
-                parent.parent_family(),
-                crate::english::plan::ParentFamily::BenzeneParent
-                    | crate::english::plan::ParentFamily::SaturatedCarbonRing
-            ) {
-                let actual = parent
-                    .groups()
-                    .iter()
-                    .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
-                    .filter_map(|a| match &a.occurrence {
-                        crate::chemistry::FunctionalOccurrence::Carboxyl { carbon, .. } => {
-                            Some(carbon.as_str())
-                        }
-                        _ => None,
-                    })
-                    .collect::<BTreeSet<_>>();
-                if actual.len() != 2
-                    || !sites.iter().all(|s| actual.contains(s.carbon.as_str()))
-                    || parent.preferred_issue().is_some()
-                {
-                    return Ok(None);
-                }
-                let mut positions = Vec::new();
-                for group in parent
-                    .groups()
-                    .iter()
-                    .filter(|a| a.role == crate::english::plan::GroupRole::PrincipalAcid)
-                {
-                    let Some(l) = parent
-                        .numbering()
-                        .iter()
-                        .position(|a| a.atom == group.parent_atom)
-                    else {
-                        return Ok(None);
-                    };
-                    positions.push(l + 1);
-                }
-                positions.sort_unstable();
-                let benzene =
-                    parent.parent_family() == crate::english::plan::ParentFamily::BenzeneParent;
-                let (prefixes, cited) = parent.prefix_locant_key();
-                candidates.push(DiacidCandidate {
-                    component: i,
-                    ring: true,
-                    length: parent.numbering().len(),
-                    // Benzene has three formal double bonds regardless of
-                    // Kekule phase. They carry no ene ending locants.
-                    ring_double_bonds: if benzene { 3 } else { 0 },
-                    suffixes: positions,
-                    multiple: vec![],
-                    double: vec![],
-                    prefixes,
-                    cited,
-                });
-                continue;
-            }
-            if !matches!(
-                parent.parent_family(),
-                crate::english::plan::ParentFamily::SaturatedCarbonChain
-                    | crate::english::plan::ParentFamily::UnsaturatedCarbonChain
-            ) || parent.preferred_issue().is_some()
-            {
+            let Some(candidate) = DiacidCandidate::from_parent(
+                i, &parent, [&sites[0].carbon, &sites[1].carbon]
+            )? else {
                 return Ok(None);
-            }
-            let path = parent.numbering();
-            if path.len() < 2
-                || sites[0].carbon == sites[1].carbon
-                || !sites
-                    .iter()
-                    .all(|s| s.carbon == path[0].atom || s.carbon == path[path.len() - 1].atom)
-            {
-                return Ok(None);
-            }
-            let bonds = parent.parent_multiple_bonds();
-            let (prefixes, cited) = parent.prefix_locant_key();
-            candidates.push(DiacidCandidate {
-                component: i,
-                ring: false,
-                ring_double_bonds: 0,
-                suffixes: vec![1, path.len()],
-                length: path.len(),
-                multiple: bonds.iter().map(|(l, _)| *l).collect(),
-                double: bonds
-                    .iter()
-                    .filter(|(_, k)| *k == BondKind::Double)
-                    .map(|(l, _)| *l)
-                    .collect(),
-                prefixes,
-                cited,
-            });
+            };
+            candidates.push(candidate);
         }
         let [a, b] = candidates.as_slice() else {
             return Ok(None);

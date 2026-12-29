@@ -267,6 +267,9 @@ pub(crate) fn oxygen_derivative(
     kind: NameKind,
 ) -> Result<Option<NamingResult>, Error> {
     use crate::chemistry::{FunctionalOccurrence as F, functional_occurrences};
+    if g.atoms.iter().any(|a| a.atomic_number == 16) {
+        return super::p65_polyanhydrides::sulfur_pair(g, kind);
+    }
     if !super::ester_owner::closed(g)
         || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 3
         || g.atoms
@@ -301,6 +304,36 @@ pub(crate) fn parse_oxygen_derivative(
             );
         }
     }
+    if let Some(source) = super::p65_polyanhydrides::read_sulfur_pair(&input.name)? {
+        return finish(
+            input,
+            context,
+            evidence,
+            source,
+            "P-65.7.6.4.1",
+            oxygen_derivative,
+        );
+    }
+    if let Some(source) = super::p65_polyanhydrides::read_sequence(&input.name)? {
+        return finish(
+            input,
+            context,
+            evidence,
+            source,
+            "P-65.7.6.2(2)",
+            oxygen_derivative,
+        );
+    }
+    if let Some(source) = super::p65_polyanhydrides::read_dianhydride(&input.name)? {
+        return finish(
+            input,
+            context,
+            evidence,
+            source,
+            "P-65.7.6.1/P-65.7.6.2",
+            oxygen_derivative,
+        );
+    }
     if input.name.ends_with(" anhydride") {
         super::p65_anhydrides_simple::parse_carboxylic_anhydride(input, context, evidence)
     } else {
@@ -314,10 +347,19 @@ pub(crate) fn parse_oxygen_derivative(
 pub(super) fn junctions(
     facts: &[crate::chemistry::FunctionalOccurrence],
 ) -> std::collections::BTreeMap<&str, Vec<&str>> {
-    use crate::chemistry::FunctionalOccurrence::Ester;
+    // P-65.7.6.4: either a bridge or the double-bonded
+    // atom can be a heavier chalcogen. This does not make it an
+    // oxygen: only the C/O owner can restore an OH reference.
+    use crate::chemistry::FunctionalOccurrence::{ChalcogenEster, Ester};
     let mut ports = std::collections::BTreeMap::<&str, Vec<&str>>::new();
     for fact in facts {
-        if let Ester { oxygen, carbon, .. } = fact {
+        if let Ester { oxygen, carbon, .. }
+        | ChalcogenEster {
+            chalcogen: oxygen,
+            carbon,
+            ..
+        } = fact
+        {
             ports.entry(oxygen).or_default().push(carbon);
         }
     }

@@ -1854,7 +1854,12 @@ impl MappedNamePlan {
                     source_section:"P-42.1/P-42.2/P-65.2.1".into(),
                     summary:"retained the senior carboxylic acid or ester and both O attachments on each subordinate carbonic ester".into()});
             }
-            result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
+            if self.groups.iter().any(|g|g.role==GroupRole::PrincipalAcid)
+                && !super::acid_replacement::junctions(&functional_occurrences(&self.graph).map_err(|message|NamingFailure::InvalidInput{message})?).is_empty(){
+                result.decisions.push(decision("P-65.7.6","retained the senior free acid with the actual subordinate acyloxy and oxo groups"));
+            }else{
+                result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
+            }
         }
         if principal_role==Some(GroupRole::PrincipalAmine) && ionic_nitrogens.is_some()
             && (self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||n_substituents.iter().any(has_ester_prefix)) {
@@ -2465,7 +2470,10 @@ fn plan_organic_graph_on_path(
     }
     let facts =
         functional_occurrences(graph).map_err(|message| NamingFailure::InvalidInput { message })?;
-    if !super::acid_replacement::junctions(&facts).is_empty() {
+    // P-41: a free carboxyl remains senior. The incorporated
+    // carbonyl and complete O-bound acyl child remain on that parent.
+    if !super::acid_replacement::junctions(&facts).is_empty()
+        && !facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carboxyl {..})) {
         return Ok(None);
     }
     // P-41/P-66.6.3: an ordinary lower suffix cannot displace a

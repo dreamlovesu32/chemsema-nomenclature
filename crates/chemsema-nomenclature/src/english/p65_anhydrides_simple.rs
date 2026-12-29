@@ -230,7 +230,6 @@ pub(super) fn from_facts(
     facts: &[crate::chemistry::FunctionalOccurrence],
     kind: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
-    use super::ester_owner::ester_assembly::fragment;
     use crate::chemistry::FunctionalOccurrence as F;
 
     let linked = super::acid_replacement::junctions(facts);
@@ -244,38 +243,33 @@ pub(super) fn from_facts(
     if let Some(units) = super::p66_aldehydes::diformic_units(g, &linked) {
         return super::p66_aldehydes::diformic_result(units, kind).map(Some);
     }
-    let mut junctions = linked.into_iter();
-    let Some((oxygen, sites)) = junctions.next() else {
+    use super::ester_owner::ester_assembly::EsterComponents;
+    let bridge_facts = facts
+        .iter()
+        .filter(|f| matches!(f,F::Ester {oxygen,..} if linked.contains_key(oxygen.as_str())))
+        .cloned()
+        .collect::<Vec<_>>();
+    let Some(parts) = EsterComponents::from_facts(g, &bridge_facts)? else {
         return Ok(None);
     };
-    if junctions.next().is_some() {
+    // Removing both directions of each junction must isolate the
+    // oxygen and exactly one more acid component per bridge.
+    if parts.components.len() != 2 * linked.len() + 1 {
         return Ok(None);
     }
-    let all = g.atoms.iter().map(|a| a.id.clone()).collect();
-    let left = super::rooted_residue::component(g, sites[0], oxygen, &all);
-    if left.contains(sites[1]) {
-        return Ok(None);
-    }
-    let right = super::rooted_residue::component(g, sites[1], oxygen, &all);
-    if left.len() + right.len() + 1 != g.atoms.len() {
-        return Ok(None);
-    }
-    // P-66.6.2: formyl carbons on the bridge do not establish
-    // an aldehyde suffix. Carbonic acid and carbamate junctions
-    // require their own operation.
     let mut formyl = 0;
-    for carbon in &sites {
+    for site in &parts.sites {
         let atom = g
             .atoms
             .iter()
-            .find(|a| a.id == *carbon)
+            .find(|a| a.id == site.carbon)
             .ok_or_else(|| invalid("missing acyl carbon"))?;
         let residue = g
             .bonds
             .iter()
             .filter(|b| b.kind == BondKind::Single)
-            .filter_map(|b| other_atom(b, carbon))
-            .filter(|id| *id != oxygen)
+            .filter_map(|b| other_atom(b, &site.carbon))
+            .filter(|id| *id != site.oxygen)
             .collect::<Vec<_>>();
         match (atom.implicit_hydrogens, residue.as_slice()) {
             (1, []) => formyl += 1,
@@ -289,28 +283,18 @@ pub(super) fn from_facts(
             _ => return Ok(None),
         }
     }
+    if linked.len() > 1 {
+        return super::p65_polyanhydrides::from_ports(g, &parts, kind);
+    }
+    let Some((&oxygen, sites)) = linked.first_key_value() else {
+        return Ok(None);
+    };
     let mut acids = Vec::new();
-    for (mut ids, carbon) in [left, right].into_iter().zip(&sites) {
-        ids.insert(oxygen.to_owned());
-        let (mut acid, _) = fragment(g, &ids, carbon);
-        let port = acid
-            .atoms
-            .iter_mut()
-            .find(|a| a.id == oxygen)
-            .ok_or_else(|| invalid("missing anhydride oxygen"))?;
-        port.implicit_hydrogens = 1;
-        acid.validate().map_err(invalid)?;
-        let Some(parent) = super::plan::plan_organic_graph(&acid)?.and_then(|p| p.structure) else {
+    for site in &parts.sites {
+        let acid = parts.acid_reference(g, site.acid_component)?;
+        let Some(parent) = acid_plan(&acid, &[(&site.carbon, oxygen)])? else {
             return Ok(None);
         };
-        if !parent.groups().iter().any(|a| a.role == super::plan::GroupRole::PrincipalAcid
-            && matches!(&a.occurrence, F::Carboxyl {carbon: c, hydroxy, ..} if c == *carbon && hydroxy == oxygen))
-        {
-            return Ok(None);
-        }
-        if let Some(issue) = parent.preferred_issue() {
-            return Err(issue);
-        }
         acids.push((
             crate::chemistry::normalized_benzene_representation(&acid).map_err(invalid)?,
             parent.render()?,
@@ -357,6 +341,35 @@ pub(super) fn from_facts(
         named.decisions.extend(acid.decisions);
     }
     Ok(Some(named))
+}
+
+pub(super) fn acid_plan(
+    acid: &ChemicalGraphV1,
+    sites: &[(&str, &str)],
+) -> Result<Option<super::plan::MappedNamePlan>, NamingFailure> {
+    use crate::chemistry::FunctionalOccurrence as F;
+    let Some(parent) = super::plan::plan_organic_graph(acid)?.and_then(|p| p.structure) else {
+        return Ok(None);
+    };
+    let actual = parent
+        .groups()
+        .iter()
+        .filter_map(|a| match &a.occurrence {
+            F::Carboxyl {
+                carbon, hydroxy, ..
+            } if a.role == super::plan::GroupRole::PrincipalAcid => {
+                Some((carbon.as_str(), hydroxy.as_str()))
+            }
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    if actual.len() != sites.len() || !sites.iter().all(|s| actual.contains(s)) {
+        return Ok(None);
+    }
+    if let Some(issue) = parent.preferred_issue() {
+        return Err(issue);
+    }
+    Ok(Some(parent))
 }
 
 fn read_carboxylic_anhydride(
