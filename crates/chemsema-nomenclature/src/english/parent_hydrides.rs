@@ -972,6 +972,29 @@ fn parse_p52_1_3_amine_selected_chain_name(
 }
 
 fn parse_replacement_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    let Some(skeleton) = replacement_skeleton(name)? else {return Ok(None)};
+    Ok(Some(parsed_acyclic_result(
+        name, skeleton,
+        AcyclicParentFamily::SkeletalReplacement,
+        ParentHydrideDesignation::Preferred,
+    )?))
+}
+
+// P-21.2.3.2: preserve supplied numbering when a suffix still has to be attached.
+pub(super) fn read_replacement_chain(name: &str) -> Result<Option<ChemicalGraphV1>, String> {
+    replacement_skeleton(name)?.map(|s|s.to_chemical_graph()).transpose()
+}
+
+pub(super) fn numbered_replacement_parent(graph:&ChemicalGraphV1, anchor:usize)->Result<(String,usize),String>{
+    let skeleton=ParentHydrideSkeleton::from_chemical_graph(graph)?;
+    let order=canonical_chain_order(&skeleton)?;
+    let atoms=order.iter().map(|&i|skeleton.atoms[i]).collect::<Vec<_>>();
+    let mut site=order.iter().position(|&i|i==anchor).ok_or("missing mapped suffix site")?+1;
+    if atoms.iter().eq(atoms.iter().rev()) {site=site.min(atoms.len()+1-site);}
+    Ok((replacement_chain_name(&atoms)?,site))
+}
+
+fn replacement_skeleton(name: &str) -> Result<Option<ParentHydrideSkeleton>, String> {
     // P-21.2.3.2/P-21.2.4 inverse: split replacement prefixes from the hydrocarbon parent, apply
     // locants and optional lambda bonding numbers, then re-canonicalize.
     let mut split = None;
@@ -1014,12 +1037,7 @@ fn parse_replacement_chain_name(name: &str) -> Result<Option<AcyclicParentHydrid
             };
         }
     }
-    Ok(Some(parsed_acyclic_result(
-        name,
-        ParentHydrideSkeleton::chain(&atoms)?,
-        AcyclicParentFamily::SkeletalReplacement,
-        ParentHydrideDesignation::Preferred,
-    )?))
+    Ok(Some(ParentHydrideSkeleton::chain(&atoms)?))
 }
 
 fn parse_replacement_token(value: &str) -> Result<(Element, usize), String> {

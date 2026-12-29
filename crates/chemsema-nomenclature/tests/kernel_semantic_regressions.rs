@@ -299,10 +299,29 @@ fn general_retained_ketone_is_not_promoted_to_pin() {
     })
     .unwrap();
     assert!(parsed.graph.is_isomorphic_to(&expected).unwrap());
+    // The public parse result classifies its canonical name. The input
+    // spelling has independent qualification in the name analysis.
+    assert_eq!(parsed.canonical_name, "propan-2-one");
+    assert_eq!(parsed.iupac_designation(), Some(NameDesignation::Preferred));
+    let analysis = chemsema_nomenclature::analyze_name(
+        &NameInput {
+            name: "acetone".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Retained),
+        },
+        &Default::default(),
+    )
+    .unwrap();
+    assert!(analysis.input_requirement.is_ok());
     assert_eq!(
-        parsed.iupac_designation(),
+        analysis.supplied.designation,
         Some(NameDesignation::RetainedGeneral)
     );
+    assert_eq!(
+        analysis.canonical.designation,
+        Some(NameDesignation::Preferred)
+    );
+    assert!(analysis.parsed.graph.is_isomorphic_to(&expected).unwrap());
     let named = structure_to_name(&expected, &options(NameKind::Retained)).unwrap();
     assert_eq!(named.name, "acetone");
     assert_eq!(

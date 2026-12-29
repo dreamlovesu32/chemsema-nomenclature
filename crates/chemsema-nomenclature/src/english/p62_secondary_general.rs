@@ -13,8 +13,6 @@ struct GeneralName {
 
 const GENERAL_NAMES: &[GeneralName] = &[
     // P-62.2.2.1, printed PDF p. 512.
-    general("disilylazane", "N-silylsilanamine", "substituted-azane"),
-    general("(disilyl)amine", "N-silylsilanamine", "pseudo-parent-amine"),
     general(
         "phenyl(pyridin-3-yl)azane",
         "N-phenylpyridin-3-amine",

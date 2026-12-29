@@ -64,17 +64,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
         "pseudo-parent-amine",
     ),
     general(
-        "(2,6-dithia-4,8-disiladecan-10-yl)azane",
-        "2,6-dithia-4,8-disiladecan-10-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2,6-dithia-4,8-disiladecan-10-yl)amine",
-        "2,6-dithia-4,8-disiladecan-10-amine",
-        "pseudo-parent-amine",
-    ),
-    // P-62.2.1.3, printed PDF p. 511: amino groups attached to heteroatoms.
-    general(
         "(piperidin-1-yl)azane",
         "piperidin-1-amine",
         "substituted-azane",
@@ -82,16 +71,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
     general(
         "(piperidin-1-yl)amine",
         "piperidin-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "(trimethylsilyl)azane",
-        "1,1,1-trimethylsilanamine",
-        "substituted-azane",
-    ),
-    general(
-        "(trimethylsilyl)amine",
-        "1,1,1-trimethylsilanamine",
         "pseudo-parent-amine",
     ),
 ];

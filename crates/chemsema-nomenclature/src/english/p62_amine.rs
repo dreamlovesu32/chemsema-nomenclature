@@ -45,6 +45,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
     // P-41/P-62.2.1/.3: consume the same mapped authority as the public
     // engine when real primary amino occurrences are in its migrated domain.
+    if let Some(n)=super::silicon_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::linear_polyamine::name(graph)?{return Ok(n);}
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? { return plan.render(); }
     if graph.atoms.iter().any(|a| a.atomic_number == 7)
@@ -166,6 +167,11 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         ));
     }
     let input=crate::NameInput{name:name.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English};
+    let mut silicon_input=input.clone();
+    if super::silicon_amine::preselected(name){silicon_input.kind=Some(NameKind::Systematic)}
+    if let Some(parsed)=super::silicon_amine::parse_public(&silicon_input,&mut None)?{
+        return Ok(P62AmineParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions});
+    }
     if let Some(parsed)=super::linear_polyamine::parse_public(&input,&mut None)?{
         return Ok(P62AmineParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions});
     }
@@ -298,18 +304,10 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             decisions: named.decisions,
         });
     }
-    if matches!(name, "piperidin-1-amine" | "1,1,1-trimethylsilanamine") {
-        let graph = match name {
-            "piperidin-1-amine" => graph_p62_2_1_piperidin_1_amine(),
-            "1,1,1-trimethylsilanamine" => graph_p62_2_1_trimethylsilanamine(),
-            _ => unreachable!(),
-        };
-        let named = name_p62_amine(&graph)?;
-        return Ok(P62AmineParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
+    if name=="piperidin-1-amine" {
+        let graph=graph_p62_2_1_piperidin_1_amine();
+        let named=name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {graph,canonical_name:named.name,decisions:named.decisions});
     }
     if let Some((base_name, substituent)) = parse_n_heteroatom_substituted_prefix(name) {
         let mut graph = parse_p62_amine(base_name)?.graph;
@@ -1124,12 +1122,6 @@ fn name_p62_2_1_heteroatom_attached_primary_amine(
             "used the amine suffix for an amino group attached to a heterocyclic nitrogen parent",
         ));
     }
-    if is_p62_2_1_trimethylsilanamine(graph)? {
-        return Ok(p62_2_1_heteroatom_result(
-            "1,1,1-trimethylsilanamine",
-            "used the silanamine suffix for an amino group attached to silicon in a supported heteroatom-parent slice",
-        ));
-    }
     Err(unsupported(
         "not a supported P-62.2.1 heteroatom-attached primary amine",
     ))
@@ -1224,7 +1216,6 @@ fn parse_p62_2_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
             &[(7, 0, 2)],
         )),
         "1-thiacyclotridecan-3-amine" => Some(p62_2_1_thiacyclotridecan_3_amine_graph()),
-        "2,6-dithia-4,8-disiladecan-10-amine" => Some(p62_2_1_dithia_disila_decan_amine_graph()),
         _ => None,
     }
 }
@@ -1248,10 +1239,6 @@ fn name_p62_2_1_source_special_graph(
         (
             "1-thiacyclotridecan-3-amine",
             parse_p62_2_1_source_special_name("1-thiacyclotridecan-3-amine").unwrap(),
-        ),
-        (
-            "2,6-dithia-4,8-disiladecan-10-amine",
-            parse_p62_2_1_source_special_name("2,6-dithia-4,8-disiladecan-10-amine").unwrap(),
         ),
     ] {
         if p62_source_graph_matches(graph, &expected)? {
@@ -1280,7 +1267,6 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
 // than molecular graphs. Retain explicit failure until the real grammar and
 // parent/substituent algorithms support them; this is not an answer table.
 const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
-    "N-silylsilanamine",
     "N-phenylpyridin-3-amine",
     "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
     "N-(furan-2-yl)-1H-pyrrol-2-amine",
@@ -2041,48 +2027,6 @@ fn is_p62_2_1_piperidin_1_amine(graph: &ChemicalGraphV1) -> Result<bool, NamingF
     Ok(indexed.is_connected())
 }
 
-fn is_p62_2_1_trimethylsilanamine(graph: &ChemicalGraphV1) -> Result<bool, NamingFailure> {
-    if graph.components.len() != 1
-        || graph.components[0].count != 1
-        || graph.atoms.len() != 5
-        || graph.bonds.len() != 4
-        || graph.atoms.iter().any(|atom| {
-            !matches!(atom.atomic_number, 6 | 7 | 14)
-                || atom.isotope.is_some()
-                || atom.formal_charge != 0
-                || atom.radical != RadicalState::None
-        })
-    {
-        return Ok(false);
-    }
-    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
-    let silicon = indexed
-        .atoms
-        .iter()
-        .position(|atom| atom.atomic_number == 14 && atom.implicit_hydrogens == 0);
-    let Some(silicon) = silicon else {
-        return Ok(false);
-    };
-    let mut methyl_count = 0;
-    let mut amine_count = 0;
-    for &neighbor in &indexed.adjacency[silicon] {
-        match indexed.atoms[neighbor].atomic_number {
-            6 if indexed.atoms[neighbor].implicit_hydrogens == 3
-                && indexed.adjacency[neighbor].len() == 1 =>
-            {
-                methyl_count += 1
-            }
-            7 if indexed.atoms[neighbor].implicit_hydrogens == 2
-                && indexed.adjacency[neighbor].len() == 1 =>
-            {
-                amine_count += 1
-            }
-            _ => return Ok(false),
-        }
-    }
-    Ok(methyl_count == 3 && amine_count == 1)
-}
-
 fn graph_p62_2_1_piperidin_1_amine() -> ChemicalGraphV1 {
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
@@ -2199,93 +2143,6 @@ fn graph_p62_2_1_piperidin_1_amine() -> ChemicalGraphV1 {
                 "a5".into(),
                 "a6".into(),
                 "a7".into(),
-            ],
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
-}
-
-fn graph_p62_2_1_trimethylsilanamine() -> ChemicalGraphV1 {
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms: vec![
-            AtomV1 {
-                id: "a1".into(),
-                atomic_number: 14,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 0,
-            },
-            AtomV1 {
-                id: "a2".into(),
-                atomic_number: 7,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 2,
-            },
-            AtomV1 {
-                id: "a3".into(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 3,
-            },
-            AtomV1 {
-                id: "a4".into(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 3,
-            },
-            AtomV1 {
-                id: "a5".into(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 3,
-            },
-        ],
-        bonds: vec![
-            BondV1 {
-                id: "b1".into(),
-                atoms: ["a1".into(), "a2".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-            BondV1 {
-                id: "b2".into(),
-                atoms: ["a1".into(), "a3".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-            BondV1 {
-                id: "b3".into(),
-                atoms: ["a1".into(), "a4".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-            BondV1 {
-                id: "b4".into(),
-                atoms: ["a1".into(), "a5".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-        ],
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: vec![
-                "a1".into(),
-                "a2".into(),
-                "a3".into(),
-                "a4".into(),
-                "a5".into(),
             ],
             count: 1,
         }],
@@ -3482,34 +3339,6 @@ fn p62_2_1_thiacyclotridecan_3_amine_graph() -> ChemicalGraphV1 {
     }
     graph.bonds.push(p62_bond("a13", "a1", BondKind::Single));
     graph.bonds.push(p62_bond("a3", "a14", BondKind::Single));
-    p62_finish_graph(graph)
-}
-
-fn p62_2_1_dithia_disila_decan_amine_graph() -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph("2-6-dithia-4-8-disiladecan-10-amine");
-    for (id, atomic_number, hydrogens) in [
-        ("a1", 6, 3),
-        ("a2", 16, 0),
-        ("a3", 6, 2),
-        ("a4", 14, 2),
-        ("a5", 6, 2),
-        ("a6", 16, 0),
-        ("a7", 6, 2),
-        ("a8", 14, 2),
-        ("a9", 6, 2),
-        ("a10", 6, 2),
-        ("a11", 7, 2),
-    ] {
-        graph.atoms.push(p62_atom(id, atomic_number, 0, hydrogens));
-    }
-    for index in 1..10 {
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            BondKind::Single,
-        ));
-    }
-    graph.bonds.push(p62_bond("a10", "a11", BondKind::Single));
     p62_finish_graph(graph)
 }
 

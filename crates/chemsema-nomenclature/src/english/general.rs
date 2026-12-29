@@ -78,6 +78,7 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    if super::silicon_amine::preselected(name) {return Some(NameDesignation::Preselected);}
     if super::p67_derivatives::neutral_bridge_conflict(name) {return Some(NameDesignation::GeneralSystematic);}
     if let Ok(Some((_,designation,_)))=super::ester_owner::cyclic_acid_links::read(name) {return designation;}
     if let Some(designation)=super::n_parent_link::source_designation(name) {return designation;}

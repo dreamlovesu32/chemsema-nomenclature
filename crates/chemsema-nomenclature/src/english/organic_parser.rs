@@ -3772,7 +3772,9 @@ pub fn parse_homogeneous_halide_name(
         ));
     }
     let mut text = &name[..i];
-    if text.is_empty() {
+    // A P-21.2.4 lambda head belongs to the hydride grammar, even
+    // when its base is also a valid homogeneous halide parent.
+    if text.is_empty() || text.strip_suffix('-').is_some_and(|head|head.contains('λ')&&!head.contains('-')) {
         return Ok(None);
     }
     let mut groups = Vec::new();

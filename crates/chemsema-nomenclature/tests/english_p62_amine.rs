@@ -110,7 +110,6 @@ fn p62_2_2_source_examples_are_bidirectional() {
         "2-chloro-N-(2-chloroethyl)ethan-1-amine",
         "N-(2-chloroethyl)propan-1-amine",
         "N-ethyl-N-propylbutan-1-amine",
-        "N-silylsilanamine",
         "N-phenylpyridin-3-amine",
         "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
         "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
@@ -222,7 +221,7 @@ fn p62_n_substituted_amine_structure_to_name_is_storage_order_invariant() {
         "1-thiacyclotridecan-3-amine",
         "2,6-dithia-4,8-disiladecan-10-amine",
     ] {
-        let graph = parse_p62_amine(name).unwrap().graph;
+        let graph = parse_p62_amine(name).unwrap_or_else(|e|panic!("{name} {e:?}")).graph;
         let reordered = reversed_storage_order(graph.clone());
         assert!(graph.is_isomorphic_to(&reordered).unwrap());
         assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
@@ -245,7 +244,7 @@ fn p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols() {
         "piperidin-1-amine",
         "1,1,1-trimethylsilanamine",
     ] {
-        let parsed_direct = parse_p62_amine(name).unwrap();
+        let parsed_direct = parse_p62_amine(name).unwrap_or_else(|e|panic!("{name} {e:?}"));
         let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
         assert_eq!(named_direct.name, name);
         assert!(
@@ -305,7 +304,6 @@ fn p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols() {
         "2-chloro-N-(2-chloroethyl)ethan-1-amine",
         "N-(2-chloroethyl)propan-1-amine",
         "N-ethyl-N-propylbutan-1-amine",
-        "N-silylsilanamine",
         "N-phenylpyridin-3-amine",
         "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
         "N,N-dimethylpent-1-yn-3-amine",
@@ -313,7 +311,7 @@ fn p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols() {
         "N-cyclohexylaniline",
         "N-butylcyclopropanamine",
     ] {
-        let parsed_direct = parse_p62_amine(name).unwrap();
+        let parsed_direct = parse_p62_amine(name).unwrap_or_else(|e|panic!("{name} {e:?}"));
         let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
         assert_eq!(named_direct.name, name);
         assert!(
@@ -377,7 +375,7 @@ fn p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols() {
         "N2-ethyl-N1-methylpentane-1,2,5-triamine",
         "N1-(aminomethyl)ethane-1,2-diamine",
     ] {
-        let parsed_direct = parse_p62_amine(name).unwrap();
+        let parsed_direct = parse_p62_amine(name).unwrap_or_else(|e|panic!("{name} {e:?}"));
         let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
         assert_eq!(named_direct.name, name);
         assert!(
@@ -426,7 +424,7 @@ fn p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols() {
 }
 
 fn assert_p62_amine_roundtrip(section: &str, name: &str) {
-    let parsed_direct = parse_p62_amine(name).unwrap();
+    let parsed_direct = parse_p62_amine(name).unwrap_or_else(|e|panic!("{name} {e:?}"));
     assert_eq!(parsed_direct.canonical_name, name);
 
     let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
@@ -486,4 +484,42 @@ fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
     graph.bonds.reverse();
     graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
     graph
+}
+
+// P-62.2.2.1, V3 p.512 explicitly designates the carbon-free example as preselected.
+#[test]
+fn p62_2_2_silane_source_is_preselected() {
+    let name = "N-silylsilanamine";
+    let graph = chemsema_nomenclature::smiles::parse_smiles("[SiH3]N[SiH3]").unwrap();
+    let parsed = parse_p62_amine(name).unwrap_or_else(|e| panic!("{name} {e:?}"));
+    assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+    let named = name_p62_amine(&reversed_storage_order(graph.clone())).unwrap();
+    assert_eq!(named.name, name);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|d| d.source_section == "P-62.2.2")
+    );
+    validate_decision_trace(&named.decisions).unwrap();
+    for kind in [NameKind::Systematic, NameKind::Preferred] {
+        let p = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(kind),
+        });
+        let n = structure_to_name(
+            &graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind,
+            },
+        );
+        if kind == NameKind::Preferred {
+            assert!(p.is_err() && n.is_err());
+        } else {
+            assert!(p.unwrap().graph.is_isomorphic_to(&graph).unwrap());
+            assert_eq!(n.unwrap().name, name);
+        }
+    }
 }

@@ -4630,7 +4630,7 @@ pub(super) fn derived_residue_marks(word:&str)->(char,char) {
     }}
     match maximum%3 {0=>('(',')'),1=>('[',']'),_=>('{','}')}
 }
-fn enclose_derived_residue(word:&str)->String {
+pub(super) fn enclose_derived_residue(word:&str)->String {
     let (open,close)=derived_residue_marks(word);format!("{open}{word}{close}")
 }
 // P-16.3.5/P-16.5.4: the explicitly typed amino and recursive carbon residue words
