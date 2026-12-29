@@ -529,6 +529,21 @@ impl EsterComponents {
         g: &ChemicalGraphV1,
         facts: &[crate::chemistry::FunctionalOccurrence],
     ) -> Result<Option<Self>, NamingFailure> {
+        Self::decompose(g, facts, 2..)
+    }
+
+    pub(super) fn monoester(
+        g: &ChemicalGraphV1,
+        facts: &[crate::chemistry::FunctionalOccurrence],
+    ) -> Result<Option<Self>, NamingFailure> {
+        Self::decompose(g, facts, 1..=1)
+    }
+
+    fn decompose(
+        g: &ChemicalGraphV1,
+        facts: &[crate::chemistry::FunctionalOccurrence],
+        count: impl std::ops::RangeBounds<usize>,
+    ) -> Result<Option<Self>, NamingFailure> {
         let sites = facts
             .iter()
             .filter_map(|f| {
@@ -545,7 +560,7 @@ impl EsterComponents {
                 }
             })
             .collect::<Vec<_>>();
-        if sites.len() < 2 {
+        if !count.contains(&sites.len()) {
             return Ok(None);
         }
         let cuts = sites

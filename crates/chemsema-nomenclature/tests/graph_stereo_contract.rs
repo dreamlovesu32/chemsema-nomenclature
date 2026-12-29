@@ -284,3 +284,55 @@ fn extended_stereo_rejects_missing_carriers() {
     });
     assert!(graph.validate().unwrap_err().contains("missing"));
 }
+
+#[test]
+fn tetrahedral_reference_permutations_preserve_only_matching_parity() {
+    let g = tetrahedral_graph("a", TetrahedralParityV1::Clockwise);
+    for i in 0..4 {
+        for j in 0..4 {
+            for k in 0..4 {
+                for l in 0..4 {
+                    let order = [i, j, k, l];
+                    let mut unique = order;
+                    unique.sort();
+                    if unique != [0, 1, 2, 3] { continue; }
+                    let odd = (0..4).map(|a| (0..a).filter(|&b| order[b] > order[a]).count())
+                        .sum::<usize>() % 2 != 0;
+                    for reverse in [false, true] {
+                        let mut h = tetrahedral_graph("b", if reverse {
+                            TetrahedralParityV1::Anticlockwise
+                        } else { TetrahedralParityV1::Clockwise });
+                        let StereoElementV1::Tetrahedral {references, ..} = &mut h.stereo[0] else { unreachable!() };
+                        *references = order.map(|n| references[n].clone());
+                        assert_eq!(g.is_isomorphic_to(&h).unwrap(), odd == reverse);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn smiles_ring_digit_and_incoming_hydrogen_preserve_tetrahedral_orientation() {
+    use chemsema_nomenclature::smiles::parse_smiles;
+    // Daylight 3.3.3 plus component starts and a second open ring.
+    for (a, b) in [
+        ("C[C@H]1CCCCO1", "O1CCCC[C@@H]1C"),
+        ("[C@H](F)(Cl)Br", "F[C@@H](Cl)Br"),
+        ("C.[C@H](F)(Cl)Br", "C.F[C@@H](Cl)Br"),
+        ("F[C@]12CCC1CO2", "F[C@@]21CCC1CO2"),
+    ] {
+        let g = parse_smiles(a).unwrap();
+        let h = parse_smiles(b).unwrap();
+        assert!(g.is_isomorphic_to(&h).unwrap(), "{a} {b}");
+        let mirror = parse_smiles(&b.replace("@@", "@")).unwrap();
+        assert!(!g.is_isomorphic_to(&mirror).unwrap(), "{a} {b}");
+    }
+}
+
+#[test]
+fn incomplete_or_excess_tetrahedral_ligands_are_never_silently_dropped() {
+    for text in ["F[C@H]Cl", "[C@@H2](F)Cl", "F[P@](Cl)(Br)(I)C", "F[C@@@H](Cl)Br"] {
+        assert!(chemsema_nomenclature::smiles::parse_smiles(text).is_err(), "{text}");
+    }
+}

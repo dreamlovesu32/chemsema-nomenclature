@@ -92,9 +92,10 @@ struct SmilesParser<'a> {
     bonds: Vec<ParsedBond>,
     current: Option<usize>,
     branches: Vec<usize>,
-    rings: HashMap<usize, (usize, PendingBond)>,
+    rings: HashMap<usize, (usize, PendingBond, usize)>,
     pending: PendingBond,
-    chiral_ligands: Vec<Vec<StereoReferenceV1>>,
+    chiral_ligands: Vec<Vec<Option<StereoReferenceV1>>>,
+    component_starts: Vec<usize>,
     assumptions: Vec<GraphAssumptionV1>,
 }
 
@@ -111,6 +112,7 @@ impl<'a> SmilesParser<'a> {
             rings: HashMap::new(),
             pending: PendingBond::default(),
             chiral_ligands: Vec::new(),
+            component_starts: Vec::new(),
             assumptions: vec![GraphAssumptionV1 {
                 code: "chemsema-nomenclature-smiles-parser".into(),
                 detail: Some(
@@ -270,6 +272,9 @@ impl<'a> SmilesParser<'a> {
         while let Some(value) = self.peek() {
             match value {
                 '@' => {
+                    if chiral.is_some() {
+                        return Err("repeated tetrahedral specification".into());
+                    }
                     self.cursor += 1;
                     if self.peek() == Some('@') {
                         self.cursor += 1;
@@ -472,15 +477,21 @@ impl<'a> SmilesParser<'a> {
         let node = self.current.ok_or("ring closure occurs before an atom")?;
         let (label, consumed) = parse_ring_label(&self.chars[self.cursor..])?;
         self.cursor += consumed;
-        if let Some((other, opening)) = self.rings.remove(&label) {
+        if let Some((other, opening, slot)) = self.rings.remove(&label) {
             let pending = if self.pending.explicit {
                 self.pending
             } else {
                 opening
             };
             self.add_bond(other, node, pending)?;
+            // Daylight 3.3.3: a ring digit occupies its lexical slot.
+            // Closing a later branch must not reorder this ligand.
+            let ligand = self.chiral_ligands[other].pop().unwrap();
+            self.chiral_ligands[other][slot] = ligand;
         } else {
-            self.rings.insert(label, (node, self.pending));
+            let slot = self.chiral_ligands[node].len();
+            self.chiral_ligands[node].push(None);
+            self.rings.insert(label, (node, self.pending, slot));
         }
         self.pending = PendingBond::default();
         Ok(())
@@ -492,6 +503,8 @@ impl<'a> SmilesParser<'a> {
         self.chiral_ligands.push(Vec::new());
         if let Some(previous) = self.current {
             self.add_bond(previous, index, self.pending)?;
+        } else {
+            self.component_starts.push(index);
         }
         self.current = Some(index);
         self.pending = PendingBond::default();
@@ -528,8 +541,8 @@ impl<'a> SmilesParser<'a> {
             dative_direction,
             direction: pending.direction,
         });
-        self.chiral_ligands[left].push(StereoReferenceV1::Atom(atom_id(right)));
-        self.chiral_ligands[right].push(StereoReferenceV1::Atom(atom_id(left)));
+        self.chiral_ligands[left].push(Some(StereoReferenceV1::Atom(atom_id(right))));
+        self.chiral_ligands[right].push(Some(StereoReferenceV1::Atom(atom_id(left))));
         Ok(())
     }
 
@@ -586,6 +599,18 @@ impl<'a> SmilesParser<'a> {
                     .map(|(from, to)| format!("{}->{}", atom_id(from), atom_id(to))),
             })
             .collect::<Vec<_>>();
+        // A tetrahedron cannot be inferred from a partial tuple. In
+        // particular do not truncate a fifth ligand or drop a specified
+        // stereocenter with an unrepresented lone-pair reference.
+        for (i, atom) in self.atoms.iter().enumerate() {
+            if atom.chiral.is_some()
+                && (hydrogens[i] > 1 || self.chiral_ligands[i].len() + usize::from(hydrogens[i]) != 4)
+            {
+                return Err(AdapterFailure::Unsupported(
+                    "tetrahedral SMILES requires four mapped ligands including at most one virtual hydrogen".into(),
+                ));
+            }
+        }
         let stereo = self.stereo_elements(&hydrogens);
         if self.atoms.iter().any(|atom| atom.aromatic)
             || self
@@ -766,24 +791,22 @@ impl<'a> SmilesParser<'a> {
             let Some(parity) = atom.chiral else {
                 continue;
             };
-            let mut references = self.chiral_ligands[index].clone();
+            // Every ring has closed before finish_graph. The virtual H is
+            // the incoming ligand at a component start, otherwise it follows
+            // the incoming atom (Daylight SMILES 3.3.3).
+            let mut references = self.chiral_ligands[index].iter()
+                .map(|r| r.clone().expect("closed ring ligand")).collect::<Vec<_>>();
             if hydrogens[index] > 0 {
-                references.push(StereoReferenceV1::ImplicitHydrogen);
+                let incoming = usize::from(!self.component_starts.contains(&index));
+                references.insert(incoming, StereoReferenceV1::ImplicitHydrogen);
             }
-            references.truncate(4);
-            if references.len() == 4 {
-                stereo.push(StereoElementV1::Tetrahedral {
-                    id: format!("st{}", stereo.len() + 1),
-                    center: atom_id(index),
-                    references: [
-                        references[0].clone(),
-                        references[1].clone(),
-                        references[2].clone(),
-                        references[3].clone(),
-                    ],
-                    parity,
-                });
-            }
+            debug_assert_eq!(references.len(), 4);
+            stereo.push(StereoElementV1::Tetrahedral {
+                id: format!("st{}", stereo.len() + 1),
+                center: atom_id(index),
+                references: references.try_into().expect("checked tetrahedral arity"),
+                parity,
+            });
         }
         for (bond_index, bond) in self.bonds.iter().enumerate() {
             if bond.kind != BondKind::Double {

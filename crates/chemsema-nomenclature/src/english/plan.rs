@@ -67,7 +67,7 @@ fn has_cyano_prefix(s:&SubstituentAttachment)->bool {
 }
 // P-65.6.3.2.3: ester operations remain visible inside recursively
 // mapped carbon children, not only in the complete parent's prefix list.
-fn has_ester_prefix(s:&SubstituentAttachment)->bool {
+pub(super) fn has_ester_prefix(s:&SubstituentAttachment)->bool {
     match &s.structure {
         SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {child,..}=>matches!(child.structure,SubstituentStructure::Acyl {..})||has_ester_prefix(child),

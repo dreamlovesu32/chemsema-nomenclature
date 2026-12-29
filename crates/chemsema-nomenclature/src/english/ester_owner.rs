@@ -58,6 +58,12 @@ pub(crate) use alcohol_polyester::{AlcoholOrganylPlan,plan_alcohol_organyl,writt
 mod polyester_network;
 #[path="replacement_ester.rs"]
 pub(super) mod replacement;
+#[path="steroid_ester.rs"]
+pub(super) mod steroid;
+pub(crate) use steroid::name as name_steroid_ester;
+#[path="hydroxy_acid_ester.rs"]
+pub(super) mod hydroxy_acid;
+pub(crate) use hydroxy_acid::name as name_hydroxy_acid_ester;
 #[path="partial_ester.rs"]
 pub(super) mod partial;
 pub(crate) use partial::general as name_partial;
@@ -70,7 +76,7 @@ pub use polyester_network::EsterNetworkPlan;
 pub(crate) use polyester_network::plan_network;
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Partial,Imidate,Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
+pub enum EsterOwnerFamily {Steroid,Partial,HydroxyAcid,Imidate,Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
 #[derive(Debug,Clone)]
 pub enum EsterOwnerConstruction {Imidate(ImidatePlan),Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan),Phane(PhaneEsterPlan),MultipliedBenzoate(MultipliedBenzoatePlan),DioylBridge(DioylBridgePlan),Hydropyridine(HydropyridinePlan)}
 impl EsterOwnerConstruction {
@@ -282,6 +288,8 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    if let Some(source)=steroid::read(name)? {return Ok(Some(source));}
+    if let Some(source)=hydroxy_acid::read(name)? {return Ok(Some(source));}
     if let Some(source)=partial::read(name)? {return Ok(Some(source));}
     if let Some(source)=imidate::analyze_source(name)? {return Ok(Some(source));}
     if let Some(source)=hydropyridine::analyze_source(name)? {return Ok(Some(source));}

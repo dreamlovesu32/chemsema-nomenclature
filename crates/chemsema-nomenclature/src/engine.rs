@@ -2608,6 +2608,16 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::nitrile_ester::name(graph)? {
             return finish_public_name_result(named,options.kind);
         }
+        if let Some(named)=crate::english::ester_owner::name_steroid_ester(graph, options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
+        // P-65.6.3.3.6: a hydroxy-acid functional-class alternative
+        // needs an actual ester oxygen on the free-acid component.
+        if options.kind==NameKind::Systematic {
+            if let Some(named)=crate::english::ester_owner::name_hydroxy_acid_ester(graph,options.kind)? {
+                return finish_public_name_result(named,options.kind);
+            }
+        }
         // P-65.6.3.3.5: only a General or retained request
         // may select the hydrogen method on a neutral partial ester.
         if let Some(named)=crate::english::ester_owner::name_partial(graph,options.kind)? {

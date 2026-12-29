@@ -942,15 +942,23 @@ where
                 parity,
                 ..
             } => {
-                let references = references
-                    .iter()
-                    .map(|reference| match reference {
-                        StereoReferenceV1::Atom(id) => atom(id).to_string(),
-                        StereoReferenceV1::ImplicitHydrogen => "H".into(),
-                    })
-                    .collect::<Vec<String>>()
-                    .join(",");
-                Some(format!("T:{}:{references}:{parity:?}", atom(center)))
+                // Parity is relative to this ordered reference tuple. Use
+                // the shared candidate mapping on both sides. Each exchange
+                // changes the orientation once, including a virtual H.
+                let mut refs = references.each_ref().map(|reference| match reference {
+                    StereoReferenceV1::Atom(id) => Some(atom(id)),
+                    StereoReferenceV1::ImplicitHydrogen => None,
+                });
+                let mut clockwise = *parity == TetrahedralParityV1::Clockwise;
+                for i in 1..refs.len() {
+                    let mut j = i;
+                    while j > 0 && refs[j - 1] > refs[j] {
+                        refs.swap(j - 1, j);
+                        clockwise = !clockwise;
+                        j -= 1;
+                    }
+                }
+                Some(format!("T:{}:{refs:?}:{clockwise}", atom(center)))
             }
             StereoElementV1::DoubleBond {
                 bond,

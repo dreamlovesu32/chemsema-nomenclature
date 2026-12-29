@@ -36,8 +36,8 @@ pub(crate) fn plan_alcohol_organyl(reference:&ChemicalGraphV1,oxygens:&BTreeSet<
 pub struct PolyolAcidArm {pub oxygen:String,pub carrier:String,pub acyl:AcylSubstituentPlan}
 #[derive(Debug,Clone)]
 pub struct AlcoholPolyesterPlan {geometry:Option<(String,geometry::Descriptor)>,chain_rule:Option<&'static str>,graph:ChemicalGraphV1,alcohol:AlcoholOrganylPlan,pub arms:Vec<PolyolAcidArm>,pub numbering:Vec<String>,pub locants_required:bool}
-struct Anion {word:String,substituted:bool}
-fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
+pub(super) struct Anion {pub(super) word:String,pub(super) substituted:bool}
+pub(super) fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
     let acid=acyl.acid_reference_parent();
     if let Some((word,substituted))=super::super::plan::amido_prefix::retained_amino_carboxylate(acid)? {return Ok(Anion {word,substituted});}
     let named=if acid.preferred_issue().is_some(){acid.render_general_amino_parent()?}else{acid.render()?};
@@ -57,6 +57,15 @@ fn enclose_simple_anion(word: &str) -> bool {
         || multiplied_simple_enclosure(word)
 }
 
+pub(super) fn multiplied_anion(word:&str,substituted:bool,n:usize)->Result<String,NamingFailure> {
+    if substituted {
+        let term=super::super::fundamentals::complex_numerical_term(n).map_err(|m|invalid(&m))?;
+        Ok(format!("{term}{}",enclose(word)))
+    } else {
+        let body=if enclose_simple_anion(word){enclose(word)}else{word.into()};
+        Ok(format!("{}{body}",multiplier(n)?))
+    }
+}
 fn multiplier(n:usize)->Result<String,NamingFailure> {super::super::fundamentals::basic_numerical_term(n).map_err(|m|invalid(&m))}
 fn positions(numbering:&[String],arms:&[PolyolAcidArm])->Result<Vec<usize>,NamingFailure> {arms.iter().map(|a|locant(numbering,&a.carrier)).collect()}
 impl AlcoholPolyesterPlan {
@@ -101,8 +110,7 @@ impl AlcoholPolyesterPlan {
                     enclose(&word)
                 } else {word}
             }
-                else if anions[indices[0]].substituted {format!("{}{}",super::super::fundamentals::complex_numerical_term(indices.len()).map_err(|m|invalid(&m))?,enclose(&word))}
-                else {let word=if enclose_simple_anion(&word){enclose(&word)}else{word};format!("{}{word}",super::super::fundamentals::basic_numerical_term(indices.len()).map_err(|m|invalid(&m))?)};
+                else {multiplied_anion(&word,anions[indices[0]].substituted,indices.len())?};
             words.push(format!("{label}{multiplied}"));
         }
         // A real construction failure must surface before a deferred PIN
@@ -247,8 +255,8 @@ pub(crate) fn written_alcohol(word:&str)->Result<Option<WrittenAlcohol>,NamingFa
     let (graph,binding)=parser::interpret_suffix_parent_ast(&ast)?;let Some(parser::OrganicPrincipalGroupAtoms::Polyol {sites})=binding else{return Ok(None);};
     let numbering=graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect();Ok(Some(WrittenAlcohol {graph,sites,numbering,qualified,positions:AlcoholPositions::Parent}))
 }
-struct WrittenAnion {graph:ChemicalGraphV1,root:String,word:String,substituted:bool,qualified:bool,general:bool}
-fn written_anion(word:&str)->Result<Option<WrittenAnion>,NamingFailure> {
+pub(super) struct WrittenAnion {pub(super) graph:ChemicalGraphV1,pub(super) root:String,word:String,substituted:bool,pub(super) qualified:bool,general:bool}
+pub(super) fn written_anion(word:&str)->Result<Option<WrittenAnion>,NamingFailure> {
     let Some(stem)=word.strip_suffix("ate")else{return Ok(None);};
     let ordinary=match parser::parse_organic_ast(&format!("{stem}ic acid")) {Ok(a)=>a,Err(NamingFailure::InvalidInput {..})=>None,Err(e)=>return Err(e)};
     // P-103.2.6: the retained e->ate operation is supplied by the
@@ -295,17 +303,24 @@ fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFail
         }
     }Ok(None)
 }
-pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
-    let words=top_words(name)?;if words.len()<2{return Ok(None);}
-    let dioyl=compound::dioyl(words[0])?;
-    let is_dioyl=dioyl.is_some();
-    let alcohol=if let Some(d)=dioyl {d}else{let Some(a)=written_alcohol(words[0])?else{return Ok(None);};a};
+pub(super) struct Allocation {
+    pub(super) graph: ChemicalGraphV1,
+    pub(super) syntax: bool,
+    pub(super) general: bool,
+    pub(super) explicit: bool,
+    pub(super) all_explicit: bool,
+    pub(super) groups: usize,
+}
+
+// P-65.6.3.3.3: the carrier numbering may come from a substitutive
+// parent or a numbered stereoparent. The acid grammar is identical.
+pub(super) fn bind_anions(alcohol:&WrittenAlcohol,words:&[&str])->Result<Option<Allocation>,NamingFailure>{
     let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
     // P-65.6.3.3.3.2. If a separate anion requires an alcohol locant
     // (e.g. 2-acetate), the other initial labels belong to the same
     // allocation. Otherwise retain acid-local locants such as 2-methyl.
     let mut labelled = false;
-    for part in &words[1..] {
+    for part in words {
         let Some((digits, body)) = part.split_once('-') else { continue };
         if !digits.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '′')) {
             continue;
@@ -321,8 +336,10 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
             Err(e) => return Err(e),
         }
     }
-    for &part in &words[1..] {
-        let unlabelled = if labelled { None } else { counted_anion(part)? };
+    for &part in words {
+        // A plain second anion may still be assignable by elimination.
+        // Preserve that graph, but all_explicit below prevents qualification.
+        let unlabelled = if labelled && part.contains('-') { None } else { counted_anion(part)? };
         let (labels,parsed)=if let Some(a)=unlabelled{all_explicit=false;(None,a)}else{
             let Some((labels,body))=part.split_once('-')else{return Ok(None);};
             let labels=if let AlcoholPositions::Paired(layout)=alcohol.positions {
@@ -365,6 +382,15 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     }
     let sites=alcohol.sites.iter().map(|(c,o)|(c.clone(),c.clone(),o.clone())).collect::<Vec<_>>();let pos=alcohol.sites.iter().map(|(c,_)|locant(&alcohol.numbering,c)).collect::<Result<Vec<_>,_>>()?;
     let (graph,ambiguous)=allocate(&alcohol.graph,&sites,&pos,&fragments,&bindings)?;if ambiguous{return Err(NamingFailure::Ambiguous {message:"polyol ester source omits acid positions distinguishing different structures".into()});}
+    Ok(Some(Allocation {graph,syntax,general,explicit,all_explicit,groups:fragments.len()}))
+}
+
+pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    let words=top_words(name)?;if words.len()<2{return Ok(None);}
+    let dioyl=compound::dioyl(words[0])?;
+    let is_dioyl=dioyl.is_some();
+    let alcohol=if let Some(d)=dioyl {d}else{let Some(a)=written_alcohol(words[0])?else{return Ok(None);};a};
+    let Some(Allocation {graph,mut syntax,general,explicit,all_explicit,..})=bind_anions(&alcohol,&words[1..])? else{return Ok(None)};
     if is_dioyl {
         // P15.3.1.2.2/P65.6.3.3.4.2: the two equivalent ends
         // do not supply flattened whole-molecule attachment locants.
