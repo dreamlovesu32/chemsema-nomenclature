@@ -182,14 +182,7 @@ pub(super) fn alcohol_bridge(
             }
         }
         halogens.sort_by_key(|h| (h.locant, h.element));
-        if !halogens.is_empty()
-            && (path.len() < 2
-                || core.len() != 1
-                || !g
-                    .atoms
-                    .iter()
-                    .any(|a| a.id == central && a.atomic_number == 8))
-        {
+        if !halogens.is_empty() && path.len() < 2 {
             return Ok(None);
         }
         arms.push(CompoundArm {
@@ -200,6 +193,9 @@ pub(super) fn alcohol_bridge(
         });
     }
     if arms[0].central != arms[1].central {
+        if arms.iter().any(|a| !a.halogens.is_empty()) {
+            return Ok(None);
+        }
         // P-15.3.1.2.2.4: two equivalent oxyalkylene arms can
         // flank a saturated central chain. No O-O bond or extra unit.
         let left = &arms[0].central;

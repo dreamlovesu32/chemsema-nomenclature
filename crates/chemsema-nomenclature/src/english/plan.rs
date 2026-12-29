@@ -2864,7 +2864,16 @@ fn plan_organic_graph_on_path(
                 }
             }
         }
-        for fact in &facts {
+        // P-61.5.2/P-62.2.3. A nitroso group may qualify a subordinate
+        // amino prefix in the mapped ester reference.
+        let bridge_groups = if child_esters && !esters.is_empty() {
+            crate::chemistry::nitroso_amino_bridges(graph)
+        } else {
+            Vec::new()
+        };
+        let ordinary = facts.iter().map(|fact| (fact, false));
+        let bridges = bridge_groups.iter().map(|fact| (fact, true));
+        for (fact, nitroso_bridge) in ordinary.chain(bridges) {
             let FunctionalOccurrence::SubstitutedAmino { nitrogen, attached_atoms } = fact else { continue; };
             if excluded.contains(nitrogen) {continue;}
             let attached = attached_atoms.iter().filter(|id| mother.contains(*id)).collect::<Vec<_>>();
@@ -2876,8 +2885,14 @@ fn plan_organic_graph_on_path(
                 matches!(f, FunctionalOccurrence::Carbonyl { carbon, .. } if carbon == attached[0])) {
                 return Ok(None);
             }
-            let Some((children, atoms)) = super::amine_plan::subordinate_amino_children(
-                graph, nitrogen, attached[0])? else { return Ok(None); };
+            let children_for = if nitroso_bridge {
+                super::amine_plan::ester_bridge_children
+            } else {
+                super::amine_plan::subordinate_amino_children
+            };
+            let Some((children, atoms)) = children_for(graph, nitrogen, attached[0])? else {
+                return Ok(None);
+            };
             if !excluded.is_disjoint(&atoms) { return Ok(None); }
             excluded.extend(atoms);
             groups.push(GroupAssignment { occurrence: fact.clone(), role: GroupRole::AminoPrefix,

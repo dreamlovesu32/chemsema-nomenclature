@@ -415,7 +415,7 @@ pub(super) fn polyvalent(
         return Ok(None);
     };
     let bridge = alcohol_bridge(&skeleton, &terminals)?;
-    if let Some((Bridge::Oxy, arms)) = &bridge {
+    if let Some((Bridge::Oxy | Bridge::Azanediyl | Bridge::Alkyl(_) | Bridge::Nitroso { .. }, arms)) = &bridge {
         let carriers = extra.iter().map(|(c, _)| c).collect::<BTreeSet<_>>();
         if carriers.len() != extra.len() || arms.iter().any(|a| a.path.len() < 2) {
             return Ok(None);
@@ -774,8 +774,8 @@ fn written_bridge(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>, Na
         );
     }
     let Some((z,h,modifier))=written_centre(centre)? else{return Ok(None);};
-    if z == 8 && inside.starts_with(|c: char| c.is_ascii_digit()) {
-        return written_halo_arms(inside, term);
+    if inside.starts_with(|c: char| c.is_ascii_digit()) {
+        return written_halo_arms(inside, term, z, h, modifier);
     }
     let Some((length, direction)) = linear_arm(inside)? else {
         return Ok(None);
@@ -826,7 +826,13 @@ fn build_bridge(
 
 // P-15.3.1.2.2.4. Read the arm as a local numbered chain. The
 // carbon connected to the central oxygen is cited first in "-diyl".
-fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>, NamingFailure> {
+fn written_halo_arms(
+    inside: &str,
+    term: &str,
+    z: u8,
+    h: u8,
+    modifier: Option<crate::english::amine_parser::AmineNSubstituentAst>,
+) -> Result<Option<WrittenAlcohol>, NamingFailure> {
     let Some((base, labels)) = inside
         .strip_suffix("-diyl")
         .and_then(|s| s.rsplit_once('-'))
@@ -842,7 +848,7 @@ fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>,
         return Err(pending("nonterminal oxyalkylene arm"));
     }
     let qualified = forward && term == "bis" && arm.qualified;
-    let Some(mut written) = build_bridge(8, 0, None, n, qualified)? else {
+    let Some(mut written) = build_bridge(z, h, modifier, n, qualified)? else {
         return Ok(None);
     };
     arm.attach(&mut written, !forward)?;
@@ -950,7 +956,12 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
     if count < 3 {
         return Ok(None);
     }
-    let halo = if head == "oxybis" || head == "oxydi" {
+    let centre = head.strip_suffix("di").or_else(|| head.strip_suffix("bis"));
+    let bridge = match centre {
+        Some(name) => written_centre(name)?,
+        None => None,
+    };
+    let halo = if bridge.is_some() {
         if parent.starts_with(|c: char| c.is_ascii_digit()) {
             parse_halo_arm(parent)?
         } else {
@@ -1006,10 +1017,7 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
                 .map(usize::to_string)
                 .collect::<Vec<_>>()
                 .join(",");
-    let centre = head.strip_suffix("di").or_else(|| head.strip_suffix("bis"));
-    if let Some(centre) = centre
-        && let Some((z, h, modifier)) = written_centre(centre)?
-    {
+    if let Some((z, h, modifier)) = bridge {
         qualified &= head.ends_with(if halo.is_some() { "bis" } else { "di" });
         base = build_bridge(z, h, modifier, n, qualified)?;
     } else {

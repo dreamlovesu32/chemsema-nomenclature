@@ -1039,3 +1039,79 @@ fn acid_local_locants_survive_when_equivalent_alcohol_sites_need_no_labels() {
     let options = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
     assert_eq!(structure_to_name(&target, &options).unwrap().name, input.name);
 }
+
+#[test]
+fn nitrogen_bridge_selects_complete_alcohol_arms_in_both_directions() {
+    for (sm, word) in [
+        (
+            "CC(=O)OCC(OC(C)=O)CCNCC(OC(C)=O)COC(C)=O",
+            "4-{[2,3-bis(acetyloxy)propyl]amino}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCN(C)CC(OC(C)=O)COC(C)=O",
+            "4-{[2,3-bis(acetyloxy)propyl](methyl)amino}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCN(CC)CC(OC(C)=O)COC(C)=O",
+            "4-{[2,3-bis(acetyloxy)propyl](ethyl)amino}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCN(N=O)CC(OC(C)=O)COC(C)=O",
+            "4-{[2,3-bis(acetyloxy)propyl](nitroso)amino}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CN(C)CCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl](methyl)amino}propane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)CN(C)CCC(OC(C)=O)COC(C)=O",
+            "4-{[3,4-bis(acetyloxy)butyl](methyl)amino}-3-chlorobutane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)CN(C)CC(Cl)C(OC(C)=O)COC(C)=O",
+            "(methylazanediyl)bis(3-chlorobutane-4,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCNCC(OC(C)=O)CCOC(C)=O",
+            "4-{[2,4-bis(acetyloxy)butyl]amino}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(Cl)N(C)C(Cl)COC(C)=O",
+            "(methylazanediyl)bis(2-chloroethane-2,1-diyl) diacetate",
+        ),
+        (
+            "CC(=O)OCC(Cl)N(N=O)C(Cl)COC(C)=O",
+            "(nitrosoazanediyl)bis(2-chloroethane-2,1-diyl) diacetate",
+        ),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word);
+            graph.atoms.rotate_left(7);
+            graph.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(graph.is_isomorphic_to(&a.parsed.graph).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}

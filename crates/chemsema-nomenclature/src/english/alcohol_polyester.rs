@@ -153,7 +153,7 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
             compound::ArmLayout::Competing(paths) => {
                 let selected = compound::select_chain(g, &parts, &reference, paths)?;
                 let chosen = selected.ok_or_else(|| {
-                    pending("competing ether arms require a complete acid and prefix comparison")
+                    pending("competing alcohol arms require a complete acid and prefix comparison")
                 })?;
                 return Ok(Some(chosen));
             }

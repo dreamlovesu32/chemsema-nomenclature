@@ -443,6 +443,23 @@ pub(crate) fn subordinate_amino_children(
     )>,
     NamingFailure,
 > {
+    amino_children(g, nitrogen, mother, false)
+}
+
+pub(super) fn ester_bridge_children(
+    g: &ChemicalGraphV1,
+    nitrogen: &str,
+    mother: &str,
+) -> Result<Option<(Vec<SubstituentAttachment>, std::collections::BTreeSet<String>)>, NamingFailure> {
+    amino_children(g, nitrogen, mother, true)
+}
+
+fn amino_children(
+    g: &ChemicalGraphV1,
+    nitrogen: &str,
+    mother: &str,
+    allow_nitroso: bool,
+) -> Result<Option<(Vec<SubstituentAttachment>, std::collections::BTreeSet<String>)>, NamingFailure> {
     use super::plan::ParentFamily;
     use std::collections::BTreeSet;
     let starts = g
@@ -480,6 +497,20 @@ pub(crate) fn subordinate_amino_children(
                     }
                 }
             }
+        }
+        if allow_nitroso && let Some(oxygen) = crate::chemistry::nitroso_oxygen(g, nitrogen, &start) {
+            if atoms.len() != 2 || !atoms.contains(oxygen) {
+                return Ok(None);
+            }
+            children.push(SubstituentAttachment {
+                parent_atom: nitrogen.into(),
+                attachment_atom: start.clone(),
+                structure: SubstituentStructure::Nitroso {
+                    nitrogen: start,
+                    oxygen: oxygen.into(),
+                },
+            });
+            continue;
         }
         // P-65.1.3.4/P-68.3.1.1.1: classify the actual oxygen
         // carrier before trying an N-carbon projection.

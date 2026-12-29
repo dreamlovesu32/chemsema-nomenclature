@@ -492,3 +492,30 @@ pub(crate) fn nitroso_oxygen<'a>(g:&'a ChemicalGraphV1, parent:&str, n:&str)->Op
     let o=oxygen?;
     (attached && g.bonds.iter().filter(|b|b.atoms.iter().any(|id|id==o)).count()==1).then_some(o)
 }
+
+/// Two carbon neighbours and a pendant N=O. Keep this topology
+/// separate from ordinary amino groups for role-specific consumers.
+pub(crate) fn nitroso_amino_bridges(graph: &ChemicalGraphV1) -> Vec<FunctionalOccurrence> {
+    let mut groups = Vec::new();
+    for atom in graph.atoms.iter().filter(|a| a.atomic_number == 7
+        && a.implicit_hydrogens == 0 && a.formal_charge == 0
+        && a.radical == crate::graph::RadicalState::None)
+    {
+        let links = graph.bonds.iter()
+            .filter(|b| b.atoms.contains(&atom.id))
+            .filter_map(|b| b.atoms.iter().find(|id| *id != &atom.id).map(|id| (id, b.kind)))
+            .collect::<Vec<_>>();
+        if links.len() == 3
+            && links.iter().all(|(_, k)| *k == BondKind::Single)
+            && links.iter().filter(|(id, _)| graph.atoms.iter()
+                .any(|a| &a.id == *id && a.atomic_number == 6)).count() == 2
+            && links.iter().any(|(id, _)| nitroso_oxygen(graph, &atom.id, id).is_some())
+        {
+            groups.push(FunctionalOccurrence::SubstitutedAmino {
+                nitrogen: atom.id.clone(),
+                attached_atoms: links.into_iter().map(|(id, _)| id.clone()).collect(),
+            });
+        }
+    }
+    groups
+}
