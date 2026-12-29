@@ -2671,6 +2671,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::ester_owner::plan_phane_ester(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
+        if !graph.stereo.is_empty() && crate::english::halo_chain(graph) {
+            return finish_public_name_result(name_stereochemical_compound(graph)?,options.kind);
+        }
         // P51.4.1: actual internal heterounits, excluding suffix ports,
         // determine whether replacement is required.
         if let Some(plan)=crate::english::ester_owner::plan_replacement_ester(graph)? {
@@ -3480,33 +3483,52 @@ impl EnglishIupac2013Engine {
         // P-82.2.1: an identified isotope front descriptor has a specific
         // host grammar. Its unsupported or malformed body must not disappear
         // into a collection of unrelated parser failures.
-        if crate::english::has_recognized_leading_isotope_descriptor(&input.name) {
-            let parsed = parse_isotopic_name(&input.name)?;
-            crate::english::orthography::validate_complete_name_orthography(&parsed.canonical_name)
+        let modifier=if let Some(result)=crate::english::parse_halo_stereo(&input.name) {
+            let p=result?;
+            Some((p.graph,p.canonical_name,p.kind,p.decisions,true))
+        } else if crate::english::has_recognized_leading_isotope_descriptor(&input.name) {
+            let p=parse_isotopic_name(&input.name)?;
+            Some((p.graph,p.canonical_name,p.kind,p.decisions,false))
+        } else {None};
+        if let Some((graph,canonical_name,selected_kind,mut decisions,halo_stereo))=modifier {
+            crate::english::orthography::validate_complete_name_orthography(&canonical_name)
                 .map_err(|message| NamingFailure::InvalidInput { message })?;
             if let Some(kind) = input.kind
-                && !public_name_kind_matches(&parsed.canonical_name, parsed.kind, kind)
+                && !public_name_kind_matches(&canonical_name, selected_kind, kind)
             {
                 return Err(NamingFailure::InvalidInput {
                     message: format!(
                         "name category is {:?}; caller requested {:?}",
-                        parsed.kind, kind
+                        selected_kind, kind
                     ),
                 });
             }
-            let mut decisions = parsed.decisions;
-            append_p52_2_5_2_selected_nonphane_decision(&parsed.canonical_name, &mut decisions);
+
+            append_p52_2_5_2_selected_nonphane_decision(&canonical_name, &mut decisions);
             append_public_name_writing_decisions(
-                &parsed.canonical_name,
-                parsed.kind,
+                &canonical_name,
+                selected_kind,
                 &mut decisions,
             );
-            append_p64_source_authority(&input.name, parsed.kind, &mut decisions);
+            append_p64_source_authority(&input.name, selected_kind, &mut decisions);
+            if halo_stereo {
+                // P-12.4: the AST, atom numbering and CIP site have been
+                // checked. Exact typography qualifies the supplied name
+                // separately from the graph and selected spelling.
+                let canonical=crate::name_analysis::NameProperties::known(
+                    &canonical_name,crate::english::general::NameDesignation::Preferred,
+                    Some(false),"P-59.2.5/P-91.3/P-92.2.1.1");
+                let supplied=if input.name==canonical_name {canonical.clone()} else {
+                    crate::name_analysis::NameProperties::unknown(&input.name,"noncanonical stereo haloalkane spelling")
+                };
+                supplied.check(input.kind)?;
+                *evidence=Some(crate::name_analysis::NameEvidence{migrated:true,supplied,canonical});
+            }
             return Ok(NameParseResult {
-                graph: parsed.graph,
-                canonical_name: parsed.canonical_name,
+                graph,
+                canonical_name,
                 language: NamingLanguage::English,
-                kind: parsed.kind,
+                kind: selected_kind,
                 rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
                 decisions,
                 warnings: Vec::new(),

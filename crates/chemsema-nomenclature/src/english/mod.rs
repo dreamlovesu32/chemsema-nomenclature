@@ -206,6 +206,7 @@ pub mod retained_hydrocarbons;
 pub mod rule_tables;
 pub mod specialized;
 mod stereo;
+pub(crate) use stereo::{halo_chain,parse_halo_stereo};
 
 pub use alkane::name_alkane;
 pub use appendix_reference::*;

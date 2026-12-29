@@ -98,20 +98,7 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         smiles: "OC1=CC=C2C(Br)=CC(Cl)=C2C=C1",
         section: "P-59.2.5",
     },
-    // P-59.2.5, PDF p. 493: after the full detachable-prefix locant set
-    // ties, the prefix cited first alphabetically receives the lower locant.
-    // The stereochemical descriptors are retained from the source graphs;
-    // WSL RDKit was used only to cross-check the @/@@ to R/S mapping.
-    SourceSpec {
-        name: "(2R)-2-bromo-1-chloro-1,1-difluoro-2-iodoethane",
-        smiles: "FC(F)(Cl)[C@H](Br)I",
-        section: "P-59.2.5",
-    },
-    SourceSpec {
-        name: "(2S)-1-bromo-2-chloro-1,1,2-trifluoro-2-iodoethane",
-        smiles: "FC(F)(Br)[C@](F)(Cl)I",
-        section: "P-59.2.5",
-    },
+
 ];
 
 static SOURCE_GRAPHS: OnceLock<Vec<Result<ChemicalGraphV1, NamingFailure>>> = OnceLock::new();

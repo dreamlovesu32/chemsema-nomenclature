@@ -1227,10 +1227,16 @@ pub fn parse_stereochemical_name(
     }
     let (descriptors, base_name) = parse_descriptor_prefix(stereo_name)?;
     let mut parsed = parse_base_name(base_name)?;
+    if halo_chain(&parsed.graph) && !matches!(descriptors.as_slice(),[StereoDescriptor::Tetrahedral{..}]) {
+        return Err(unsupported("one absolute tetrahedral descriptor required on haloalkanes"));
+    }
     for descriptor in &descriptors {
         apply_descriptor(&mut parsed.graph, descriptor)?;
     }
     let canonical_descriptors = descriptors_from_graph(&parsed.graph)?;
+    if halo_chain(&parsed.graph) && canonical_descriptors!=descriptors {
+        return Err(invalid("incorrect R/S locant on haloalkane"));
+    }
     apply_stereochemical_front_prefix(&mut parsed.graph, front_prefix);
     parsed.canonical_name = format!(
         "{}{}{}",
@@ -1318,7 +1324,62 @@ pub fn parse_stereochemical_name(
     Ok(parsed)
 }
 
+// P-14.4/P-59.2.5. The P-9 carrier must follow exactly the mapped
+// prefix numbering, including ties in the combined prefix locants.
+pub(crate) fn halo_chain(graph: &ChemicalGraphV1) -> bool {
+    if !graph.atoms.iter().any(|a| matches!(a.atomic_number,9|17|35|53))
+        || graph.atoms.iter().any(|a|!matches!(a.atomic_number,6|9|17|35|53))
+        || graph.bonds.len()+1!=graph.atoms.len() {
+        return false;
+    }
+    let mut degree:HashMap<_,usize>=graph.atoms.iter().filter(|a|a.atomic_number==6)
+        .map(|a|(a.id.as_str(),0)).collect();
+    for bond in &graph.bonds {
+        if bond.kind!=BondKind::Single {return false;}
+        if bond.atoms.iter().all(|id|degree.contains_key(id.as_str())) {
+            for id in &bond.atoms {
+                if let Some(n)=degree.get_mut(id.as_str()) {
+                    *n+=1;
+                    if *n>2 {return false;}
+                }
+            }
+        }
+    }
+    true
+}
+
+fn halo_parent(graph:&ChemicalGraphV1)->Result<super::plan::MappedNamePlan,NamingFailure> {
+    if !matches!(graph.stereo.as_slice(),[]|[StereoElementV1::Tetrahedral{..}]) {
+        return Err(unsupported("only a single absolute tetrahedral haloalkane site is mapped"));
+    }
+    let mut host=graph.clone();
+    host.stereo.clear();
+    let plan=super::plan::plan_organic_graph(&host)?.and_then(|p|p.structure)
+        .ok_or_else(||unsupported("unresolved haloalkane parent"))?;
+    if plan.parent_family()!=super::plan::ParentFamily::SaturatedCarbonChain
+        || plan.numbering().len()!=graph.atoms.iter().filter(|a|a.atomic_number==6).count() {
+        return Err(unsupported("stereochemical carrier outside the numbered chain"));
+    }
+    let mut signatures=Vec::new();
+    for site in plan.numbering() {
+        let mut ligands=Vec::new();
+        for sub in plan.substituents().iter().filter(|s|s.parent_atom==site.atom) {
+            let super::plan::SubstituentStructure::Halogen{atomic_number,..}=sub.structure else {
+                return Err(unsupported("unmapped haloalkane branch"));
+            };
+            ligands.push(atomic_number);
+        }
+        ligands.sort_unstable();
+        signatures.push(ligands);
+    }
+    if signatures.len()>1 && signatures.iter().eq(signatures.iter().rev()) {
+        return Err(unsupported("equivalent ends require stereogenic numbering comparison"));
+    }
+    Ok(plan)
+}
+
 fn name_base_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    if halo_chain(graph) {return halo_parent(graph)?.render();}
     super::p29_acyclic_prefixes::name_p29_prefix_for_purpose(
         graph,
         super::context::NamingPurpose::StereochemicalBase,
@@ -1340,6 +1401,21 @@ fn name_base_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailur
 }
 
 fn parse_base_name(base_name: &str) -> Result<StereochemicalNameParseResult, NamingFailure> {
+    if base_name.ends_with("ane") && ["fluoro","chloro","bromo","iodo"].iter().any(|w|base_name.contains(w))
+        && let Some(parsed)=super::organic_parser::parse_organic_name(base_name)?
+        && halo_chain(&parsed.graph)
+    {
+        let plan=halo_parent(&parsed.graph)?;
+        // The AST constructs atoms in written order. Never reinterpret a
+        // source stereo locant as a site on a differently numbered parent.
+        if parsed.ast.general_form || parsed.ast.unqualified_syntax ||
+            !plan.numbering().iter().zip(&parsed.graph.atoms).all(|(n,a)|n.atom==a.id) {
+            return Err(unsupported("nonpreferred haloalkane numbering for absolute stereochemistry"));
+        }
+        let named=plan.render()?;
+        return Ok(StereochemicalNameParseResult {graph:parsed.graph,canonical_name:named.name,
+            decisions:named.decisions,kind:named.kind});
+    }
     if let Ok(result) = parse_p29_acyclic_prefix(base_name) {
         return Ok(StereochemicalNameParseResult {
             graph: result.graph,
@@ -1484,6 +1560,19 @@ fn has_ambo_assumption(graph: &ChemicalGraphV1) -> bool {
         .assumptions
         .iter()
         .any(|assumption| assumption.code == AMBO_ASSUMPTION)
+}
+
+pub(crate) fn parse_halo_stereo(name:&str)->Option<Result<StereochemicalNameParseResult,NamingFailure>> {
+    let (_,base)=parse_descriptor_prefix(name).ok()?;
+    if !base.ends_with("ane") || !["fluoro","chloro","bromo","iodo"].iter().any(|w|base.contains(w)) {
+        return None;
+    }
+    let parsed=super::organic_parser::parse_organic_name(base).ok()??;
+    halo_chain(&parsed.graph).then(||parse_stereochemical_name(name))
+}
+
+pub(super) fn leading_stereo(name:&str)->bool {
+    parse_descriptor_prefix(name).is_ok()
 }
 
 fn parse_descriptor_prefix(name: &str) -> Result<(Vec<StereoDescriptor>, &str), NamingFailure> {
@@ -2902,11 +2991,15 @@ fn cip_atom_path_key(
     const MAX_CIP_DEPTH: usize = 12;
     let mut levels = Vec::new();
     let mut frontier = vec![(atom.to_owned(), previous.to_owned())];
+    // P-92.2.1.1: an implicit H is one edge farther from the root
+    // than its carrier, at the same depth as explicit neighbours.
+    let mut pending_hydrogens = 0usize;
     for _ in 0..MAX_CIP_DEPTH {
-        if frontier.is_empty() {
+        if frontier.is_empty() && pending_hydrogens == 0 {
             break;
         }
-        let mut level = Vec::new();
+        let mut level = vec![CipAtomKey {atomic_number:1,mass_number:1};pending_hydrogens];
+        pending_hydrogens = 0;
         let mut next_frontier = Vec::new();
         for (current, previous) in frontier {
             level.push(cip_atom_key(graph, &current)?);
@@ -2933,12 +3026,7 @@ fn cip_atom_path_key(
                 .find(|atom| atom.id == current)
                 .map(|atom| atom.implicit_hydrogens)
                 .unwrap_or(0);
-            for _ in 0..implicit_hydrogens {
-                level.push(CipAtomKey {
-                    atomic_number: 1,
-                    mass_number: 1,
-                });
-            }
+            pending_hydrogens += usize::from(implicit_hydrogens);
         }
         level.sort_by(|left, right| right.cmp(left));
         levels.push(level);
@@ -3142,6 +3230,13 @@ fn should_render_tetrahedral_locant(graph: &ChemicalGraphV1, locant: usize) -> b
 }
 
 fn carbon_locant_map(graph: &ChemicalGraphV1) -> HashMap<&str, usize> {
+    if halo_chain(graph) {
+        let Ok(plan)=halo_parent(graph) else {return HashMap::new()};
+        return plan.numbering().iter().filter_map(|n| {
+            let super::fundamentals::Locant::Arabic(position)=n.locant else {return None};
+            graph.atoms.iter().find(|a|a.id==n.atom).map(|a|(a.id.as_str(),position))
+        }).collect();
+    }
     let carbon_indices = graph
         .atoms
         .iter()

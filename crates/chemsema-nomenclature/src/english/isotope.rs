@@ -443,6 +443,9 @@ fn parse_base_name(base_name: &str) -> Result<IsotopicNameParseResult, NamingFai
 }
 
 fn parse_descriptor_prefix(name: &str) -> Result<(Vec<IsotopeDescriptor>, &str), NamingFailure> {
+    if super::stereo::leading_stereo(name) {
+        return Err(invalid("a hyphenated stereodescriptor is not an isotope descriptor"));
+    }
     let Some(first) = name.chars().next() else {
         return Err(invalid("empty isotope name"));
     };
@@ -1148,5 +1151,18 @@ fn unsupported(feature: &str) -> NamingFailure {
     NamingFailure::Unsupported {
         feature: feature.into(),
         rule_area: "P-8 isotope nomenclature".into(),
+    }
+}
+
+#[cfg(test)]
+mod front_descriptor_tests {
+    use super::*;
+    #[test]
+    fn sulfur_and_stereogenic_locants_use_distinct_enclosures() {
+        let (items,host)=parse_descriptor_prefix("(34S)methanethiol").unwrap();
+        assert_eq!(host,"methanethiol");
+        assert_eq!((items[0].mass,items[0].element),(34,"S"));
+        assert!(!has_recognized_leading_isotope_descriptor("(2S)-2-bromobutane"));
+        assert!(has_recognized_leading_isotope_descriptor("(13C)methane"));
     }
 }

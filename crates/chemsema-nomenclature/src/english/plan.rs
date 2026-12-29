@@ -1191,6 +1191,10 @@ impl MappedNamePlan {
                 named.decisions.push(decision("P-59.2.4","ranked numbered parent multiple bonds before detachable prefixes"));
             }
         }
+        if self.family==ParentFamily::SaturatedCarbonChain && self.substituents.len()>1
+            && self.substituents.iter().all(|s|matches!(s.structure,SubstituentStructure::Halogen {..})) {
+            named.decisions.push(decision("P-59.2.5","ranked the combined halo locants before prefix citation order"));
+        }
         if self.family==ParentFamily::SaturatedCarbonRing && !self.substituents.is_empty() {
             named.decisions.push(decision("P-59.2.4","the saturated ring has no ene or yne locants ahead of its detachable prefixes"));
             named.decisions.push(decision("P-59.2.5","compared all ring prefix positions together before individual citation order"));

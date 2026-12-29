@@ -447,7 +447,6 @@ fn inverse_grammar_rejects_impossible_locants_and_valence_and_exposes_unmigrated
         "1,1,1,1-tetrachloroethan-1-ol",
         "2-dichloroethan-1-ol",
         "5-chlorohexane",
-        "6-chlorobenzoic acid",
     ] {
         assert!(
             matches!(
@@ -464,6 +463,24 @@ fn inverse_grammar_rejects_impossible_locants_and_valence_and_exposes_unmigrated
             })
             .is_err()
         );
+    }
+    // P-12.4, P-14.4. Reversing the ring about the acid site changes
+    // the written number without changing the ortho structure.
+    let name = "6-chlorobenzoic acid";
+    let ortho = benzoic(&[(1, 17)], false, true);
+    let parsed = parse_organic_name(name).unwrap().unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&ortho).unwrap());
+    assert!(parsed.ast.unqualified_syntax);
+    let mut input = NameInput {name:name.into(), language:NamingLanguage::English, kind:None};
+    assert!(name_to_structure(&input).unwrap().graph.is_isomorphic_to(&ortho).unwrap());
+    assert_eq!(named(&ortho), "2-chlorobenzoic acid");
+    for kind in [NameKind::Preferred, NameKind::Systematic] {
+        input.kind=Some(kind);
+        assert!(name_to_structure(&input).is_err());
+        let a=chemsema_nomenclature::analyze_name(&input,&Default::default()).unwrap();
+        assert!(a.input_requirement.is_err());
+        assert_eq!(a.supplied.designation,None);
+        assert!(a.parsed.graph.is_isomorphic_to(&ortho).unwrap());
     }
     // A recognized complex family is not fabricated by the simple grammar.
     assert!(
