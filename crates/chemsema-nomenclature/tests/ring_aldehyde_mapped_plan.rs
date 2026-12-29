@@ -452,3 +452,23 @@ fn actual_ring_chalcogen_source_keeps_general_and_preferred_properties_separate(
         pin
     );
 }
+
+#[test]
+fn oxygen_helper_keeps_external_carbonyl_sites() {
+    use chemsema_nomenclature::english::{OxygenFunctionClass,parse_oxygen_name};
+    for (target,name) in cases() {
+        let result = parse_oxygen_name(name).unwrap_or_else(|e| panic!("{name} {e:?}"));
+        assert_eq!(result.class,OxygenFunctionClass::Aldehyde,"{name}");
+        let sites = match name {
+            "cyclohexane-1,1-dicarbaldehyde" => vec![1,1],
+            "benzene-1,3-dicarbaldehyde" | "cyclooctane-1,3-dicarbaldehyde" => vec![1,3],
+            _ => vec![1],
+        };
+        assert_eq!(result.locants,sites,"{name}");
+        assert_eq!(result.carbon_count,target.atoms.iter().filter(|a|a.atomic_number==6).count());
+        assert!(target.is_isomorphic_to(&result.graph).unwrap(),"{name}");
+    }
+    for name in ["4-methoxybenzonitrile","4-methoxybenzamide","cyclohexanecarbonitrile"] {
+        assert!(parse_oxygen_name(name).is_err(),"{name}");
+    }
+}

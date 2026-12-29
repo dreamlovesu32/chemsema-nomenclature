@@ -3855,7 +3855,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         ));
     }
     // P-14.3.3/P-63.1.2/P-65: the migrated inverse domain is interpreted
-    // directly; it no longer reaches candidate-graph/name enumeration below.
+    // directly from written locants without enumerating and naming candidate graphs.
     // P-62.2.1/P-63/P-65: sharing an AST does not turn an amine suffix
     // into an oxygen-functional class. Keep this helper's ownership explicit.
     if let Some((graph,_,selection,n))=super::acetic_parents::read(name)? {
@@ -3891,11 +3891,13 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
                 | super::organic_parser::OrganicPrincipalAst::Nitrile
                 | super::organic_parser::OrganicPrincipalAst::Dinitrile
                 | super::organic_parser::OrganicPrincipalAst::Amide {..}
+                | super::organic_parser::OrganicPrincipalAst::ExternalAmide {..}
+                | super::organic_parser::OrganicPrincipalAst::ExternalNitrile {..}
         )
     }) {
         return Err(unsupported(
-            "nitrogen suffix belongs to its actual amine/nitrile inverse grammar",
-            "P-62.2.1/P-62.2.4/P-66.5/P-63 inverse grammar ownership",
+            "nitrogen suffix belongs to its actual amine/amide/nitrile inverse grammar",
+            "P-62.2.1/P-62.2.4/P-66.1/P-66.5/P-63 inverse grammar ownership",
         ));
     }
     if let Some(analysis) =
@@ -3906,6 +3908,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             | super::organic_parser::OrganicPrincipalAst::Polyacid { .. }
             | super::organic_parser::OrganicPrincipalAst::Ketone { .. }
             | super::organic_parser::OrganicPrincipalAst::Aldehyde { .. }
+            | super::organic_parser::OrganicPrincipalAst::ExternalAldehyde { .. }
             | super::organic_parser::OrganicPrincipalAst::Acid
             | super::organic_parser::OrganicPrincipalAst::Ester { .. })
             // P-63.2.4.1: this legacy helper's ether slice remains strict-PIN;
@@ -3920,7 +3923,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             OxygenFunctionClass::Ether
         } else if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Ketone {..}) {
             OxygenFunctionClass::Ketone
-        } else if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Aldehyde {..}) {
+        } else if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Aldehyde {..} | super::organic_parser::OrganicPrincipalAst::ExternalAldehyde {..}) {
             OxygenFunctionClass::Aldehyde
         } else if matches!(
             ast.principal,
@@ -3932,7 +3935,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             OxygenFunctionClass::CarboxylicAcid
         };
         let locants = match ast.principal {
-            super::organic_parser::OrganicPrincipalAst::Ketone {ref locants}|super::organic_parser::OrganicPrincipalAst::Aldehyde {ref locants} => locants.clone(),
+            super::organic_parser::OrganicPrincipalAst::Ketone {ref locants}|super::organic_parser::OrganicPrincipalAst::Aldehyde {ref locants}
+            | super::organic_parser::OrganicPrincipalAst::ExternalAldehyde {ref locants} => locants.clone(),
             super::organic_parser::OrganicPrincipalAst::Alcohol { locant } => vec![locant],
             super::organic_parser::OrganicPrincipalAst::Polyol { ref locants }
             | super::organic_parser::OrganicPrincipalAst::Polyacid { ref locants, .. } => locants.clone(),
@@ -3986,30 +3990,6 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
     }
     if let Some(parsed) = parse_linear_unsaturated_name(name)? {
         return Ok(parsed);
-    }
-    for carbons in 1..ALKANE_ROOTS.len() {
-        for class in [
-            OxygenFunctionClass::Alcohol,
-            OxygenFunctionClass::Ketone,
-            OxygenFunctionClass::Aldehyde,
-            OxygenFunctionClass::CarboxylicAcid,
-        ] {
-            for locants in candidate_locants(class, carbons) {
-                let graph = graph_for(class, carbons, &locants);
-                if let Ok(result) = name_oxygen_compound(&graph)
-                    && result.name == name
-                {
-                    return Ok(EnglishOxygenNameParseResult {
-                        class,
-                        carbon_count: carbons,
-                        locants,
-                        graph,
-                        canonical_name: result.name,
-                        decisions: result.decisions,
-                    });
-                }
-            }
-        }
     }
     Err(NamingFailure::Unsupported {
         feature:
@@ -6071,6 +6051,7 @@ fn seniority(class: OxygenFunctionClass) -> (u8, u8) {
     }
 }
 
+#[cfg(test)]
 fn candidate_locants(class: OxygenFunctionClass, n: usize) -> Vec<Vec<usize>> {
     let positions: Vec<usize> = match class {
         OxygenFunctionClass::Ketone if n > 2 => (2..n).collect(),
@@ -6098,6 +6079,7 @@ fn candidate_locants(class: OxygenFunctionClass, n: usize) -> Vec<Vec<usize>> {
     output
 }
 
+#[cfg(test)]
 fn push_locant_combinations(
     positions: &[usize],
     count: usize,
