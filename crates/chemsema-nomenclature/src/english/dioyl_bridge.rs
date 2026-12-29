@@ -2,7 +2,7 @@
 //! joins two outer diacids via ring units. Select the senior paths
 //! before choosing the multiplicative or substitutive construction.
 use super::ester_assembly::{
-    carbon_ring, map_ring, Builder, EsterComponents, EsterCut, TerminalPair,
+    acid_path, carbon_ring, map_ring, Builder, EsterComponents, EsterCut, TerminalPair,
 };
 use super::*;
 use crate::english::{alkane, plan};
@@ -28,38 +28,6 @@ impl Side {
             && self.aromatic == other.aromatic
             && self.ring.len() == other.ring.len()
     }
-}
-fn acid_path(
-    g: &ChemicalGraphV1,
-    parts: &EsterComponents,
-    a: &EsterCut,
-    b: &EsterCut,
-) -> Option<Vec<String>> {
-    if a.acid_component != b.acid_component || a.carbon == b.carbon {
-        return None;
-    }
-    let ids = &parts.components[a.acid_component];
-    let mut path = vec![a.carbon.clone()];
-    let mut previous = None;
-    while path.len() < ids.len() {
-        let id = path.last()?;
-        if id == &b.carbon {
-            break;
-        }
-        let mut neighbours = adjacent(g, id)
-            .into_iter()
-            .filter(|(n, _)| n.atomic_number == 6 && Some(&n.id) != previous.as_ref());
-        let (n, BondKind::Single) = neighbours.next()? else {
-            return None;
-        };
-        if neighbours.next().is_some() {
-            return None;
-        }
-        previous = Some(id.clone());
-        path.push(n.id.clone());
-    }
-    (path.len() >= 2 && path.len() + 2 == ids.len() && path.last() == Some(&b.carbon))
-        .then_some(path)
 }
 fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Option<Side> {
     let inner = parts

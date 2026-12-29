@@ -747,3 +747,53 @@ fn multiple_prefix_arms_preserve_maximum_unique_multiplicity() {
     assert!(a.input_requirement.is_err());
     assert!(a.parsed.graph.is_isomorphic_to(&target(&[4,2,1,3])).unwrap());
 }
+
+#[test]
+fn senior_acid_paths_precede_multiplication_on_a_shared_polyol() {
+    let pin = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
+    for (sm, word) in [
+        ("COC(=O)CCC(=O)OCC(OC(=O)CC(=O)OC)COC(=O)CCC(=O)OC",
+         "dimethyl 2-[(3-methoxy-3-oxopropanoyl)oxy]propane-1,3-diyl dibutanedioate"),
+        ("COC(=O)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(=O)OC",
+         "1,3-bis[(3-methoxy-3-oxopropanoyl)oxy]propan-2-yl methyl butanedioate"),
+        ("CCOC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OCC)COC(=O)CC(=O)OC",
+         "diethyl 3-[(3-methoxy-3-oxopropanoyl)oxy]propane-1,2-diyl dibutanedioate"),
+        ("CCOC(=O)CCC(=O)OCC(OC(=O)CC(=O)OCCC)COC(=O)CCC(=O)OC",
+         "ethyl methyl 2-[(3-oxo-3-propoxypropanoyl)oxy]propane-1,3-diyl dibutanedioate"),
+        ("CCOC(=O)CCCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(=O)OC",
+         "ethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]-3-[(3-methoxy-3-oxopropanoyl)oxy]propyl pentanedioate"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)CCC(=O)OC)C(OC(=O)CC(=O)OC)COC(=O)CCC(=O)OC",
+         "trimethyl 3-[(3-methoxy-3-oxopropanoyl)oxy]butane-1,2,4-triyl tributanedioate"),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        let input = NameInput { name: word.into(), language: pin.language, kind: Some(pin.kind) };
+        let source = name_to_structure(&input).unwrap();
+        assert!(source.graph.is_isomorphic_to(&graph).unwrap());
+        for _ in 0..2 {
+            let named = structure_to_name(&graph, &pin).unwrap();
+            assert_eq!(named.name, word);
+            graph.atoms.rotate_left(9);
+            graph.bonds.reverse();
+            for bond in &mut graph.bonds {
+                bond.atoms.reverse();
+            }
+        }
+    }
+}
+
+#[test]
+fn shorter_repeated_acids_and_unneeded_locants_do_not_select_the_parent() {
+    for (sm, word) in [
+        ("COC(=O)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(=O)OC",
+         "1-{1,3-bis[(3-methoxy-3-oxopropanoyl)oxy]propan-2-yl} 4-methyl butanedioate"),
+        ("CCOC(=O)CCCC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(=O)OC",
+         "1-ethyl 5-{2-[(4-methoxy-4-oxobutanoyl)oxy]-3-[(3-methoxy-3-oxopropanoyl)oxy]propyl} pentanedioate"),
+        ("COC(=O)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl dipropanedioate"),
+    ] {
+        let graph = smiles::parse_smiles(sm).unwrap();
+        let input = NameInput { name: word.into(), language: NamingLanguage::English, kind: None };
+        assert!(name_to_structure(&input).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+        assert!(name_to_structure(&NameInput { kind: Some(NameKind::Preferred), ..input }).is_err());
+    }
+}

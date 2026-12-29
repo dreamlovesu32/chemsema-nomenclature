@@ -211,8 +211,8 @@ impl EsterNetworkPlan {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","peripheral esters expressed on complete organyl groups attached to repeated diacid parents"));
         }
         if !self.central_prefixes.is_empty() {
-            n.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
-                &format!("full allocation is nonunique; retained {} allocatable acids and the complete acyloxy arms at oxygens {:?}", self.arms.len(), self.central_prefixes)));
+            n.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.1/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
+                &format!("retained {} allocatable acids and the complete acyloxy arms at oxygens {:?}", self.arms.len(), self.central_prefixes)));
         } else if self.compared_adjacent {
             n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "inequivalent ring links preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
@@ -389,6 +389,7 @@ fn mapped_star(
         ));
     }
     let mut terminal_locant = None;
+    let mut different_acids = false;
     let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
     let mut fragments = Vec::new();
     let mut terminal_groups: Vec<(usize, usize)> = Vec::new();
@@ -480,9 +481,7 @@ fn mapped_star(
         }
         if let Some((other, root)) = &acid_reference {
             if !same_rooted_component(&acid_graph, &inner.carbon, other, root)? {
-                return Err(unresolved(
-                    "different network acid components require parent/method and attachment comparison",
-                ));
+                different_acids = true;
             }
         } else {
             acid_reference = Some((acid_graph.clone(), inner.carbon.clone()));
@@ -583,7 +582,9 @@ fn mapped_star(
             terminal,
         });
     }
-    let ambiguous = terminal_groups.len() > 1
+    // Distinct acids cannot be distributed by a single multiplied
+    // anion word. Keep each physical arm until parent selection below.
+    let ambiguous = different_acids || terminal_groups.len() > 1
         && allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?.1;
     // The method and all mapped components must qualify, regardless
     // of the order in which the arms were encountered.
@@ -637,11 +638,50 @@ fn mapped_star(
                     .any(|s| s.oxygen == a.id || s.oxo == a.id)
         })
     {
-        return partial_star(plan, g, &central_sites, &fragments).map(Some);
+        // P-44.3.2 precedes P-45.1. Only compare lengths when both
+        // suffix sites are the ends of an entire unbranched carbon
+        // chain. Branched/unsaturated ties need further criteria.
+        let junior_arms = if different_acids {
+            junior_star_arms(&plan, g)?
+        } else {
+            BTreeSet::new()
+        };
+        return partial_star(plan, g, &central_sites, &fragments, junior_arms).map(Some);
     }
     Err(unresolved(
         "network terminal allocations require component locants",
     ))
+}
+
+fn junior_star_arms(
+    plan: &EsterNetworkPlan,
+    g: &ChemicalGraphV1,
+) -> Result<BTreeSet<usize>, NamingFailure> {
+    let ports = plan.components.polyacid_ports();
+    let mut lengths = std::collections::HashMap::new();
+    for pair in ports.values() {
+        let [left, right] = pair.as_slice() else {
+            return Err(invalid("each star acid needs two ports"));
+        };
+        let path = super::ester_assembly::acid_path(g, &plan.components, left, right)
+            .ok_or_else(|| unresolved("distinct star arms need full diacid comparison"))?;
+        for site in pair {
+            lengths.insert(site.carbon.as_str(), path.len());
+        }
+    }
+    let longest = lengths.values().max().ok_or_else(|| invalid("missing acid paths"))?;
+    let mut omitted = BTreeSet::new();
+    for (i, arm) in plan.arms.iter().enumerate() {
+        let length = lengths.get(arm.acid_carbon.as_str())
+            .ok_or_else(|| invalid("missing star acid port"))?;
+        if length < longest {
+            omitted.insert(i);
+        }
+    }
+    if omitted.is_empty() {
+        return Err(unresolved("same-length distinct arms require further comparison"));
+    }
+    Ok(omitted)
 }
 
 // P-15.3.3.2.1/P-51.3.2.1: search by decreasing number of
@@ -653,6 +693,7 @@ fn partial_star(
     g: &ChemicalGraphV1,
     sites: &[(String, String, String)],
     fragments: &[ArmFragment],
+    mandatory: BTreeSet<usize>,
 ) -> Result<EsterOwnerConstruction, NamingFailure> {
     use std::collections::HashMap;
     // A set automorphism can only permute sites in the same orbit.
@@ -673,7 +714,15 @@ fn partial_star(
         }
         orbits.push(class);
     }
-    let mut frontier = vec![BTreeSet::<usize>::new()];
+    // First try all senior arms. Every later level still keeps
+    // all junior acids inside the attached acyloxy groups.
+    let senior_count = sites.len() - mandatory.len();
+    if !mandatory.is_empty() && senior_count >= 2 {
+        if let Some(selected) = partial_allocation(&plan, g, sites, fragments, &mandatory)? {
+            return Ok(EsterOwnerConstruction::Network(selected));
+        }
+    }
+    let mut frontier = vec![mandatory.clone()];
     let mut visited = 0usize;
     let mut charge = || {
         visited += 1;
@@ -687,7 +736,7 @@ fn partial_star(
         }
         Ok(())
     };
-    for _ in 1..sites.len() - 1 {
+    for _ in 1..senior_count - 1 {
         let mut next = Vec::new();
         let mut candidates = Vec::new();
         let mut seen = BTreeSet::new();
@@ -740,13 +789,16 @@ fn partial_star(
         frontier = next;
     }
     // P-65.6.3.3.4.2: every multiplied subset has now been
-    // excluded. Each acid is the same capped, direction-equivalent
+    // excluded. Each senior acid is the same capped, direction-equivalent
     // skeleton. Its suffix and prefix criteria tie before P-45.5.
     // Compare all complete functional-class names, never just the
     // terminal alkyl words. Missing candidates remain blocking.
     let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
     let mut best = None;
     for oxygen in representatives {
+        if mandatory.iter().any(|&i| sites[i].2 == oxygen) {
+            continue;
+        }
         let acid = plan
             .components
             .sites
@@ -759,7 +811,11 @@ fn partial_star(
             &plan.components,
             &facts,
             acid,
-            Some("P-51.3.2.1/P-45.5"),
+            Some(if mandatory.is_empty() {
+                "P-51.3.2.1/P-45.5"
+            } else {
+                "P-44.3.2/P-45.1/P-65.6.3.3.4.2"
+            }),
         )?
         .ok_or_else(|| unresolved("one possible acid lacks a complete organyl map"))?;
         candidate.render(NameKind::Preferred)?;
