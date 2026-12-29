@@ -66,7 +66,7 @@ mod p51_skeletal_examples;
 mod p56_imidamides;
 mod p58_selection;
 mod p59_examples;
-mod p61_aci_nitro;
+pub(crate) mod p61_aci_nitro;
 mod p61_fulminate;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;

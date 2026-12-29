@@ -54,7 +54,7 @@ use crate::english::{
     name_p52_1_6_general_spiro_alternative, name_p52_1_7_general_fused_alternative,
     name_p56_imidamide, name_p58_selection, name_p59_example, name_p61_3_1_preferred,
     name_p61_3_1_systematic, name_p61_3_2_hetero_halogen, name_p61_3_3_hypervalent_iodine,
-    name_p61_5_2_hetero_nitro, name_p61_5_3_aci_nitro, name_p61_6_heterone,
+    name_p61_5_2_hetero_nitro, name_p61_6_heterone,
     name_p61_8_hetero_isocyanato, name_p61_10_fulminate, name_p61_11_source,
     name_p61_prefix_compound, name_p62_2_1_general, name_p62_2_2_general, name_p62_2_3_general,
     name_p62_2_4_general, name_p62_2_5_general, name_p62_2_6_general, name_p62_3_1_general,
@@ -116,7 +116,7 @@ use crate::english::{
     name_p66_1_6_2_3_systematic, name_p66_1_7_preferred, name_p66_2_preferred,
     name_p66_2_systematic, name_p66_3_preferred, name_p66_3_systematic, name_p66_4_preferred,
     name_p66_4_systematic, name_p66_5_preferred, name_p66_5_systematic, name_p66_6_preferred,
-    name_p66_6_systematic, name_p67_1_5_source_example, name_p67_1_6_general_aci_nitro,
+    name_p66_6_systematic, name_p67_1_5_source_example,
     name_p67_2_1_general_polyacid, name_p67_2_1_preselected_polyacid,
     name_p67_2_2_functional_replacement, name_p67_2_3_acid_halide_or_pseudohalide,
     name_p67_2_4_amide_or_hydrazide, name_p67_2_5_product_general, name_p67_2_5_product_preferred,
@@ -163,7 +163,7 @@ use crate::english::{
     parse_p51_5_source_example, parse_p52_1_6_general_spiro_alternative,
     parse_p52_1_7_general_fused_alternative, parse_p56_imidamide, parse_p58_selection,
     parse_p59_example, parse_p61_3_1_source, parse_p61_3_2_hetero_halogen,
-    parse_p61_3_3_hypervalent_iodine, parse_p61_5_2_hetero_nitro, parse_p61_5_3_aci_nitro,
+    parse_p61_3_3_hypervalent_iodine, parse_p61_5_2_hetero_nitro,
     parse_p61_6_heterone, parse_p61_8_hetero_isocyanato, parse_p61_10_fulminate,
     parse_p61_11_source, parse_p61_prefix_name, parse_p62_2_1_general, parse_p62_2_2_general,
     parse_p62_2_3_general, parse_p62_2_4_general, parse_p62_2_5_general, parse_p62_2_6_general,
@@ -196,7 +196,7 @@ use crate::english::{
     parse_p66_1_1_4_1_2, parse_p66_1_1_4_3_5, parse_p66_1_2_3, parse_p66_1_4, parse_p66_1_5,
     parse_p66_1_6_1_1_2, parse_p66_1_6_1_3_4, parse_p66_1_6_2_3, parse_p66_1_7, parse_p66_2,
     parse_p66_3, parse_p66_4, parse_p66_5, parse_p66_6, parse_p67_1_5_source_example,
-    parse_p67_1_6_general_aci_nitro, parse_p67_2_1_polyacid, parse_p67_2_2_functional_replacement,
+    parse_p67_2_1_polyacid, parse_p67_2_2_functional_replacement,
     parse_p67_2_3_acid_halide_or_pseudohalide, parse_p67_2_4_amide_or_hydrazide,
     parse_p67_2_5_product, parse_p67_2_6_prefix, parse_p67_3_1_nonfundamental,
     parse_p67_3_2_disulfurous_resolution, parse_p68_1_6_adduct, parse_p68_1_functional,
@@ -1052,11 +1052,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         name_p67_2_1_general_polyacid,
     ),
     route(
-        "p67-aci-nitro-general",
-        "P-67.1.6 general aci-nitro and azinoyl alternatives",
-        name_p67_1_6_general_aci_nitro,
-    ),
-    route(
         "p67-multicenter-derivative-seniority",
         "P-67.1.5.2 complete derivative names selected by attachment seniority",
         name_p67_1_5_source_example,
@@ -1523,11 +1518,6 @@ const PREFERRED_FALLBACK_ROUTES: &[NamedGraphRoute] = &[
         "p61-hetero-nitro",
         "P-61.5.2 heteroatom-attached nitro groups",
         name_p61_5_2_hetero_nitro,
-    ),
-    route(
-        "p61-aci-nitro",
-        "P-61.5.3 aci-nitro compounds",
-        name_p61_5_3_aci_nitro,
     ),
     route("p61-heterone", "P-61.6 heterones", name_p61_6_heterone),
     route(
@@ -2651,6 +2641,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             return finish_public_name_result(NamingResult{name:plan.name,kind,language:NamingLanguage::English,
                 rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings},options.kind);
         }
+        // P-61.5.3/P-67.1.6: only a complete azinic operation
+        // can own a C=N(+)(O-)OH group before ordinary C-N prefixes.
+        if let Some(named)=crate::english::p61_aci_nitro::select(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::name_acetic_parents(graph)? {
             return finish_public_name_result(named,options.kind);
         }
@@ -3385,6 +3380,7 @@ impl EnglishIupac2013Engine {
         }
         // P-65/P-12.4: interpreted owner graphs and their source proof
         // share one consumer for analysis and strict input requirements.
+        if let Some(parsed)=crate::english::p61_aci_nitro::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::ester_owner::parse_public(input,evidence)? {return Ok(parsed);}
         // P-65.5/P-12.4: independent acyl/class AST precedes optional
         // preferred selection and cannot be replaced by a stored answer.
@@ -7180,24 +7176,6 @@ impl EnglishIupac2013Engine {
                 result.canonical_name,
                 result.decisions,
                 NameKind::Preferred,
-            )),
-            Err(error) => failures.push(error),
-        }
-        match parse_p61_5_3_aci_nitro(&input.name) {
-            Ok(result) => parsed.push((
-                result.graph,
-                result.canonical_name,
-                result.decisions,
-                NameKind::Preferred,
-            )),
-            Err(error) => failures.push(error),
-        }
-        match parse_p67_1_6_general_aci_nitro(&input.name) {
-            Ok(result) => parsed.push((
-                result.graph,
-                result.canonical_name,
-                result.decisions,
-                NameKind::Systematic,
             )),
             Err(error) => failures.push(error),
         }

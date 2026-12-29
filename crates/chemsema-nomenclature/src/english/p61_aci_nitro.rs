@@ -1,7 +1,5 @@
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::{
-    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
-    GraphAssumptionV1, RadicalState,
+    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, RadicalState,
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -12,273 +10,468 @@ pub struct P6153AciNitroParseResult {
     pub decisions: Vec<RuleDecision>,
 }
 
-const ETHYLIDENEAZINIC_ACID: &str = "ethylideneazinic acid";
-const METHYLIDENEAZINIC_ACID: &str = "methylideneazinic acid";
-const CYANO_DIMETHYLMETHANAMINE_N_OXIDE: &str = "cyano-N,N-dimethylmethanamine N-oxide";
-const DIMETHYLAZINOYL_ACETONITRILE: &str = "(dimethylazinoyl)acetonitrile";
-const ACI_NITROMETHANE: &str = "aci-nitromethane";
-const ACI_NITROETHANE: &str = "aci-nitroethane";
-const ACI_NITROCYCLOHEXANE_CARBOXYLIC_ACID: &str = "4-aci-nitrocyclohexane-1-carboxylic acid";
-// P-61.5.3: source-cache review confirmed the lambda descriptor in λ5-azanylidene despite
-// mojibake in the extracted text.
-const AZANYLIDENE_PROPANOIC_ACID: &str = "2-[hydroxy(oxo)-λ5-azanylidene]propanoic acid";
-const AZANYLIDENE_CYCLOHEXANE_CARBOXYLIC_ACID: &str =
-    "4-[hydroxy(oxo)-λ5-azanylidene]cyclohexane-1-carboxylic acid";
+use super::{
+    alkane::parse_alkane_root,
+    organic_parser as parser,
+    plan::{GroupRole, ParentFamily, carbon_root, check_mapped_atom_budget, plan_organic_graph},
+};
+use crate::{NameInput, NameParseResult};
+const PREFIX: &str = "[hydroxy(oxo)-λ5-azanylidene]";
+const GENERAL: &str = "aci-nitro";
 
-pub fn name_p61_5_3_aci_nitro(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
-    graph
-        .validate()
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
-        return Err(unsupported("multiple components or stereochemistry"));
+#[derive(Clone, Copy)]
+enum Parent {
+    Alkylidene(usize),
+    Acid {
+        ring: bool,
+        size: usize,
+        site: usize,
+    },
+    Oxide(usize, usize),
+}
+impl Parent {
+    fn words(self) -> Result<(String, String), NamingFailure> {
+        Ok(match self {
+            Self::Alkylidene(n) => {
+                let root = carbon_root(n)?;
+                (
+                    format!("{root}ylideneazinic acid"),
+                    format!("{GENERAL}{root}ane"),
+                )
+            }
+            Self::Acid { ring, size, site } => {
+                let root = carbon_root(size)?;
+                let parent = if ring {
+                    format!("cyclo{root}ane-1-carboxylic acid")
+                } else {
+                    format!("{root}anoic acid")
+                };
+                (
+                    format!("{site}-{PREFIX}{parent}"),
+                    format!("{site}-{GENERAL}{parent}"),
+                )
+            }
+            Self::Oxide(a, b) => {
+                let mut alkyls = [
+                    format!("{}yl", carbon_root(a)?),
+                    format!("{}yl", carbon_root(b)?),
+                ];
+                alkyls.sort();
+                let [left, right] = alkyls;
+                let (pin, alt) = if left == right {
+                    (format!("N,N-di{left}"), format!("di{left}"))
+                } else {
+                    (format!("N-{left}-N-{right}"), format!("{left}({right})"))
+                };
+                (
+                    format!("cyano-{pin}methanamine N-oxide"),
+                    format!("({alt}azinoyl)acetonitrile"),
+                )
+            }
+        })
     }
-    for (name, target, summary) in [
-        (
-            METHYLIDENEAZINIC_ACID,
-            methylideneazinic_acid_graph(),
-            "named the aci-nitromethane tautomer as an azinic-acid derivative",
-        ),
-        (
-            ETHYLIDENEAZINIC_ACID,
-            ethylideneazinic_acid_graph(),
-            "used the preselected azinic-acid derivative route instead of the general aci-nitro name",
-        ),
-        (
-            AZANYLIDENE_PROPANOIC_ACID,
-            azanylidene_propanoic_acid_graph(),
-            "used the hydroxy(oxo)-λ5-azanylidene prefix route because a senior carboxylic-acid suffix controls the parent",
-        ),
-        (
-            AZANYLIDENE_CYCLOHEXANE_CARBOXYLIC_ACID,
-            azanylidene_cyclohexane_carboxylic_acid_graph(),
-            "used hydroxy(oxo)-λ5-azanylidene at C-4 because the carboxylic acid is senior",
-        ),
-    ] {
-        if graph.is_isomorphic_to(&target).map_err(invalid)? {
-            return Ok(result(name, summary));
+    fn named(self, general: bool) -> Result<NamingResult, NamingFailure> {
+        let (pin, alt) = self.words()?;
+        let summary = match self {
+            Self::Oxide(..) => {
+                "mapped the cyanomethyl and both N-alkyl arms of a tetracoordinate amine oxide"
+            }
+            Self::Acid { .. } => {
+                "kept the senior carboxylic acid and numbered the carbon double-bonded to the azinic nitrogen"
+            }
+            Self::Alkylidene(_) => {
+                "assigned the terminal carbon double bond to the azinic acid parent"
+            }
+        };
+        let mut named = if general {
+            general_result(&alt, summary)
+        } else {
+            result(&pin, summary)
+        };
+        if matches!(self, Self::Oxide(..)) {
+            named.decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-62.5.amine-n-oxide".into(),
+                source_section: "P-62.5".into(),
+                summary: "the complete amine oxide has preference over the azinoyl construction"
+                    .into(),
+            });
         }
+        Ok(named)
     }
-    if let Some((left_carbons, right_carbons)) = normal_dialkylazinoyl_acetonitrile_chains(graph)? {
-        return Ok(result(
-            &normal_dialkylazinoyl_preferred_name(left_carbons, right_carbons),
-            "selected the P-62.5 amine N-oxide PIN for the complete molecule before the alternative azinoyl prefix construction",
-        ));
-    }
-    for carbons in 3..ALKANE_ROOTS.len() {
-        let target = normal_alkylideneazinic_acid_graph(carbons);
-        if graph.is_isomorphic_to(&target).map_err(invalid)? {
-            return Ok(result(
-                &normal_alkylideneazinic_acid_name(carbons),
-                "named the normal-chain aci-nitro tautomer compositionally as an azinic-acid alkylidene derivative",
-            ));
-        }
-    }
-    Err(unsupported(
-        "not a supported P-61.5.3 azinic-acid or aci-nitro prefix example",
-    ))
 }
 
-pub fn parse_p61_5_3_aci_nitro(name: &str) -> Result<P6153AciNitroParseResult, NamingFailure> {
-    if name.trim() != name || name.is_empty() {
-        return Err(invalid(
-            "P-61.5.3 name has surrounding whitespace or is empty",
-        ));
+// P-61.5.3/P-67.1.6: the tautomer has a C=N bond, N–OH and
+// N(+)-O(-). A carbon-bound nitro group has a different C-N bond.
+struct Site<'a> {
+    carbon: &'a AtomV1,
+    n: &'a AtomV1,
+    o: &'a AtomV1,
+    oh: &'a AtomV1,
+}
+fn site(g: &ChemicalGraphV1) -> Option<Site<'_>> {
+    let mut ns = g.atoms.iter().filter(|a| a.atomic_number == 7);
+    let n = ns.next()?;
+    if ns.next().is_some() || n.formal_charge != 1 || n.implicit_hydrogens != 0 {
+        return None;
     }
-    if let Some(carbons) =
-        (1..ALKANE_ROOTS.len()).find(|&carbons| normal_alkylideneazinic_acid_name(carbons) == name)
-    {
-        let named = result(
-            name,
-            "named the normal-chain aci-nitro tautomer compositionally as an azinic-acid alkylidene derivative",
-        );
-        return Ok(P6153AciNitroParseResult {
-            graph: normal_alkylideneazinic_acid_graph(carbons),
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    for left_carbons in 1..ALKANE_ROOTS.len() {
-        for right_carbons in left_carbons..ALKANE_ROOTS.len() {
-            if normal_dialkylazinoyl_preferred_name(left_carbons, right_carbons) == name {
-                let named = result(
-                    name,
-                    "selected the P-62.5 amine N-oxide PIN for the complete molecule before the alternative azinoyl prefix construction",
-                );
-                return Ok(P6153AciNitroParseResult {
-                    graph: normal_dialkylazinoyl_acetonitrile_graph(left_carbons, right_carbons),
-                    canonical_name: named.name,
-                    decisions: named.decisions,
-                });
-            }
+    let (mut carbon, mut o, mut oh) = (None, None, None);
+    for b in g.bonds.iter().filter(|b| b.atoms.contains(&n.id)) {
+        let id = b.atoms.iter().find(|id| **id != n.id)?;
+        let a = g.atoms.iter().find(|a| a.id == *id)?;
+        let target = match (
+            b.kind,
+            a.atomic_number,
+            a.formal_charge,
+            a.implicit_hydrogens,
+        ) {
+            (BondKind::Double, 6, 0, _) => &mut carbon,
+            (BondKind::Single, 8, -1, 0) => &mut o,
+            (BondKind::Single, 8, 0, 1) => &mut oh,
+            _ => return None,
+        };
+        if target.replace(a).is_some() {
+            return None;
         }
     }
-    let (graph, summary) = match name {
-        METHYLIDENEAZINIC_ACID => (
-            methylideneazinic_acid_graph(),
-            "named the aci-nitromethane tautomer as an azinic-acid derivative",
-        ),
-        ETHYLIDENEAZINIC_ACID => (
-            ethylideneazinic_acid_graph(),
-            "used the preselected azinic-acid derivative route instead of the general aci-nitro name",
-        ),
-        AZANYLIDENE_PROPANOIC_ACID => (
-            azanylidene_propanoic_acid_graph(),
-            "used the hydroxy(oxo)-λ5-azanylidene prefix route because a senior carboxylic-acid suffix controls the parent",
-        ),
-        AZANYLIDENE_CYCLOHEXANE_CARBOXYLIC_ACID => (
-            azanylidene_cyclohexane_carboxylic_acid_graph(),
-            "used hydroxy(oxo)-λ5-azanylidene at C-4 because the carboxylic acid is senior",
-        ),
-        CYANO_DIMETHYLMETHANAMINE_N_OXIDE => (
-            normal_dialkylazinoyl_acetonitrile_graph(1, 1),
-            "selected the P-62.5 amine N-oxide PIN for the complete molecule before the alternative azinoyl prefix construction",
-        ),
-        _ => {
-            return Err(unsupported(
-                "not a supported P-61.5.3 azinic-acid or aci-nitro prefix example",
+    let s = Site {
+        carbon: carbon?,
+        n,
+        o: o?,
+        oh: oh?,
+    };
+    if [s.o, s.oh]
+        .iter()
+        .any(|a| g.bonds.iter().filter(|b| b.atoms.contains(&a.id)).count() != 1)
+    {
+        return None;
+    }
+    Some(s)
+}
+fn perceive(g: &ChemicalGraphV1) -> Result<Option<Parent>, NamingFailure> {
+    if g.components.len() != 1
+        || g.components[0].count != 1
+        || !g.stereo.is_empty()
+        || !g
+            .atoms
+            .iter()
+            .any(|a| a.atomic_number == 7 && a.formal_charge == 1)
+        || g.atoms
+            .iter()
+            .any(|a| a.isotope.is_some() || a.radical != RadicalState::None)
+    {
+        return Ok(None);
+    }
+    g.validate().map_err(invalid)?;
+    let Some(s) = site(g) else {
+        return Ok(normal_dialkylazinoyl_acetonitrile_chains(g)?.map(|(a, b)| Parent::Oxide(a, b)));
+    };
+    let cut = [s.n.id.as_str(), s.o.id.as_str(), s.oh.id.as_str()];
+    if g.atoms.iter().any(|a| {
+        !cut.contains(&a.id.as_str()) && (a.formal_charge != 0 || !matches!(a.atomic_number, 6 | 8))
+    }) {
+        return Ok(None);
+    }
+    check_mapped_atom_budget(g.atoms.len())?;
+    let size = g.atoms.len() - 3;
+    if g.atoms.iter().filter(|a| a.atomic_number == 8).count() == 2 {
+        if size == 1 {
+            return Ok((s.carbon.implicit_hydrogens == 2 && g.bonds.len() == 3)
+                .then_some(Parent::Alkylidene(1)));
+        }
+        if s.carbon.implicit_hydrogens != 1 {
+            return Ok(None);
+        }
+        let tail = g
+            .bonds
+            .iter()
+            .find(|b| {
+                b.atoms.contains(&s.carbon.id)
+                    && !b.atoms.contains(&s.n.id)
+                    && b.kind == BondKind::Single
+            })
+            .and_then(|b| b.atoms.iter().find(|a| **a != s.carbon.id));
+        return Ok(tail
+            .and_then(|root| normal_alkyl_chain_from_nitrogen(g, root, &s.carbon.id))
+            .filter(|v| v.len() + 1 == size && g.bonds.len() + 1 == g.atoms.len())
+            .map(|_| Parent::Alkylidene(size)));
+    }
+    if g.atoms.iter().filter(|a| a.atomic_number == 8).count() != 4 {
+        return Ok(None);
+    }
+    // Restore the actual two vacancies on an isolated acid reference.
+    // No foreign suffix or nested residue may be hidden by this operation.
+    let mut acid = g.clone();
+    acid.atoms.retain(|a| !cut.contains(&a.id.as_str()));
+    acid.components[0]
+        .atoms
+        .retain(|id| !cut.contains(&id.as_str()));
+    acid.bonds
+        .retain(|b| !b.atoms.iter().any(|id| cut.contains(&id.as_str())));
+    if s.carbon.implicit_hydrogens > 1 {
+        return Ok(None);
+    }
+    acid.atoms
+        .iter_mut()
+        .find(|a| a.id == s.carbon.id)
+        .unwrap()
+        .implicit_hydrogens += 2;
+    if acid
+        .bonds
+        .iter()
+        .filter(|b| b.kind != BondKind::Single)
+        .count()
+        != 1
+    {
+        return Ok(None);
+    }
+    let Some(p) = plan_organic_graph(&acid)?.and_then(|p| p.structure) else {
+        return Ok(None);
+    };
+    if !p.substituents().is_empty()
+        || p.groups().len() != 1
+        || p.groups()[0].role != GroupRole::PrincipalAcid
+    {
+        return Ok(None);
+    }
+    let ring = match p.parent_family() {
+        ParentFamily::SaturatedCarbonRing => true,
+        ParentFamily::SaturatedCarbonChain => false,
+        _ => return Ok(None),
+    };
+    let size = p.numbering().len();
+    let Some(i) = p.numbering().iter().position(|a| a.atom == s.carbon.id) else {
+        return Ok(None);
+    };
+    let site = if ring { i.min(size - i) + 1 } else { i + 1 };
+    if site < 2 || !ring && size < 3 {
+        return Ok(None);
+    }
+    Ok(Some(Parent::Acid { ring, size, site }))
+}
+pub(crate) fn select(
+    g: &ChemicalGraphV1,
+    kind: NameKind,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    perceive(g)?
+        .map(|p| p.named(kind == NameKind::Systematic))
+        .transpose()
+}
+pub fn name_p61_5_3_aci_nitro(g: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    select(g, NameKind::Preferred)?
+        .ok_or_else(|| unsupported("outside the mapped azinic acid operations"))
+}
+pub fn name_p67_1_6_general_aci_nitro(g: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    select(g, NameKind::Systematic)?
+        .ok_or_else(|| unsupported("outside the mapped general azinic acid operations"))
+}
+fn acid_graph(ring: bool, size: usize, pos: usize) -> Result<ChemicalGraphV1, NamingFailure> {
+    let ast = parser::OrganicNameAst {
+        carbonyl_spelling: None,
+        source_method: parser::OrganicSourceMethod::Substitutive,
+        family: if ring {
+            ParentFamily::SaturatedCarbonRing
+        } else {
+            ParentFamily::SaturatedCarbonChain
+        },
+        carbons: size,
+        parent_multiple_bonds: vec![],
+        prefixes: vec![],
+        nitrogen_children: vec![],
+        principal: if ring {
+            parser::OrganicPrincipalAst::Polyacid {
+                locants: vec![1],
+                external: true,
+            }
+        } else {
+            parser::OrganicPrincipalAst::Acid
+        },
+        general_form: false,
+        unqualified_syntax: false,
+    };
+    let (mut g, _) = parser::interpret_suffix_parent_ast(&ast)?;
+    let c = &mut g.atoms[pos - 1];
+    c.implicit_hydrogens = c
+        .implicit_hydrogens
+        .checked_sub(2)
+        .ok_or_else(|| invalid("insufficient H for azanylidene"))?;
+    let id = c.id.clone();
+    let mut n = atom("aci-n", 7, 0);
+    n.formal_charge = 1;
+    let mut o = atom("aci-o", 8, 0);
+    o.formal_charge = -1;
+    g.atoms.extend([n, o, atom("aci-oh", 8, 1)]);
+    g.components[0]
+        .atoms
+        .extend(["aci-n".into(), "aci-o".into(), "aci-oh".into()]);
+    g.bonds.extend([
+        bond("aci-cn", &id, "aci-n", BondKind::Double),
+        bond("aci-no", "aci-n", "aci-o", BondKind::Single),
+        bond("aci-noh", "aci-n", "aci-oh", BondKind::Single),
+    ]);
+    g.validate().map_err(invalid)?;
+    Ok(g)
+}
+fn alkyl(s: &str) -> Option<usize> {
+    parse_alkane_root(s.strip_suffix("yl")?)
+}
+fn oxide(name: &str, general: bool) -> Option<(usize, usize)> {
+    let s = if general {
+        name.strip_prefix('(')?
+            .strip_suffix("azinoyl)acetonitrile")?
+    } else {
+        name.strip_prefix("cyano-N")?
+            .strip_suffix("methanamine N-oxide")?
+    };
+    if let Some(term) = s.strip_prefix(if general { "di" } else { ",N-di" }) {
+        let a = alkyl(term)?;
+        return Some((a, a));
+    }
+    let (a, b) = if general {
+        s.strip_suffix(')')?.split_once('(')?
+    } else {
+        s.strip_prefix('-')?.split_once("-N-")?
+    };
+    if a >= b {
+        return None;
+    }
+    Some((alkyl(a)?, alkyl(b)?))
+}
+struct Read {
+    graph: ChemicalGraphV1,
+    parent: Parent,
+    general: bool,
+    qualified: bool,
+}
+fn read(name: &str) -> Result<Option<Read>, NamingFailure> {
+    if name.contains("nitroryl") && (name == "hydroxynitroryl" || name.ends_with("acetonitrile")) {
+        return Err(invalid("P-67.1.6 rejects nitroryl and hydroxynitroryl"));
+    }
+    for general in [false, true] {
+        if let Some((a, b)) = oxide(name, general) {
+            check_mapped_atom_budget(a + b + 5)?;
+            return Ok(Some(Read {
+                graph: normal_dialkylazinoyl_acetonitrile_graph(a, b),
+                parent: Parent::Oxide(a, b),
+                general,
+                qualified: true,
+            }));
+        }
+        let stem = if general {
+            name.strip_prefix(GENERAL)
+                .and_then(|w| w.strip_suffix("ane"))
+        } else {
+            name.strip_suffix("ylideneazinic acid")
+        };
+        if let Some(n) = stem.and_then(parse_alkane_root) {
+            check_mapped_atom_budget(n + 3)?;
+            return Ok(Some(Read {
+                graph: normal_alkylideneazinic_acid_graph(n),
+                parent: Parent::Alkylidene(n),
+                general,
+                qualified: true,
+            }));
+        }
+        let Some((loc, tail)) = name.split_once('-') else {
+            continue;
+        };
+        let Some(parent) = tail.strip_prefix(if general { GENERAL } else { PREFIX }) else {
+            continue;
+        };
+        let (ring, stem) = if let Some(w) = parent
+            .strip_prefix("cyclo")
+            .and_then(|w| w.strip_suffix("ane-1-carboxylic acid"))
+        {
+            (true, w)
+        } else if let Some(w) = parent.strip_suffix("anoic acid") {
+            (false, w)
+        } else {
+            continue;
+        };
+        let Some(size) = parse_alkane_root(stem) else {
+            continue;
+        };
+        if size < 3 {
+            continue;
+        }
+        check_mapped_atom_budget(size + if ring { 6 } else { 5 })?;
+        let pos = loc
+            .parse::<usize>()
+            .map_err(|_| invalid("missing azanylidene locant"))?;
+        if !(2..=size).contains(&pos) {
+            return Err(invalid(
+                "azanylidene locant outside parent or exceeds carbon valence",
             ));
         }
-    };
-    let named = result(name, summary);
+        let site = if ring { pos.min(size + 2 - pos) } else { pos };
+        return Ok(Some(Read {
+            graph: acid_graph(ring, size, pos)?,
+            parent: Parent::Acid { ring, size, site },
+            general,
+            qualified: loc == site.to_string(),
+        }));
+    }
+    Ok(None)
+}
+fn direct(name: &str, general: bool) -> Result<P6153AciNitroParseResult, NamingFailure> {
+    if name.trim() != name || name.is_empty() {
+        return Err(invalid("empty or nontrimmed azinic source"));
+    }
+    let r = read(name)?
+        .filter(|r| r.general == general && r.qualified)
+        .ok_or_else(|| unsupported("unqualified azinic source"))?;
+    let n = r.parent.named(general)?;
     Ok(P6153AciNitroParseResult {
-        graph,
-        canonical_name: named.name,
-        decisions: named.decisions,
+        graph: r.graph,
+        canonical_name: n.name,
+        decisions: n.decisions,
     })
 }
-
-/// Names the general-nomenclature alternatives printed alongside the P-67.1.6
-/// preferred names.
-///
-/// P-67.1.6, PDF p. 713: `aci-nitromethane` and
-/// `4-aci-nitrocyclohexane-1-carboxylic acid` are general alternatives to the
-/// azinic-acid/azanylidene PINs.  The same paragraph makes `azinoyl` preferable
-/// to the older `nitroryl` prefix, so the nitrile example is emitted as
-/// `(dimethylazinoyl)acetonitrile`.
-pub fn name_p67_1_6_general_aci_nitro(
-    graph: &ChemicalGraphV1,
-) -> Result<NamingResult, NamingFailure> {
-    graph
-        .validate()
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
-        return Err(unsupported("multiple components or stereochemistry"));
-    }
-    for (name, target, summary) in [
-        (
-            ACI_NITROMETHANE,
-            methylideneazinic_acid_graph(),
-            "used the printed general aci-nitro tautomer name for the methylideneazinic-acid graph",
-        ),
-        (
-            ACI_NITROETHANE,
-            ethylideneazinic_acid_graph(),
-            "used the printed general aci-nitro tautomer name for the ethylideneazinic-acid graph",
-        ),
-        (
-            ACI_NITROCYCLOHEXANE_CARBOXYLIC_ACID,
-            azanylidene_cyclohexane_carboxylic_acid_graph(),
-            "used the printed general aci-nitro alternative at ring locant 4",
-        ),
-    ] {
-        if graph.is_isomorphic_to(&target).map_err(invalid)? {
-            return Ok(general_result(name, summary));
-        }
-    }
-    if let Some((left_carbons, right_carbons)) = normal_dialkylazinoyl_acetonitrile_chains(graph)? {
-        return Ok(general_result(
-            &normal_dialkylazinoyl_general_name(left_carbons, right_carbons),
-            "used azinoyl, preferred to nitroryl, as the prefix on the acetonitrile parent",
-        ));
-    }
-    for carbons in 3..ALKANE_ROOTS.len() {
-        let target = normal_alkylideneazinic_acid_graph(carbons);
-        if graph.is_isomorphic_to(&target).map_err(invalid)? {
-            return Ok(general_result(
-                &normal_aci_nitroalkane_name(carbons),
-                "used the general aci-nitro tautomer construction for a normal alkane chain",
-            ));
-        }
-    }
-    Err(unsupported(
-        "not a supported printed P-67.1.6 general aci-nitro example",
-    ))
+pub fn parse_p61_5_3_aci_nitro(name: &str) -> Result<P6153AciNitroParseResult, NamingFailure> {
+    direct(name, false)
 }
-
 pub fn parse_p67_1_6_general_aci_nitro(
     name: &str,
 ) -> Result<P6153AciNitroParseResult, NamingFailure> {
-    if name.trim() != name || name.is_empty() {
-        return Err(invalid(
-            "P-67.1.6 general name has surrounding whitespace or is empty",
-        ));
-    }
-    if let Some(carbons) =
-        (1..ALKANE_ROOTS.len()).find(|&carbons| normal_aci_nitroalkane_name(carbons) == name)
-    {
-        let graph = normal_alkylideneazinic_acid_graph(carbons);
-        let named = name_p67_1_6_general_aci_nitro(&graph)?;
-        return Ok(P6153AciNitroParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    for left_carbons in 1..ALKANE_ROOTS.len() {
-        for right_carbons in left_carbons..ALKANE_ROOTS.len() {
-            if normal_dialkylazinoyl_general_name(left_carbons, right_carbons) == name {
-                let graph = normal_dialkylazinoyl_acetonitrile_graph(left_carbons, right_carbons);
-                let named = name_p67_1_6_general_aci_nitro(&graph)?;
-                return Ok(P6153AciNitroParseResult {
-                    graph,
-                    canonical_name: named.name,
-                    decisions: named.decisions,
-                });
-            }
-        }
-    }
-    let graph = match name {
-        ACI_NITROMETHANE => methylideneazinic_acid_graph(),
-        ACI_NITROETHANE => ethylideneazinic_acid_graph(),
-        ACI_NITROCYCLOHEXANE_CARBOXYLIC_ACID => azanylidene_cyclohexane_carboxylic_acid_graph(),
-        DIMETHYLAZINOYL_ACETONITRILE => normal_dialkylazinoyl_acetonitrile_graph(1, 1),
-        // P-67.1.6 explicitly marks this 1993-style prefix as unacceptable.
-        "hydroxynitroryl" => {
-            return Err(NamingFailure::InvalidInput {
-                message: "P-67.1.6 rejects nitroryl/hydroxynitroryl here; use azinoyl or the correct ylidene/diyl free-valence suffix".into(),
-            });
-        }
-        _ if name.contains("nitroryl") && name.ends_with("acetonitrile") => {
-            return Err(NamingFailure::InvalidInput {
-                message: "P-67.1.6 rejects nitroryl/hydroxynitroryl here; use azinoyl or the correct ylidene/diyl free-valence suffix".into(),
-            });
-        }
-        _ => {
-            return Err(unsupported(
-                "not a supported printed P-67.1.6 general aci-nitro example",
-            ));
-        }
+    direct(name, true)
+}
+pub(crate) fn parse_public(
+    input: &NameInput,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<NameParseResult>, NamingFailure> {
+    use super::general::NameDesignation as D;
+    let Some(r) = read(&input.name)? else {
+        return Ok(None);
     };
-    let named = name_p67_1_6_general_aci_nitro(&graph)?;
-    Ok(P6153AciNitroParseResult {
-        graph,
-        canonical_name: named.name,
-        decisions: named.decisions,
-    })
+    let selected = r.parent.named(false);
+    let designation = r.qualified.then_some(if r.general {
+        D::GeneralSystematic
+    } else {
+        D::Preferred
+    });
+    let proof = crate::name_analysis::NameEvidence::from_selection(
+        &input.name,
+        designation,
+        Some(false),
+        &selected,
+        "P-61.5.3/P-67.1.6",
+    );
+    proof.supplied.check(input.kind)?;
+    *evidence = Some(proof);
+    let n = if r.general {
+        r.parent.named(true)?
+    } else {
+        selected?
+    };
+    Ok(Some(NameParseResult {
+        graph: r.graph,
+        canonical_name: n.name,
+        kind: n.kind,
+        language: n.language,
+        rule_set: n.rule_set,
+        decisions: n.decisions,
+        warnings: vec![],
+    }))
 }
-
-fn methylideneazinic_acid_graph() -> ChemicalGraphV1 {
-    normal_alkylideneazinic_acid_graph(1)
-}
-
-fn normal_alkylideneazinic_acid_name(carbons: usize) -> String {
-    format!("{}ylideneazinic acid", ALKANE_ROOTS[carbons])
-}
-
-fn normal_aci_nitroalkane_name(carbons: usize) -> String {
-    format!("aci-nitro{}ane", ALKANE_ROOTS[carbons])
-}
-
 fn normal_alkylideneazinic_acid_graph(carbons: usize) -> ChemicalGraphV1 {
     let mut atoms = (1..=carbons)
         .map(|index| {
@@ -297,7 +490,11 @@ fn normal_alkylideneazinic_acid_graph(carbons: usize) -> ChemicalGraphV1 {
             )
         })
         .collect::<Vec<_>>();
-    atoms.extend([atom("n", 7, 0), atom("oxo", 8, 0), atom("oh", 8, 1)]);
+    let mut n = atom("n", 7, 0);
+    n.formal_charge = 1;
+    let mut o = atom("oxo", 8, 0);
+    o.formal_charge = -1;
+    atoms.extend([n, o, atom("oh", 8, 1)]);
     let mut bonds = (1..carbons)
         .map(|index| {
             bond(
@@ -330,136 +527,13 @@ fn normal_alkylideneazinic_acid_graph(carbons: usize) -> ChemicalGraphV1 {
     }
 }
 
-fn ethylideneazinic_acid_graph() -> ChemicalGraphV1 {
-    // P-61.5.3: CH3-CH=N(O)-OH is preferred as an azinic-acid derivative, not as the
-    // general-nomenclature aci-nitroethane name.
-    normal_alkylideneazinic_acid_graph(2)
-}
-
-fn azanylidene_propanoic_acid_graph() -> ChemicalGraphV1 {
-    // P-61.5.3: when a senior suffix controls the parent, the aci-nitro group is expressed by
-    // the hydroxy(oxo)-λ5-azanylidene prefix.
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms: vec![
-            atom("a1", 6, 0),
-            atom("a2", 8, 0),
-            atom("a3", 8, 1),
-            atom("a4", 6, 0),
-            atom("a5", 6, 3),
-            atom("a6", 7, 0),
-            atom("a7", 8, 0),
-            atom("a8", 8, 1),
-        ],
-        bonds: vec![
-            bond("b1", "a1", "a2", BondKind::Double),
-            bond("b2", "a1", "a3", BondKind::Single),
-            bond("b3", "a1", "a4", BondKind::Single),
-            bond("b4", "a4", "a5", BondKind::Single),
-            bond("b5", "a4", "a6", BondKind::Double),
-            bond("b6", "a6", "a7", BondKind::Single),
-            bond("b7", "a6", "a8", BondKind::Single),
-        ],
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: (1..=8).map(|index| format!("a{index}")).collect(),
-            count: 1,
-        }],
-        assumptions: vec![GraphAssumptionV1 {
-            code: "p61.5.3.constructed.senior-suffix-azanylidene-prefix".into(),
-            detail: Some(
-                "constructed representative for the P-61.5.3 senior-suffix prefix route".into(),
-            ),
-        }],
-    }
-}
-
-fn azanylidene_cyclohexane_carboxylic_acid_graph() -> ChemicalGraphV1 {
-    let mut atoms = (1..=6)
-        .map(|index| {
-            atom(
-                &format!("r{index}"),
-                6,
-                if index == 1 || index == 4 { 1 } else { 2 },
-            )
-        })
-        .collect::<Vec<_>>();
-    atoms.extend([
-        atom("c7", 6, 0),
-        atom("o8", 8, 0),
-        atom("o9", 8, 1),
-        atom("n10", 7, 0),
-        atom("o11", 8, 0),
-        atom("o12", 8, 1),
-    ]);
-    let mut bonds = (1..=6)
-        .map(|index| {
-            bond(
-                &format!("rb{index}"),
-                &format!("r{index}"),
-                &format!("r{}", if index == 6 { 1 } else { index + 1 }),
-                BondKind::Single,
-            )
-        })
-        .collect::<Vec<_>>();
-    bonds.extend([
-        bond("b7", "r1", "c7", BondKind::Single),
-        bond("b8", "c7", "o8", BondKind::Double),
-        bond("b9", "c7", "o9", BondKind::Single),
-        bond("b10", "r4", "n10", BondKind::Double),
-        bond("b11", "n10", "o11", BondKind::Single),
-        bond("b12", "n10", "o12", BondKind::Single),
-    ]);
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: atoms.iter().map(|atom| atom.id.clone()).collect(),
-            count: 1,
-        }],
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        assumptions: Vec::new(),
-    }
-}
-
-fn normal_dialkylazinoyl_preferred_name(left_carbons: usize, right_carbons: usize) -> String {
-    let mut alkyls = [
-        format!("{}yl", ALKANE_ROOTS[left_carbons]),
-        format!("{}yl", ALKANE_ROOTS[right_carbons]),
-    ];
-    alkyls.sort();
-    let n_substitution = if alkyls[0] == alkyls[1] {
-        format!("N,N-di{}", alkyls[0])
-    } else {
-        format!("N-{}-N-{}", alkyls[0], alkyls[1])
-    };
-    format!("cyano-{n_substitution}methanamine N-oxide")
-}
-
-fn normal_dialkylazinoyl_general_name(left_carbons: usize, right_carbons: usize) -> String {
-    let mut alkyls = [
-        format!("{}yl", ALKANE_ROOTS[left_carbons]),
-        format!("{}yl", ALKANE_ROOTS[right_carbons]),
-    ];
-    alkyls.sort();
-    let substituted_prefix = if alkyls[0] == alkyls[1] {
-        format!("di{}", alkyls[0])
-    } else {
-        format!("{}({})", alkyls[0], alkyls[1])
-    };
-    format!("({substituted_prefix}azinoyl)acetonitrile")
-}
-
 fn normal_dialkylazinoyl_acetonitrile_graph(
     left_carbons: usize,
     right_carbons: usize,
 ) -> ChemicalGraphV1 {
     // P-67.1.6, PDF p. 713: R2N(O)-CH2-CN. The tetracoordinate
     // amine-oxide nitrogen and terminal oxygen use the charge-separated
-    // N(+)-O(-) graph; this constructor supplies normal C1-C20 R groups.
+    // N(+)-O(-) graph; this constructor supplies normal alkyl groups.
     let mut nitrogen = atom("n1", 7, 0);
     nitrogen.formal_charge = 1;
     let mut oxygen = atom("o2", 8, 0);
@@ -603,6 +677,7 @@ fn normal_dialkylazinoyl_acetonitrile_chains(
     if consumed.len() != graph.atoms.len() {
         return Ok(None);
     }
+    check_mapped_atom_budget(graph.atoms.len())?;
     let mut carbons = [left.len(), right.len()];
     carbons.sort();
     Ok(Some((carbons[0], carbons[1])))
@@ -667,11 +742,12 @@ fn normal_alkyl_chain_from_nitrogen(
     root: &str,
     center: &str,
 ) -> Option<Vec<String>> {
+    let mut seen = std::collections::BTreeSet::new();
     let mut previous = center.to_string();
     let mut current = root.to_string();
     let mut chain = Vec::new();
     loop {
-        if chain.iter().any(|id| id == &current) {
+        if !seen.insert(current.clone()) {
             return None;
         }
         let atom = graph.atoms.iter().find(|atom| atom.id == current)?;
@@ -701,7 +777,7 @@ fn normal_alkyl_chain_from_nitrogen(
         previous = current;
         current = next;
     }
-    (!chain.is_empty() && chain.len() < ALKANE_ROOTS.len()).then_some(chain)
+    (!chain.is_empty()).then_some(chain)
 }
 
 fn atom(id: &str, atomic_number: u8, implicit_hydrogens: u8) -> AtomV1 {
