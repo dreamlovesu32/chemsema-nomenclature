@@ -5,7 +5,7 @@
 //! for public graph-to-name and name-to-graph behaviour.
 
 #[path="fused_carbonyl.rs"]
-mod fused_carbonyl;
+pub(crate) mod fused_carbonyl;
 
 use crate::{
     ChemicalGraphV1, NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId,

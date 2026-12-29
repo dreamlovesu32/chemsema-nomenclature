@@ -21,27 +21,6 @@ struct SourceSpec {
 }
 
 const SOURCE_SPECS: &[SourceSpec] = &[
-    // P-59.2.1.1, PDF p. 483: suffix, principal-chain, unsaturation, and
-    // prefix choices are all made on the one acyclic parent.
-    SourceSpec {
-        name: "3-chloro-6-hydroxy-5-methylhex-3-en-2-one",
-        smiles: "CC(=O)C(Cl)=CC(C)CO",
-        section: "P-59.2.1",
-    },
-    // P-59.2.1.2, PDF p. 483: the cyclohexyl-bearing branch remains a
-    // substituent because the principal carboxylic acid occurs in the chain.
-    SourceSpec {
-        name: "3-chloro-5-cyclohexyl-6-hydroxy-5-methylhex-3-enoic acid",
-        smiles: "O=C(O)CC(Cl)=CC(C)(C1CCCCC1)CO",
-        section: "P-59.2.1",
-    },
-    // P-59.2.1.4, PDF p. 485: a single cyclic system bearing the principal
-    // group is the parent.
-    SourceSpec {
-        name: "2-ethylcyclohexan-1-ol",
-        smiles: "CCC1C(O)CCCC1",
-        section: "P-59.2.1",
-    },
     // P-59.2.1.5, PDF p. 485: both carboxylic-acid-bearing rings are
     // eligible, so the senior fluorene ring system is the parent and the
     // other ring is a carboxyphenyl substituent.
@@ -50,43 +29,11 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         smiles: "O=C(O)c1ccc(-c2ccc3c(c2)Cc2ccc(C(=O)O)cc2-3)cc1",
         section: "P-59.2.1",
     },
-    // P-59.2.1.6, PDF pp. 485-486: the chain wins because it contains more
-    // occurrences of the principal hydroxy group than the ring.
-    SourceSpec {
-        name: "1-(4-hydroxycyclohexyl)hexane-1,6-diol",
-        smiles: "OCCCCCC(O)C1CCC(O)CC1",
-        section: "P-59.2.1",
-    },
-    SourceSpec {
-        name: "4-(2-oxobutyl)cyclopentane-1,2-dione",
-        smiles: "O=C1C(=O)CC(CC(=O)CC)C1",
-        section: "P-59.2.1",
-    },
-    // P-59.2.1.7, PDF p. 486: equal principal-group counts in chain and
-    // ring select the cyclic carbaldehyde parent for the PIN.
-    SourceSpec {
-        name: "3-(7-oxoheptyl)cyclohexane-1-carbaldehyde",
-        smiles: "O=CC1CC(CCCCCCC=O)CCC1",
-        section: "P-59.2.1",
-    },
-    // P-59.2.1.8, PDF p. 487: the attached hexyl group is itself treated
-    // as a parent substituent; its attachment atom receives locant 1 and
-    // all subsidiary functions are prefixes.
-    SourceSpec {
-        name: "4,5-dichloro-2-[4-chloro-2-(hydroxymethyl)-5-oxohexyl]cyclohexane-1-carboxylic acid",
-        smiles: "O=C(O)C1C(CC(CO)CC(Cl)C(=O)C)CC(Cl)C(Cl)C1",
-        section: "P-59.2.1",
-    },
     // P-59.2.2.2, PDF p. 488: fixed quinoline numbering gives heteroatoms
     // priority before suffix and added-H locants.
     SourceSpec {
         name: "quinoline-6-carboxylic acid",
         smiles: "O=C(O)c1ccc2ncccc2c1",
-        section: "P-59.2.2",
-    },
-    SourceSpec {
-        name: "quinolin-6(2H)-one",
-        smiles: "O=C1CC=NC2=CC=CC=C12",
         section: "P-59.2.2",
     },
     // P-59.2.2.2, PDF p. 489: replacement at 1, 3a1, 4, and 9 is
@@ -97,13 +44,6 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         name: "1,3a1,4,9-tetraazaphenalene-3-carboxylic acid",
         smiles: "N1C=C(C(=O)O)C(N23)=NC=CC2=CC=NC3=1",
         section: "P-59.2.2",
-    },
-    // P-59.2.3.1, PDF p. 489: the ketone suffix receives locant 4 before
-    // the ene ending and fluoro prefixes are considered.
-    SourceSpec {
-        name: "7,7,7-trifluorohept-1-en-4-one",
-        smiles: "C=CCC(=O)CCC(F)(F)F",
-        section: "P-59.2.3",
     },
     // P-59.2.3.2, PDF p. 489: the carboxylic-acid suffix is assigned on
     // the fixed azulene numbering before the detachable-for-numbering-only
@@ -140,18 +80,6 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         smiles: "O=C1[N]C(C2=CC=CC=C12)=O",
         section: "P-59.2.3",
     },
-    // P-59.2.4, PDF p. 493: the ene locant is minimized before the methyl
-    // prefix locants.
-    SourceSpec {
-        name: "1,3,3-trimethylcyclohex-1-ene",
-        smiles: "CC1=CC(C)(C)CCC1",
-        section: "P-59.2.4",
-    },
-    SourceSpec {
-        name: "1,1,3-trimethylcyclohexane",
-        smiles: "C1(C)(C)CC(C)CCC1",
-        section: "P-59.2.4",
-    },
     SourceSpec {
         name: "5,6,7,8-tetrachloro-1,2,3,4-tetrahydronaphthalene",
         smiles: "ClC1=C(Cl)C(Cl)=C(Cl)C2=C1CCCC2",
@@ -161,13 +89,6 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         name: "1,2,3,4-tetrachloronaphthalene",
         smiles: "ClC1=C(Cl)C(Cl)=C(Cl)C2=CC=CC=C12",
         section: "P-59.2.4",
-    },
-    // P-59.2.5, PDF p. 493: the complete prefix locant set 1,1,2,5 wins
-    // before any alphanumerical first-cited-prefix tie breaker is used.
-    SourceSpec {
-        name: "1,1,2,5-tetramethylcyclopentane",
-        smiles: "C1(C)(C)C(C)CCC1C",
-        section: "P-59.2.5",
     },
     // P-59.2.5, PDF p. 493: bromo, chloro, and hydroxy prefix locants are
     // first minimized together on the fixed azulene numbering; the

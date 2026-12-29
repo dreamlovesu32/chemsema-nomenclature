@@ -111,7 +111,7 @@ mod p63_same_chalcogen_peroxide_source;
 mod p63_sulfoxide_source;
 mod p63_systematic_ether_source;
 mod p63_systematic_hydroxy;
-mod p64_carbonyls;
+pub(crate) mod p64_carbonyls;
 mod p65_acyl_classes;
 mod p65_acyl_groups_source;
 mod p65_acyl_halides;

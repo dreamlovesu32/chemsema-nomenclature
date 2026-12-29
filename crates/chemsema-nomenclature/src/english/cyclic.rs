@@ -472,6 +472,10 @@ fn name_monocycle(
         });
     }
     if winner.substituent_count > 0 {
+        decisions.push(super::plan::decision("P-59.2.4",
+            if winner.multiple_locants.is_empty(){"no ring multiple-bond locants precede substituent numbering"}
+            else{"minimized ring multiple-bond locants before substituent numbering"}));
+        decisions.push(super::plan::decision("P-59.2.5","compared ring substituent locants as a set before citation order"));
         // P-52.2.8, PDF pp. 454-455: for hydrocarbons the ring and chain
         // candidates have the same heteroatom class and no principal
         // characteristic group, so the ring is the compulsory PIN parent

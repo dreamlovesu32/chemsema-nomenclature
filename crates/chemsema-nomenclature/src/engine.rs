@@ -2745,6 +2745,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(n)=crate::english::silicon_amine::name(graph)? {
             return finish_public_name_result(n,options.kind);
         }
+        if let Some(n)=crate::english::p64_carbonyls::fused_carbonyl::name(graph)? {
+            return finish_public_name_result(n,options.kind);
+        }
         if let Some(n)=crate::english::linear_polyamine::name(graph)? {
             return finish_public_name_result(n,options.kind);
         }
@@ -3383,6 +3386,14 @@ impl EnglishIupac2013Engine {
         if let Some(mut parsed)=crate::english::plan::repeated_alcohol::parse_public(input,evidence)? {
             append_public_name_writing_decisions(&parsed.canonical_name,parsed.kind,&mut parsed.decisions);
             return Ok(parsed);
+        }
+        if let Some((graph,mut named))=crate::english::p64_carbonyls::fused_carbonyl::parse(&input.name)? {
+            let d=crate::english::p64_carbonyls::fused_carbonyl::designation(&input.name).flatten();
+            let proof=crate::name_analysis::NameEvidence::from_selection(&input.name,d,Some(false),&Ok(named.clone()),"P-25.2.1/P-58.2.2/P-59.2.2/P-64.2.1");
+            proof.supplied.check(input.kind)?;
+            *evidence=Some(proof);
+            append_public_name_writing_decisions(&named.name,named.kind,&mut named.decisions);
+            return Ok(NameParseResult{graph,canonical_name:named.name,kind:named.kind,language:named.language,rule_set:named.rule_set,decisions:named.decisions,warnings:named.warnings});
         }
         if let Some(parsed)=crate::english::linear_polyamine::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::p61_aci_nitro::parse_public(input,evidence)? {return Ok(parsed);}

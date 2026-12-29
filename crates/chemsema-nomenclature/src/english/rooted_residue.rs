@@ -171,7 +171,9 @@ fn carbon_child_with_order(
         {
             return Ok(None);
         }
-        let Some(plan) = super::functional_acyl::plan_acyl_substituent(g, root, allowed)? else {
+        // P-100/P-103: the mapped parent carries this arm's scope
+        // issue. Strict callers still reject it at carbon_child above.
+        let Some(plan) = super::functional_acyl::plan_acyl_substituent_with_status(g, root, allowed)? else {
             return Ok(None);
         };
         return Ok(Some(Attachment {

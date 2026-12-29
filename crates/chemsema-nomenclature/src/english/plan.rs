@@ -1181,6 +1181,20 @@ impl MappedNamePlan {
         let explicit=amido_prefix::explicit_free_amino_pin(self);
         if let Some(issue)=self.selection_issue(!explicit&&amido_prefix::amino_parent_without_selected_pin(self)){return Err(issue);}
         let mut named=self.render_with_n_substituents(&[])?;
+        // P-59.2.3.1 and P-59.2.4: use the selected parent's edge
+        // locants, never the substring "en" in a name or its children.
+        if !self.parent_multiple_bonds().is_empty() {
+            if self.groups.iter().any(|g|g.role.is_principal()) {
+                named.decisions.push(decision("P-59.2.3","ranked principal suffix positions before numbered parent multiple bonds"));
+            }
+            if !self.substituents.is_empty() {
+                named.decisions.push(decision("P-59.2.4","ranked numbered parent multiple bonds before detachable prefixes"));
+            }
+        }
+        if self.family==ParentFamily::SaturatedCarbonRing && !self.substituents.is_empty() {
+            named.decisions.push(decision("P-59.2.4","the saturated ring has no ene or yne locants ahead of its detachable prefixes"));
+            named.decisions.push(decision("P-59.2.5","compared all ring prefix positions together before individual citation order"));
+        }
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
         if self.substituents.iter().any(|s|has_aminooxy_prefix(s)||matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {

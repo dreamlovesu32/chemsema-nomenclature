@@ -285,8 +285,8 @@ fn a_valid_general_acyl_word_does_not_inherit_the_selected_pin_spelling() {
 #[test]
 fn a_senior_candidate_with_an_unrepresented_acyl_cannot_fall_through_to_a_pin() {
     let mut g = tree(&[(4, Some(1)), (4, Some(1)), (3, Some(1))]);
-    // P-103.2.5/P-65.1.7: the short amino-acyl reference has an
-    // unresolved retained preferred parent; it must not become an arbitrary PIN.
+    // P-103.2.5/P-65.1.7: the short amino-acyl reference has a
+    // retained parent outside the frozen PIN scope; it must not become an arbitrary PIN.
     let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<Vec<_>>();
     let middle=carbons[carbons.len()-2].clone();
     g.atoms.iter_mut().find(|a|a.id==middle).unwrap().implicit_hydrogens-=1;
@@ -295,14 +295,26 @@ fn a_senior_candidate_with_an_unrepresented_acyl_cannot_fall_through_to_a_pin() 
     g.bonds.push(BondV1 {id:"amino_bond".into(),atoms:[middle,nitrogen.clone()],kind:BondKind::Single,dative_direction:None});
     g.components[0].atoms.push(nitrogen);
     g.validate().unwrap();
-    assert!(matches!(
-        structure_to_name(
-            &g,
-            &NamingOptions {
-                language: NamingLanguage::English,
-                kind: NameKind::Preferred
-            }
-        ),
-        Err(NamingFailure::Unresolved { .. })
-    ));
+    // P-100 leaves the overall PIN unassigned. An unresolved comparison
+    // in an implemented PIN domain is a distinct failure.
+    let reference=smiles::parse_smiles("CCCC(=O)C(C(=O)C(N)C)C(=O)CCC").unwrap();
+    assert!(g.is_isomorphic_to(&reference).unwrap());
+    let language=NamingLanguage::English;
+    for (graph,name) in [
+        (g,"5-(2-aminopropanoyl)nonane-4,6-dione"),
+        (smiles::parse_smiles("CCCC(=O)C(C(=O)CCN)C(=O)CCC").unwrap(),"5-(3-aminopropanoyl)nonane-4,6-dione"),
+        (smiles::parse_smiles("CCCC(=O)C(C(=O)CN)C(=O)CCC").unwrap(),"5-(aminoacetyl)nonane-4,6-dione"),
+    ] {
+        let pin=structure_to_name(&graph,&NamingOptions{language,kind:NameKind::Preferred});
+        assert!(matches!(&pin,Err(NamingFailure::Unsupported{rule_area,..}) if rule_area.contains("P-100")),"{name} {pin:?}");
+        let general=structure_to_name(&graph,&NamingOptions{language,kind:NameKind::Systematic}).unwrap();
+        assert_eq!(general.name,name);
+        assert_eq!(general.iupac_designation(),Some(english::general::NameDesignation::GeneralSystematic));
+        assert!(general.warnings.iter().any(|w|w.contains("P-100")));
+        let mut input=NameInput{name:name.into(),language,kind:Some(NameKind::Systematic)};
+        let parsed=name_to_structure(&input).unwrap_or_else(|e|panic!("{name} {e:?}"));
+        assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+        input.kind=Some(NameKind::Preferred);
+        assert!(name_to_structure(&input).is_err());
+    }
 }

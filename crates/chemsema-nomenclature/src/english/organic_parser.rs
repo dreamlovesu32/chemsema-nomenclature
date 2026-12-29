@@ -3095,7 +3095,8 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     // P-44/P-45/P-12: tied symmetric source paths may use different
     // actual atom IDs. A numbered whole-tree automorphism proves equivalence.
     if expected.len()!=actual.len() || expected!=actual && !super::plan::source_parent_path_qualified(&parsed.graph,parsed.ast.carbons) {return Some(None);}
-    if parsed.ast.general_form {return Some(Some(D::GeneralSystematic));}
+    // A preferred suffix and parent do not upgrade a General-only acyl child.
+    if parsed.ast.general_form || plan.preferred_parent_issue().is_some() {return Some(Some(D::GeneralSystematic));}
     Some(Some(if matches!(name,"formaldehyde"|"acetaldehyde"|"benzaldehyde") {D::RetainedPreferred}else{D::Preferred}))
 }
 

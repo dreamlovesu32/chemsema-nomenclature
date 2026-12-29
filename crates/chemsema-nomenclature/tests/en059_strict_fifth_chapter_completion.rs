@@ -2654,7 +2654,8 @@ fn public_p_59_parent_and_locant_examples_execute_on_complete_graphs() {
             parsed
                 .decisions
                 .iter()
-                .any(|decision| decision.source_section == section)
+                .any(|decision| decision.source_section == section),
+            "{name} inverse route omitted {section}"
         );
         for methodology in [
             "P-59.0",
@@ -3059,4 +3060,49 @@ fn evidence_v2_p_59_methodology_and_locant_priority_are_explicit() {
         select_p59_numbering(&numbering_candidates).unwrap().name,
         "suffix-first"
     );
+}
+
+#[test]
+fn numbered_ring_controls_are_independent_of_source_examples(){
+    let language=NamingLanguage::English;
+    for (name,sm,section) in [
+        ("1,3,3-trimethylcyclohex-1-ene","CC1=CC(C)(C)CCC1","P-59.2.4"),
+        ("1,1,3-trimethylcyclohexane","C1(C)(C)CC(C)CCC1","P-59.2.4"),
+        ("1,1,2,5-tetramethylcyclopentane","C1(C)(C)C(C)CCC1C","P-59.2.5"),
+    ]{
+        let mut graph=chemsema_nomenclature::smiles::parse_smiles(sm).unwrap();
+        graph.atoms.sort_by_key(|a|a.id.clone());
+        graph.atoms.swap(0,4);
+        graph.bonds.reverse();
+        let output=structure_to_name(&graph,&NamingOptions{language,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{name} {e:?}"));
+        assert_eq!(output.name,name);
+        assert!(output.decisions.iter().any(|d|d.source_section==section),"{name} forward");
+        let parsed=name_to_structure(&NameInput{name:name.into(),language,kind:Some(NameKind::Preferred)}).unwrap_or_else(|e|panic!("{name} {e:?}"));
+        assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+        assert!(parsed.decisions.iter().any(|d|d.source_section==section),"{name} inverse");
+    }
+}
+
+#[test]
+fn common_chain_and_ring_choices_use_the_mapped_parent(){
+ let language=NamingLanguage::English;
+ for (sm,name) in [
+    ("CC(=O)C(Cl)=CC(C)CO","3-chloro-6-hydroxy-5-methylhex-3-en-2-one"),
+    ("O=C(O)CC(Cl)=CC(C)(C1CCCCC1)CO","3-chloro-5-cyclohexyl-6-hydroxy-5-methylhex-3-enoic acid"),
+    ("CCC1C(O)CCCC1","2-ethylcyclohexan-1-ol"),
+    ("OCCCCCC(O)C1CCC(O)CC1","1-(4-hydroxycyclohexyl)hexane-1,6-diol"),
+    ("O=C1C(=O)CC(CC(=O)CC)C1","4-(2-oxobutyl)cyclopentane-1,2-dione"),
+    ("O=CC1CC(CCCCCCC=O)CCC1","3-(7-oxoheptyl)cyclohexane-1-carbaldehyde"),
+    ("O=C(O)C1C(CC(CO)CC(Cl)C(=O)C)CC(Cl)C(Cl)C1","4,5-dichloro-2-[4-chloro-2-(hydroxymethyl)-5-oxohexyl]cyclohexane-1-carboxylic acid"),
+
+ ]{
+ let graph=chemsema_nomenclature::smiles::parse_smiles(sm).unwrap();
+ let plan=chemsema_nomenclature::english::plan::plan_organic_graph(&graph).unwrap().expect(name);
+ assert_eq!(plan.structure.unwrap().render().unwrap().name,name);
+ let parsed=chemsema_nomenclature::english::organic_parser::parse_organic_name(name).unwrap().expect(name);
+ assert!(graph.is_isomorphic_to(&parsed.graph).unwrap(),"{name}");
+ let result=name_to_structure(&NameInput{name:name.into(),language,kind:Some(NameKind::Preferred)}).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+ assert!(graph.is_isomorphic_to(&result.graph).unwrap(),"{name}");
+ assert_eq!(structure_to_name(&graph,&NamingOptions{language,kind:NameKind::Preferred}).unwrap().name,name);
+ }
 }

@@ -46,3 +46,47 @@ fn raw_carbonyl_and_added_h_digits_keep_structure_without_pin_credit() {
   assert!(name_to_structure(&NameInput {kind:None,..source}).is_ok());
  }
 }
+
+// P-59.2.2.2, p.488 and adjacent valence-consistent positional isomers.
+// Independent bond orders; the former P-59 table put CO in the N ring.
+#[test]
+fn quinoline_peripheral_ketones() {
+ let language=NamingLanguage::English;
+ for (sm,word) in [
+    ("O=C1C=C2C=CCN=C2C=C1","quinolin-6(2H)-one"),
+    ("O=C1C=C2CC=CN=C2C=C1","quinolin-6(4H)-one"),
+    ("O=C1C=CC=C2N=CCC=C12","quinolin-5(3H)-one"),
+    ("O=C1C=CC2=CCC=NC2=C1","quinolin-7(3H)-one"),
+    ("O=C1C=CC=C2C=CCN=C12","quinolin-8(2H)-one"),
+    ("O=C1C=CC=C2CC=CN=C12","quinolin-8(4H)-one"),
+
+ ]{
+  let mut g=smiles::parse_smiles(sm).unwrap();
+  g.atoms.sort_by_key(|a|(a.atomic_number,a.id.clone()));
+  g.bonds.reverse();
+  let result=structure_to_name(&g,&NamingOptions{language,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+  assert_eq!(result.name,word);
+  let parsed=name_to_structure(&NameInput{name:word.into(),language,kind:Some(NameKind::Preferred)}).unwrap_or_else(|e|panic!("{word}: {e:?}"));
+  assert!(parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+  assert!(!parsed.graph.is_isomorphic_to(&smiles::parse_smiles("O=C1CC=NC2=CC=CC=C12").unwrap()).unwrap());
+  assert_eq!(parsed.canonical_name,word);
+  chemsema_nomenclature::rules::validate_decision_trace(&parsed.decisions).unwrap();
+ }
+ for word in ["quinolin-6(3H)-one","quinolin-5(4H)-one","quinolin-6(02H)-one"] {
+  assert!(name_to_structure(&NameInput{name:word.into(),language,kind:Some(NameKind::Preferred)}).is_err());
+ }
+}
+
+#[test]
+fn suffix_precedes_unsaturation_and_prefix_loci(){
+ let language=NamingLanguage::English;
+ for (sm,name) in [("C=CCC(=O)CCC(F)(F)F","7,7,7-trifluorohept-1-en-4-one"),("C#CCC(=O)CCCCl","7-chlorohept-1-yn-4-one"),("C=CCCC(=O)CC","hept-6-en-3-one")]{
+ let graph=smiles::parse_smiles(sm).unwrap();
+ let result=english::plan::plan_organic_graph(&graph).unwrap().unwrap().structure.unwrap().render().unwrap();
+ assert_eq!(result.name,name);
+ assert!(result.decisions.iter().any(|d|d.source_section=="P-59.2.3"));
+ let p=name_to_structure(&NameInput{name:name.into(),language,kind:Some(NameKind::Preferred)}).unwrap();
+ assert!(graph.is_isomorphic_to(&p.graph).unwrap());
+ assert!(p.decisions.iter().any(|d|d.source_section=="P-59.2.3"));
+ }
+}
