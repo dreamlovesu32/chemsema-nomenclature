@@ -330,3 +330,73 @@ fn decorated_aromatic_candidates_keep_complete_children_and_apply_real_prefix_co
     let strict=name_to_structure(&input("4-chloro-N-phenylaniline",Some(NameKind::Preferred))).unwrap();
     assert!(strict.graph.is_isomorphic_to(&g).unwrap());
 }
+
+// P-62.2.2.2 (V3 pp.512-513), P-44.2.1.6, P-44.4.1.
+// Compare attached cyclic parents, not the length of an N-alkyl arm.
+#[test]
+fn saturated_n_rings_compete_by_size_before_unsaturation() {
+    for (sm,word,criterion) in [
+        ("CCCCNC1CC1","N-butylcyclopropanamine","P-62.2.2.2"),
+        ("CCCCCCCN(C)C1CCC1","N-heptyl-N-methylcyclobutanamine","P-62.2.2.2"),
+        ("c1ccccc1NC1CCCCC1","N-cyclohexylaniline","P-44.4.1.1"),
+        ("C1CCCCC1NC2CCC2","N-cyclobutylcyclohexanamine","P-44.2.1.6"),
+        ("C1CCCCCC1Nc2ccccc2","N-phenylcycloheptanamine","P-44.2.1.6"),
+        ("C1CCC1NC2CCC2","N-cyclobutylcyclobutanamine","P-44.2.1.6"),
+        ("CCCCNC1CCC(Cl)CC1","N-butyl-4-chlorocyclohexan-1-amine","P-62.2.2.2")
+    ]{
+        let g=smiles::parse_smiles(sm).unwrap();
+        for seed in [1,5]{
+            let mapped=permute(&g,seed);
+            let n=structure_to_name(&mapped,&options(NameKind::Preferred)).unwrap_or_else(|e|panic!("{sm} {e:?}"));
+            assert_eq!(n.name,word);
+            assert!(n.decisions.iter().any(|d|d.source_section==criterion),"{word} {:?}",n.decisions);
+            rules::validate_decision_trace(&n.decisions).unwrap();
+        }
+        let p=name_to_structure(&input(word,Some(NameKind::Preferred))).unwrap_or_else(|e|panic!("{word} {e:?}"));
+        assert!(p.graph.is_isomorphic_to(&g).unwrap());
+    }
+}
+
+// P-62.2.1/.2/.6: the neutral organic grammar itself must interpret the
+// supplied general method. A later whole-name route cannot prove this.
+#[test]
+fn printed_amine_methods_use_direct_grammar_and_independent_graphs() {
+    use english::general::NameDesignation as D;
+    for (sm,pin,words) in [
+        ("Nc1ccccc1","aniline",&["benzenamine"][..]),
+        ("CNc1ccccc1","N-methylaniline",&["N-methylbenzenamine"][..]),
+        ("Nc1ccc(Cl)cc1","4-chloroaniline",&["4-chlorobenzenamine"][..]),
+        ("Nc1ccc(C)cc1","4-methylaniline",&["4-methylbenzenamine"][..]),
+        ("CN","methanamine",&["methylazane", "methylamine"][..]),
+        ("CC(C)CN","2-methylpropan-1-amine",&["(2-methylpropyl)azane", "(2-methylpropyl)amine"][..]),
+        ("CC1CCCCC1N","2-methylcyclohexan-1-amine",&["(2-methylcyclohexyl)azane", "(2-methylcyclohexyl)amine"][..]),
+        ("ClCCN","2-chloroethan-1-amine",&["(2-chloroethyl)azane", "(2-chloroethyl)amine"][..]),
+        ("c1ccccc1Nc2ccccc2","N-phenylaniline",&["diphenylazane", "(diphenyl)amine"][..]),
+        ("CCN(CC)CC","N,N-diethylethanamine",&["triethylazane", "(triethyl)amine"][..]),
+        ("ClCCNCCCl","2-chloro-N-(2-chloroethyl)ethan-1-amine",&["bis(2-chloroethyl)azane", "bis(2-chloroethyl)amine"][..]),
+        ("ClCCNCCC","N-(2-chloroethyl)propan-1-amine",&["(2-chloroethyl)(propyl)azane", "(2-chloroethyl)(propyl)amine"][..]),
+        ("CCCCN(CC)CCC","N-ethyl-N-propylbutan-1-amine",&["butyl(ethyl)(propyl)azane", "butyl(ethyl)(propyl)amine"][..]),
+        ("C=C(C)C#CCN(CCC)CCC","4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",&["(4-methylpent-4-en-2-yn-1-yl)di(propyl)azane", "(4-methylpent-4-en-2-yn-1-yl)di(propyl)amine"][..]),
+        ("C#CC(N(C)C)CC","N,N-dimethylpent-1-yn-3-amine",&["dimethyl(pent-1-yn-3-yl)azane", "dimethyl(pent-1-yn-3-yl)amine"][..]),
+        ("C=CNCCCC","N-ethenylbutan-1-amine",&["butyl(ethenyl)azane", "butyl(ethenyl)amine"][..]),
+        ("CC(C)(C)CN(CC(C)=C)CC(C)=C","N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",&["(2,2-dimethylpropyl)bis(2-methylprop-2-en-1-yl)azane", "(2,2-dimethylpropyl)bis(2-methylprop-2-en-1-yl)amine"][..]),
+        ("C1CCCCC1Nc2ccccc2","N-cyclohexylaniline",&["cyclohexyl(phenyl)azane", "cyclohexyl(phenyl)amine"][..]),
+        ("CCCCNC1CC1","N-butylcyclopropanamine",&["butyl(cyclopropyl)azane", "butyl(cyclopropyl)amine"][..]),
+        ("C=CCN","prop-2-en-1-amine",&["(prop-2-en-1-yl)azane", "allylamine"][..]),
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let selected=structure_to_name(&g,&options(NameKind::Preferred)).unwrap();
+        assert_eq!(selected.name,pin);
+        let canonical=name_to_structure(&input(pin,Some(NameKind::Preferred))).unwrap_or_else(|e|panic!("{pin} {e:?}"));
+        assert!(canonical.graph.is_isomorphic_to(&g).unwrap());
+        for &word in words {
+            let direct=parse_organic_name(word).unwrap_or_else(|e|panic!("{word} {e:?}")).unwrap_or_else(||panic!("no direct AST: {word}"));
+            assert!(direct.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+            let a=analyze_name(&input(word,Some(NameKind::Systematic)),&Default::default()).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            assert_eq!(a.supplied.designation,Some(D::GeneralSystematic),"{word}");
+            assert!(a.input_requirement.is_ok(),"{word}");
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+            assert!(name_to_structure(&input(word,Some(NameKind::Preferred))).is_err(),"{word}");
+        }
+    }
+}

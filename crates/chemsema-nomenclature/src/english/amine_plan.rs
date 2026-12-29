@@ -291,7 +291,7 @@ fn select_amine_residues(
     let mut plans = Vec::new();
     let ionic = g.atoms.iter().any(|a| a.id == nitrogen && a.formal_charge == 1);
     for sub in &residues {
-        plans.push(classified_n_residue(sub, nitrogen, ionic)?);
+        plans.push(classified_n_residue(sub, nitrogen, ionic,true)?);
     }
     if plans.iter().all(Option::is_none) {
         return Ok(None);
@@ -324,22 +324,19 @@ fn select_amine_residues(
         .map(|(index, plan)| AmineParentCandidate { index, plan, p45:super::preferred::P45NameSelectionProfile {name:String::new(),prefix_substituents:vec![]} })
         .collect::<Vec<_>>();
     use crate::rules::DecisionCriterion as Criterion;
-    let criteria = [
+    // After P-62.2.2.2 all survivors are rings iff any ring was
+    // eligible. Cite only the size criterion for the surviving domain.
+    let size_rule=if plans.iter().any(ring_parent){"en.iupac2013.p-44.2.1.6"}else{"en.iupac2013.p44.3.2"};
+    let seniority = [
         Criterion {
             rule_id: "en.iupac2013.p-62.2.2",
             compare: |a: &AmineParentCandidate<'_>, b: &AmineParentCandidate<'_>| {
-                amine_parent_profile(a.plan)
-                    .0
-                    .cmp(&amine_parent_profile(b.plan).0)
+                amine_parent_profile(a.plan).0.cmp(&amine_parent_profile(b.plan).0)
             },
         },
         Criterion {
-            rule_id: "en.iupac2013.p44.3.2",
-            compare: |a, b| {
-                amine_parent_profile(a.plan)
-                    .1
-                    .cmp(&amine_parent_profile(b.plan).1)
-            },
+            rule_id: size_rule,
+            compare: |a,b| amine_parent_profile(a.plan).1.cmp(&amine_parent_profile(b.plan).1),
         },
         Criterion {
             rule_id: "en.iupac2013.p44.4.1.1",
@@ -381,6 +378,8 @@ fn select_amine_residues(
                     .cmp(&amine_parent_profile(b.plan).6)
             },
         },
+    ];
+    let substitution:[Criterion<AmineParentCandidate<'_>>;3]=[
         // P-45.2.1-.3: all remaining N prefixes and actual carbon
         // prefixes participate together, with typed N/numeric locants.
         Criterion {rule_id:"en.iupac2013.p45.2.1",compare:|a,b|super::preferred::compare_p45_name_selection_profiles(&a.p45,&b.p45,super::preferred::P45NameSelectionCriterion::MaximumPrefixSubstituents)},
@@ -390,7 +389,7 @@ fn select_amine_residues(
     // P-62/P-44 precede P-45. Do not require a rooted representation of
     // the winning parent as though it were its own N child. Only actual
     // later competitors need full C/N prefix profiles.
-    let early = crate::rules::run_decision_program(&entries, &criteria[..7])
+    let early = crate::rules::run_decision_program(&entries, &seniority)
         .map_err(|message| NamingFailure::Internal { message })?;
     let mut candidates=early.winners.iter().map(|c|c.index).collect::<Vec<_>>();
     let mut steps=early.steps;
@@ -398,7 +397,7 @@ fn select_amine_residues(
         let finalists=candidates.iter().map(|&index|Ok(AmineParentCandidate {
             index,plan:&plans[index],p45:amine_p45_profile(&plans[index],&all_children,index)?
         })).collect::<Result<Vec<_>,NamingFailure>>()?;
-        let selected=crate::rules::run_decision_program(&finalists,&criteria[7..])
+        let selected=crate::rules::run_decision_program(&finalists,&substitution)
             .map_err(|message|NamingFailure::Internal {message})?;
         candidates=selected.winners.iter().map(|c|c.index).collect();
         steps.extend(selected.steps);
@@ -440,6 +439,7 @@ fn classified_n_residue(
     graph: &ChemicalGraphV1,
     nitrogen: &str,
     ionic:bool,
+    parent_candidate:bool,
 ) -> Result<Option<MappedNamePlan>, NamingFailure> {
     use super::plan::{GroupRole, ParentFamily};
     Ok(primary_amine_parent(graph, nitrogen,ionic)?
@@ -450,7 +450,11 @@ fn classified_n_residue(
                     &&p.groups()[0].role==GroupRole::PrincipalAmine
                     &&p.groups()[1..].iter().all(|a|a.role==GroupRole::EsterPrefix);
             }
-            p.parent_family() == ParentFamily::AnilineParent
+            // P-62.2.2.2: only the mapped principal N competition
+            // has a complete rooted cyclic child for each losing ring.
+            (parent_candidate && !ionic && p.parent_family()==ParentFamily::SaturatedCarbonRing
+                && p.groups().len()==1 && p.groups()[0].role==GroupRole::PrincipalAmine)
+            || p.parent_family() == ParentFamily::AnilineParent
                 || (matches!(
                     p.parent_family(),
                     ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
@@ -582,7 +586,7 @@ fn amino_children(
             .find(|a| a.id == nitrogen)
             .unwrap()
             .implicit_hydrogens = 2;
-        let Some(plan) = classified_n_residue(&reference, nitrogen,false)? else {
+        let Some(plan) = classified_n_residue(&reference, nitrogen,false,false)? else {
             return Ok(None);
         };
         let atoms = plan
@@ -779,6 +783,9 @@ struct AmineParentCandidate<'a> {
     plan: &'a MappedNamePlan,
     p45:super::preferred::P45NameSelectionProfile,
 }
+fn ring_parent(p:&MappedNamePlan)->bool{
+    matches!(p.parent_family(),super::plan::ParentFamily::AnilineParent|super::plan::ParentFamily::SaturatedCarbonRing)
+}
 // P-62.2.2.2/P-44.3.2/P-44.4.1(a,b,h,j)/P-14.4(e):
 // c-g/k-l are equal by this carbon-only standard-valence, no-isotope/stereo
 // domain. Unknown subsequent distinctions remain unresolved, not lexical.
@@ -808,10 +815,12 @@ fn amine_parent_profile(
         .unwrap()
         + 1;
     (
-        u8::from(p.parent_family() != super::plan::ParentFamily::AnilineParent),
+        u8::from(!ring_parent(p)),
         std::cmp::Reverse(p.numbering().len()),
-        std::cmp::Reverse(bonds.len()),
-        std::cmp::Reverse(doubles.len()),
+        // A benzenoid parent has three double bonds in either
+        // representation. No particular Kekule locants break a tie.
+        std::cmp::Reverse(if p.parent_family()==super::plan::ParentFamily::AnilineParent{3}else{bonds.len()}),
+        std::cmp::Reverse(if p.parent_family()==super::plan::ParentFamily::AnilineParent{3}else{doubles.len()}),
         suffix,
         all,
         doubles,

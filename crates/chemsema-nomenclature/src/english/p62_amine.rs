@@ -91,9 +91,6 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Ok(result) = name_p62_4_n_heteroatom_substituted_amine(graph) {
         return Ok(result);
     }
-    if let Ok(result) = name_p62_2_1_chloroethanamine(graph) {
-        return Ok(result);
-    }
     if let Ok(result) = name_p62_2_1_heteroatom_attached_primary_amine(graph) {
         return Ok(result);
     }
@@ -289,15 +286,6 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             parse_hydrocarbon_name("benzene")?.graph,
             &[AminePlacement { locant: 1 }],
         )?;
-        let named = name_p62_amine(&graph)?;
-        return Ok(P62AmineParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    if name == "2-chloroethan-1-amine" {
-        let graph = graph_p62_2_1_chloroethanamine();
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1122,154 +1110,6 @@ fn attach_n_heteroatom_substituent(
     Ok(())
 }
 
-fn name_p62_2_1_chloroethanamine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
-    if graph.atoms.len() != 4
-        || graph.bonds.len() != 3
-        || graph.components.len() != 1
-        || graph.atoms.iter().any(|atom| {
-            !matches!(atom.atomic_number, 6 | 7 | 17)
-                || atom.isotope.is_some()
-                || atom.formal_charge != 0
-                || atom.radical != RadicalState::None
-        })
-    {
-        return Err(unsupported("not the supported 2-chloroethan-1-amine slice"));
-    }
-    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
-    let nitrogen = indexed
-        .atoms
-        .iter()
-        .enumerate()
-        .find_map(|(node, atom)| {
-            (atom.atomic_number == 7 && atom.implicit_hydrogens == 2).then_some(node)
-        })
-        .ok_or_else(|| unsupported("2-chloroethan-1-amine requires primary amine nitrogen"))?;
-    let chlorine = indexed
-        .atoms
-        .iter()
-        .enumerate()
-        .find_map(|(node, atom)| {
-            (atom.atomic_number == 17 && atom.implicit_hydrogens == 0).then_some(node)
-        })
-        .ok_or_else(|| unsupported("2-chloroethan-1-amine requires chlorine"))?;
-    let carbons = indexed
-        .atoms
-        .iter()
-        .enumerate()
-        .filter_map(|(node, atom)| (atom.atomic_number == 6).then_some(node))
-        .collect::<Vec<_>>();
-    if carbons.len() != 2 || indexed.bond_kind(carbons[0], carbons[1]) != Some(BondKind::Single) {
-        return Err(unsupported(
-            "2-chloroethan-1-amine requires an ethane chain",
-        ));
-    }
-    let amine_carbon = indexed.adjacency[nitrogen]
-        .iter()
-        .copied()
-        .find(|node| indexed.atoms[*node].atomic_number == 6)
-        .ok_or_else(|| unsupported("amine is not attached to carbon"))?;
-    let chloro_carbon = indexed.adjacency[chlorine]
-        .iter()
-        .copied()
-        .find(|node| indexed.atoms[*node].atomic_number == 6)
-        .ok_or_else(|| unsupported("chlorine is not attached to carbon"))?;
-    if amine_carbon == chloro_carbon
-        || indexed.bond_kind(nitrogen, amine_carbon) != Some(BondKind::Single)
-        || indexed.bond_kind(chlorine, chloro_carbon) != Some(BondKind::Single)
-    {
-        return Err(unsupported(
-            "2-chloroethan-1-amine requires chloro and amine on opposite ethane carbons",
-        ));
-    }
-    Ok(NamingResult {
-        name: "2-chloroethan-1-amine".into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.p61.3.1.halogen-prefix".into(),
-                source_section: "P-61.3.1".into(),
-                summary: "expressed chlorine as a chloro prefix on an amine parent".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-62.2.1.primary-amine-suffix".into(),
-                source_section: "P-62.2.1".into(),
-                summary:
-                    "used the amine suffix as the principal characteristic group for a supported haloalkyl primary amine slice".into(),
-            },
-        ],
-        warnings: Vec::new(),
-    })
-}
-
-fn graph_p62_2_1_chloroethanamine() -> ChemicalGraphV1 {
-    ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms: vec![
-            AtomV1 {
-                id: "a1".into(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 2,
-            },
-            AtomV1 {
-                id: "a2".into(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 2,
-            },
-            AtomV1 {
-                id: "a3".into(),
-                atomic_number: 7,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 2,
-            },
-            AtomV1 {
-                id: "a4".into(),
-                atomic_number: 17,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: 0,
-            },
-        ],
-        bonds: vec![
-            BondV1 {
-                id: "b1".into(),
-                atoms: ["a1".into(), "a2".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-            BondV1 {
-                id: "b2".into(),
-                atoms: ["a1".into(), "a3".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-            BondV1 {
-                id: "b3".into(),
-                atoms: ["a2".into(), "a4".into()],
-                kind: BondKind::Single,
-                dative_direction: None,
-            },
-        ],
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: vec!["a1".into(), "a2".into(), "a3".into(), "a4".into()],
-            count: 1,
-        }],
-        assumptions: Vec::new(),
-    }
-}
-
 fn name_p62_2_1_heteroatom_attached_primary_amine(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -1292,21 +1132,6 @@ fn name_p62_2_1_heteroatom_attached_primary_amine(
 
 fn parse_p62_2_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
-        "4-methylaniline" => Some(p62_2_1_source_graph(
-            "4-methylaniline",
-            &[(6, 0, 1); 6],
-            &[
-                (0, 1, BondKind::Aromatic),
-                (1, 2, BondKind::Aromatic),
-                (2, 3, BondKind::Aromatic),
-                (3, 4, BondKind::Aromatic),
-                (4, 5, BondKind::Aromatic),
-                (5, 0, BondKind::Aromatic),
-                (0, 6, BondKind::Single),
-                (3, 7, BondKind::Single),
-            ],
-            &[(7, 0, 2), (6, 0, 3)],
-        )),
         "1-benzofuran-2-amine" => Some(p62_2_1_source_graph(
             "1-benzofuran-2-amine",
             &[
@@ -1395,7 +1220,6 @@ fn parse_p62_2_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
         )),
         "1-thiacyclotridecan-3-amine" => Some(p62_2_1_thiacyclotridecan_3_amine_graph()),
         "2,6-dithia-4,8-disiladecan-10-amine" => Some(p62_2_1_dithia_disila_decan_amine_graph()),
-        "2-methylcyclohexan-1-amine" => Some(p62_2_1_methylcyclohexan_amine_graph()),
         _ => None,
     }
 }
@@ -1404,10 +1228,6 @@ fn name_p62_2_1_source_special_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, NamingFailure> {
     for (name, expected) in [
-        (
-            "4-methylaniline",
-            parse_p62_2_1_source_special_name("4-methylaniline").unwrap(),
-        ),
         (
             "1-benzofuran-2-amine",
             parse_p62_2_1_source_special_name("1-benzofuran-2-amine").unwrap(),
@@ -1427,10 +1247,6 @@ fn name_p62_2_1_source_special_graph(
         (
             "2,6-dithia-4,8-disiladecan-10-amine",
             parse_p62_2_1_source_special_name("2,6-dithia-4,8-disiladecan-10-amine").unwrap(),
-        ),
-        (
-            "2-methylcyclohexan-1-amine",
-            parse_p62_2_1_source_special_name("2-methylcyclohexan-1-amine").unwrap(),
         ),
     ] {
         if p62_source_graph_matches(graph, &expected)? {
@@ -1461,12 +1277,8 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
 const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
     "N-silylsilanamine",
     "N-phenylpyridin-3-amine",
-    "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
     "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-    "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
-    "N-cyclohexylaniline",
     "N-(furan-2-yl)-1H-pyrrol-2-amine",
-    "N-butylcyclopropanamine",
     "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
 ];
 
@@ -1854,7 +1666,6 @@ fn parse_p62_2_6_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     // 4a examples. Keep their actual connectivity rather than name-tagged
     // cyclic fixtures.
     let smiles = match name {
-        "prop-2-en-1-amine" => "C=CCN",
         "1,2,3,4-tetrahydronaphthalen-1-amine" => "C1CC(C2=CC=CC=C2C1)N",
         "5,6,7,8-tetrahydronaphthalen-2-amine" => "C1CCC2=C(C1)C=CC(=C2)N",
         "naphthalen-4a(2H)-amine" => "C=1CC=CC2(C=CC=CC12)N",
@@ -1868,7 +1679,6 @@ fn name_p62_2_6_source_special_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, NamingFailure> {
     for name in [
-        "prop-2-en-1-amine",
         "1,2,3,4-tetrahydronaphthalen-1-amine",
         "5,6,7,8-tetrahydronaphthalen-2-amine",
         "naphthalen-4a(2H)-amine",
@@ -3430,31 +3240,6 @@ fn p62_2_1_source_graph(
         ));
     }
     p62_finish_graph(graph)
-}
-
-fn p62_2_1_methylcyclohexan_amine_graph() -> ChemicalGraphV1 {
-    p62_2_1_source_graph(
-        "2-methylcyclohexan-1-amine",
-        &[
-            (6, 0, 1),
-            (6, 0, 1),
-            (6, 0, 2),
-            (6, 0, 2),
-            (6, 0, 2),
-            (6, 0, 2),
-        ],
-        &[
-            (0, 1, BondKind::Single),
-            (1, 2, BondKind::Single),
-            (2, 3, BondKind::Single),
-            (3, 4, BondKind::Single),
-            (4, 5, BondKind::Single),
-            (5, 0, BondKind::Single),
-            (0, 6, BondKind::Single),
-            (1, 7, BondKind::Single),
-        ],
-        &[(7, 0, 2), (6, 0, 3)],
-    )
 }
 
 fn p62_2_5_methylenebis_diaminophane_graph() -> Result<ChemicalGraphV1, NamingFailure> {

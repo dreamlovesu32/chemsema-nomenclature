@@ -14,12 +14,6 @@ struct GeneralName {
 // Authority: IUPAC Blue Book 2013, P-62.2.6.2, printed pp. 518-519.
 const GENERAL_NAMES: &[GeneralName] = &[
     general(
-        "(prop-2-en-1-yl)azane",
-        "prop-2-en-1-amine",
-        "substituted-azane",
-    ),
-    general("allylamine", "prop-2-en-1-amine", "traditional-name"),
-    general(
         "(1,2,3,4-tetrahydronaphthalen-1-yl)azane",
         "1,2,3,4-tetrahydronaphthalen-1-amine",
         "substituted-azane",

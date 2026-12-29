@@ -13,48 +13,6 @@ struct GeneralName {
 
 const GENERAL_NAMES: &[GeneralName] = &[
     // P-62.2.2.1, printed PDF p. 512.
-    general("diphenylazane", "N-phenylaniline", "substituted-azane"),
-    general("(diphenyl)amine", "N-phenylaniline", "pseudo-parent-amine"),
-    general(
-        "triethylazane",
-        "N,N-diethylethanamine",
-        "substituted-azane",
-    ),
-    general(
-        "(triethyl)amine",
-        "N,N-diethylethanamine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "bis(2-chloroethyl)azane",
-        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "bis(2-chloroethyl)amine",
-        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "(2-chloroethyl)(propyl)azane",
-        "N-(2-chloroethyl)propan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2-chloroethyl)(propyl)amine",
-        "N-(2-chloroethyl)propan-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "butyl(ethyl)(propyl)azane",
-        "N-ethyl-N-propylbutan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "butyl(ethyl)(propyl)amine",
-        "N-ethyl-N-propylbutan-1-amine",
-        "pseudo-parent-amine",
-    ),
     general("disilylazane", "N-silylsilanamine", "substituted-azane"),
     general("(disilyl)amine", "N-silylsilanamine", "pseudo-parent-amine"),
     general(
@@ -70,16 +28,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
     // P-62.2.2.2, printed PDF pp. 512-513: parent selection and
     // alphanumerical ordering precede the general azane/amine construction.
     general(
-        "(4-methylpent-4-en-2-yn-1-yl)di(propyl)azane",
-        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(4-methylpent-4-en-2-yn-1-yl)di(propyl)amine",
-        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
         "dimethyl[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]azane",
         "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
         "substituted-azane",
@@ -87,46 +35,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
     general(
         "dimethyl[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]amine",
         "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "dimethyl(pent-1-yn-3-yl)azane",
-        "N,N-dimethylpent-1-yn-3-amine",
-        "substituted-azane",
-    ),
-    general(
-        "dimethyl(pent-1-yn-3-yl)amine",
-        "N,N-dimethylpent-1-yn-3-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "butyl(ethenyl)azane",
-        "N-ethenylbutan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "butyl(ethenyl)amine",
-        "N-ethenylbutan-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "(2,2-dimethylpropyl)bis(2-methylprop-2-en-1-yl)azane",
-        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2,2-dimethylpropyl)bis(2-methylprop-2-en-1-yl)amine",
-        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "cyclohexyl(phenyl)azane",
-        "N-cyclohexylaniline",
-        "substituted-azane",
-    ),
-    general(
-        "cyclohexyl(phenyl)amine",
-        "N-cyclohexylaniline",
         "pseudo-parent-amine",
     ),
     general(
@@ -148,16 +56,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
         "2-furyl(1H-pyrrol-2-yl)amine",
         "N-(furan-2-yl)-1H-pyrrol-2-amine",
         "retained-substituent-amine",
-    ),
-    general(
-        "butyl(cyclopropyl)azane",
-        "N-butylcyclopropanamine",
-        "substituted-azane",
-    ),
-    general(
-        "butyl(cyclopropyl)amine",
-        "N-butylcyclopropanamine",
-        "pseudo-parent-amine",
     ),
     general(
         "2-naphthyl(5,6,7,8-tetrahydro-2-naphthyl)azane",

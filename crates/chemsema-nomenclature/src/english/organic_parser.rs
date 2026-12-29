@@ -1190,7 +1190,10 @@ fn parse_organic_ast_with_suffix_sites(
         }
         if parent.is_none() {for n in carbon_root_candidates(body) {if n<3 {continue;}
             if let Some(prefix)=body.strip_suffix(&format!("cyclo{}anamine",super::plan::carbon_root(n)?)) {
-                source_writing_qualified &= prefix.is_empty();
+                // P-14.3.4/P-62.2.2.2: N-only substituents leave a
+                // single equivalent ring attachment, as in N-butylcyclopropanamine.
+                source_writing_qualified &= prefix.is_empty() || super::amine_parser::n_units(prefix)
+                    .is_ok_and(|units|units.tail.trim_start_matches('-').is_empty()&&units.carbon_prefixes.is_empty());
                 parent=Some((prefix.into(),ParentFamily::SaturatedCarbonRing,n,OrganicPrincipalAst::Amine {locant:1},false));break;
             }
         }}

@@ -17,37 +17,7 @@ struct GeneralName {
 }
 
 const GENERAL_NAMES: &[GeneralName] = &[
-    // P-62.2.1.1, printed PDF pp. 509-510: aniline is the retained PIN;
-    // benzenamine spellings remain available in general nomenclature.
-    general("benzenamine", "aniline", "systematic-benzenamine"),
-    general(
-        "N-methylbenzenamine",
-        "N-methylaniline",
-        "systematic-benzenamine",
-    ),
-    general(
-        "4-chlorobenzenamine",
-        "4-chloroaniline",
-        "systematic-benzenamine",
-    ),
-    general(
-        "4-methylbenzenamine",
-        "4-methylaniline",
-        "systematic-benzenamine",
-    ),
     // P-62.2.1.2, printed PDF pp. 510-511: methods (2) and (3).
-    general("methylazane", "methanamine", "substituted-azane"),
-    general("methylamine", "methanamine", "pseudo-parent-amine"),
-    general(
-        "(2-methylpropyl)azane",
-        "2-methylpropan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2-methylpropyl)amine",
-        "2-methylpropan-1-amine",
-        "pseudo-parent-amine",
-    ),
     general(
         "(1-benzofuran-2-yl)azane",
         "1-benzofuran-2-amine",
@@ -101,26 +71,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
     general(
         "(2,6-dithia-4,8-disiladecan-10-yl)amine",
         "2,6-dithia-4,8-disiladecan-10-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "(2-methylcyclohexyl)azane",
-        "2-methylcyclohexan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2-methylcyclohexyl)amine",
-        "2-methylcyclohexan-1-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
-        "(2-chloroethyl)azane",
-        "2-chloroethan-1-amine",
-        "substituted-azane",
-    ),
-    general(
-        "(2-chloroethyl)amine",
-        "2-chloroethan-1-amine",
         "pseudo-parent-amine",
     ),
     // P-62.2.1.3, printed PDF p. 511: amino groups attached to heteroatoms.
