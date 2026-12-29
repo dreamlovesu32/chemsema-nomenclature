@@ -262,6 +262,9 @@ fn carbon_child_with_order(
             if leaves.contains(&id)
                 && (path.len() > 1 || carbons.len() == 1)
                 && path.iter().any(|n| n == root)
+                // Construct each undirected path once. Both numberings
+                // are compared below, including the equivalence proof.
+                && start <= &id
             {
                 paths.push(path.clone());
             }
@@ -652,15 +655,19 @@ fn carbon_child_on_path(
     };
     let mut reverse=path.clone();
     if cycle.is_some() {reverse[1..].reverse();}else{reverse.reverse();}
-    if cycle.is_some()&&key(&reverse)?==key(&path)? {
+    let direction=key(&reverse)?.cmp(&key(&path)?);
+    if path!=reverse && direction.is_eq() {
         let mut reference=g.clone();
         if cycle==Some(true) {for bond in &mut reference.bonds {if bond.atoms.iter().all(|a|carbons.contains(a)) {bond.kind=BondKind::Aromatic;}}}
-        let colors=|p:&[String]|p.iter().enumerate().map(|(i,n)|(n.clone(),i+1)).collect();
-        if !reference.is_isomorphic_to_with_atom_colors(&reference,&colors(&path),&colors(&reverse)).unwrap_or(false) {
-            return Err(NamingFailure::Unresolved {message:"non-equivalent numbered cyclic children remain tied".into(),rule_area:"P-29.2/P-46".into(),causes:vec![]});
+        let colors=|p:&[String]|reference.atoms.iter().map(|a|(
+            a.id.clone(),p.iter().position(|n|n==&a.id).map_or(usize::from(allowed.contains(&a.id)),|i|i+2)
+        )).collect();
+        if !reference.is_isomorphic_to_with_atom_colors(&reference,&colors(&path),&colors(&reverse))
+            .map_err(|message|NamingFailure::InvalidInput{message})? {
+            return Err(NamingFailure::Unresolved {message:"non-equivalent numbered child directions remain tied".into(),rule_area:"P-29.2/P-46".into(),causes:vec![]});
         }
     }
-    if key(&reverse)? < key(&path)? {
+    if direction.is_lt() {
         path = reverse;
     }
     let parent_multiple_bonds = bonds(&path);
@@ -689,10 +696,10 @@ pub(super) fn ring_word(atoms:&[String],aromatic:bool,bonds:&[(usize,BondKind)],
     let prefixes=branches.iter().map(|b|{
         let word=super::plan::residue_branch_word(b)?;
         Ok(super::alkane::Substituent {locant:atoms.iter().position(|id|id==&b.parent_atom).unwrap()+1,
-            base_name:word.clone(),alphabet_key:word,complex:super::plan::residue_branch_complex(b)})
+            complex:super::plan::residue_complex_with_word(b,&word),base_name:word.clone(),alphabet_key:word})
     }).collect::<Result<Vec<_>,NamingFailure>>()?;
     let groups=super::alkane::group_substituents(&prefixes);
-    let words=branches.iter().filter(|b|super::plan::residue_branch_complex(b)).map(super::plan::residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+    let words=prefixes.iter().filter(|p|p.complex).map(|p|p.base_name.clone()).collect::<BTreeSet<_>>();
     let simple=super::plan::simple_locanted_residue_words(branches)?;
     let text=super::plan::render_derived_residue_groups(&groups,&words,&simple).ok_or_else(||NamingFailure::Unsupported {feature:"cyclic child prefix multiplication".into(),rule_area:"P-16/P-57.1.5".into()})?;
     // P-14.3.4.5: replace the parent ring's actual H positions after

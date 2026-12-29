@@ -654,3 +654,42 @@ fn repeated_recursive_children_keep_outer_multiplicity_and_actual_zero_n_h() {
     );
     check(&target, "N,N-bis{2-[(2-hydroxyethyl)amino]ethyl}acetamide");
 }
+
+// P-16.5.4/P-46/P-66.1.1.1.2.1. Literal structures and derived
+// enclosures are independent of both production renderers and parsers.
+fn aminoethyl_arm(n:usize)->(ChemicalGraphV1,String) {
+    let marks=[('(',')'),('[',']'),('{','}')];
+    let enclose=|word:String,i:usize|{let (open,close)=marks[i%3];format!("{open}{word}{close}")};
+    let mut arm="2-hydroxyethyl".to_string();
+    for level in 1..n {
+        let amino=format!("{}amino",enclose(arm,2*level-2));
+        arm=format!("2-{}ethyl",enclose(amino,2*level-1));
+    }
+    let graph=smiles::parse_smiles(&format!("CC(=O){}O","NCC".repeat(n))).unwrap();
+    (graph,format!("N-{}acetamide",enclose(arm,2*n-2)))
+}
+#[test]
+fn deep_aminoethyl_arms_keep_every_atom_and_original_carrier() {
+    let language=NamingLanguage::English;
+    let kind=NameKind::Preferred;
+    for n in [6,9] {
+        let (mut g,name)=aminoethyl_arm(n);
+        g.atoms.rotate_left(5);
+        g.bonds.reverse();
+        for b in &mut g.bonds {b.atoms.swap(0,1);}
+        let parsed=name_to_structure(&NameInput{language,kind:Some(kind),name:name.clone()}).unwrap();
+        assert!(g.is_isomorphic_to(&parsed.graph).unwrap());
+        assert_eq!(structure_to_name(&g,&NamingOptions{language,kind}).unwrap().name,name);
+    }
+}
+#[test]
+fn recursive_amide_budgets_are_typed_in_each_direction(){
+    let language=NamingLanguage::English;
+    let kind=NameKind::Preferred;
+    let (_,name)=aminoethyl_arm(10);
+    let parsed=name_to_structure(&NameInput{language,kind:Some(kind),name});
+    assert!(matches!(parsed,Err(NamingFailure::ResourceLimit{limit:16,..})));
+    let (g,_)=aminoethyl_arm(18);
+    let result=structure_to_name(&g,&NamingOptions{language,kind});
+    assert!(matches!(result,Err(NamingFailure::ResourceLimit{limit:16,actual:17,..})));
+}

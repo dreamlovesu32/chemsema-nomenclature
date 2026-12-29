@@ -62,7 +62,7 @@ fn target(n: usize, site: usize, halo: &[(usize, u8)], attachment: bool) -> Chem
     for &(i, z) in halo {
         g.atoms[i].implicit_hydrogens -= 1;
         let k = g.atoms.len();
-        g.atoms.push(atom(z, 0, k));
+        g.atoms.push(atom(z, u8::from(z==8), k));
         g.bonds.push(BondV1 {
             id: format!("h{k}"),
             atoms: [format!("a{i}"), format!("a{k}")],
@@ -330,4 +330,29 @@ fn actual_combined_roles_are_not_erased_and_neutral_names_keep_their_role() {
     assert!(name_to_structure_with_context(&input("ethanol"), Context::Molecular).is_ok());
     assert!(name_to_structure_with_context(&input("ethanol"), Context::Unspecified).is_ok());
     assert!(name_to_structure_with_context(&input("ethanol"), Context::Substituent).is_err());
+}
+
+#[test]
+fn hydroxy_and_halo_yl_roles_preserve_the_actual_site() {
+    for (name,n,site,groups) in [
+        ("hydroxymethyl",1,0,vec![(0,8)]),
+        ("2-hydroxyethyl",2,0,vec![(1,8)]),
+        ("1-hydroxyethyl",2,0,vec![(0,8)]),
+        ("3-hydroxypropyl",3,0,vec![(2,8)]),
+        ("2,3-dihydroxypropyl",3,0,vec![(1,8),(2,8)]),
+        ("3-chloro-2-hydroxypropyl",3,0,vec![(1,8),(2,17)]),
+        ("1-chloro-3-hydroxypropan-2-yl",3,1,vec![(0,8),(2,17)]),
+        ("1,1,2,2-tetrafluoro-2-hydroxyethyl",2,0,vec![(0,9),(0,9),(1,9),(1,9),(1,8)]),
+    ] {
+        for context in [Context::Molecular,Context::Substituent] {
+            let mut g=target(n,site,&groups,context==Context::Substituent);
+            g.atoms.rotate_left(1);
+            g.bonds.reverse();
+            assert_target(name,&g,context);
+            let p=plan_carbon_yl(&g,false).unwrap().unwrap();
+            assert_eq!(p.site(),format!("a{site}"));
+            assert_eq!(p.parent().groups().iter().filter(|g|g.role==english::plan::GroupRole::HydroxyPrefix).count(),groups.iter().filter(|(_,z)|*z==8).count());
+        }
+        assert!(matches!(name_to_structure_with_context(&input(name),Context::Unspecified),Err(NamingFailure::Ambiguous{..})));
+    }
 }

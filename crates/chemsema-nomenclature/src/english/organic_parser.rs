@@ -313,13 +313,14 @@ pub(crate) fn parse_carbon_ion_parent(
     name: &str,
     sites: &[usize],
 ) -> Result<Option<ParsedOrganicName>, NamingFailure> {
-    parse_carbon_operation_parent(name, sites)
+    parse_carbon_operation_parent(name, sites, false)
 }
 // P-29.2/P-71.6/P-74.1.1: interpret the same typed hydride AST without
 // prematurely applying neutral numbering before its suffix sites are bound.
 pub(crate) fn parse_carbon_operation_parent(
     name: &str,
     sites: &[usize],
+    allow_hydroxy:bool,
 ) -> Result<Option<ParsedOrganicName>, NamingFailure> {
     let Some(ast) = parse_organic_ast_with_suffix_sites(name, Some(sites), 0, OrganicParentContext::Neutral)? else {
         return Ok(None);
@@ -329,7 +330,8 @@ pub(crate) fn parse_carbon_operation_parent(
         || ast
             .prefixes
             .iter()
-            .any(|p| !matches!(p, OrganicPrefixAst::Halogen { .. }))
+            .any(|p| !matches!(p, OrganicPrefixAst::Halogen { .. })
+                && !(allow_hydroxy && matches!(p,OrganicPrefixAst::Hydroxy {..})))
     {
         return Ok(None);
     }
@@ -3506,7 +3508,12 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
         if *locant==0 || *locant>=carbons || !matches!(kind,BondKind::Double|BondKind::Triple) {return Err(invalid("invalid rooted carbon multiple bond"));}
         for _ in 0..if *kind==BondKind::Double {1}else{2} {sites.extend([*locant,locant+1]);}
     }
-    let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",super::plan::carbon_root(carbons)?),Some(&sites),0,OrganicParentContext::Neutral)? else {return Ok(None);};
+    // P-29.3.2: the residue grammar has already identified the carbon
+    // parent. Enter the shared prefix parser directly with reserved sites,
+    // without rediscovering a synthetic complete parent at every level.
+    let parent=Some((prefix.to_owned(),ParentFamily::SaturatedCarbonChain,carbons,OrganicPrincipalAst::Hydride,false));
+    let Some(ast)=finish_selected_organic_ast(parent,prefix,None,Vec::new(),true,None,false,Some(&sites),0,0)?
+        else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural

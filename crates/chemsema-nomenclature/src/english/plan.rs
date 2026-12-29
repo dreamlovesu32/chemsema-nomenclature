@@ -475,6 +475,28 @@ impl MappedNamePlan {
         self.with_site_numbering(&[negative, positive])
     }
 
+    // P-70.4/P-71.6/P-29.2. Once the actual carbon radical or
+    // attachment is selected, hydroxy sites become detachable prefixes.
+    pub(super) fn carbon_yl_parent(mut self,site:&str)->Result<Self,NamingFailure> {
+        if self.groups.is_empty() {
+            return self.with_site_numbering(&[&[site.to_owned()]]);
+        }
+        for g in &mut self.groups {
+            let FunctionalOccurrence::Hydroxy {carbon,oxygen}=&g.occurrence else {
+                return Err(unsupported("unmapped characteristic group on yl parent"));
+            };
+            if g.role!=GroupRole::PrincipalAlcohol || !self.numbering.iter().any(|n|n.atom==*carbon) {
+                return Err(unsupported("yl hydroxy group outside selected parent"));
+            }
+            g.role=GroupRole::HydroxyPrefix;
+            self.substituents.push(SubstituentAttachment {
+                parent_atom:carbon.clone(),attachment_atom:oxygen.clone(),
+                structure:SubstituentStructure::Hydroxy{oxygen:oxygen.clone()},
+            });
+        }
+        self.with_attachment_prefix_numbering(&[site.to_owned()],&[])
+    }
+
     // P-29.2/P-71.6/P-74.1.1: the calling rule family supplies the ordered
     // site classes. Shared topology/comparison does not choose chemical seniority.
     pub(crate) fn with_site_numbering(
@@ -736,13 +758,13 @@ impl MappedNamePlan {
                 let word=residue_branch_word(b)?;
                 Ok(Substituent {
                     locant: atoms.iter().position(|a| a == &b.parent_atom).unwrap() + 1,
+                    complex: residue_complex_with_word(b,&word),
                     base_name: word.clone(),
                     alphabet_key: word,
-                    complex: residue_branch_complex(b),
                 })
             })
             .collect::<Result<Vec<_>,NamingFailure>>()?;
-        let words=branches.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+        let words=prefixes.iter().filter(|p|p.complex).map(|p|p.base_name.clone()).collect::<BTreeSet<_>>();
         let simple_locanted=simple_locanted_residue_words(branches)?;
         let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_residue_groups(groups,&words,&simple_locanted);
         let mut groups = group_substituents(&prefixes);
@@ -4622,16 +4644,27 @@ impl MappedNamePlan {
 // P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
 pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
+        SubstituentStructure::Hydrocarbyl {..} | SubstituentStructure::ChalcogenEther {..}
+        | SubstituentStructure::SubstitutedAmino {..} =>
+            residue_branch_word(b).is_ok_and(|word|residue_complex_with_word(b,&word)),
+        _=>residue_complex_with_word(b,""),
+    }
+}
+
+// P-16.5: the already computed child word decides the few retained
+// exceptions. Re-rendering the whole subtree at each level is exponential.
+pub(super) fn residue_complex_with_word(b:&SubstituentAttachment,word:&str)->bool {
+    match &b.structure {
         SubstituentStructure::Carbamoyl {children,..}=>!children.is_empty(),
         SubstituentStructure::Hydroxyimino {..}|SubstituentStructure::Alkoxycarbonyl {..}=>true,
-        SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
+        SubstituentStructure::ChalcogenEther {..}=>!matches!(word,"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy"),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
         SubstituentStructure::CarbonRing {branches,parent_multiple_bonds,..}=>!branches.is_empty()||!parent_multiple_bonds.is_empty(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
         // simple even though its graph contains a real N-bound phenyl child.
-        SubstituentStructure::SubstitutedAmino {children,..}=>if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})) {amido_prefix::complex(children)}else {MappedNamePlan::substituted_amino_word(children).is_ok_and(|w|w!="anilino")},
+        SubstituentStructure::SubstitutedAmino {children,..}=>if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})) {amido_prefix::complex(children)}else {word!="anilino"},
         SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..}=>
-            (!branches.is_empty() || atoms.first()!=Some(&b.attachment_atom) || !parent_multiple_bonds.is_empty() && atoms.len()>2) && residue_branch_word(b).is_ok_and(|w|!matches!(w.as_str(),"tert-butyl"|"benzyl"|"benzylidene"|"benzylidyne")),
+            (!branches.is_empty() || atoms.first()!=Some(&b.attachment_atom) || !parent_multiple_bonds.is_empty() && atoms.len()>2) && !matches!(word,"tert-butyl"|"benzyl"|"benzylidene"|"benzylidyne"),
         _=>false,
     }
 }

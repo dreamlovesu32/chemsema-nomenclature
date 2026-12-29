@@ -97,6 +97,7 @@ impl CarbonYlPlan {
             })
             .collect::<Vec<_>>();
         let uniform = !halo.is_empty()
+            && halo.len()==self.parent.substituents().len()
             && halo.iter().all(|z| *z == halo[0])
             && self
                 .graph
@@ -122,7 +123,7 @@ impl CarbonYlPlan {
                 ),
                 trace(
                     "P-71.6",
-                    "minimized the radical site locant before detachable halo prefixes",
+                    "minimized the radical site locant before detachable hydroxy and halo prefixes",
                 ),
                 trace(
                     "P-71.7",
@@ -220,7 +221,8 @@ pub fn plan_carbon_yl(
         || graph.atoms.iter().any(|a| {
             a.isotope.is_some()
                 || a.formal_charge != 0
-                || !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53)
+                || !matches!(a.atomic_number, 6 | 8 | 9 | 17 | 35 | 53)
+                || (a.atomic_number==8 && a.implicit_hydrogens!=1)
         })
         || graph.bonds.iter().any(|b| b.kind != BondKind::Single)
     {
@@ -250,7 +252,7 @@ pub fn plan_carbon_yl(
         return Ok(None);
     };
     if parent.parent_family() != ParentFamily::SaturatedCarbonChain
-        || !parent.groups().is_empty()
+        || parent.groups().iter().any(|g|g.role!=super::plan::GroupRole::PrincipalAlcohol)
         || parent.numbering().len() > 20
         || parent.numbering().len() != graph.atoms.iter().filter(|a| a.atomic_number == 6).count()
         || parent
@@ -260,7 +262,7 @@ pub fn plan_carbon_yl(
     {
         return Ok(None);
     }
-    let parent = parent.with_site_numbering(&[std::slice::from_ref(&site)])?;
+    let parent = parent.carbon_yl_parent(&site)?;
     Ok(Some(CarbonYlPlan {
         graph: graph.clone(),
         parent,
@@ -330,6 +332,7 @@ pub fn parse_carbon_yl_structure(
         let Some(parsed) = super::organic_parser::parse_carbon_operation_parent(
             &parent_name,
             &loc.into_iter().collect::<Vec<_>>(),
+            true,
         )?
         else {
             continue;
