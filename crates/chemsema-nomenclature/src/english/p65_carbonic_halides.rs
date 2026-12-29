@@ -68,6 +68,10 @@ const EXAMPLES: &[SourceExample] = &[
         "N=C(Cl)NC(=O)SC(=S)Br",
         "P-65.5.3.2",
     ),
+];
+
+#[cfg(test)]
+const CYANIC_EXAMPLES: &[SourceExample] = &[
     example(
         "carbononitridic chloride",
         Some("cyanic chloride"),
@@ -108,8 +112,64 @@ pub(crate) fn name_p65_5_3_carbonic_halide_systematic(
     name_with_kind(graph, NameKind::Systematic)
 }
 
+// P-65.5.3.3: one actual terminal nitrile carbon directly bonded
+// to a halogen or azide. Other pseudohalides need a seniority comparison.
+fn cyanic_classes() -> impl Iterator<Item = AcylLeavingClass> {
+    TABLE_6_3_CLASSES.iter().copied()
+        .filter(|c| c.is_halide() || *c == AcylLeavingClass::Azide)
+}
+
+pub(super) fn cyanic_name(
+    g: &ChemicalGraphV1,
+    kind: NameKind,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    use crate::graph::{BondKind, RadicalState};
+    if !matches!(g.atoms.len(), 3 | 5) || g.components.len() != 1
+        || g.components[0].count != 1 || !g.stereo.is_empty()
+        || g.atoms.iter().filter(|a| a.atomic_number == 6).count() != 1
+        || g.atoms.iter().any(|a| a.isotope.is_some() || a.radical != RadicalState::None || a.implicit_hydrogens != 0)
+        || !g.free_valence_topology().map_err(invalid)?.sites.is_empty()
+    {
+        return Ok(None);
+    }
+    let Some(c) = g.atoms.iter().find(|a| a.atomic_number == 6 && a.formal_charge == 0)
+    else { return Ok(None) };
+    let Some(n) = g.bonds.iter().find(|b| b.kind == BondKind::Triple && b.atoms.contains(&c.id))
+        .and_then(|b| b.atoms.iter().find(|id| **id != c.id))
+        .filter(|id| g.atoms.iter().any(|a| &a.id == *id && a.atomic_number == 7 && a.formal_charge == 0))
+    else { return Ok(None) };
+    if g.bonds.iter().filter(|b| b.atoms.contains(n)).count() != 1 { return Ok(None) }
+    let Some(root) = g.bonds.iter().find(|b| b.kind == BondKind::Single && b.atoms.contains(&c.id))
+        .and_then(|b| b.atoms.iter().find(|id| **id != c.id))
+    else { return Ok(None) };
+    let patterns = cyanic_classes().map(|c| Ok((c, c.free_valence_graph()?)))
+        .collect::<Result<Vec<_>, NamingFailure>>()?;
+    let Some((class, ids)) = super::acyl_class_plan::match_class(g, &c.id, root, &patterns)?
+    else { return Ok(None) };
+    if ids.len()+2 != g.atoms.len() { return Ok(None) }
+    let stem = match kind {
+        NameKind::Preferred => "carbononitridic",
+        NameKind::Systematic => "cyanic",
+        _ => return Err(unsupported("cyanic derivative has no retained complete name")),
+    };
+    Ok(Some(result(&format!("{stem} {}", class.class_word()), kind, "P-65.5.3.3")))
+}
+
+pub(super) fn cyanic_source(name: &str) -> Result<Option<super::acid_replacement::Source>, NamingFailure> {
+    let Some((stem, word)) = name.split_once(' ') else { return Ok(None) };
+    if !matches!(stem, "carbononitridic" | "cyanic") { return Ok(None) }
+    let Some(class) = cyanic_classes().find(|c| c.class_word() == word) else { return Ok(None) };
+    let fragment = AcylLeavingClass::Cyanide.free_valence_graph()?;
+    Ok(Some(super::acid_replacement::Source {
+        graph: attach_classes_to_free_valences(&fragment, &[class])?,
+        qualified: true,
+        general: stem == "cyanic",
+    }))
+}
+
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(named) = cyanic_name(graph, kind)? { return Ok(named) }
     // P-65.5.3.1, PDF p. 609: form the name from the carbonic-, carbamic-,
     // or related-acid acyl group followed by the Table 6.3 class name.  The
     // classes are generated independently of the acyl group; this is not an
@@ -189,6 +249,13 @@ pub(crate) fn parse_p65_5_3_carbonic_halide(
     name: &str,
     kind: NameKind,
 ) -> Result<P6553ParseResult, NamingFailure> {
+    if let Some(source) = cyanic_source(name)? {
+        if source.general != (kind == NameKind::Systematic) || kind == NameKind::Retained {
+            return Err(unsupported("cyanic source method and requested name kind disagree"));
+        }
+        let named = result(name, kind, "P-65.5.3.3");
+        return Ok(P6553ParseResult { graph: source.graph, canonical_name: named.name, decisions: named.decisions });
+    }
     // P-65.5.3.1, PDF p. 609: the last space-delimited part is one or more
     // canonical Table 6.3 class words; the preceding part is an implemented
     // carbonic-acid-derived acyl group.  Parsing the two independently makes
@@ -269,6 +336,8 @@ fn result(name: &str, kind: NameKind, section: &str) -> NamingResult {
             source_section: section.into(),
             summary: if section == "P-65.5.3.2" {
                 "used the polycarbonic acid name followed by ordered halide or pseudohalide class words because no acyl group is defined for di- and polycarbonic acids"
+            } else if section == "P-65.5.3.3" && kind == NameKind::Systematic {
+                "cited the leaving class after the general cyanic acid stem"
             } else if section == "P-65.5.3.3" {
                 "selected the carbononitridic acyl-halide method over the general cyanic-acid class-name method"
             } else {
@@ -299,7 +368,7 @@ mod tests {
 
     #[test]
     fn all_three_subsections_and_printed_alternatives_are_bidirectional() {
-        for example in EXAMPLES {
+        for example in EXAMPLES.iter().chain(CYANIC_EXAMPLES) {
             let parsed =
                 parse_p65_5_3_carbonic_halide(example.preferred, NameKind::Preferred).unwrap();
             assert_eq!(

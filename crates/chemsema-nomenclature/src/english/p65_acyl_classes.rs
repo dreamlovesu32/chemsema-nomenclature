@@ -550,14 +550,6 @@ pub(crate) fn parse_mapped_monoacyl(word: &str) -> Result<Option<ParsedMonoacyl>
     }))
 }
 
-pub(crate) fn parse_linear_diacyl_name(name: &str) -> Option<usize> {
-    if name == "oxalyl" {
-        return Some(2);
-    }
-    let root = name.strip_suffix("anedioyl")?;
-    parse_alkane_root(root).filter(|count|*count>=3)
-}
-
 pub(crate) fn render_class_words(classes: &[AcylLeavingClass]) -> Result<String, NamingFailure> {
     if classes.is_empty() {
         return Err(invalid(

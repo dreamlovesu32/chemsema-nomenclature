@@ -76,6 +76,7 @@ pub(super) struct PrefixSite {
 }
 pub(super) enum Binding {
     External,
+    ExternalHalide,
     Incorporated,
 }
 pub(super) fn interpret(
@@ -83,7 +84,8 @@ pub(super) fn interpret(
     site: usize,
     binding: Binding,
 ) -> Result<Option<PrefixSite>, Error> {
-    let external = matches!(binding, Binding::External);
+    let external = !matches!(binding, Binding::Incorporated);
+    let minimum_chain = match binding { Binding::ExternalHalide => 2, Binding::External => 3, Binding::Incorporated => 4 };
     use super::organic_parser::{
         OrganicPrefixAst as B, OrganicPrincipalAst as A, interpret_suffix_parent_ast,
         parse_multiplicative_parent_ast,
@@ -102,7 +104,7 @@ pub(super) fn interpret(
     let chain = ast.family == F::SaturatedCarbonChain;
     let mut qualified = !ast.general_form && !ast.unqualified_syntax;
     if chain {
-        if site != ast.carbons || site < if external { 3 } else { 4 } {
+        if site != ast.carbons || site < minimum_chain {
             return Ok(None);
         }
     } else if external && matches!(ast.family, F::BenzoicParent | F::SaturatedCarbonRing) {

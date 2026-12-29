@@ -1,8 +1,9 @@
 //! P-65.5/Table6.3: actual leaving-class occurrences composed with mapped acyl parents.
 use super::p65_acyl_classes::{
-    AcylLeavingClass, MappedCarboacyl, TABLE_6_3_CLASSES, attach_classes_to_free_valences,
+    AcylLeavingClass, TABLE_6_3_CLASSES, attach_classes_to_free_valences,
     parse_class_words, parse_mapped_carboacyl, plan_mapped_carboacyl, render_class_words,
 };
+use super::functional_acyl::{FunctionalAcylKind, MappedFunctionalAcyl, plan_functional_acyl, parse_functional_acyl_structure};
 use super::plan::{MappedNamePlan, ParentFamily};
 use crate::graph::*;
 use crate::{
@@ -18,33 +19,54 @@ pub struct AcylClassOccurrence {
     pub attachment_bond: String,
     pub proximal: String,
     pub atoms: Vec<String>,
-    class: AcylLeavingClass,
+    pub(super) class: AcylLeavingClass,
 }
 impl AcylClassOccurrence {
     pub fn class_word(&self) -> &str {
         self.class.class_word()
     }
 }
+/// P-65.5.1 functional replacement. The ligand is an actual atom in
+/// the input graph. Carbonyl occurrences remain exclusive to C=O.
+#[derive(Debug, Clone)]
+pub struct FunctionalHalideSite {
+    pub carbon: String,
+    pub ligand: String,
+    pub attachment_bond: String,
+    pub halogen: String,
+    pub kind: FunctionalAcylKind,
+    class: AcylLeavingClass,
+}
+impl FunctionalHalideSite {
+    pub fn class_word(&self) -> &str {
+        self.class.class_word()
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct AcylClassPlan {
     graph: ChemicalGraphV1,
     occurrences: Vec<AcylClassOccurrence>,
-    fragment: ChemicalGraphV1,
-    parent: MappedCarboacyl,
+    replacement: Option<FunctionalHalideSite>,
+    parent: MappedFunctionalAcyl,
 }
 impl AcylClassPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
         &self.graph
     }
+    pub fn functional_halide(&self) -> Option<&FunctionalHalideSite> {
+        self.replacement.as_ref()
+    }
+    /// Only real carbonyl sites. For C=N or C=S see functional_halide().
     pub fn occurrences(&self) -> &[AcylClassOccurrence] {
         &self.occurrences
     }
     pub fn fragment(&self) -> &ChemicalGraphV1 {
-        &self.fragment
+        &self.parent.fragment
     }
     /// Private acid reference; graph() remains the authoritative molecule.
     pub fn parent(&self) -> &MappedNamePlan {
-        &self.parent.parent
+        &self.parent.base.parent
     }
     // P-12/P-65.1.7/P-103.2.5: retain the selected parent's actual
     // cause in both strict rendering and independent source qualification.
@@ -57,6 +79,9 @@ impl AcylClassPlan {
     }
     // P-65.1.7.2.1/.3.1/.4.1: real parent selection precedes stem realization.
     fn word(&self, kind: NameKind) -> Result<(String, bool), NamingFailure> {
+        if self.replacement.is_some() {
+            return Ok((self.parent.word()?, false));
+        }
         // P-65.1.7.3.1: bare retained General roots are vocabulary;
         // the underlying actual acid parent and site count remain structural.
         if kind == NameKind::Systematic && self.parent.sites.len() == 2
@@ -79,10 +104,10 @@ impl AcylClassPlan {
             }
         }
         if kind == NameKind::Systematic
-            && self.parent.parent.substituents().is_empty()
-            && self.parent.parent.parent_family() == ParentFamily::SaturatedCarbonChain
+            && self.parent.base.parent.substituents().is_empty()
+            && self.parent.base.parent.parent_family() == ParentFamily::SaturatedCarbonChain
         {
-            let n = self.parent.parent.numbering().len();
+            let n = self.parent.base.parent.numbering().len();
             let general = match (self.parent.sites.len(), n) {
                 (1, 3) => Some("propionyl"),
                 (1, 4) => Some("butyryl"),
@@ -107,7 +132,7 @@ impl AcylClassPlan {
         }
         if kind==NameKind::Preferred {if let Some(issue)=self.preferred_issue(){return Err(issue);}}
         let (acyl, general) = self.word(kind)?;
-        let classes = self.occurrences.iter().map(|o| o.class).collect::<Vec<_>>();
+        let classes = self.occurrences.iter().map(|o| o.class).chain(self.replacement.iter().map(|o| o.class)).collect::<Vec<_>>();
         let section = if self.has_pseudohalide() {
             "P-65.5.2"
         } else {
@@ -116,17 +141,24 @@ impl AcylClassPlan {
         let mut decisions = vec![
             super::plan::decision(
                 section,
-                "identified actual carbonyl/class attachment patterns and cited counted class words alphabetically after the mapped acyl parent",
+                "identified actual acyl/class attachment patterns and cited counted class words alphabetically after the mapped acyl parent",
             ),
             super::plan::decision(
                 "P-65.1.7.1",
-                "constructed the acyl parent from actual mapped carbonyl attachment sites rather than enumerated complete molecule candidates",
+                "constructed the acyl parent from actual mapped acyl attachment sites rather than enumerated complete molecule candidates",
             ),
             super::plan::decision(
                 "P-51.2.1",
                 "used the source-required functional-class construction for actual acyl halides and pseudohalides",
             ),
         ];
+        if self.replacement.is_some() {
+            let clause = self.parent.functional_source_clause();
+            decisions.push(super::plan::decision(
+                super::acyl_role::acyl_root_rule(clause),
+                &format!("{clause}: retained the actual doubly bound ligand in the acyl group"),
+            ));
+        }
         if general && self.parent().parent_family() == ParentFamily::BenzeneParent {
             decisions.push(super::plan::decision("P-65.1.7.3",
                 "P-65.1.7.3.1 selected the general diacyl root from both mapped benzene attachment locants"));
@@ -180,7 +212,7 @@ fn leaving_side(
 
 // P-65.5.1/.2.1: only the real proximal class root carries the free
 // attachment in this private pattern view. All atom attributes are retained.
-fn match_class(
+pub(super) fn match_class(
     graph: &ChemicalGraphV1,
     carbon: &str,
     root: &str,
@@ -290,6 +322,49 @@ pub fn acyl_class_occurrences(
 
 // P-65.5/P-65.1.7: occurrences are actual chemical roles, not one
 // exclusive molecular category. Original graph/bonds/counts remain untouched.
+// Shared P-65.1.7/P-65.5.1 boundary for both construction directions.
+// One carbon-bound imino or thioxo site, no competing heterofunctions.
+// The free valence must belong to that site, never a halo substituent.
+fn functional_halide_site(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<FunctionalHalideSite>, NamingFailure> {
+    let mut ligands = graph.atoms.iter().filter(|a| !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53));
+    let Some(ligand) = ligands.next() else { return Ok(None) };
+    if ligands.next().is_some() || graph.atoms.iter().any(|a| a.formal_charge != 0) {
+        return Ok(None);
+    }
+    let kind = match (ligand.atomic_number, ligand.implicit_hydrogens) {
+        (7, 1) => FunctionalAcylKind::Imino,
+        (16, 0) => FunctionalAcylKind::Thio,
+        _ => return Ok(None),
+    };
+    let Some(carbon) = graph.bonds.iter()
+        .find(|b| b.kind == BondKind::Double && b.atoms.contains(&ligand.id))
+        .and_then(|b| b.atoms.iter().find(|id| **id != ligand.id))
+        .filter(|id| graph.atoms.iter().any(|a| &a.id == *id && a.atomic_number == 6))
+    else { return Ok(None) };
+    let adjacent = graph.bonds.iter()
+        .filter(|b| b.kind == BondKind::Single && b.atoms.contains(carbon))
+        .filter_map(|b| {
+            let id = b.atoms.iter().find(|id| *id != carbon)?;
+            Some((b, graph.atoms.iter().find(|a| &a.id == id)?))
+        }).collect::<Vec<_>>();
+    if adjacent.len() != 2 || !adjacent.iter().any(|(_, a)| a.atomic_number == 6) {
+        return Ok(None);
+    }
+    let Some((bond, halogen)) = adjacent.iter().find(|(_, a)| a.atomic_number != 6)
+    else { return Ok(None) };
+    let patterns = TABLE_6_3_CLASSES.iter().filter(|c| c.is_halide())
+        .map(|c| Ok((*c, c.free_valence_graph()?)))
+        .collect::<Result<Vec<_>, NamingFailure>>()?;
+    let Some((class, _)) = match_class(graph, carbon, &halogen.id, &patterns)?
+    else { return Ok(None) };
+    Ok(Some(FunctionalHalideSite {
+        carbon: carbon.clone(), ligand: ligand.id.clone(), attachment_bond: bond.id.clone(),
+        halogen: halogen.id.clone(), kind, class,
+    }))
+}
+
 pub fn plan_acyl_class(graph: &ChemicalGraphV1) -> Result<Option<AcylClassPlan>, NamingFailure> {
     graph.validate().map_err(invalid)?;
     crate::engine::validate_public_graph_semantics(graph)?;
@@ -307,6 +382,20 @@ pub fn plan_acyl_class(graph: &ChemicalGraphV1) -> Result<Option<AcylClassPlan>,
             .is_empty()
     {
         return Ok(None);
+    }
+    if let Some(site) = functional_halide_site(graph)? {
+        let mut fragment = graph.clone();
+        super::acid_replacement::remove_terminal(&mut fragment, &site.halogen);
+        fragment.set_free_valence_topology(FreeValenceTopologyV1 {
+            sites: vec![FreeValenceSiteV1 {
+                atom: site.carbon.clone(),
+                order: FreeValenceOrderV1::Single,
+            }],
+        }).map_err(invalid)?;
+        let Some(parent) = plan_functional_acyl(&fragment)? else { return Ok(None) };
+        return Ok(Some(AcylClassPlan {
+            graph: graph.clone(), occurrences: vec![], replacement: Some(site), parent,
+        }));
     }
     let occurrences = acyl_class_occurrences(graph)?;
     if occurrences.is_empty() {
@@ -402,9 +491,14 @@ pub fn plan_acyl_class(graph: &ChemicalGraphV1) -> Result<Option<AcylClassPlan>,
     }
     Ok(Some(AcylClassPlan {
         graph: graph.clone(),
+        replacement: None,
+        parent: MappedFunctionalAcyl {
+            kinds: vec![FunctionalAcylKind::Oxo; occurrences.len()],
+            sites: parent.sites.clone(),
+            base: parent,
+            fragment,
+        },
         occurrences,
-        fragment,
-        parent,
     }))
 }
 
@@ -417,6 +511,7 @@ pub enum AcylParentAst {
 pub struct ParsedAcylClassName {
     pub graph: ChemicalGraphV1,
     pub occurrences: Vec<AcylClassOccurrence>,
+    pub functional_halide: Option<FunctionalHalideSite>,
     pub parent_ast: AcylParentAst,
     pub syntax_qualified: bool,
     pub general_form: bool,
@@ -440,6 +535,27 @@ pub fn parse_acyl_class_structure(
     }
     if classes.is_empty() {
         return Ok(None);
+    }
+    if (word.ends_with("imidoyl") || word.ends_with("thioyl"))
+        && classes.iter().all(|c| c.is_halide())
+    {
+        let Some(acyl) = parse_functional_acyl_structure(word)? else { return Ok(None) };
+        if !matches!(acyl.kinds(), [FunctionalAcylKind::Imino | FunctionalAcylKind::Thio]) {
+            return Ok(None);
+        }
+        let graph = attach_classes_to_free_valences(acyl.graph(), &classes)?;
+        let Some(site) = functional_halide_site(&graph)? else { return Ok(None) };
+        let syntax_qualified = acyl.source_qualified() && acyl.source_issue.is_none()
+            && render_class_words(&classes)? == class_words;
+        return Ok(Some(ParsedAcylClassName {
+            graph,
+            functional_halide: Some(site),
+            occurrences: vec![],
+            parent_ast: AcylParentAst::Mono(acyl.reference.acid_ast),
+            syntax_qualified,
+            general_form: acyl.reference.general,
+            general_use_proven: true,
+        }));
     }
     let Some(p) = parse_mapped_carboacyl(word)? else {
         return Ok(None);
@@ -494,6 +610,7 @@ pub fn parse_acyl_class_structure(
     Ok(Some(ParsedAcylClassName {
         graph,
         occurrences,
+        functional_halide: None,
         parent_ast,
         syntax_qualified,
         general_form: general,
@@ -503,6 +620,33 @@ pub fn parse_acyl_class_structure(
 
 // P-12.4: optional parent/name selection never admits or erases the
 // independently interpreted complete molecular graph.
+// P-65.5.3.3 and P-65.5.4 carry their own source qualifications.
+// Neither operation can fill a free valence on an ordinary oxo acyl.
+pub(crate) fn name_derivative(
+    graph: &ChemicalGraphV1,
+    kind: NameKind,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    if let Some(named) = super::p65_carbonic_halides::cyanic_name(graph, kind)? {
+        return Ok(Some(named));
+    }
+    super::p65_halide_substituents::acid_name(graph, kind)
+}
+
+pub(crate) fn parse_derivative(
+    input: &NameInput,
+    context: Context,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<NameParseResult>, NamingFailure> {
+    use super::acid_replacement::finish;
+    if let Some(source) = super::p65_carbonic_halides::cyanic_source(&input.name)? {
+        return finish(input, context, evidence, source, "P-65.5.3.3", super::p65_carbonic_halides::cyanic_name);
+    }
+    if let Some(source) = super::p65_halide_substituents::acid_source(&input.name)? {
+        return finish(input, context, evidence, source, "P-65.5.4", super::p65_halide_substituents::acid_name);
+    }
+    Ok(None)
+}
+
 pub(crate) fn parse_public(
     input: &NameInput,
     context: Context,

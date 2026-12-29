@@ -562,3 +562,154 @@ fn benzene_diacyl_general_roots_follow_both_attachment_sites() {
         assert!(name_to_structure_with_context(&input(general, Some(NameKind::Preferred)), context).is_err());
     }
 }
+
+#[test]
+fn functional_halides_map_the_real_ligand_and_only_the_acyl_halogen() {
+    use english::acyl_class_plan::{parse_acyl_class_structure, plan_acyl_class};
+    let language = NamingLanguage::English;
+    for (sm, pin, z) in [
+        ("C1CCCCC1C(=N)Cl", "cyclohexanecarboximidoyl chloride", 7),
+        ("C1CCCCC1C(=S)Cl", "cyclohexanecarbothioyl chloride", 16),
+        ("C1CCCC1C(=N)Br", "cyclopentanecarboximidoyl bromide", 7),
+        ("C1CCC1C(=S)F", "cyclobutanecarbothioyl fluoride", 16),
+        ("c1ccccc1C(=N)I", "benzenecarboximidoyl iodide", 7),
+        ("c1ccccc1C(=S)Br", "benzenecarbothioyl bromide", 16),
+        ("ClCCC(=N)Br", "3-chloropropanimidoyl bromide", 7),
+        ("ClCCC(=S)F", "3-chloropropanethioyl fluoride", 16),
+        ("CC(=N)Cl", "ethanimidoyl chloride", 7),
+        ("CC(=S)Cl", "ethanethioyl chloride", 16),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        for b in &mut g.bonds {
+            b.atoms.swap(0, 1);
+        }
+        let plan = plan_acyl_class(&g).unwrap_or_else(|err| panic!("{pin} {err:?}")).expect(pin);
+        assert!(plan.occurrences().is_empty());
+        let site = plan.functional_halide().unwrap();
+        assert_eq!(site.kind.atomic_number(), z);
+        assert!(g.atoms.iter().any(|a| a.id == site.ligand && a.atomic_number == z));
+        assert!(g.bonds.iter().any(|b| b.id == site.attachment_bond &&
+            b.atoms.contains(&site.carbon) && b.atoms.contains(&site.halogen)));
+        assert_eq!(plan.fragment().atoms.len()+1, g.atoms.len());
+        assert!(plan.fragment().atoms.iter().all(|a| a.atomic_number != 8));
+        let named = structure_to_name(&g, &NamingOptions { language, kind: NameKind::Preferred })
+            .unwrap_or_else(|err| panic!("{pin} {err:?}"));
+        assert_eq!(named.name, pin);
+        let parsed = parse_acyl_class_structure(pin).unwrap_or_else(|err| panic!("{pin} {err:?}")).expect(pin);
+        assert_eq!(parsed.functional_halide.unwrap().kind, site.kind);
+        assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+        let input = NameInput { name:pin.into(), language, kind:Some(NameKind::Preferred) };
+        let read = name_to_structure_with_context(&input, NameInterpretationContext::Molecular)
+            .unwrap_or_else(|err| panic!("{pin} {err:?}"));
+        assert!(read.graph.is_isomorphic_to(&g).unwrap());
+        assert_eq!(read.canonical_name, pin);
+    }
+    for sm in ["ClC(=S)Cl", "ClC(=N)Br", "N=C(Cl)N", "ClCCC=N", "ClCC(=S)C"] {
+        let g = smiles::parse_smiles(sm).unwrap();
+        assert!(plan_acyl_class(&g).unwrap().is_none(), "{sm}");
+    }
+    assert!(parse_acyl_class_structure("cyclopentanecarboximidoyl dibromide").is_err());
+}
+
+#[test]
+fn retained_imidoyl_stems_cannot_qualify_as_preferred_halides() {
+    for (sm, source, pin) in [
+        ("CC(=N)Cl", "acetimidoyl chloride", "ethanimidoyl chloride"),
+        ("c1ccccc1C(=N)I", "benzimidoyl iodide", "benzenecarboximidoyl iodide"),
+    ] {
+        let mut input = NameInput {
+            name: source.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        };
+        let context = NameInterpretationContext::Molecular;
+        let parsed = name_to_structure_with_context(&input, context)
+            .unwrap_or_else(|err| panic!("{source} {err:?}"));
+        assert_eq!(parsed.canonical_name, pin);
+        assert!(parsed.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        input.kind = Some(NameKind::Preferred);
+        assert!(name_to_structure_with_context(&input, context).is_err());
+    }
+}
+
+#[test]
+fn subordinate_and_cyanic_halides_distinguish_real_sites_and_name_methods() {
+    let language = NamingLanguage::English;
+    for (sm, pin, alt) in [
+        ("N#CCl", "carbononitridic chloride", "cyanic chloride"),
+        ("N#CN=[N+]=[N-]", "carbononitridic azide", "cyanic azide"),
+        ("N#CBr", "carbononitridic bromide", "cyanic bromide"),
+        ("OC(=O)CC(=O)Cl", "3-chloro-3-oxopropanoic acid", "carbonochloridoylacetic acid"),
+        ("OC(=O)CCC(=O)Br", "4-bromo-4-oxobutanoic acid", "3-carbonobromidoylpropanoic acid"),
+        ("OC(=O)c1ccccc1C(=O)Cl", "2-carbonochloridoylbenzoic acid", "2-(chlorocarbonyl)benzoic acid"),
+        ("OC(=O)c1ccc(C(=O)F)cc1", "4-carbonofluoridoylbenzoic acid", "4-(fluorocarbonyl)benzoic acid"),
+        ("OC(=O)C1CC(C(=O)Br)CC1", "3-carbonobromidoylcyclopentane-1-carboxylic acid", "3-(bromocarbonyl)cyclopentane-1-carboxylic acid"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        for (word, kind) in [(pin, NameKind::Preferred), (alt, NameKind::Systematic)] {
+            let n = structure_to_name(&g, &NamingOptions { language, kind })
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert_eq!(n.name, word);
+            let mut input = NameInput { name:word.into(), language, kind:Some(kind) };
+            let read = name_to_structure_with_context(&input, NameInterpretationContext::Molecular)
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert!(read.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+            assert_eq!(read.canonical_name, pin);
+            if kind == NameKind::Systematic {
+                input.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&input).is_err(), "{word}");
+            }
+        }
+    }
+}
+
+#[test]
+fn nonpreferred_acid_halide_locants_do_not_borrow_the_canonical_designation() {
+    for (sm, word) in [
+        ("OC(=O)c1ccccc1C(=O)Cl", "6-carbonochloridoylbenzoic acid"),
+        ("OC(=O)c1ccccc1C(=O)Cl", "02-carbonochloridoylbenzoic acid"),
+        ("OC(=O)CC(=O)Cl", "2-carbonochloridoylacetic acid"),
+    ] {
+        let mut input = NameInput { name:word.into(), language:NamingLanguage::English, kind:None };
+        let read = name_to_structure(&input).unwrap_or_else(|err| panic!("{word} {err:?}"));
+        assert!(read.graph.is_isomorphic_to(&smiles::parse_smiles(sm).unwrap()).unwrap());
+        input.kind = Some(NameKind::Preferred);
+        assert!(name_to_structure(&input).is_err());
+        input.kind = Some(NameKind::Systematic);
+        assert!(name_to_structure(&input).is_err());
+    }
+}
+
+#[test]
+fn cyanoacyl_ring_compares_both_orientations_after_class_priority() {
+    let language = NamingLanguage::English;
+    for (sm, pin, alt) in [
+        ("O=C(Cl)c1ccccc1C(=S)C#N", "2-carbonocyanidothioylbenzoyl chloride", "2-(cyanocarbonothioyl)benzoyl chloride"),
+        ("O=C(Cl)c1c(C(=O)C#N)ccc(C)c1", "2-carbonocyanidoyl-5-methylbenzoyl chloride", "2-(cyanocarbonyl)-5-methylbenzoyl chloride"),
+        ("O=C(N=C=O)Cc1ccc(C(=S)C#N)cc1", "(4-carbonocyanidothioylphenyl)acetyl isocyanate", "[4-(cyanocarbonothioyl)phenyl]acetyl isocyanate"),
+        ("O=C(Br)c1cccc(C(=O)C#N)c1", "3-carbonocyanidoylbenzoyl bromide", "3-(cyanocarbonyl)benzoyl bromide"),
+        ("O=C(F)c1c(C)ccc(C(=S)C#N)c1", "5-carbonocyanidothioyl-2-methylbenzoyl fluoride", "5-(cyanocarbonothioyl)-2-methylbenzoyl fluoride"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        for (word, kind) in [(pin, NameKind::Preferred), (alt, NameKind::Systematic)] {
+            let n = structure_to_name(&g, &NamingOptions { language, kind })
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert_eq!(n.name, word);
+            let mut input = NameInput { name:word.into(), language, kind:Some(kind) };
+            let read = name_to_structure_with_context(&input, NameInterpretationContext::Molecular)
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert!(read.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+            assert_eq!(read.canonical_name, pin);
+            if kind == NameKind::Systematic {
+                input.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&input).is_err(), "{word}");
+            }
+        }
+    }
+}

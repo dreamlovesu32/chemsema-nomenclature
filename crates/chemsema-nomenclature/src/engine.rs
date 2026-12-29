@@ -877,16 +877,12 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "P-65.6.2 retained anion salt names",
         name_p65_6_2_salt_retained,
     ),
-    route(
-        "p65-halide-substituent-preferred",
-        "P-65.5.4 preferred subordinate acyl halide/pseudohalide names",
-        name_p65_5_4_halide_substituent_preferred,
-    ),
-    route(
-        "p65-halide-substituent-systematic",
-        "P-65.5.4 general subordinate acyl halide/pseudohalide names",
-        name_p65_5_4_halide_substituent_systematic,
-    ),
+    NamedGraphRoute {
+        name: "p65-halide-substituent",
+        rule_area: "P-65.5.4 subordinate acyl halides and pseudohalides",
+        route: name_p65_5_4_halide_substituent_preferred,
+        general_alternative: Some(name_p65_5_4_halide_substituent_systematic),
+    },
     route(
         "p65-carbonic-halide-preferred",
         "P-65.5.3 preferred carbonic/cyanic/polycarbonic derivatives",
@@ -2609,6 +2605,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
+        if let Some(named)=crate::english::acyl_class_plan::name_derivative(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::acid_replacement::oxygen_derivative(graph,options.kind)? {
             return finish_public_name_result(named,options.kind);
         }
@@ -3358,6 +3357,9 @@ impl EnglishIupac2013Engine {
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
+        if let Some(parsed)=crate::english::acyl_class_plan::parse_derivative(input,context,evidence)? {
+            return Ok(parsed);
+        }
         if let Some(parsed)=crate::english::acid_replacement::parse_oxygen_derivative(input,context,evidence)? {
             return Ok(parsed);
         }

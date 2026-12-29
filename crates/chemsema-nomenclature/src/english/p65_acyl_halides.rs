@@ -4,8 +4,7 @@ use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 use super::p65_acyl_classes::{
-    AcylLeavingClass, linear_diacyl_name, linear_monoacyl_name, parse_class_words,
-    parse_linear_diacyl_name, parse_linear_monoacyl_name, render_class_words,
+    AcylLeavingClass, render_class_words,
 };
 
 #[derive(Debug)]
@@ -27,22 +26,10 @@ struct SourceExample {
 // naming never queries an external name/structure registry.
 const EXAMPLES: &[SourceExample] = &[
     example(
-        "cyclohexanecarboximidoyl",
-        None,
-        &[AcylLeavingClass::Chloride],
-        "C1CCCCC1C(=N)Cl",
-    ),
-    example(
         "benzenesulfinyl",
         None,
         &[AcylLeavingClass::Chloride],
         "c1ccccc1S(=O)Cl",
-    ),
-    example(
-        "cyclohexanecarbothioyl",
-        None,
-        &[AcylLeavingClass::Chloride],
-        "C1CCCCC1C(=S)Cl",
     ),
     example(
         "benzeneseleninyl",
@@ -60,6 +47,18 @@ const EXAMPLES: &[SourceExample] = &[
 
 #[cfg(test)]
 const MIGRATED_EXAMPLES: &[SourceExample] = &[
+    example(
+        "cyclohexanecarbothioyl",
+        None,
+        &[AcylLeavingClass::Chloride],
+        "C1CCCCC1C(=S)Cl",
+    ),
+    example(
+        "cyclohexanecarboximidoyl",
+        None,
+        &[AcylLeavingClass::Chloride],
+        "C1CCCCC1C(=N)Cl",
+    ),
     example(
         "oxamoyl",
         None,
@@ -181,30 +180,6 @@ pub(crate) fn parse_p65_5_1_acyl_halide(
             }
         }
     }
-    if kind == NameKind::Preferred {
-        if let Some((acid_carbons, classes)) = parse_generated_acyl_halide_name(name)? {
-            let graph = match classes.as_slice() {
-                [class] => linear_monoacyl_halide_graph(acid_carbons, *class)?,
-                [left, right] => linear_diacyl_halide_graph(acid_carbons, *left, *right)?,
-                _ => {
-                    return Err(unsupported(
-                        "generated acyl halide requires one or two classes",
-                    ));
-                }
-            };
-            let canonical_name = match classes.as_slice() {
-                [class] => linear_monoacyl_halide_name(acid_carbons, *class)?,
-                [left, right] => linear_diacyl_halide_name(acid_carbons, *left, *right)?,
-                _ => unreachable!(),
-            };
-            let named = result(&canonical_name, kind);
-            return Ok(P6551ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-            });
-        }
-    }
     let example = EXAMPLES
         .iter()
         .find(|example| rendered_name(example, kind).ok().flatten().as_deref() == Some(name))
@@ -216,88 +191,6 @@ pub(crate) fn parse_p65_5_1_acyl_halide(
         canonical_name: named.name,
         decisions: named.decisions,
     })
-}
-
-fn halogen_smiles(class: AcylLeavingClass) -> Result<&'static str, NamingFailure> {
-    match class {
-        AcylLeavingClass::Fluoride => Ok("F"),
-        AcylLeavingClass::Chloride => Ok("Cl"),
-        AcylLeavingClass::Bromide => Ok("Br"),
-        AcylLeavingClass::Iodide => Ok("I"),
-        _ => Err(invalid("P-65.5.1 generated family accepts halides only")),
-    }
-}
-
-fn linear_monoacyl_halide_name(
-    acid_carbons: usize,
-    class: AcylLeavingClass,
-) -> Result<String, NamingFailure> {
-    Ok(format!(
-        "{} {}",
-        linear_monoacyl_name(acid_carbons)?,
-        render_class_words(&[class])?
-    ))
-}
-
-fn linear_diacyl_halide_name(
-    acid_carbons: usize,
-    left: AcylLeavingClass,
-    right: AcylLeavingClass,
-) -> Result<String, NamingFailure> {
-    Ok(format!(
-        "{} {}",
-        linear_diacyl_name(acid_carbons)?,
-        render_class_words(&[left, right])?
-    ))
-}
-
-fn parse_generated_acyl_halide_name(
-    name: &str,
-) -> Result<Option<(usize, Vec<AcylLeavingClass>)>, NamingFailure> {
-    let Some((acyl, words)) = name.split_once(' ') else {
-        return Ok(None);
-    };
-    let classes = match parse_class_words(words) {
-        Ok(classes) if classes.iter().all(|class| class.is_halide()) => classes,
-        Ok(_) | Err(_) => return Ok(None),
-    };
-    let acid_carbons = match classes.len() {
-        1 => parse_linear_monoacyl_name(acyl),
-        2 => parse_linear_diacyl_name(acyl),
-        _ => None,
-    };
-    Ok(acid_carbons.map(|carbons| (carbons, classes)))
-}
-
-fn linear_monoacyl_halide_graph(
-    acid_carbons: usize,
-    class: AcylLeavingClass,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.5.1: replace the sole suffix-acid hydroxy group by the typed
-    // halogen without changing the acyl group.
-    crate::smiles::parse_smiles(&format!(
-        "{}(=O){}",
-        "C".repeat(acid_carbons),
-        halogen_smiles(class)?
-    ))
-    .map_err(invalid)
-}
-
-fn linear_diacyl_halide_graph(
-    acid_carbons: usize,
-    left: AcylLeavingClass,
-    right: AcylLeavingClass,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.5.1: every suffix-acid OH is replaced. The unbranched dicarboxylic
-    // parent is end-symmetric, while the two class words are independently
-    // sorted alphabetically by Table 6.3.
-    crate::smiles::parse_smiles(&format!(
-        "{}C(=O){}C(=O){}",
-        halogen_smiles(left)?,
-        "C".repeat(acid_carbons - 2),
-        halogen_smiles(right)?
-    ))
-    .map_err(invalid)
 }
 
 fn source_graph(example: &SourceExample) -> Result<ChemicalGraphV1, NamingFailure> {

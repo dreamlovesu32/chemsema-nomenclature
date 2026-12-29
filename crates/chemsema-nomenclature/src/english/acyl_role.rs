@@ -131,15 +131,7 @@ impl AcylRolePlan {
                 _ => "P-65.1.7.4.1",
             }
         };
-        // The frozen rule register groups these subclauses under P-65.1.7.2-.4.
-        // Keep its actual rule identity and the precise reviewed clause together.
-        let root_rule = match root_clause {
-            "P-103.2.5" => "P-103.2.5",
-            "P-65.1.7.2.1" | "P-65.1.7.2.2" | "P-65.1.7.2.3" => "P-65.1.7.2",
-            "P-65.1.7.3.1" => "P-65.1.7.3",
-            "P-65.1.7.5" => "P-65.1.7.5",
-            _ => "P-65.1.7.4",
-        };
+        let root_rule = acyl_root_rule(root_clause);
         let mut decisions = vec![
             super::plan::decision(
                 section,
@@ -435,5 +427,17 @@ fn retained_root_designation(name: &str) -> Option<super::general::NameDesignati
         "formyl" | "acetyl" | "benzoyl" | "oxalyl" => Some(D::RetainedPreferred),
         "propionyl" | "butyryl" | "malonyl" | "succinyl" | "glutaryl" => Some(D::RetainedGeneral),
         _ => None,
+    }
+}
+
+// The frozen rule register groups these subclauses under P-65.1.7.2-.4.
+// Keep its actual rule identity and the precise reviewed clause together.
+pub(super) fn acyl_root_rule(root_clause: &str) -> &'static str {
+    match root_clause {
+        "P-103.2.5" => "P-103.2.5",
+        "P-65.1.7.2.1" | "P-65.1.7.2.2" | "P-65.1.7.2.3" => "P-65.1.7.2",
+        "P-65.1.7.3.1" => "P-65.1.7.3",
+        "P-65.1.7.5" => "P-65.1.7.5",
+        _ => "P-65.1.7.4",
     }
 }
