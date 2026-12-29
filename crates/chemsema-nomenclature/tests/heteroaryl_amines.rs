@@ -112,3 +112,38 @@ fn wrong_parent_and_reversed_citation_do_not_acquire_pin() {
     }
     assert!(name_to_structure(&input("(pyridin-3-yl)phenylamine", NameKind::Systematic)).is_err());
 }
+
+#[test]
+fn hydro_locants_and_senior_fused_parent() {
+    verify(
+        "c1ccc2cc(Nc3ccc4CCCCc4c3)ccc2c1",
+        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
+        &[
+            "2-naphthyl(5,6,7,8-tetrahydro-2-naphthyl)azane",
+            "2-naphthyl(5,6,7,8-tetrahydro-2-naphthyl)amine",
+        ],
+    );
+    verify(
+        "c1ccc2c(Nc3cccc4CCCCc34)cccc2c1",
+        "N-(5,6,7,8-tetrahydronaphthalen-1-yl)naphthalen-1-amine",
+        &["1-naphthyl(5,6,7,8-tetrahydro-1-naphthyl)amine"],
+    );
+    verify(
+        "c1ccc2cc(Nc3cccc4CCCCc34)ccc2c1",
+        "N-(5,6,7,8-tetrahydronaphthalen-1-yl)naphthalen-2-amine",
+        &[],
+    );
+}
+#[test]
+fn fused_and_single_ring_candidates() {
+    verify(
+        "c1ccc2cc(Nc3ccccc3)ccc2c1",
+        "N-phenylnaphthalen-2-amine",
+        &[],
+    );
+    verify(
+        "c1ccc2cc(Nc3cccnc3)ccc2c1",
+        "N-(naphthalen-2-yl)pyridin-3-amine",
+        &[],
+    );
+}

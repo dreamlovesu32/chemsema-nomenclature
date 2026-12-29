@@ -56,7 +56,7 @@ use crate::english::{
     name_p61_3_1_systematic, name_p61_3_2_hetero_halogen, name_p61_3_3_hypervalent_iodine,
     name_p61_5_2_hetero_nitro, name_p61_6_heterone,
     name_p61_8_hetero_isocyanato, name_p61_10_fulminate, name_p61_11_source,
-    name_p61_prefix_compound, name_p62_2_1_general, name_p62_2_2_general, name_p62_2_3_general,
+    name_p61_prefix_compound, name_p62_2_1_general, name_p62_2_3_general,
     name_p62_2_4_general, name_p62_2_5_general, name_p62_2_6_general, name_p62_3_1_general,
     name_p62_5_general,
     name_p62_6_1_general, name_p62_amine, name_p63_1_1_preferred, name_p63_1_1_retained,
@@ -165,7 +165,7 @@ use crate::english::{
     parse_p59_example, parse_p61_3_1_source, parse_p61_3_2_hetero_halogen,
     parse_p61_3_3_hypervalent_iodine, parse_p61_5_2_hetero_nitro,
     parse_p61_6_heterone, parse_p61_8_hetero_isocyanato, parse_p61_10_fulminate,
-    parse_p61_11_source, parse_p61_prefix_name, parse_p62_2_1_general, parse_p62_2_2_general,
+    parse_p61_11_source, parse_p61_prefix_name, parse_p62_2_1_general,
     parse_p62_2_3_general, parse_p62_2_4_general, parse_p62_2_5_general, parse_p62_2_6_general,
     parse_p62_3_1_general, parse_p62_5_general, parse_p62_6_1_general,
     parse_p62_6_2_source, parse_p62_amine, parse_p63_1_1_source, parse_p63_1_2_source,
@@ -322,11 +322,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p62-primary-amine-general",
         "P-62.2.1 printed general primary-amine alternatives",
         name_p62_2_1_general,
-    ),
-    route(
-        "p62-secondary-amine-general",
-        "P-62.2.2 printed general secondary/tertiary-amine alternatives",
-        name_p62_2_2_general,
     ),
     route(
         "p62-amino-prefix-general",
@@ -6789,16 +6784,8 @@ impl EnglishIupac2013Engine {
                     }
                     Err(error) => failures.push(error),
                 }
-                match parse_p62_2_2_general(&input.name) {
-                    Ok((graph, result)) => {
-                        parsed.push((graph, result.name, result.decisions, result.kind))
-                    }
-                    Err(error @ NamingFailure::InvalidInput { .. })
-                        if p62_2_2_rejected_general_name(&input.name) =>
-                    {
-                        return Err(error);
-                    }
-                    Err(error) => failures.push(error),
+                if p62_2_2_rejected_general_name(&input.name){
+                    return Err(NamingFailure::InvalidInput{message:"excluded P-62.2.2 form".into()});
                 }
                 match parse_p62_2_3_general(&input.name) {
                     Ok((graph, result)) => {

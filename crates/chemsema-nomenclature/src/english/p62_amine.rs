@@ -206,12 +206,6 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             return Ok(P62AmineParseResult {graph:analysis.parsed.graph,canonical_name:named.name,decisions:named.decisions});
         }
     }
-    // P-62.2.2: no finite representative is a valid inverse of these names.
-    if RETIRED_P62_2_2_REPRESENTATIVES.contains(&name) {
-        return Err(unsupported(
-            "the former representative-graph inverse is retired; actual N-substituted parent/residue composition is not implemented",
-        ));
-    }
     reject_p62_source_nonpreferred_name(name)?;
     if let Some(graph) = parse_p45_1_2_trianiline_source_name(name) {
         let named = name_p62_amine(&graph)?;
@@ -1266,13 +1260,6 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
         warnings: Vec::new(),
     }
 }
-
-// P-62.2.2: these historical source routes constructed representative rather
-// than molecular graphs. Retain explicit failure until the real grammar and
-// parent/substituent algorithms support them; this is not an answer table.
-const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
-    "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
-];
 
 fn parse_p62_2_3_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     // P-62.2.3, printed pp. 513-514.  These are molecular graphs, not

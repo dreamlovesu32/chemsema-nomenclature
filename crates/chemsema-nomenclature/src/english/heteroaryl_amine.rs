@@ -1,5 +1,7 @@
-//! P-62.2.2: carbon-bound secondary amines with two simple mancude
+//! P-62.2.2: carbon-bound secondary amines with two mapped aromatic
 //! rings. The cut, retained parent references and ranking are independent.
+#[path = "fused_amine_ring.rs"]
+mod fused;
 use super::{
     amine_plan,
     ester_owner::{closed, ester_assembly::Builder},
@@ -29,6 +31,8 @@ enum Parent {
     Pyrrole,
     Furan,
     Thiophene,
+    Naphthalene,
+    Tetrahydro,
 }
 impl Parent {
     fn pin(self) -> &'static str {
@@ -38,12 +42,20 @@ impl Parent {
             Self::Pyrrole => "1H-pyrrole",
             Self::Furan => "furan",
             Self::Thiophene => "thiophene",
+            Self::Naphthalene => "naphthalene",
+            Self::Tetrahydro => "5,6,7,8-tetrahydronaphthalene",
         }
     }
     fn stem(self) -> &'static str {
         self.pin().strip_suffix('e').unwrap_or(self.pin())
     }
+    fn fused(self) -> bool {
+        matches!(self, Self::Naphthalene | Self::Tetrahydro)
+    }
     fn size(self) -> usize {
+        if self.fused() {
+            return 10;
+        }
         if matches!(self, Self::Benzene | Self::Pyridine) {
             6
         } else {
@@ -52,7 +64,7 @@ impl Parent {
     }
     fn element(self) -> u8 {
         match self {
-            Self::Benzene => 6,
+            Self::Benzene | Self::Naphthalene | Self::Tetrahydro => 6,
             Self::Pyridine | Self::Pyrrole => 7,
             Self::Furan => 8,
             Self::Thiophene => 16,
@@ -61,9 +73,9 @@ impl Parent {
     fn profile(self) -> Profile {
         Profile {
             name: self.pin().into(),
-            ring_count: 1,
+            ring_count: 1 + usize::from(self.fused()),
             skeletal_atoms: self.size(),
-            heteroatoms: if self == Self::Benzene {
+            heteroatoms: if self.element() == 6 {
                 vec![]
             } else {
                 vec![self.element()]
@@ -98,6 +110,9 @@ impl Ring {
         }
     }
     fn append(self, b: &mut Builder, nh: usize) -> Result<(), E> {
+        if self.family.fused() {
+            return fused::append(self, b, nh);
+        }
         if self.family == Parent::Benzene {
             let ring = b.benzene(&[1])?;
             b.join(nh, ring[0], BondKind::Single);
@@ -130,8 +145,14 @@ impl Ring {
             .strip_suffix(suffix)?
             .strip_suffix('-')?
             .rsplit_once('-')?;
-        let family = HETERO.into_iter().find(|r| r.stem() == stem)?;
+        let family = HETERO
+            .into_iter()
+            .chain([Parent::Naphthalene, Parent::Tetrahydro])
+            .find(|r| r.stem() == stem)?;
         let site = num.parse::<usize>().ok()?;
+        if family.fused() {
+            return (1..=2).contains(&site).then_some(Self { family, site });
+        }
         (site >= 2 && site <= family.size()).then_some(Self { family, site })
     }
     fn reference(mut g: ChemicalGraphV1, n: &str) -> Result<Option<Self>, E> {
@@ -145,6 +166,12 @@ impl Ring {
             return Ok(None);
         }
         a.implicit_hydrogens = 1;
+        if g.atoms.len() == 10
+            && g.bonds.len() == 11
+            && g.atoms.iter().all(|a| a.atomic_number == 6)
+        {
+            return fused::map(&g, &root);
+        }
         if g.atoms.len() != g.bonds.len()
             || g.atoms.iter().any(|a| neighbors(&g, &a.id).count() != 2)
         {
@@ -195,9 +222,8 @@ impl Ring {
 struct Pair([Ring; 2]);
 impl Pair {
     fn map(g: &ChemicalGraphV1) -> Result<Option<Self>, E> {
-        if !(11..=13).contains(&g.atoms.len())
-            || g.bonds.len() != g.atoms.len() + 1
-            || g.atoms.iter().filter(|a| a.atomic_number != 6).count() < 2
+        if !(11..=21).contains(&g.atoms.len())
+            || !(g.atoms.len() + 1..=g.atoms.len() + 3).contains(&g.bonds.len())
             || !closed(g)
         {
             return Ok(None);
@@ -232,13 +258,31 @@ impl Pair {
     fn render(&self) -> Result<NamingResult, E> {
         let [a, b] = self.0;
         let profiles = [a.family.profile(), b.family.profile()];
-        let winner = preferred::select_p44_2_1_senior_ring(&profiles).map_err(invalid)?;
+        // P-44.4.1.1: the two P-25 skeletons tie on ring class,
+        // fusion, size and heteroatoms. Use the actual mancude pi counts.
+        let fused = a.family.fused() && b.family.fused();
+        let winner = if fused {
+            let bonds = |r: Ring| {
+                if r.family == Parent::Naphthalene {
+                    5
+                } else {
+                    3
+                }
+            };
+            &profiles[usize::from(bonds(b) > bonds(a))]
+        } else {
+            preferred::select_p44_2_1_senior_ring(&profiles).map_err(invalid)?
+        };
         let (parent, child) = if winner.name == a.family.pin() {
             (a, b)
         } else {
             (b, a)
         };
-        let section = if child.family == Parent::Benzene {
+        let section = if fused {
+            "P-44.4.1.1"
+        } else if parent.family.fused() {
+            "P-44.2.1.5"
+        } else if child.family == Parent::Benzene {
             "P-44.2.1.2"
         } else if profiles[0].has_nitrogen() != profiles[1].has_nitrogen() {
             "P-44.2.1.3"
@@ -284,6 +328,21 @@ fn residue(s: &str) -> Option<(Ring, &str, bool)> {
     if let Some(t) = s.strip_prefix("phenyl") {
         return Some((Ring::read("phenyl", "yl")?, t, false));
     }
+    for (family, lead) in [
+        (Parent::Tetrahydro, "(5,6,7,8-tetrahydro-"),
+        (Parent::Naphthalene, ""),
+    ] {
+        if let Some((num, rest)) = s.strip_prefix(lead).and_then(|v| v.split_once("-naphthyl"))
+            && let Ok(site @ 1..=2) = num.parse::<usize>()
+        {
+            let tail = if lead.is_empty() {
+                rest
+            } else {
+                rest.strip_prefix(')')?
+            };
+            return Some((Ring { family, site }, tail, true));
+        }
+    }
     // P-29.6.2.3: retained prefixes are general, including the other
     // carbon positions explicitly listed in the table.
     if let Some((num, tail)) = s.split_once('-')
@@ -323,6 +382,8 @@ fn read(s: &str) -> Option<(Pair, bool, bool)> {
     let group = |r: Ring, short| {
         if short {
             let stem = match r.family {
+                Parent::Naphthalene => "naphthyl",
+                Parent::Tetrahydro => return format!("(5,6,7,8-tetrahydro-{}-naphthyl)", r.site),
                 Parent::Furan => "furyl",
                 Parent::Pyridine => "pyridyl",
                 Parent::Thiophene => "thienyl",

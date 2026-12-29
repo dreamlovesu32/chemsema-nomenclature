@@ -377,9 +377,7 @@ pub(crate) use p62_primary_general::{
     name_p62_2_1_general, p62_2_1_rejected_general_name, parse_p62_2_1_general,
 };
 pub(crate) use p62_salt_general::{name_p62_6_1_general, parse_p62_6_1_general};
-pub(crate) use p62_secondary_general::{
-    name_p62_2_2_general, p62_2_2_rejected_general_name, parse_p62_2_2_general,
-};
+pub(crate) use p62_secondary_general::p62_2_2_rejected_general_name;
 pub(crate) use p62_unsaturated_amine_general::{name_p62_2_6_general, parse_p62_2_6_general};
 pub use p63_chalcogen::{
     P63ChalcogenParseResult, P6322GenericSubstituentGroupResult, P6322SubstituentChalcogen,
