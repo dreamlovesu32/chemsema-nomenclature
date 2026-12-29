@@ -258,7 +258,10 @@ pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_par
 // P-14.5.1/.2/.4: return the supplied complete group words, before outer
 // multiplication, alongside their typed chemical nodes. The caller keeps the
 // N and carbon units in one original citation sequence.
-pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFailure> {
+pub(crate) fn n_units(body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFailure> {
+    suffix_n_units(body,false)
+}
+pub(crate) fn suffix_n_units(mut body:&str,polyamine:bool)->Result<ParsedNPrefixUnits<'_>,NamingFailure> {
     let mut nodes = Vec::new();
     let mut carbon_prefixes=Vec::new();
     let mut citation_words = Vec::new();
@@ -277,7 +280,7 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
         }
         let typed=locants.iter().map(|l|if *l=="N" {Ok(super::fundamentals::Locant::ItalicElement("N".into()))}else{
             if let Some((site,primes,canonical))=indexed_n_locant(l) {
-                qualified &= canonical;
+                qualified &= canonical || polyamine && **l==format!("N{site}{}", "'".repeat(primes));
                 return Ok(super::fundamentals::Locant::Composite(indexed_n_word(site,primes)));
             }
             let site=l.parse::<usize>().map_err(|_|invalid("invalid mixed C/N locant"))?;

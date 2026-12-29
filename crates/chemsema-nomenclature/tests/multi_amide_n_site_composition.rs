@@ -93,7 +93,9 @@ fn shared_nitrogen_and_reconnected_children_are_not_split_into_amide_sites(){
 fn indexed_amide_tokens_do_not_preempt_existing_polyamine_source_ownership(){
  let g=smiles::parse_smiles("CCNCCCNC").unwrap();
  let n="N1-ethyl-N3-methylpropane-1,3-diamine";
- assert!(english::organic_parser::parse_organic_name(n).unwrap().is_none());
+ let parsed=english::organic_parser::parse_organic_name(n).unwrap().unwrap();
+ assert!(matches!(parsed.principal_group,Some(english::organic_parser::OrganicPrincipalGroupAtoms::Polyamine {sites}) if sites.len()==2));
+ assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
  assert!(name_to_structure(&input(n)).unwrap().graph.is_isomorphic_to(&g).unwrap());
  assert_eq!(structure_to_name(&g,&opts()).unwrap().name,n);
 }

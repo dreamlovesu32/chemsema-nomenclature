@@ -221,8 +221,8 @@ fn p62_2_5_source_examples_activate_multiplicative_nomenclature() {
             P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred,
         ),
         (
-            "N,N'-methylenediethanamine",
-            P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred,
+            "N,N'-diethylmethanediamine",
+            P6225AmineMultiplicativeNomenclature::SubstitutiveNamePreferred,
         ),
         (
             "N1,N1'-methylenedi(ethane-1,2-diamine)",
@@ -245,12 +245,13 @@ fn p62_2_5_rejects_source_substitutive_alternatives_when_multiplicative_applies(
         "4-[(4-cyanophenyl)amino]benzonitrile",
         "4-(4-cyanoanilino)benzonitrile",
         "N,N-bis(carboxymethyl)glycine",
-        "N,N'-diethylmethanediamine",
+        "N,N'-methylenediethanamine",
     ] {
         let (class, decisions) = p62_2_5_multiplicative_nomenclature(name).unwrap();
         assert_eq!(
             class,
-            P6225AmineMultiplicativeNomenclature::NonpreferredSubstitutiveAlternative
+            if name.contains("methylenedi"){P6225AmineMultiplicativeNomenclature::NonpreferredMultiplicativeAlternative}
+            else{P6225AmineMultiplicativeNomenclature::NonpreferredSubstitutiveAlternative}
         );
         validate_decision_trace(&decisions).unwrap();
     }
@@ -261,7 +262,7 @@ fn p62_2_5_source_examples_are_public_bidirectional() {
     for name in [
         "4,4'-azanediyldibenzonitrile",
         "2,2',2''-nitrilotriacetic acid",
-        "N,N'-methylenediethanamine",
+        "N,N'-diethylmethanediamine",
         "N',N'''-methylenediacetohydrazide",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(benzene-1,4-diamine)",
@@ -278,7 +279,7 @@ fn p62_2_5_rejects_source_substitutive_alternatives_in_public_api() {
         "4-[(4-cyanophenyl)amino]benzonitrile",
         "4-(4-cyanoanilino)benzonitrile",
         "N,N-bis(carboxymethyl)glycine",
-        "N,N'-diethylmethanediamine",
+        "N,N'-methylenediethanamine",
         "methylenedimethanamine",
     ] {
         assert!(parse_p62_amine(name).is_err());
@@ -290,7 +291,7 @@ fn p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols() {
     for name in [
         "4,4'-azanediyldibenzonitrile",
         "2,2',2''-nitrilotriacetic acid",
-        "N,N'-methylenediethanamine",
+        "N,N'-diethylmethanediamine",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
     ] {
@@ -298,6 +299,7 @@ fn p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols() {
         assert!(matches!(
             class,
             P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred
+                | P6225AmineMultiplicativeNomenclature::SubstitutiveNamePreferred
                 | P6225AmineMultiplicativeNomenclature::ExtendedNitrogenLocantPattern
         ));
         validate_decision_trace(&decisions).unwrap();
@@ -343,7 +345,7 @@ fn p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols() {
     for name in [
         "4-[(4-cyanophenyl)amino]benzonitrile",
         "N,N-bis(carboxymethyl)glycine",
-        "N,N'-diethylmethanediamine",
+        "N,N'-methylenediethanamine",
     ] {
         assert!(parse_p62_amine(name).is_err());
     }

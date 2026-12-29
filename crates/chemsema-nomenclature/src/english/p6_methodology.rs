@@ -64,6 +64,8 @@ pub enum P621AmineImineMethodology {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P6225AmineMultiplicativeNomenclature {
     MultiplicativeNamePreferred,
+    SubstitutiveNamePreferred,
+    NonpreferredMultiplicativeAlternative,
     NonpreferredSubstitutiveAlternative,
     ExtendedNitrogenLocantPattern,
 }
@@ -271,9 +273,15 @@ pub fn p62_2_5_multiplicative_nomenclature(
     representative: &str,
 ) -> Result<(P6225AmineMultiplicativeNomenclature, Vec<RuleDecision>), NamingFailure> {
     let class = match representative {
+        source if source.ends_with("methanediamine")||source.starts_with("N,N'-methylenedi")=>{
+            let g=super::amine_methylene::parse(source)?.ok_or_else(||NamingFailure::InvalidInput{message:"unbound amine bridge".into()})?;
+            let Some((pin,Some(general)))=super::amine_methylene::select(&g)? else{return Err(NamingFailure::Unsupported{feature:"unresolved diamine bridge".into(),rule_area:"P-15.3.2.2.1".into()});};
+            if pin.name==source {P6225AmineMultiplicativeNomenclature::SubstitutiveNamePreferred}
+            else if general==source {P6225AmineMultiplicativeNomenclature::NonpreferredMultiplicativeAlternative}
+            else{return Err(NamingFailure::InvalidInput{message:"unqualified amine bridge".into()});}
+        }
         "4,4'-azanediyldibenzonitrile"
         | "2,2',2''-nitrilotriacetic acid"
-        | "N,N'-methylenediethanamine"
         | "N1,N1'-methylenedi(ethane-1,2-diamine)" => {
             P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred
         }
@@ -285,7 +293,7 @@ pub fn p62_2_5_multiplicative_nomenclature(
         "4-[(4-cyanophenyl)amino]benzonitrile"
         | "4-(4-cyanoanilino)benzonitrile"
         | "N,N-bis(carboxymethyl)glycine"
-        | "N,N'-diethylmethanediamine" => {
+        => {
             P6225AmineMultiplicativeNomenclature::NonpreferredSubstitutiveAlternative
         }
         _ => {

@@ -275,7 +275,7 @@ fn plan_in_context(g:&ChemicalGraphV1,context:AmideParentContext<'_>)->Result<Op
         return Ok(None);
     }
     let (parent,nitrogen_locants)=if sites.len()==1 {(parent,std::collections::BTreeMap::from([(sites[0].1.id.clone(),super::fundamentals::Locant::ItalicElement("N".into()))]))}
-        else {parent.with_amide_n_numbering(g,&all_children)?};
+        else {parent.with_suffix_n_numbering(g,&all_children)?};
     let plan = MappedAmidePlan {
         graph: g.clone(),
         parent,

@@ -28,11 +28,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
         "2,2',2''-nitrilotriacetic acid",
         "substitutive-retained-parent",
     ),
-    general(
-        "N,N'-diethylmethanediamine",
-        "N,N'-methylenediethanamine",
-        "substitutive-methanediamine",
-    ),
 ];
 
 const fn general(

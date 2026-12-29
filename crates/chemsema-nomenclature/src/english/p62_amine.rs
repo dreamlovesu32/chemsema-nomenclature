@@ -48,6 +48,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(n)=super::heteroaryl_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::silicon_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::linear_polyamine::name(graph)?{return Ok(n);}
+    if let Some(n)=super::indexed_polyamine::name(graph)?{return Ok(n);}
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? { return plan.render(); }
     if graph.atoms.iter().any(|a| a.atomic_number == 7)
         && let Some(plan) = super::plan::plan_organic_graph(graph)?
@@ -1308,15 +1309,6 @@ fn parse_p62_2_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
         "[1,1'-biphenyl]-4,4'-diamine" => "Nc1ccc(-c2ccc(N)cc2)cc1",
         "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine" => "c1(-c2cc(C)c(N)cc2)cc(C)c(N)cc1",
         "[1,1'-biphenyl]-3,3',4,4'-tetramine" => "c1(-c2cc(N)c(N)cc2)cc(N)c(N)cc1",
-        "N1-ethyl-N3-methylpropane-1,3-diamine" => "CCNCCCNC",
-        "N3-ethyl-N3'-methylhexane-3,3-diamine" => "CCC(NCC)(NC)CCC",
-        "N3-ethyl-N1,N3'-dimethylhexane-1,3,3,6-tetramine" => "CNCCC(NCC)(NC)CCCN",
-        "N4,2-dimethylpentane-2,4-diamine" => "CC(N)CC(NC)C",
-        "pentane-1,2,5-triamine" => "NCC(N)CCCN",
-        "N2-methylpentane-1,2,5-triamine" => "NCC(NC)CCCN",
-        "N2-ethyl-N1-methylpentane-1,2,5-triamine" => "CNCC(NCC)CCCN",
-        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine" => "CN(C)CCN(C)CCN",
-        "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine" => "Nc1ccc(Nc2ccc(Nc3ccc(N)cc3)cc2)cc1",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine" => {
             "Nc1ccc(N(c2ccc(N)cc2)c3ccc(Nc4ccc(Nc5ccc(N)cc5)cc4)cc3)cc1"
         }
@@ -1332,15 +1324,6 @@ fn name_p62_2_4_source_special_graph(
         "[1,1'-biphenyl]-4,4'-diamine",
         "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
         "[1,1'-biphenyl]-3,3',4,4'-tetramine",
-        "N1-ethyl-N3-methylpropane-1,3-diamine",
-        "N3-ethyl-N3'-methylhexane-3,3-diamine",
-        "N3-ethyl-N1,N3'-dimethylhexane-1,3,3,6-tetramine",
-        "N4,2-dimethylpentane-2,4-diamine",
-        "pentane-1,2,5-triamine",
-        "N2-methylpentane-1,2,5-triamine",
-        "N2-ethyl-N1-methylpentane-1,2,5-triamine",
-        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
-        "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
     ] {
         let expected = parse_p62_2_4_source_special_name(name).unwrap();
@@ -1453,17 +1436,8 @@ fn parse_p62_2_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
         "2,2',2''-nitrilotriacetic acid" => {
             return Some(p62_2_5_nitrilotriacetic_acid_graph());
         }
-        "N,N'-methylenediethanamine" => {
-            return Some(p62_2_5_methylenediethanamine_graph());
-        }
         "N',N'''-methylenediacetohydrazide" => {
             return crate::smiles::parse_smiles("CC(=O)NNCNNC(=O)C").ok();
-        }
-        "N1,N1'-methylenedi(benzene-1,4-diamine)" => {
-            return crate::smiles::parse_smiles("Nc1ccc(NCNC2=CC=C(N)C=C2)cc1").ok();
-        }
-        "N1,N1'-methylenedi(pentane-1,3,4-triamine)" => {
-            return crate::smiles::parse_smiles("CC(N)C(N)CCNCNCCC(N)C(N)C").ok();
         }
         "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]" => {
             return p62_2_5_methylenebis_diaminophane_graph().ok();
@@ -1479,10 +1453,7 @@ fn name_p62_2_5_source_special_graph(
     for name in [
         "4,4'-azanediyldibenzonitrile",
         "2,2',2''-nitrilotriacetic acid",
-        "N,N'-methylenediethanamine",
         "N',N'''-methylenediacetohydrazide",
-        "N1,N1'-methylenedi(benzene-1,4-diamine)",
-        "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
         "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",
     ] {
         let expected = parse_p62_2_5_source_special_name(name).unwrap();
@@ -1528,21 +1499,6 @@ fn p62_2_5_source_special_result(
             },
             eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["2", "2'", "2''"])?,
             substitutive_alternative: "2-[bis(carboxymethyl)amino]acetic acid",
-        }),
-        // P-15.3.1.3/P-45.1.1/P-62.2.5: the two ethanamine parents have
-        // equivalent N attachment and substitution environments.
-        "N,N'-methylenediethanamine" => Some(PreferredMultiplicativeConstruction {
-            syntax: MultiplicativeName {
-                attachment_locants: &["N", "N'"],
-                linking_group: "methylene",
-                identical_parent_count: 2,
-                identical_parent_name: "ethanamine",
-                parent_is_mononuclear_hydride: false,
-                parent_needs_enclosure: false,
-                multiplier_style: MultiplicativeMultiplierStyle::Basic,
-            },
-            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["N", "N'"])?,
-            substitutive_alternative: "N-(ethylaminomethyl)ethanamine",
         }),
         _ => None,
     };
@@ -1594,27 +1550,6 @@ fn p62_2_5_multiplicative_eligibility(
                 }
                 "2,2',2''-nitrilotriacetic acid" => {
                     atom.atomic_number == 7 && atom.implicit_hydrogens == 0 && degree == 3
-                }
-                "N,N'-methylenediethanamine" => {
-                    atom.atomic_number == 6
-                        && atom.implicit_hydrogens == 2
-                        && degree == 2
-                        && graph
-                            .bonds
-                            .iter()
-                            .filter(|bond| bond.atoms.contains(&atom.id))
-                            .all(|bond| {
-                                let neighbor = bond
-                                    .atoms
-                                    .iter()
-                                    .find(|id| *id != &atom.id)
-                                    .expect("bond endpoints differ");
-                                graph
-                                    .atoms
-                                    .iter()
-                                    .find(|candidate| candidate.id == *neighbor)
-                                    .is_some_and(|candidate| candidate.atomic_number == 7)
-                            })
                 }
                 _ => false,
             }
@@ -3281,30 +3216,6 @@ fn p62_2_5_nitrilotriacetic_acid_graph() -> ChemicalGraphV1 {
             BondKind::Single,
         ));
     }
-    p62_finish_graph(graph)
-}
-
-fn p62_2_5_methylenediethanamine_graph() -> ChemicalGraphV1 {
-    // P-45.1.1/P-62.2.5: Et-NH-CH2-NH-Et has two equivalent ethanamine
-    // parents attached through nitrogen to the central methylene group.
-    let mut graph = p62_2_5_plain_graph();
-    graph.atoms = vec![
-        p62_atom("a1", 6, 0, 2),
-        p62_atom("a2", 7, 0, 1),
-        p62_atom("a3", 6, 0, 2),
-        p62_atom("a4", 7, 0, 1),
-        p62_atom("a5", 6, 0, 2),
-        p62_atom("a6", 6, 0, 3),
-        p62_atom("a7", 6, 0, 3),
-    ];
-    graph.bonds = vec![
-        p62_bond("a6", "a1", BondKind::Single),
-        p62_bond("a1", "a2", BondKind::Single),
-        p62_bond("a2", "a3", BondKind::Single),
-        p62_bond("a3", "a4", BondKind::Single),
-        p62_bond("a4", "a5", BondKind::Single),
-        p62_bond("a5", "a7", BondKind::Single),
-    ];
     p62_finish_graph(graph)
 }
 

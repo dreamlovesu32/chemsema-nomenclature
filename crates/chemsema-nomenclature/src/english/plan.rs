@@ -1239,7 +1239,7 @@ impl MappedNamePlan {
 
     // P-14.3.4.5/.6/P-62.2.2/P-73.1.2.1: the private NH2 reference
     // does not encode the original N-child count or cation's extra H capacity.
-    fn render_with_n_context(
+    pub(super) fn render_with_n_context(
         &self,
         n_substituents: &[SubstituentAttachment],
         ionic_nitrogens: Option<&[String]>,
@@ -1673,7 +1673,7 @@ impl MappedNamePlan {
                 // units; never split strings to decide chemical grouping.
                 let mut words=std::collections::BTreeMap::<(String,bool,bool),Vec<Locant>>::new();
                 for child in n_substituents {words.entry(Self::n_child_word(child)?).or_default().push(match n_locants {
-                    Some(map)=>map.get(&child.parent_atom).cloned().ok_or_else(||unsupported("amide child has no mapped N locant"))?,
+                    Some(map)=>map.get(&child.parent_atom).cloned().ok_or_else(||unsupported("suffix child has no mapped N locant"))?,
                     None=>Locant::ItalicElement("N".into()),
                 });}
                 let mut units=Vec::new();
@@ -1910,6 +1910,17 @@ impl MappedNamePlan {
             }else{
                 result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
             }
+        }
+        if principal_role==Some(GroupRole::PrincipalAmine) && ionic_nitrogens.is_none()
+            && self.family==ParentFamily::UnsaturatedCarbonChain {
+            // P-62.2.6.1(d,f): record the actual selected parent edges,
+            // not multiple bonds internal to an N or C substituent.
+            let (suffix,multiple,doubles,_,_)=self.numbering_key();
+            result.decisions.push(RuleDecision{
+                rule_id:"en.iupac2013.p62.2.6.unsaturation-modification".into(),
+                source_section:"P-62.2.6".into(),
+                summary:format!("ranked amine suffix positions {suffix:?} before parent multiple bonds {:?} and double bonds {:?}",multiple.0,doubles.0),
+            });
         }
         if principal_role==Some(GroupRole::PrincipalAmine) && ionic_nitrogens.is_some()
             && (self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||n_substituents.iter().any(has_ester_prefix)) {
@@ -4425,7 +4436,7 @@ impl MappedNamePlan {
 
     // P-57/P-62.2.3/P-16: chemical residue facts supply word and
     // enclosure class independently of the parent atom carrying its locant.
-    fn n_child_word(child:&SubstituentAttachment)->Result<(String,bool,bool),NamingFailure> {
+    pub(super) fn n_child_word(child:&SubstituentAttachment)->Result<(String,bool,bool),NamingFailure> {
             let word = match &child.structure {
                 // P-66.1.2: preserve the actual carbonyl-bound N child.
                 SubstituentStructure::Acyl {plan}=>(plan.word()?,plan.complex(),plan.acid_reference_parent().parent_family()==ParentFamily::SaturatedCarbonRing),

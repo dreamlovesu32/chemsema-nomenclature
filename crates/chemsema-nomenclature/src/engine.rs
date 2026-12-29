@@ -2750,6 +2750,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(n)=crate::english::linear_polyamine::name(graph)? {
             return finish_public_name_result(n,options.kind);
         }
+        if let Some(n)=crate::english::indexed_polyamine::name(graph)? {
+            return finish_public_name_result(n,options.kind);
+        }
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
             return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }

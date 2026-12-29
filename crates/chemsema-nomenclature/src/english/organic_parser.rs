@@ -401,11 +401,12 @@ fn interpret_mapped_organic_ast_in_context(
     let unlocanted_intrinsic_full_oh=hydroxy&&ast.carbons==3&&ast.family==ParentFamily::UnsaturatedCarbonChain
         &&ast.parent_multiple_bonds.len()==1&&ast.prefixes.is_empty()
         &&graph.atoms.iter().filter(|a|a.atomic_number==6).all(|a|a.implicit_hydrogens==0);
+    let indexed_polyamine=matches!(ast.principal,OrganicPrincipalAst::Polyamine {..})&&!ast.nitrogen_children.is_empty();
     let amide_n_source=matches!(ast.principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..})&&!ast.nitrogen_children.is_empty();
-    if mapped_numbering&&!unlocanted_intrinsic_full_oh&&!amide_n_source {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
+    if mapped_numbering&&!unlocanted_intrinsic_full_oh&&!amide_n_source&&!indexed_polyamine {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
-    if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && (ast.principal!=OrganicPrincipalAst::Hydride||hydride_cycle_source_ast(&ast)) && (hydroxy||terminal||ester_prefix||amide_prefix||hydride_cycle_source_ast(&ast)||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}))) {
+    if !indexed_polyamine && ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && (ast.principal!=OrganicPrincipalAst::Hydride||hydride_cycle_source_ast(&ast)) && (hydroxy||terminal||ester_prefix||amide_prefix||hydride_cycle_source_ast(&ast)||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}))) {
         // P-72.2.2.2/P-77.2.2: force only the actual suffix-mapped O;
         // another neutral OH cannot preselect this ionic source parent.
         let mut general_parent_alternative=false;
@@ -1449,24 +1450,21 @@ fn finish_selected_organic_ast(
     let mut rest = prefix.as_str();
     while !rest.is_empty() {
         if super::amine_parser::starts_n_locant_unit(rest) {
-            let parsed = match super::amine_parser::n_units(rest) {
+            let parsed = match super::amine_parser::suffix_n_units(rest,matches!(principal,OrganicPrincipalAst::Polyamine {..})) {
                 Ok(v) => v,
                 Err(NamingFailure::Unsupported { .. }) => return Ok(None),
                 Err(e) => return Err(e),
             };
-            // Indexed N was previously declined here and belongs to the
-            // polyamine owner's grammar unless this is an amide suffix.
-            // Recognizing its token cannot make this partial AST seize it.
             if parsed.nodes.iter().any(|n|matches!(n,super::amine_parser::AmineNSubstituentAst::Located {..}))
-                && !matches!(principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..}) {return Ok(None);}
+                && !matches!(principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..}|OrganicPrincipalAst::Polyamine {..}) {return Ok(None);}
             syntax_qualified &= parsed.syntax_qualified;
             general_form |= parsed.general_form;
             citation_words.extend(parsed.citation_words);
             nitrogen_children.extend(parsed.nodes);
             prefixes.extend(parsed.carbon_prefixes);
-            let n_capacity=match &principal {OrganicPrincipalAst::Amide {count}=>2*count,OrganicPrincipalAst::ExternalAmide {locants}=>2*locants.len(),_=>3};
+            let n_capacity=match &principal {OrganicPrincipalAst::Amide {count}=>2*count,OrganicPrincipalAst::ExternalAmide {locants}|OrganicPrincipalAst::Polyamine {locants}=>2*locants.len(),_=>3};
             if nitrogen_children.len() > n_capacity {
-                return Err(invalid("N prefix count exceeds three additional valences"));
+                return Err(invalid("N prefix count exceeds available suffix valences"));
             }
             rest = parsed.tail.strip_prefix('-').unwrap_or(parsed.tail);
             continue;
@@ -1808,14 +1806,14 @@ fn finish_selected_organic_ast(
     // determine connectivity but do not inherit preferred spelling status.
     syntax_qualified &= citation_words.windows(2).all(|pair|pair[0]!=pair[1]);
     let amide=matches!(principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..});
-    if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. })&&!amide {
+    if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. }|OrganicPrincipalAst::Polyamine {..})&&!amide {
         return Err(unsupported(
             "N-substituted polyamine or non-amine suffix requires site-specific grammar",
         ));
     }
     if nitrogen_children.iter().any(|n|matches!(n,super::amine_parser::AmineNSubstituentAst::Located {..})) {
-        if !amide {return Err(unsupported("indexed N locants require their actual amide suffix"));}
-        let count=match &principal {OrganicPrincipalAst::Amide {count}=>*count,OrganicPrincipalAst::ExternalAmide {locants}=>locants.len(),_=>unreachable!()};
+        if !amide&&!matches!(principal,OrganicPrincipalAst::Polyamine {..}) {return Err(unsupported("indexed N locants require actual suffix sites"));}
+        let count=match &principal {OrganicPrincipalAst::Amide {count}=>*count,OrganicPrincipalAst::ExternalAmide {locants}|OrganicPrincipalAst::Polyamine {locants}=>locants.len(),_=>unreachable!()};
         syntax_qualified &= count>1;
     }
     // P-62.2.2/P-62.6.1/P-14.3.4.5: keep the complete mother N
@@ -1827,7 +1825,7 @@ fn finish_selected_organic_ast(
             .checked_sub(reserved_n_hydrogens).ok_or_else(||invalid("reserved N free valences exceed capacity"))?
             .checked_sub(nitrogen_children.len())
             .ok_or_else(|| invalid("N-child count exceeds its actual valence"))?,
-        OrganicPrincipalAst::Polyamine { locants } => 2 * locants.len(),
+        OrganicPrincipalAst::Polyamine { locants } => (2*locants.len()).checked_sub(nitrogen_children.len()).ok_or_else(||invalid("polyamine N children exceed available H capacity"))?,
         _ => 0,
     };
     // P-14.3.4.3/.5/P-12.4: terminal symmetry proves one modifier,
@@ -2526,21 +2524,25 @@ fn interpret_organic_ast_with_group(
     }
     let mut halogen_centers = std::collections::BTreeMap::new();
     if !ast.nitrogen_children.is_empty() {
-        if let Some(OrganicPrincipalGroupAtoms::Amide {sites})=&principal_group {
+        if let Some(sites)=match &principal_group {
+            Some(OrganicPrincipalGroupAtoms::Amide {sites})=>Some(sites.iter().map(|(c,_,n)|(c,n)).collect::<Vec<_>>()),
+            Some(OrganicPrincipalGroupAtoms::Polyamine {sites})=>Some(sites.iter().map(|(c,n)|(c,n)).collect::<Vec<_>>()),
+            _=>None,
+        } {
             // Bind the supplied index/prime to the actual source suffix N.
             // Repeated carrier positions create independent geminal slots.
             let mut slots=std::collections::BTreeMap::<(usize,usize),String>::new();
             let mut counts=std::collections::BTreeMap::<usize,usize>::new();
-            for (carbon,_,nitrogen) in sites {
+            for &(carbon,nitrogen) in &sites {
                 let carrier=(0..ast.carbons).find(|i|g.atoms[*i].id==*carbon).or_else(||(0..ast.carbons).find(|i|g.bonds.iter().any(|b|b.atoms.contains(carbon)&&b.atoms.contains(&g.atoms[*i].id)))).ok_or_else(||invalid("amide suffix lacks its source carrier"))?+1;
                 let prime=counts.entry(carrier).or_default();slots.insert((carrier,*prime),nitrogen.clone());*prime+=1;
             }
             let mut attached=std::collections::BTreeMap::<String,Vec<super::amine_parser::AmineNSubstituentAst>>::new();
             for child in &ast.nitrogen_children {
                 let (nitrogen,child)=match child {
-                    super::amine_parser::AmineNSubstituentAst::Located {site,primes,child}=>(slots.get(&(*site,*primes)).ok_or_else(||invalid("N locant does not identify an actual amide suffix site"))?,child.as_ref()),
-                    _ if sites.len()==1=>(&sites[0].2,child),
-                    _=>return Err(NamingFailure::Ambiguous {message:"multiple amide nitrogens require indexed N locants".into()}),
+                    super::amine_parser::AmineNSubstituentAst::Located {site,primes,child}=>(slots.get(&(*site,*primes)).ok_or_else(||invalid("N locant does not identify an actual suffix site"))?,child.as_ref()),
+                    _ if sites.len()==1=>(sites[0].1,child),
+                    _=>return Err(NamingFailure::Ambiguous {message:"multiple suffix nitrogens require indexed N locants".into()}),
                 };
                 attached.entry(nitrogen.clone()).or_default().push(child.clone());
             }
@@ -2952,6 +2954,13 @@ pub fn analyze_organic_name(name: &str) -> Result<Option<OrganicNameAnalysis>, N
     let Some(parsed) = parse_organic_name(name)? else {
         return Ok(None);
     };
+    // P-52.2.5: preserve direct AST interpretation, but leave four or
+    // more ring systems to the phane/multiplicative name owner.
+    if let Some(OrganicPrincipalGroupAtoms::Polyamine {..})=&parsed.principal_group
+        && !parsed.ast.nitrogen_children.is_empty()
+        && parsed.graph.bonds.len()>=parsed.graph.atoms.len()+3 {
+        return Ok(None);
+    }
     Ok(Some(analyze_parsed_organic_name(name, parsed)))
 }
 
@@ -3232,6 +3241,11 @@ pub(super) fn analyze_parsed_organic_name(
             source_preference_issue=p.preferred_issue();
             p.render()
         })
+    } else if matches!(parsed.ast.principal,OrganicPrincipalAst::Polyamine {..}) && !parsed.ast.nitrogen_children.is_empty() {
+        super::linear_polyamine::name(&parsed.graph).and_then(|n|match n {
+            Some(n)=>Ok(n),
+            None=>super::indexed_polyamine::name(&parsed.graph).and_then(|n|n.ok_or_else(||unsupported("indexed amine parent comparison outside proved scope"))),
+        })
     } else {match super::amine_plan::plan_neutral_amine_graph(&parsed.graph) {
         Ok(Some(plan)) => plan.render(),
         Err(error) => Err(error),
@@ -3253,7 +3267,7 @@ pub(super) fn analyze_parsed_organic_name(
         ||matches!(parsed.ast.family,ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing) && matches!(parsed.ast.principal,OrganicPrincipalAst::Ester {..})
         ||matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..})&&!parsed.ast.nitrogen_children.is_empty()
         ||contains_ester_prefix(&parsed.ast.prefixes)||contains_amide_prefix(&parsed.ast.prefixes);
-    let input_is_preferred=preferred.as_ref().ok().map(|r|!parsed.ast.unqualified_syntax&&!parsed.ast.general_form&&(hydroxy||terminal||r.name==name));
+    let input_is_preferred=preferred.as_ref().ok().map(|r|!parsed.ast.unqualified_syntax&&!parsed.ast.general_form&&(hydroxy||terminal||r.name==name||matches!(parsed.ast.principal,OrganicPrincipalAst::Polyamine {..})&&!parsed.ast.nitrogen_children.is_empty()&&super::indexed_polyamine::plain(name)==r.name));
     OrganicNameAnalysis {
         parsed,
         preferred,

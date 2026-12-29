@@ -24,7 +24,7 @@ fn pending(msg: &str) -> E {
         causes: vec![],
     }
 }
-fn trace(section: &str, msg: &str) -> RuleDecision {
+pub(super) fn trace(section: &str, msg: &str) -> RuleDecision {
     RuleDecision {
         rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
         source_section: section.into(),
@@ -367,7 +367,7 @@ fn aryl_graph(n: usize, m: usize, site: usize) -> Result<ChemicalGraphV1, E> {
 pub(crate) fn name(g: &ChemicalGraphV1) -> Result<Option<NamingResult>, E> {
     match Linear::map(g)? {
         Some(m) => m.select().map(Some),
-        None => aryl(g),
+        None => match super::amine_methylene::name(g)? {Some(n)=>Ok(Some(n)),None=>aryl(g)},
     }
 }
 
@@ -554,6 +554,17 @@ fn substituted(word: &str) -> Result<Option<ChemicalGraphV1>, E> {
 fn interpret(
     word: &str,
 ) -> Result<Option<(ChemicalGraphV1, Option<D>, Result<NamingResult, E>)>, E> {
+    if word.contains("-methylenedi") || word.ends_with("methanediamine") {
+        let text=plain(word);
+        if let Some(g)=super::amine_methylene::parse(&text)?{
+            let (selected,alternative)=match super::amine_methylene::select(&g)?{
+                Some((n,a))=>(Ok(n),a),
+                None=>(name(&g)?.ok_or_else(||pending("no eligible methylene-linked amine plan")),None),
+            };
+            let d=if alternative.as_ref()==Some(&text){Some(D::GeneralSystematic)}else{selected.as_ref().is_ok_and(|r|r.name==text).then_some(D::Preferred)};
+            return Ok(Some((g,d,selected)));
+        }
+    }
     if !word.ends_with("diamine") && !word.ends_with("diamine)") && !word.ends_with("ane") {
         return Ok(None);
     }
