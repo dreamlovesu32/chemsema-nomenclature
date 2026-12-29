@@ -797,3 +797,87 @@ fn shorter_repeated_acids_and_unneeded_locants_do_not_select_the_parent() {
         assert!(name_to_structure(&NameInput { kind: Some(NameKind::Preferred), ..input }).is_err());
     }
 }
+
+#[test]
+fn mixed_star_skeleton_then_multiplication_then_prefixes() {
+    let pin = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
+    for (smiles, word, section) in [
+        ("COC(=O)C=CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C=CC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl di(but-2-enedioate)", "P-44.4.1.1"),
+        ("COC(=O)C#CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C#CC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl di(but-2-ynedioate)", "P-44.4.1.1"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)C=CC(=O)OC)COC(=O)CCC(=O)OC",
+         "1,3-bis[(4-methoxy-4-oxobutanoyl)oxy]propan-2-yl methyl but-2-enedioate", "P-44.4.1.1"),
+        ("COC(=O)CCCC(=O)OCC(OC(=O)C=CC(=O)OC)COC(=O)CCCC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobut-2-enoyl)oxy]propane-1,3-diyl di(pentanedioate)", "P-44.3.2"),
+        ("COC(=O)C(C)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(C)C(=O)OC",
+         "1,1′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-methylbutanedioate)", "P-45.1"),
+        ("COC(=O)CC(C)C(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C(C)CC(=O)OC",
+         "4,4′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-methylbutanedioate)", "P-45.1"),
+        ("COC(=O)C(Cl)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(Cl)C(=O)OC",
+         "1,1′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-chlorobutanedioate)", "P-45.1"),
+        ("COC(=O)CC(Cl)C(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C(Cl)CC(=O)OC",
+         "4,4′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-chlorobutanedioate)", "P-45.1"),
+        ("COC(=O)C(O)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)CC(O)C(=O)OC",
+         "1,1′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-hydroxybutanedioate)", "P-45.1"),
+        ("COC(=O)CC(O)C(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C(O)CC(=O)OC",
+         "4,4′-dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-hydroxybutanedioate)", "P-45.1"),
+        ("COC(=O)C(C)CC(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C(C)CC(=O)OC",
+         "1-{3-[(4-methoxy-3-methyl-4-oxobutanoyl)oxy]-2-[(4-methoxy-4-oxobutanoyl)oxy]propyl} 4-methyl 2-methylbutanedioate", "P-45.5"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)C(C)CC(=O)OC)COC(=O)CCC(=O)OC",
+         "dimethyl 2-[(4-methoxy-2-methyl-4-oxobutanoyl)oxy]propane-1,3-diyl dibutanedioate", "P-45.1"),
+        ("COC(=O)C=CC(=O)OCC(OC(=O)C#CC(=O)OC)COC(=O)C=CC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobut-2-ynoyl)oxy]propane-1,3-diyl di(but-2-enedioate)", "P-44.4.1.2"),
+        ("COC(=O)C(Cl)CC(=O)OCC(OC(=O)C(C)CC(=O)OC)COC(=O)CC(Cl)C(=O)OC",
+         "1,1′-dimethyl 2-[(4-methoxy-2-methyl-4-oxobutanoyl)oxy]propane-1,3-diyl bis(2-chlorobutanedioate)", "P-45.1"),
+        ("COC(=O)C(Cl)CC(=O)OCC(OC(=O)C(C)C(C)C(=O)OC)COC(=O)CCC(=O)OC",
+         "1-[(3-chloro-4-methoxy-4-oxobutanoyl)oxy]-3-[(4-methoxy-4-oxobutanoyl)oxy]propan-2-yl methyl 2,3-dimethylbutanedioate", "P-45.2.1"),
+        ("COC(=O)C(Cl)CC(=O)OCC(OC(=O)C(C)CC(=O)OC)COC(=O)CCC(=O)OC",
+         "1-{1-[(3-chloro-4-methoxy-4-oxobutanoyl)oxy]-3-[(4-methoxy-4-oxobutanoyl)oxy]propan-2-yl} 4-methyl 2-methylbutanedioate", "P-45.5"),
+        ("COC(=O)C(C)CC(=O)OCC(OC(=O)CCC(=O)OC)C(OC(=O)CCC(=O)OC)COC(=O)CC(C)C(=O)OC",
+         "1,1′-dimethyl 2,3-bis[(4-methoxy-4-oxobutanoyl)oxy]butane-1,4-diyl bis(2-methylbutanedioate)", "P-45.2.1"),
+        ("COC(=O)c1ccc(C(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)c2ccc(C(=O)OC)cc2)cc1",
+         "dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl di(benzene-1,4-dicarboxylate)", "P-52.2.8"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)c1ccc(C(=O)OC)cc1)COC(=O)CCC(=O)OC",
+         "1,3-bis[(4-methoxy-4-oxobutanoyl)oxy]propan-2-yl methyl benzene-1,4-dicarboxylate", "P-52.2.8"),
+        ("COC(=O)C1CCC(C(=O)OCC(OC(=O)CCC(=O)OC)COC(=O)C2CCC(C(=O)OC)CC2)CC1",
+         "dimethyl 2-[(4-methoxy-4-oxobutanoyl)oxy]propane-1,3-diyl di(cyclohexane-1,4-dicarboxylate)", "P-52.2.8"),
+        ("COC(=O)c1ccc(C(=O)OCC(OC(=O)c2cccc(C(=O)OC)c2)COC(=O)c2ccc(C(=O)OC)cc2)cc1",
+         "1,3-bis{[4-(methoxycarbonyl)benzoyl]oxy}propan-2-yl methyl benzene-1,3-dicarboxylate", "P-44.4.1.8"),
+        ("COC(=O)CCC(=O)Oc1cc(OC(=O)CC(=O)OC)cc(OC(=O)CCC(=O)OC)c1",
+         "dimethyl 5-[(3-methoxy-3-oxopropanoyl)oxy]-1,3-phenylene dibutanedioate", "P-44.3.2"),
+
+    ] {
+        let mut graph = smiles::parse_smiles(smiles).unwrap();
+        let src = NameInput { name: word.into(), language: pin.language, kind: Some(pin.kind) };
+        let a = analyze_name(&src, &Default::default()).unwrap();
+        assert!(a.input_requirement.is_ok(), "{word}");
+        assert!(a.parsed.graph.is_isomorphic_to(&graph).unwrap(), "{word}");
+        assert!(name_to_structure_v2(&src).unwrap().graph.is_isomorphic_to(&ChemicalGraphV2::from_v1(&graph)).unwrap());
+        for _ in 0..2 {
+            let n = structure_to_name(&graph, &pin).unwrap();
+            assert_eq!(n.name, word, "{smiles}");
+            assert!(n.decisions.iter().any(|d| d.source_section.contains(section)), "{word} {section}");
+            graph.atoms.rotate_left(11);
+            graph.bonds.rotate_right(3);
+            for b in &mut graph.bonds { b.atoms.reverse(); }
+        }
+    }
+}
+
+#[test]
+fn mixed_star_wrong_parent_or_missing_enclosure_keeps_the_structure_only() {
+    for (smiles, word) in [
+        ("COC(=O)CCCC(=O)OCC(OC(=O)C=CC(=O)OC)COC(=O)CCCC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobut-2-enoyl)oxy]propane-1,3-diyl dipentanedioate"),
+        ("COC(=O)CCC(=O)OCC(OC(=O)C=CC(=O)OC)COC(=O)CCC(=O)OC",
+         "dimethyl 2-[(4-methoxy-4-oxobut-2-enoyl)oxy]propane-1,3-diyl dibutanedioate"),
+    ] {
+        let target = smiles::parse_smiles(smiles).unwrap();
+        let src = NameInput { name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred) };
+        let a = analyze_name(&src, &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert!(a.input_requirement.is_err());
+        assert!(name_to_structure(&src).is_err());
+    }
+}

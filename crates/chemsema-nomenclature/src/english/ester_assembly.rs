@@ -416,7 +416,9 @@ impl EsterComponents {
                 rule,
             )));
         }
-        if g.bonds.len()!=g.atoms.len(){return Ok(None);}
+        if g.bonds.len() != g.atoms.len() {
+            return Ok(None);
+        }
         let carbons = g
             .atoms
             .iter()
@@ -1068,7 +1070,7 @@ pub(in crate::english) enum DiacidChoice {
     Finalists(usize, usize),
 }
 pub(in crate::english) struct DiacidCandidate {
-    component: usize,
+    pub(in crate::english) component: usize,
     ring: bool,
     ring_double_bonds: usize,
     suffixes: Vec<usize>,
@@ -1179,11 +1181,18 @@ impl DiacidCandidate {
         }));
     }
 }
-pub(in crate::english) fn decide_diacid(
+// P-45.1 lies between skeletal and substituent comparisons. Preserve
+// all tied structures until the caller has tested multiplication.
+pub(in crate::english) fn rank_diacids(
     candidates: &[DiacidCandidate],
-) -> Result<Option<DiacidChoice>, NamingFailure> {
-    use crate::rules::{DecisionCriterion, rule_record, run_decision_program};
-    let criteria: [DecisionCriterion<DiacidCandidate>; 9] = [
+    include_prefixes: bool,
+) -> Result<crate::rules::DecisionOutcome<'_, DiacidCandidate>, NamingFailure> {
+    use crate::rules::{DecisionCriterion, run_decision_program};
+    let criteria: [DecisionCriterion<DiacidCandidate>; 10] = [
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p-52.2.8",
+            compare: |a, b| b.ring.cmp(&a.ring),
+        },
         DecisionCriterion {
             rule_id: "en.iupac2013.p-44.2.1.6",
             compare: |a, b| {
@@ -1240,15 +1249,18 @@ pub(in crate::english) fn decide_diacid(
             compare: |a, b| a.cited.cmp(&b.cited),
         },
     ];
-    let outcome = run_decision_program(candidates, &criteria)
-        .map_err(|message| NamingFailure::Internal { message })?;
-    let [winner] = outcome.winners.as_slice() else {
-        return Ok(None);
+    let active = if include_prefixes {
+        &criteria[..]
+    } else {
+        &criteria[..7]
     };
-    let step = outcome
-        .steps
-        .last()
-        .ok_or_else(|| invalid("missing diacid criterion"))?;
+    run_decision_program(candidates, active).map_err(|message| NamingFailure::Internal { message })
+}
+
+pub(in crate::english) fn diacid_section(
+    step: &crate::rules::DecisionStep,
+) -> Result<&'static str, NamingFailure> {
+    use crate::rules::rule_record;
     let section = if step.rule_id == "en.iupac2013.p-44.4.1.10" {
         "P-44.4.1.10.1"
     } else {
@@ -1256,7 +1268,24 @@ pub(in crate::english) fn decide_diacid(
             .ok_or_else(|| invalid("unknown diacid criterion"))?
             .source_section
     };
-    Ok(Some(DiacidChoice::Selected(winner.component, section)))
+    Ok(section)
+}
+
+pub(in crate::english) fn decide_diacid(
+    candidates: &[DiacidCandidate],
+) -> Result<Option<DiacidChoice>, NamingFailure> {
+    let outcome = rank_diacids(candidates, true)?;
+    let [winner] = outcome.winners.as_slice() else {
+        return Ok(None);
+    };
+    let step = outcome
+        .steps
+        .last()
+        .ok_or_else(|| invalid("missing diacid criterion"))?;
+    Ok(Some(DiacidChoice::Selected(
+        winner.component,
+        diacid_section(step)?,
+    )))
 }
 
 impl EsterComponents {
@@ -1427,9 +1456,9 @@ impl EsterComponents {
             else {
                 return Ok(None);
             };
-            let Some(candidate) = DiacidCandidate::from_parent(
-                i, &parent, [&sites[0].carbon, &sites[1].carbon]
-            )? else {
+            let Some(candidate) =
+                DiacidCandidate::from_parent(i, &parent, [&sites[0].carbon, &sites[1].carbon])?
+            else {
                 return Ok(None);
             };
             candidates.push(candidate);
@@ -1437,13 +1466,6 @@ impl EsterComponents {
         let [a, b] = candidates.as_slice() else {
             return Ok(None);
         };
-        if a.ring != b.ring {
-            // P52.2.8 precedes the separate ring and chain criteria.
-            return Ok(Some(DiacidChoice::Selected(
-                if a.ring { a.component } else { b.component },
-                "P-52.2.8",
-            )));
-        }
         if let Some(selected) = decide_diacid(&candidates)? {
             return Ok(Some(selected));
         }
@@ -1613,9 +1635,8 @@ impl TerminalPair {
             roots.push(fragment(g, &allowed, &endpoint.organyl));
             arms.push(arm);
         }
-        let assigned = phane_rings.is_some_and(|n| {
-            n >= 4 && g.bonds.len() + 1 == g.atoms.len() + n + terminal_rings
-        });
+        let assigned = phane_rings
+            .is_some_and(|n| n >= 4 && g.bonds.len() + 1 == g.atoms.len() + n + terminal_rings);
         if terminal_rings > 0 && g.bonds.len() >= g.atoms.len() + 3 && !assigned {
             return Err(NamingFailure::Unresolved {
                 message:
@@ -1693,9 +1714,9 @@ pub(super) fn carbon_ring(
     }
     let ring = crate::chemistry::simple_carbon_cycle(g, ids).ok()??;
     if ring.len() != ids.len()
-        || g.bonds.iter().any(|b| {
-            b.atoms.iter().all(|id| ids.contains(id)) && b.kind != BondKind::Single
-        })
+        || g.bonds
+            .iter()
+            .any(|b| b.atoms.iter().all(|id| ids.contains(id)) && b.kind != BondKind::Single)
     {
         return None;
     }
@@ -1783,8 +1804,13 @@ impl Builder {
             dative_direction: None,
         });
     }
-    pub(super) fn saturated_ring(&mut self, size: usize, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
-        if size < 3 || sites.iter().any(|i| !(1..=size).contains(i))
+    pub(super) fn saturated_ring(
+        &mut self,
+        size: usize,
+        sites: &[usize],
+    ) -> Result<Vec<usize>, NamingFailure> {
+        if size < 3
+            || sites.iter().any(|i| !(1..=size).contains(i))
             || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
         {
             return Err(invalid("invalid or repeated cycloalkane attachment"));
@@ -1797,7 +1823,10 @@ impl Builder {
         }
         Ok(ids)
     }
-    pub(in crate::english) fn benzene(&mut self, sites: &[usize]) -> Result<Vec<usize>, NamingFailure> {
+    pub(in crate::english) fn benzene(
+        &mut self,
+        sites: &[usize],
+    ) -> Result<Vec<usize>, NamingFailure> {
         if sites.iter().any(|i| !(1..=6).contains(i))
             || sites.iter().collect::<BTreeSet<_>>().len() != sites.len()
         {

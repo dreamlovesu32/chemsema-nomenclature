@@ -21,6 +21,8 @@ pub struct NetworkArm {
     pub terminal_carbon: String,
     pub acid: MappedNamePlan,
     pub terminal: SubstituentAttachment,
+    outer_locant: Option<usize>,
+    acid_class: usize,
 }
 #[derive(Debug, Clone)]
 pub struct EsterNetworkPlan {
@@ -31,7 +33,7 @@ pub struct EsterNetworkPlan {
     numbering: Vec<String>,
     arms: Vec<NetworkArm>,
     terminal_groups: Vec<(usize, usize)>,
-    terminal_locant: Option<usize>,
+    acid_criteria: Vec<&'static str>,
     compared_adjacent: bool,
     central_prefixes: BTreeSet<String>,
     preferred_issue: Option<NamingFailure>,
@@ -103,7 +105,7 @@ impl EsterNetworkPlan {
         // hydride inside the multiplied anion.
         let grouped = kind == NameKind::Systematic
             && self.terminal_groups.len() == 1
-            && (self.terminal_locant.is_some()
+            && (first.outer_locant.is_some()
                 || matches!(
                     first.acid.parent_family(),
                     ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
@@ -111,7 +113,7 @@ impl EsterNetworkPlan {
         let name = if grouped {
             let word = super::replacement::terminal_word(&first.terminal)?;
             let unit = multiplied_organyl_word(&word, &first.terminal, 1)?;
-            let unit = match self.terminal_locant {
+            let unit = match first.outer_locant {
                 Some(loc) if carboxylic_polyester::has_acyloxy(&first.terminal) => {
                     format!("{loc}-{}", enclose(&unit))
                 }
@@ -139,7 +141,7 @@ impl EsterNetworkPlan {
                 .into_iter()
                 .map(|(word, child, n)| {
                     let mut unit = multiplied_organyl_word(&word, child, n)?;
-                    if let Some(loc) = self.terminal_locant {
+                    if let Some(loc) = first.outer_locant {
                         if n == 1 && carboxylic_polyester::has_acyloxy(child) {
                             unit = enclose(&unit);
                         }
@@ -210,15 +212,18 @@ impl EsterNetworkPlan {
         {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.1","peripheral esters expressed on complete organyl groups attached to repeated diacid parents"));
         }
+        for section in &self.acid_criteria {
+            n.decisions.push(trace(section,"compared the mapped parent skeletons of the diacid arms before multiplying identical oriented units"));
+        }
         if !self.central_prefixes.is_empty() {
-            n.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.1/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
+            n.decisions.push(trace("P-65.6.3.3.4.2/P-45.1/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
                 &format!("retained {} allocatable acids and the complete acyloxy arms at oxygens {:?}", self.arms.len(), self.central_prefixes)));
         } else if self.compared_adjacent {
             n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "inequivalent ring links preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
             n.decisions.push(trace("P-44.3.2/P-51.3.1/P-65.6.3.3.4.1", "multiplied adjacent senior diacids, retaining the shorter diacid and its terminal alcohol on the complete cyclic residue"));
         }
-        if let Some(loc) = self.terminal_locant {
+        if let Some(loc) = first.outer_locant {
             n.decisions.push(trace(
                 "P-65.6.3.3.2.1/P-65.6.3.3.4.1/P-15.3.2.1/P-51.3.1",
                 &format!("each repeated monoester bears its terminal organyl at acid locant {loc}"),
@@ -388,9 +393,8 @@ fn mapped_star(
             "P-51.4.1: two ether bridges require full replacement comparison",
         ));
     }
-    let mut terminal_locant = None;
-    let mut different_acids = false;
-    let mut acid_reference: Option<(ChemicalGraphV1, String)> = None;
+    let mut oriented_acids = Vec::new();
+    let mut acid_groups = Vec::new();
     let mut fragments = Vec::new();
     let mut terminal_groups: Vec<(usize, usize)> = Vec::new();
     let mut central_sites = Vec::new();
@@ -459,33 +463,37 @@ fn mapped_star(
                 "network acid parent does not retain both actual carboxyl ports",
             ));
         }
-        if !same_rooted_component(&acid_graph, &inner.carbon, &acid_graph, &outer.carbon)? {
-            // P65.6.3.3.2.1: inside a repeated monoester the locant
-            // belongs to the acid parent, never the central alcohol.
-            let mapped = acid
-                .numbering()
-                .iter()
-                .map(|a| a.atom.clone())
-                .collect::<Vec<_>>();
-            let loc = carboxylic_polyester::site_locant(&acid_graph, &mapped, &outer.carbon)?;
-            if terminal_locant.replace(loc).is_some_and(|old| old != loc) {
-                return Err(unresolved(
-                    "different orientations require separate arm assignments",
-                ));
-            }
-            if !simple_star {
-                method_issues.push(unresolved(
-                    "oriented arms outside the simple star require a higher-method comparison",
-                ));
-            }
-        }
-        if let Some((other, root)) = &acid_reference {
-            if !same_rooted_component(&acid_graph, &inner.carbon, other, root)? {
-                different_acids = true;
-            }
+        let outer_locant =
+            if !same_rooted_component(&acid_graph, &inner.carbon, &acid_graph, &outer.carbon)? {
+                // P65.6.3.3.2.1: inside a repeated monoester the locant
+                // belongs to the acid parent, never the central alcohol.
+                let mapped = acid
+                    .numbering()
+                    .iter()
+                    .map(|a| a.atom.clone())
+                    .collect::<Vec<_>>();
+                let loc = carboxylic_polyester::site_locant(&acid_graph, &mapped, &outer.carbon)?;
+                if !simple_star {
+                    method_issues.push(unresolved(
+                        "oriented arms outside the simple star require a higher-method comparison",
+                    ));
+                }
+                Some(loc)
+            } else {
+                None
+            };
+        // Multiplication needs identical acids with identical bridge
+        // attachment, not merely equal parent names or carbon counts.
+        let oriented = (acid_graph, inner.carbon.clone());
+        let acid_class = if let Some(k) = matching_group(&oriented_acids, &acid_groups, &oriented)?
+        {
+            acid_groups[k].1 += 1;
+            k
         } else {
-            acid_reference = Some((acid_graph.clone(), inner.carbon.clone()));
-        }
+            acid_groups.push((oriented_acids.len(), 1));
+            acid_groups.len() - 1
+        };
+        oriented_acids.push(oriented);
         // P65.6.3.3.4.2: peripheral monoacids are part of the actual
         // terminal organyl. A multiply attached centre was excluded above.
         let mut allowed = parts.components[outer.alcohol_component].clone();
@@ -556,8 +564,7 @@ fn mapped_star(
                 "cyclic terminal components require the full network higher-method comparison",
             ));
         }
-        // P65.6.3.3.4.1: identical oriented acids were proved above. A
-        // rooted whole arm therefore distinguishes exactly the terminal classes.
+        // A whole rooted arm distinguishes terminal groups within each acid class.
         allowed.insert(outer.oxygen.clone());
         allowed.extend(parts.components[index].iter().cloned());
         let arm = fragment(g, &allowed, &inner.carbon);
@@ -580,12 +587,16 @@ fn mapped_star(
             terminal_carbon: outer.organyl.clone(),
             acid,
             terminal,
+            acid_class,
+            outer_locant,
         });
     }
     // Distinct acids cannot be distributed by a single multiplied
     // anion word. Keep each physical arm until parent selection below.
-    let ambiguous = different_acids || terminal_groups.len() > 1
-        && allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?.1;
+    let different_acids = acid_groups.len() > 1;
+    let ambiguous = different_acids
+        || terminal_groups.len() > 1
+            && allocate_arms(&reference, &central_sites, &fragments, &terminal_groups)?.1;
     // The method and all mapped components must qualify, regardless
     // of the order in which the arms were encountered.
     let preferred_issue = crate::english::general::select_preferred_issue(
@@ -598,7 +609,7 @@ fn mapped_star(
                 )
             })),
     );
-    let plan = EsterNetworkPlan {
+    let mut plan = EsterNetworkPlan {
         graph: original.clone(),
         components: parts,
         central_index,
@@ -606,7 +617,7 @@ fn mapped_star(
         numbering,
         arms,
         terminal_groups,
-        terminal_locant,
+        acid_criteria: Vec::new(),
         compared_adjacent: false,
         central_prefixes: BTreeSet::new(),
         preferred_issue,
@@ -617,71 +628,55 @@ fn mapped_star(
     if simple_star
         && count >= 3
         && junior.is_none()
-        && plan.terminal_locant.is_none()
         && plan.preferred_issue.is_none()
         && plan.alcohol.compound().is_none()
-        && g.bonds.len() + 1 == g.atoms.len()
-        && g.bonds.iter().all(|b| {
-            b.kind == BondKind::Single
-                || plan
-                    .components
-                    .sites
-                    .iter()
-                    .any(|s| b.atoms.contains(&s.oxo))
-        })
-        && g.atoms.iter().all(|a| {
-            a.atomic_number == 6
-                || plan
-                    .components
-                    .sites
-                    .iter()
-                    .any(|s| s.oxygen == a.id || s.oxo == a.id)
-        })
     {
-        // P-44.3.2 precedes P-45.1. Only compare lengths when both
-        // suffix sites are the ends of an entire unbranched carbon
-        // chain. Branched/unsaturated ties need further criteria.
-        let junior_arms = if different_acids {
-            junior_star_arms(&plan, g)?
-        } else {
-            BTreeSet::new()
-        };
-        return partial_star(plan, g, &central_sites, &fragments, junior_arms).map(Some);
+        // P-44 precedes P-45.1, but P-45.2 must wait until
+        // we know how many identical parents can actually multiply.
+        let mut mandatory = BTreeSet::new();
+        if different_acids {
+            let all = (0..count).collect::<Vec<_>>();
+            let (best, rules) = star_ranking(&plan, &all, false)?;
+            mandatory.extend(all.into_iter().filter(|i| !best.contains(i)));
+            plan.acid_criteria = rules;
+        }
+        return partial_star(plan, g, &central_sites, &fragments, mandatory).map(Some);
     }
     Err(unresolved(
         "network terminal allocations require component locants",
     ))
 }
 
-fn junior_star_arms(
+fn star_ranking(
     plan: &EsterNetworkPlan,
-    g: &ChemicalGraphV1,
-) -> Result<BTreeSet<usize>, NamingFailure> {
+    indices: &[usize],
+    include_prefixes: bool,
+) -> Result<(BTreeSet<usize>, Vec<&'static str>), NamingFailure> {
+    use super::ester_assembly::{DiacidCandidate, diacid_section, rank_diacids};
     let ports = plan.components.polyacid_ports();
-    let mut lengths = std::collections::HashMap::new();
-    for pair in ports.values() {
+    let mut candidates = Vec::new();
+    for &i in indices {
+        let arm = &plan.arms[i];
+        let pair = ports
+            .values()
+            .find(|sites| sites.iter().any(|s| s.carbon == arm.acid_carbon))
+            .ok_or_else(|| invalid("missing mapped acid ports"))?;
         let [left, right] = pair.as_slice() else {
-            return Err(invalid("each star acid needs two ports"));
+            return Err(invalid("expected two star acid ports"));
         };
-        let path = super::ester_assembly::acid_path(g, &plan.components, left, right)
-            .ok_or_else(|| unresolved("distinct star arms need full diacid comparison"))?;
-        for site in pair {
-            lengths.insert(site.carbon.as_str(), path.len());
-        }
+        candidates.push(
+            DiacidCandidate::from_parent(i, &arm.acid, [&left.carbon, &right.carbon])?
+                .ok_or_else(|| unresolved("incomplete diacid comparison on star"))?,
+        );
     }
-    let longest = lengths.values().max().ok_or_else(|| invalid("missing acid paths"))?;
-    let mut omitted = BTreeSet::new();
-    for (i, arm) in plan.arms.iter().enumerate() {
-        let length = lengths.get(arm.acid_carbon.as_str())
-            .ok_or_else(|| invalid("missing star acid port"))?;
-        if length < longest {
-            omitted.insert(i);
-        }
-    }
-    if omitted.is_empty() {
-        return Err(unresolved("same-length distinct arms require further comparison"));
-    }
-    Ok(omitted)
+    let out = rank_diacids(&candidates, include_prefixes)?;
+    let sections = out
+        .steps
+        .iter()
+        .filter(|s| s.survivors_after < s.survivors_before)
+        .map(diacid_section)
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok((out.winners.iter().map(|c| c.component).collect(), sections))
 }
 
 // P-15.3.3.2.1/P-51.3.2.1: search by decreasing number of
@@ -714,15 +709,20 @@ fn partial_star(
         }
         orbits.push(class);
     }
-    // First try all senior arms. Every later level still keeps
-    // all junior acids inside the attached acyloxy groups.
-    let senior_count = sites.len() - mandatory.len();
-    if !mandatory.is_empty() && senior_count >= 2 {
-        if let Some(selected) = partial_allocation(&plan, g, sites, fragments, &mandatory)? {
-            return Ok(EsterOwnerConstruction::Network(selected));
+    // P-45.1.1: start each search from one entire oriented class.
+    // A mixed subset cannot multiply. Never enumerate all combinations
+    // of unlike acid classes just to discard them again.
+    let mut by_class = std::collections::BTreeMap::<usize, BTreeSet<usize>>::new();
+    for (i, arm) in plan.arms.iter().enumerate() {
+        if !mandatory.contains(&i) {
+            by_class.entry(arm.acid_class).or_default().insert(i);
         }
     }
-    let mut frontier = vec![mandatory.clone()];
+    let mut levels = std::collections::BTreeMap::<usize, Vec<BTreeSet<usize>>>::new();
+    for keep in by_class.into_values().filter(|group| group.len() >= 2) {
+        let omit = (0..sites.len()).filter(|i| !keep.contains(i)).collect();
+        levels.entry(keep.len()).or_default().push(omit);
+    }
     let mut visited = 0usize;
     let mut charge = || {
         visited += 1;
@@ -736,45 +736,73 @@ fn partial_star(
         }
         Ok(())
     };
-    for _ in 1..senior_count - 1 {
-        let mut next = Vec::new();
+    while let Some((size, frontier)) = levels.pop_last() {
         let mut candidates = Vec::new();
         let mut seen = BTreeSet::new();
         let mut marked = HashMap::<Vec<usize>, Vec<HashMap<String, usize>>>::new();
-        for previous in &frontier {
-            for i in 0..sites.len() {
-                let mut omit = previous.clone();
-                if !omit.insert(i) || !seen.insert(omit.clone()) {
-                    continue;
-                }
+        for omit in frontier {
+            if !seen.insert(omit.clone()) {
+                continue;
+            }
+            charge()?;
+            let mut key = omit.iter().map(|&j| orbits[j]).collect::<Vec<_>>();
+            key.sort_unstable();
+            let bucket = marked.entry(key).or_default();
+            let colors = omit
+                .iter()
+                .map(|&j| (sites[j].2.clone(), 1))
+                .collect::<HashMap<_, _>>();
+            let mut equivalent = false;
+            for prior in bucket.iter() {
                 charge()?;
-                let mut key = omit.iter().map(|&j| orbits[j]).collect::<Vec<_>>();
-                key.sort_unstable();
-                let bucket = marked.entry(key).or_default();
-                let colors = omit
-                    .iter()
-                    .map(|&j| (sites[j].2.clone(), 1))
-                    .collect::<HashMap<_, _>>();
-                let mut equivalent = false;
-                for prior in bucket.iter() {
-                    charge()?;
-                    if g.is_isomorphic_to_with_atom_colors(g, &colors, prior)
-                        .map_err(|m| invalid(&m))?
-                    {
-                        equivalent = true;
-                        break;
-                    }
-                }
-                if equivalent {
-                    continue;
-                }
-                bucket.push(colors);
-                if let Some(candidate) = partial_allocation(&plan, g, sites, fragments, &omit)? {
-                    candidates.push(candidate);
-                } else {
-                    next.push(omit);
+                if g.is_isomorphic_to_with_atom_colors(g, &colors, prior)
+                    .map_err(|m| invalid(&m))?
+                {
+                    equivalent = true;
+                    break;
                 }
             }
+            if equivalent {
+                continue;
+            }
+            bucket.push(colors);
+            if let Some(candidate) = partial_allocation(&plan, g, sites, fragments, &omit)? {
+                candidates.push(candidate);
+            } else {
+                if size > 2 {
+                    for i in 0..sites.len() {
+                        if !omit.contains(&i) {
+                            charge()?;
+                            let mut smaller = omit.clone();
+                            smaller.insert(i);
+                            levels.entry(size - 1).or_default().push(smaller);
+                        }
+                    }
+                }
+            }
+        }
+        if candidates.len() > 1 {
+            // P-45.1.2 ties only at this depth. Compare the actual
+            // repeated acids before comparing complete names.
+            let indices = candidates
+                .iter()
+                .map(|p| {
+                    plan.arms
+                        .iter()
+                        .position(|a| a.acid_carbon == p.arms[0].acid_carbon)
+                        .ok_or_else(|| invalid("lost acid during partial allocation"))
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let (best, rules) = star_ranking(&plan, &indices, true)?;
+            candidates = candidates
+                .into_iter()
+                .zip(indices)
+                .filter(|(_, i)| best.contains(i))
+                .map(|(mut p, _)| {
+                    p.acid_criteria.extend(&rules);
+                    p
+                })
+                .collect();
         }
         let mut choices = candidates.into_iter();
         if let Some(first) = choices.next() {
@@ -786,17 +814,19 @@ fn partial_star(
                 })
                 .map(EsterOwnerConstruction::Network);
         }
-        frontier = next;
     }
     // P-65.6.3.3.4.2: every multiplied subset has now been
-    // excluded. Each senior acid is the same capped, direction-equivalent
-    // skeleton. Its suffix and prefix criteria tie before P-45.5.
+    // excluded. Compare prefixes on the remaining parents before P-45.5.
     // Compare all complete functional-class names, never just the
     // terminal alkyl words. Missing candidates remain blocking.
     let facts = crate::chemistry::functional_occurrences(g).map_err(|m| invalid(&m))?;
     let mut best = None;
+    let eligible = (0..sites.len())
+        .filter(|i| !mandatory.contains(i))
+        .collect::<Vec<_>>();
+    let (best_acids, rules) = star_ranking(&plan, &eligible, true)?;
     for oxygen in representatives {
-        if mandatory.iter().any(|&i| sites[i].2 == oxygen) {
+        if !best_acids.iter().any(|&i| sites[i].2 == oxygen) {
             continue;
         }
         let acid = plan
@@ -811,10 +841,14 @@ fn partial_star(
             &plan.components,
             &facts,
             acid,
-            Some(if mandatory.is_empty() {
+            Some(if best_acids.len() > 1 {
                 "P-51.3.2.1/P-45.5"
             } else {
-                "P-44.3.2/P-45.1/P-65.6.3.3.4.2"
+                rules
+                    .last()
+                    .or(plan.acid_criteria.last())
+                    .copied()
+                    .ok_or_else(|| invalid("missing diacid criterion"))?
             }),
         )?
         .ok_or_else(|| unresolved("one possible acid lacks a complete organyl map"))?;
@@ -840,6 +874,12 @@ fn partial_allocation(
     let keep = (0..sites.len())
         .filter(|i| !omit.contains(i))
         .collect::<Vec<_>>();
+    if keep
+        .iter()
+        .any(|&i| plan.arms[i].acid_class != plan.arms[keep[0]].acid_class)
+    {
+        return Err(invalid("mixed oriented acid classes in multiplication"));
+    }
     let mut ids = plan.components.components[plan.central_index].clone();
     for &i in omit {
         ids.extend(fragments[i].0.atoms.iter().map(|a| a.id.clone()));
