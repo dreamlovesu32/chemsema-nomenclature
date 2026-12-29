@@ -246,21 +246,19 @@ impl CompoundOrganyl {
         // P15.3.1.2.2.4 and frozen24June2020 P65 erratum: terminal
         // component's low locant faces the multiplied ester; cite that end last.
         let n = self.arms[0].path.len();
-        if !self.extra.is_empty() {
+        let arm = if !self.extra.is_empty() {
             let labels = &self.local_labels;
             let digits = labels
                 .iter()
                 .map(usize::to_string)
                 .collect::<Vec<_>>()
                 .join(",");
-            return Ok(format!(
-                "{head}{}({}ane-{digits}-{}yl)",
-                multiplier(self.arms.len())?,
+            format!(
+                "{}ane-{digits}-{}yl",
                 crate::english::plan::carbon_root(n)?,
                 multiplier(labels.len())?
-            ));
-        }
-        let arm = if n == 1 {
+            )
+        } else if n == 1 {
             "methylene".into()
         } else {
             format!("{}ane-{n},1-diyl", crate::english::plan::carbon_root(n)?)
@@ -278,7 +276,11 @@ impl CompoundOrganyl {
                         .find(|(z, _)| *z == h.element)
                         .ok_or_else(|| pending(&format!("unmapped halo atom {}", h.atom)))?;
                     Ok(Substituent {
-                        locant: h.locant,
+                        locant: if self.local_labels.first() == Some(&1) {
+                            n + 1 - h.locant
+                        } else {
+                            h.locant
+                        },
                         base_name: word.into(),
                         alphabet_key: word.into(),
                         complex: false,
@@ -357,7 +359,13 @@ pub(super) fn polyvalent(
         if c.atomic_number != 6 {
             return Ok(None);
         }
-        if c.implicit_hydrogens == 2 {
+        // Count halides as H only for terminal detection. walk_arm
+        // still checks their bonds and records every real atom.
+        let halo_count = adjacent(g, &c.id)
+            .iter()
+            .filter(|(a, _)| matches!(a.atomic_number, 9 | 17 | 35 | 53))
+            .count();
+        if usize::from(c.implicit_hydrogens) + halo_count == 2 {
             terminals.insert(oxygen.clone());
         } else {
             extra.push((c.id.clone(), oxygen.clone()));
@@ -390,11 +398,7 @@ pub(super) fn polyvalent(
     let Some(mut p) = plan(&skeleton, &terminals)? else {
         return Ok(None);
     };
-    if p.arms
-        .iter()
-        .any(|a| a.path.len() < 2 || !a.halogens.is_empty())
-        || p.dioxy_chain()
-    {
+    if p.arms.iter().any(|a| a.path.len() < 2) || p.dioxy_chain() {
         return Ok(None);
     }
     p.extra = vec![vec![]; p.arms.len()];
@@ -758,6 +762,29 @@ fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>,
     else {
         return Ok(None);
     };
+    let Some(arm) = parse_halo_arm(base)? else {
+        return Ok(None);
+    };
+    let n = arm.length;
+    let forward = labels == format!("{n},1");
+    if !forward && labels != format!("1,{n}") {
+        return Err(pending("nonterminal oxyalkylene arm"));
+    }
+    let qualified = forward && term == "bis" && arm.qualified;
+    let Some(mut written) = build_bridge(8, 0, None, n, qualified)? else {
+        return Ok(None);
+    };
+    arm.attach(&mut written, !forward)?;
+    Ok(Some(written))
+}
+
+struct HaloArm {
+    length: usize,
+    groups: Vec<(usize, u8)>,
+    qualified: bool,
+}
+
+fn parse_halo_arm(base: &str) -> Result<Option<HaloArm>, NamingFailure> {
     let Some(stem) = base.strip_suffix('e') else {
         return Ok(None);
     };
@@ -774,10 +801,6 @@ fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>,
     {
         return Ok(None);
     }
-    let forward = labels == format!("{n},1");
-    if !forward && labels != format!("1,{n}") {
-        return Err(pending("nonterminal oxyalkylene arm"));
-    }
     let mut groups = Vec::new();
     for prefix in &ast.prefixes {
         let parser::OrganicPrefixAst::Halogen {
@@ -790,46 +813,55 @@ fn written_halo_arms(inside: &str, term: &str) -> Result<Option<WrittenAlcohol>,
         if locant == 0 || locant > n {
             return Err(invalid("arm substituent outside chain"));
         }
-        groups.push((if forward { locant } else { n + 1 - locant }, atomic_number));
+        groups.push((locant, atomic_number));
     }
-    let qualified = forward && term == "bis" && !ast.unqualified_syntax && !ast.general_form;
-    let Some(mut written) = build_bridge(8, 0, None, n, qualified)? else {
-        return Ok(None);
-    };
-    crate::english::plan::check_mapped_atom_budget(written.graph.atoms.len() + 2 * groups.len())?;
-    let graph = &mut written.graph;
-    for path in written.numbering[1..].chunks_exact(n) {
-        for &(locant, z) in &groups {
-            let parent = &path[locant - 1];
-            let c = graph
-                .atoms
-                .iter_mut()
-                .find(|a| &a.id == parent)
-                .ok_or_else(|| invalid("missing arm carbon"))?;
-            c.implicit_hydrogens = c
-                .implicit_hydrogens
-                .checked_sub(1)
-                .ok_or_else(|| invalid("too many arm substituents"))?;
-            let id = format!("arm-halo-{}", graph.atoms.len());
-            graph.atoms.push(AtomV1 {
-                id: id.clone(),
-                atomic_number: z,
-                formal_charge: 0,
-                implicit_hydrogens: 0,
-                isotope: None,
-                radical: RadicalState::None,
-            });
-            graph.components[0].atoms.push(id.clone());
-            graph.bonds.push(BondV1 {
-                id: next_bond_id(graph),
-                atoms: [parent.clone(), id],
-                kind: BondKind::Single,
-                dative_direction: None,
-            });
+    Ok(Some(HaloArm {
+        length: n,
+        groups,
+        qualified: !ast.unqualified_syntax && !ast.general_form,
+    }))
+}
+
+impl HaloArm {
+    // Attach to both physical paths before reversing any written numbering.
+    fn attach(&self, written: &mut WrittenAlcohol, reverse: bool) -> Result<(), NamingFailure> {
+        let n = self.length;
+        let groups = &self.groups;
+        crate::english::plan::check_mapped_atom_budget(written.graph.atoms.len() + 2 * groups.len())?;
+        let graph = &mut written.graph;
+        for path in written.numbering[1..].chunks_exact(n) {
+            for &(locant, z) in groups {
+                let parent = &path[if reverse { n - locant } else { locant - 1 }];
+                let c = graph
+                    .atoms
+                    .iter_mut()
+                    .find(|a| &a.id == parent)
+                    .ok_or_else(|| invalid("missing arm carbon"))?;
+                c.implicit_hydrogens = c
+                    .implicit_hydrogens
+                    .checked_sub(1)
+                    .ok_or_else(|| invalid("too many arm substituents"))?;
+                let id = format!("arm-halo-{}", graph.atoms.len());
+                graph.atoms.push(AtomV1 {
+                    id: id.clone(),
+                    atomic_number: z,
+                    formal_charge: 0,
+                    implicit_hydrogens: 0,
+                    isotope: None,
+                    radical: RadicalState::None,
+                });
+                graph.components[0].atoms.push(id.clone());
+                graph.bonds.push(BondV1 {
+                    id: next_bond_id(graph),
+                    atoms: [parent.clone(), id],
+                    kind: BondKind::Single,
+                    dative_direction: None,
+                });
+            }
         }
+        crate::engine::validate_public_graph_semantics(graph)?;
+        Ok(())
     }
-    crate::engine::validate_public_graph_semantics(graph)?;
-    Ok(Some(written))
 }
 
 // Direct AST for an alkane triyl or higher-valence terminal unit.
@@ -847,9 +879,19 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
     if count < 3 {
         return Ok(None);
     }
+    let halo = if head == "oxybis" || head == "oxydi" {
+        if parent.starts_with(|c: char| c.is_ascii_digit()) {
+            parse_halo_arm(parent)?
+        } else {
+            None
+        }
+    } else {
+        None
+    };
     let Some(n) = parent
         .strip_suffix("ane")
         .and_then(crate::english::alkane::parse_alkane_root)
+        .or_else(|| halo.as_ref().map(|arm| arm.length))
     else {
         return Ok(None);
     };
@@ -880,7 +922,11 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
         ));
     }
     let mut base = None;
-    let mut qualified = parent == format!("{}ane", crate::english::plan::carbon_root(n)?)
+    let canonical_parent = match &halo {
+        Some(arm) => arm.qualified,
+        None => parent == format!("{}ane", crate::english::plan::carbon_root(n)?),
+    };
+    let mut qualified = canonical_parent
         && labels == arm_labels(n, &sites)
         && term == multiplier(count)?
         && positions
@@ -893,7 +939,7 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
     if let Some(centre) = centre
         && let Some((z, h, modifier)) = written_centre(centre)?
     {
-        qualified &= head.ends_with("di");
+        qualified &= head.ends_with(if halo.is_some() { "bis" } else { "di" });
         base = build_bridge(z, h, modifier, n, qualified)?;
     } else {
         for (i, _) in head.char_indices().skip(1) {
@@ -922,6 +968,9 @@ fn written_polyvalent(head: &str, inside: &str) -> Result<Option<WrittenAlcohol>
             centre: base.numbering.len() - 2 * n,
             length: n,
         });
+    }
+    if let Some(arm) = halo {
+        arm.attach(&mut base, labels[0] == 1)?;
     }
     let num = base.sites.len();
     let graph = &mut base.graph;

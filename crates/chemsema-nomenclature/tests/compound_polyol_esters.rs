@@ -616,6 +616,18 @@ fn halo_ether_arms_reject_the_other_parent_as_preferred() {
 fn polyvalent_alcohol_arms_map_each_ester_oxygen() {
     for (sm, word) in [
         (
+            "CC(=O)OC(Cl)C(OC(C)=O)COCC(OC(C)=O)C(Cl)OC(C)=O",
+            "oxybis(1-chloropropane-3,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)COCC(Cl)C(OC(C)=O)COC(C)=O",
+            "oxybis(3-chlorobutane-4,1,2-triyl) tetraacetate",
+        ),
+        (
+            "CC(=O)OCC(F)C(OC(C)=O)COCC(OC(C)=O)C(F)COC(C)=O",
+            "oxybis(3-fluorobutane-1,2,4-triyl) tetraacetate",
+        ),
+        (
             "CC(=O)OCC(OC(C)=O)N(C)C(OC(C)=O)COC(C)=O",
             "(methylazanediyl)di(ethane-1,1,2-triyl) tetraacetate",
         ),
@@ -733,6 +745,10 @@ fn polyvalent_alcohol_arms_keep_ambiguous_sites_and_wrong_direction_distinct() {
 fn repeated_arm_local_positions_distinguish_equal_formula_allocations() {
     let mut targets = Vec::new();
     for (sm, word) in [
+        ("CC(=O)OCC(F)C(OC(=O)CC)COCC(OC(C)=O)C(F)COC(=O)CC",
+         "oxybis(3-fluorobutane-1,2,4-triyl) 2,4′-diacetate 2′,4-dipropanoate"),
+        ("CC(=O)OCC(F)C(OC(=O)CC)COCC(OC(=O)CC)C(F)COC(C)=O",
+         "oxybis(3-fluorobutane-1,2,4-triyl) 4,4′-diacetate 2,2′-dipropanoate"),
         ("CC(=O)OCC(OC(C)=O)COCC(OC(=O)CC)COC(=O)CC",
          "oxydi(propane-3,1,2-triyl) 1,2-diacetate 1′,2′-dipropanoate"),
         ("CC(=O)OCC(OC(=O)CC)COCC(OC(C)=O)COC(=O)CC",
@@ -781,7 +797,8 @@ fn repeated_arm_local_positions_distinguish_equal_formula_allocations() {
         name: "oxydi(propane-3,1,2-triyl) 1′,2-diacetate 1,2′-dipropanoate".into(),
         language: NamingLanguage::English, kind: Some(NameKind::Preferred),
     }, &Default::default()).unwrap();
-    assert!(a.parsed.graph.is_isomorphic_to(&targets[1]).unwrap());
+    let exchanged = smiles::parse_smiles("CC(=O)OCC(OC(=O)CC)COCC(OC(C)=O)COC(=O)CC").unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&exchanged).unwrap());
     assert!(a.input_requirement.is_err());
 }
 
@@ -837,5 +854,31 @@ fn disjoint_repeated_acids_keep_both_competing_parents() {
         }, &Default::default()).unwrap();
         assert!(chemistry::same_benzene_core_representation(&g, &a.parsed.graph).unwrap());
         assert_eq!(a.input_requirement.is_ok(), preferred);
+    }
+}
+
+#[test]
+fn polyvalent_halo_arms_preserve_written_direction_and_valence() {
+    let gold = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)C(Cl)COCC(Cl)C(OC(C)=O)COC(C)=O").unwrap();
+    let input = |word: &str| NameInput {
+        name: word.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    for word in [
+        "oxybis(2-chlorobutane-1,3,4-triyl) tetraacetate",
+        "oxydi(3-chlorobutane-4,1,2-triyl) tetraacetate",
+    ] {
+        let a = analyze_name(&input(word), &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
+    for word in [
+        "oxybis(2,2-dichlorobutane-4,1,2-triyl) tetraacetate",
+        "oxybis(5-chlorobutane-4,1,2-triyl) tetraacetate",
+    ] {
+        let mut x = input(word);
+        x.kind = None;
+        assert!(name_to_structure(&x).is_err(), "{word}");
     }
 }
