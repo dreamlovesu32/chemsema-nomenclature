@@ -39,6 +39,9 @@ pub use hydropyridine::HydropyridinePlan;
 #[path="dioyl_bridge.rs"]
 mod dioyl_bridge;
 pub use dioyl_bridge::DioylBridgePlan;
+#[path="cyclic_acid_links.rs"]
+pub(super) mod cyclic_acid_links;
+pub(crate) use cyclic_acid_links::name as linked_cyclic_acid;
 #[path="multiplied_benzoate.rs"]
 mod multiplied_benzoate;
 pub(crate) use multiplied_benzoate::{free_acid as ether_benzoic_acid,read_acid as read_ether_benzoic_acid};
@@ -318,6 +321,8 @@ pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_ana
     // evidence contract. A free acid has no ester assembly or organyl ports.
     let (graph,designation,selected,section,construction)=if let Some((graph,d,selected,_))=super::acetic_parents::read(&input.name)? {
         (graph,d,Ok(selected),"P-45.1/P-51.3/P-51.5",None)
+    } else if let Some((graph,d,selected))=cyclic_acid_links::read(&input.name)? {
+        (graph,d,Ok(selected),"P-45.1/P-45.2.2/P-51.3/P-65.1.2.2.2",None)
     } else if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
         (graph,d,Ok(selected),"P-45.1.1/P-51.3",None)
     } else if let Some((graph,_,designation))=replacement::free_polyether_acid(&input.name)? {

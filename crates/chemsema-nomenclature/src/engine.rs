@@ -2654,6 +2654,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::name_acetic_parents(graph)? {
             return finish_public_name_result(named,options.kind);
         }
+        if let Some(named)=crate::english::ester_owner::linked_cyclic_acid(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::ester_owner::ether_benzoic_acid(graph)? {
             return finish_public_name_result(named,options.kind);
         }

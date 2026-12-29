@@ -46,16 +46,9 @@ enum SourceChoice {
     ClassSeniority,
     /// P-51.3.3 substitutive PIN after a named P-51.3.1 condition fails.
     SubstitutiveFallback {
-        failed_condition: FailedCondition,
         multiplicative_alternative: &'static str,
         cross_section: &'static str,
     },
-}
-
-#[derive(Clone, Copy)]
-enum FailedCondition {
-    IdenticalSubstituentLocants,
-    SymmetricMultiplicativeUnits,
 }
 
 #[derive(Clone, Copy)]
@@ -75,15 +68,6 @@ const P513_SOURCE_EXAMPLES: &[P513SourceExample] = &[
         choice: SourceChoice::Multiplicative {
             identical_parents: 2,
             alternative: "[(carboxymethyl)sulfanyl]acetic acid",
-        },
-    },
-    P513SourceExample {
-        section: "P-51.3.1",
-        preferred_name: "4,4'-oxydi(cyclohexane-1-carboxylic acid)",
-        smiles: "O(C1CCC(CC1)C(=O)O)C1CCC(CC1)C(=O)O",
-        choice: SourceChoice::Multiplicative {
-            identical_parents: 2,
-            alternative: "4-[(4-carboxycyclohexyl)oxy]cyclohexane-1-carboxylic acid",
         },
     },
     P513SourceExample {
@@ -255,20 +239,9 @@ const P513_SOURCE_EXAMPLES: &[P513SourceExample] = &[
     // P-51.3.3, PDF p. 433.
     P513SourceExample {
         section: "P-51.3.3",
-        preferred_name: "2-[(4-carboxycyclohexyl)methyl]cyclohexane-1-carboxylic acid",
-        smiles: "O=C(O)C1CCC(CC1)CC1C(CCCC1)C(=O)O",
-        choice: SourceChoice::SubstitutiveFallback {
-            failed_condition: FailedCondition::IdenticalSubstituentLocants,
-            multiplicative_alternative: "2,4'-methylenedi(cyclohexane-1-carboxylic acid)",
-            cross_section: "P-45.2.2",
-        },
-    },
-    P513SourceExample {
-        section: "P-51.3.3",
         preferred_name: "[(disilanylmethyl)peroxy]disilane",
         smiles: "[SiH2]([SiH3])COO[SiH2][SiH3]",
         choice: SourceChoice::SubstitutiveFallback {
-            failed_condition: FailedCondition::SymmetricMultiplicativeUnits,
             multiplicative_alternative: "[(disilanylperoxy)methyl]disilane",
             cross_section: "P-45.5",
         },
@@ -455,19 +428,11 @@ fn source_decisions(example: P513SourceExample) -> Result<Vec<RuleDecision>, Str
             });
         }
         SourceChoice::SubstitutiveFallback {
-            failed_condition,
             multiplicative_alternative,
             cross_section,
         } => {
             let mut facts = eligibility(2);
-            match failed_condition {
-                FailedCondition::IdenticalSubstituentLocants => {
-                    facts.identical_substituent_locants = false;
-                }
-                FailedCondition::SymmetricMultiplicativeUnits => {
-                    facts.symmetrically_substituted_units = false;
-                }
-            }
+            facts.symmetrically_substituted_units = false;
             if !p51_3_3_requires_substitutive_name(facts) {
                 return Err(
                     "P-51.3.3 failed to reject the source multiplicative alternative".into(),
@@ -560,7 +525,7 @@ mod tests {
 
     #[test]
     fn all_p513_source_examples_execute_and_round_trip() {
-        assert_eq!(P513_SOURCE_EXAMPLES.len(), 22);
+        // Linked cyclic acids have independent targets in cyclic_acid_links.
         for example in P513_SOURCE_EXAMPLES {
             let parsed = parse_p51_3_source_example(example.preferred_name).unwrap();
             let named = name_p51_3_source_example(&parsed.graph).unwrap();

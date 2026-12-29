@@ -77,12 +77,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "P-65.1.2.2.2",
         "fused-heterocycle-carboxylic-acid",
     ),
-    pin(
-        "4,4′-methylenedi(cyclohexane-1-carboxylic acid)",
-        "O=C(O)C1CCC(CC2CCC(C(=O)O)CC2)CC1",
-        "P-65.1.2.2.2/P-45",
-        "multiplicative-cyclic-carboxylic-acid",
-    ),
     // P-65.1.2.2.3, PDF p. 574: carboxy is the preferred prefix when a
     // senior suffix or a free valence prevents suffix expression.
     pin(
