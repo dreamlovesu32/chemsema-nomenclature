@@ -1017,12 +1017,37 @@ fn competing_ether_arms_keep_junior_sources_and_ambiguous_allocations_distinct()
 }
 
 #[test]
-fn competing_ether_arms_keep_unavailable_acid_selection_unresolved() {
-    let graph = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CO").unwrap();
-    let planned = english::ester_owner::plan_alcohol_polyester(&graph);
-    assert!(matches!(planned, Err(NamingFailure::Unresolved { .. })), "{planned:?}");
+fn competing_acid_preserves_unavailable_preferred_status() {
     let options = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
-    assert!(matches!(structure_to_name(&graph, &options), Err(NamingFailure::Unresolved { .. })));
+    for sm in [
+        "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CN",
+        "NCC(=O)OCC(OC(=O)CN)COCCCCCOC(C)=O",
+    ] {
+        let graph = smiles::parse_smiles(sm).unwrap();
+        assert!(matches!(
+            structure_to_name(&graph, &options),
+            Err(NamingFailure::Unsupported { rule_area, .. }) if rule_area.contains("P-100")
+        ));
+    }
+    let general = NamingOptions { kind: NameKind::Systematic, ..options };
+    for (sm, word) in [
+        (
+            "NCC(=O)OCC(OC(=O)CN)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl diglycinate",
+        ),
+        (
+            "NCCC(=O)OCC(OC(=O)CCN)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl di(β-alaninate)",
+        ),
+    ] {
+        let graph = smiles::parse_smiles(sm).unwrap();
+        assert_eq!(structure_to_name(&graph, &general).unwrap().name, word);
+        let a = analyze_name(&NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+        }, &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&graph).unwrap());
+        assert!(a.input_requirement.is_err());
+    }
 }
 
 #[test]
@@ -1108,6 +1133,98 @@ fn nitrogen_bridge_selects_complete_alcohol_arms_in_both_directions() {
         )
         .unwrap_or_else(|e| panic!("{word} {e:?}"));
         assert!(graph.is_isomorphic_to(&a.parsed.graph).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+
+#[test]
+fn competing_acid_components_keep_local_rings_and_unsaturation() {
+    for (sm, word) in [
+        (
+            "CC(=O)OCC(OC(C)=O)Cc1ccc(C(OC(=O)c2ccccc2)COC(C)=O)cc1",
+            "3-{4-[2-(acetyloxy)-1-(benzoyloxy)ethyl]phenyl}propane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CC1CCC(C(OC(=O)C2CC2)COC(C)=O)CC1",
+            "3-{4-[2-(acetyloxy)-1-(cyclopropanecarbonyloxy)ethyl]cyclohexyl}propane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)C=C",
+            "4-{2-(acetyloxy)-3-[(prop-2-enoyl)oxy]propoxy}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CO",
+            "4-{2-(acetyloxy)-3-[(hydroxyacetyl)oxy]propoxy}butane-1,2-diyl diacetate",
+        ),
+        (
+            "OCC(=O)OCC(OC(=O)CO)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl bis(hydroxyacetate)",
+        ),
+        (
+            "O=C(c1ccccc1)OCC(OC(=O)c1ccccc1)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl dibenzoate",
+        ),
+        (
+            "C=CC(=O)OCC(OC(=O)C=C)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl di(prop-2-enoate)",
+        ),
+        (
+            "C#CC(=O)OCC(OC(=O)C#C)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl di(prop-2-ynoate)",
+        ),
+        (
+            "O=C(C1CC1)OCC(OC(=O)C1CC1)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl dicyclopropanecarboxylate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)COC",
+            "4-{2-(acetyloxy)-3-[(methoxyacetyl)oxy]propoxy}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CC#N",
+            "4-{2-(acetyloxy)-3-[(cyanoacetyl)oxy]propoxy}butane-1,2-diyl diacetate",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CC(N)=O",
+            "4-{2-(acetyloxy)-3-[(3-amino-3-oxopropanoyl)oxy]propoxy}butane-1,2-diyl diacetate",
+        ),
+        (
+            "NC(=O)CC(=O)OCC(OC(=O)CC(N)=O)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl bis(3-amino-3-oxopropanoate)",
+        ),
+        (
+            "CC(=O)C(=O)OCC(OC(=O)C(=O)C)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl bis(2-oxopropanoate)",
+        ),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word);
+            graph.atoms.rotate_left(7);
+            graph.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&graph, &a.parsed.graph).unwrap());
         assert!(
             a.input_requirement.is_ok(),
             "{word} {:?}",

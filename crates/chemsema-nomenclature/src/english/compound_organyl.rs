@@ -597,8 +597,12 @@ fn next_bond_id(g:&ChemicalGraphV1)->String {let mut n=g.bonds.len();while g.bon
 // P-65.6.3.3.4.2. Two disjoint pendant polyol chains. Establish
 // the P44 key on the entire polyol before building local references.
 pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:usize)->Result<Option<AlcoholPolyesterPlan>,NamingFailure>{
-    if parts.sites.len()<3 || g.bonds.len()!=g.atoms.len() || !crate::english::plan::p45_5_simple_domain(g){return Ok(None);}
+    if parts.sites.len()<3 || !crate::english::plan::p45_5_simple_domain(g){return Ok(None);}
     let ids=&parts.components[index];
+    // Acid rings lie outside the alcohol component.
+    if g.bonds.iter().filter(|b| b.atoms.iter().all(|id| ids.contains(id))).count() != ids.len() {
+        return Ok(None);
+    }
     let carbons=g.atoms.iter().filter(|a|ids.contains(&a.id)&&a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
     if ids.len()!=carbons.len()+parts.sites.len(){return Ok(None);}
     let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|m|invalid(&m))? else{return Ok(None);};
@@ -647,6 +651,32 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
     select_chain(g, parts, &polyol, paths)
 }
 
+// Check the actual C(=O)-O ports of the junior arm. Do not infer
+// completeness from a nonempty prefix list or plan the acid twice.
+fn collect_ester_ports(
+    branch: &crate::english::plan::SubstituentAttachment,
+    ports: &mut BTreeSet<(String, String)>,
+) {
+    use crate::english::plan::SubstituentStructure as S;
+    match &branch.structure {
+        S::ChalcogenEther { atomic_number: 8, chalcogen, child, .. } => {
+            if let S::Acyl { plan } = &child.structure {
+                ports.insert((plan.carbon().to_owned(), chalcogen.clone()));
+            } else {
+                collect_ester_ports(child, ports);
+            }
+        }
+        S::SubstitutedAmino { children, .. }
+        | S::CarbonRing { branches: children, .. }
+        | S::Hydrocarbyl { branches: children, .. } => {
+            for child in children {
+                collect_ester_ports(child, ports);
+            }
+        }
+        _ => {}
+    }
+}
+
 // P-65.6.3.3.4.2. Keep every junior ester intact as a substituent
 // while comparing the two chains of the fully recovered alcohol.
 pub(super) fn select_chain(
@@ -662,20 +692,10 @@ pub(super) fn select_chain(
     if !crate::english::plan::p45_5_simple_domain(g) {
         return Ok(None);
     }
-    // P-65.6.3.3.4.2. Branching and halogenation on an independent
-    // acid do not alter the number of alcohol attachment sites. Limit
-    // the comparison to saturated acyclic carbon acids bearing halides.
-    for site in &parts.sites {
-        let acid = &parts.components[site.acid_component];
-        let edges = g.bonds.iter().filter(|b| b.atoms.iter().all(|id| acid.contains(id)));
-        if edges.clone().count() + 1 != acid.len()
-            || edges.filter(|b| !b.atoms.contains(&site.oxo)).any(|b| b.kind != BondKind::Single)
-            || g.atoms.iter().filter(|a| acid.contains(&a.id) && a.id != site.oxo)
-                .any(|a| !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53))
-        {
-            return Ok(None);
-        }
-    }
+    // P-65.6.3.3.4.2. The ester partition already proves one
+    // carboxylate port per acid. A ring or multiple bond wholly within
+    // an acid cannot change the alcohol parent. Each full candidate
+    // must still account for every ester bond in the original graph.
     let ports=parts.sites.iter().map(|s|s.oxygen.clone()).collect();
     let (paths,steps)=crate::english::plan::alcohol_parent_paths(polyol,paths,&ports)?;
     let candidate=|path:&[String]|->Result<AlcoholPolyesterPlan,NamingFailure>{
@@ -691,6 +711,17 @@ pub(super) fn select_chain(
         crate::engine::validate_public_graph_semantics(&reference)?;
         let mapped=crate::english::plan::plan_alcohol_chain_reference(&reference,path,&recovered)?.and_then(|p|p.structure)
             .ok_or_else(||pending("alcohol chain requires a complete mapped prefix"))?;
+        let mut prefixes = BTreeSet::new();
+        for branch in mapped.substituents() {
+            collect_ester_ports(branch, &mut prefixes);
+        }
+        let expected = parts.sites.iter()
+            .filter(|s| !recovered.contains(&s.oxygen))
+            .map(|s| (s.carbon.clone(), s.oxygen.clone()))
+            .collect::<BTreeSet<_>>();
+        if prefixes != expected {
+            return Err(pending("mapped prefixes must preserve every off-parent ester port"));
+        }
         finish_alcohol_plan(g,parts,reference,recovered,AlcoholOrganylPlan::Simple(mapped))?
             .ok_or_else(||pending("missing pendant alcohol plan"))
     };

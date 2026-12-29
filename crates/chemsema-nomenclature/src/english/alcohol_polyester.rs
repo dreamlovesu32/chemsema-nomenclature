@@ -47,6 +47,16 @@ fn anion(acyl:&AcylSubstituentPlan)->Result<Anion,NamingFailure> {
     Ok(Anion {word:format!("{stem}ate"),substituted:!acid.suffix_operation_prefix_records().is_empty()})
 }
 fn locant(numbering:&[String],atom:&str)->Result<usize,NamingFailure> {numbering.iter().position(|a|a==atom).map(|i|i+1).ok_or_else(||pending("polyvalent alcohol attachment is outside the selected parent; its compound organyl operation is pending"))}
+// P-16.3.4(e). A retained Greek locant is still part of the
+// multiplied acid component, just like a numerical unsaturation locant.
+fn enclose_simple_anion(word: &str) -> bool {
+    word.chars().any(|c| c.is_ascii_digit())
+        || word.split_once('-').is_some_and(|(locant, _)| {
+            locant.chars().count() == 1 && locant.starts_with(|c| ('α'..='ω').contains(&c))
+        })
+        || multiplied_simple_enclosure(word)
+}
+
 fn multiplier(n:usize)->Result<String,NamingFailure> {super::super::fundamentals::basic_numerical_term(n).map_err(|m|invalid(&m))}
 fn positions(numbering:&[String],arms:&[PolyolAcidArm])->Result<Vec<usize>,NamingFailure> {arms.iter().map(|a|locant(numbering,&a.carrier)).collect()}
 impl AlcoholPolyesterPlan {
@@ -92,7 +102,7 @@ impl AlcoholPolyesterPlan {
                 } else {word}
             }
                 else if anions[indices[0]].substituted {format!("{}{}",super::super::fundamentals::complex_numerical_term(indices.len()).map_err(|m|invalid(&m))?,enclose(&word))}
-                else {let word=if word.chars().any(|c|c.is_ascii_digit())||multiplied_simple_enclosure(&word){enclose(&word)}else{word};format!("{}{word}",super::super::fundamentals::basic_numerical_term(indices.len()).map_err(|m|invalid(&m))?)};
+                else {let word=if enclose_simple_anion(&word){enclose(&word)}else{word};format!("{}{word}",super::super::fundamentals::basic_numerical_term(indices.len()).map_err(|m|invalid(&m))?)};
             words.push(format!("{label}{multiplied}"));
         }
         // A real construction failure must surface before a deferred PIN
@@ -279,7 +289,7 @@ fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFail
         let (inner,mark)=if let Some((inner,tail,mark))=super::super::orthography::split_source_enclosure(rest).map_err(|m|invalid(&m))? {if !tail.is_empty(){continue;}(inner,Some(mark))}else{(rest,None)};
         if let Some(a)=written_anion(inner)? {
             let expected=if a.substituted{super::super::fundamentals::complex_numerical_term(count)}else{super::super::fundamentals::basic_numerical_term(count)}.map_err(|m|invalid(&m))?;
-            let enclosed=a.substituted||inner.chars().any(|c|c.is_ascii_digit())||multiplied_simple_enclosure(inner);
+            let enclosed=a.substituted||enclose_simple_anion(inner);
             let qualified=term==expected&&mark.is_some()==enclosed&&mark.is_none_or(|m|m==super::super::plan::derived_residue_marks(inner).0);
             return Ok(Some((a,count,qualified)));
         }
