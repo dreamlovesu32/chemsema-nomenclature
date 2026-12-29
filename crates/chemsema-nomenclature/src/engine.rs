@@ -2608,6 +2608,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::nitrile_ester::name(graph)? {
             return finish_public_name_result(named,options.kind);
         }
+        // P-65.6.3.3.5: only a General or retained request
+        // may select the hydrogen method on a neutral partial ester.
+        if let Some(named)=crate::english::ester_owner::name_partial(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
         // P-63.1.2 method2: a General request may select the actual
         // simple hydrocarbon organyl + alcohol construction. Its complete
         // closed domain contains no competing higher functional class.

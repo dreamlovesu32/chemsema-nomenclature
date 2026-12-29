@@ -874,7 +874,7 @@ fn allocate_arms(
 pub(super) struct WrittenAcid {
     pub(super) graph: ChemicalGraphV1,
     pub(super) sites: Vec<(String, String, String)>,
-    written_locants: [usize; 2],
+    pub(super) written_locants: [usize; 2],
     pub(super) qualified: bool,
     general: bool,
     pub(super) substituted: bool,

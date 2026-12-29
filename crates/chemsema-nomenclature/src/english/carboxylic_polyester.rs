@@ -208,7 +208,7 @@ pub(super) fn has_acyloxy(child: &SubstituentAttachment) -> bool {
 }
 // P-65.6.3.2.3: the same ester C/O/O may be exterior
 // (alkoxycarbonyl) or incorporated (coincident oxo and alkoxy).
-fn ester_bearing_organyl(child: &SubstituentAttachment) -> bool {
+pub(super) fn ester_bearing_organyl(child: &SubstituentAttachment) -> bool {
     use SubstituentStructure as S;
     let (S::CarbonRing { branches, .. } | S::Hydrocarbyl { branches, .. }) = &child.structure
     else {

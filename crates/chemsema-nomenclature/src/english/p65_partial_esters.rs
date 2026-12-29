@@ -1,6 +1,6 @@
 //! P-65.6.3.3.5 partial esters of polybasic acids and their salts.
 
-use super::alkane::ALKANE_ROOTS;
+use super::ester_owner::partial;
 use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -51,42 +51,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "CCOC(=O)CC(O)(C(=O)[O-])CC(=O)O.[K+]",
         "component-retained",
     ),
-    source(
-        "1-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
-        NameKind::Systematic,
-        "O=C(O)c1c(Cl)cccc1C(=O)OCC",
-        "component-hydrogen",
-    ),
-    source(
-        "1-ethyl hydrogen 3-chlorophthalate",
-        NameKind::Retained,
-        "O=C(O)c1c(Cl)cccc1C(=O)OCC",
-        "component-retained",
-    ),
-    source(
-        "2-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
-        NameKind::Systematic,
-        "O=C(O)c1c(C(=O)OCC)c(Cl)ccc1",
-        "component-hydrogen",
-    ),
-    source(
-        "2-ethyl hydrogen 3-chlorophthalate",
-        NameKind::Retained,
-        "O=C(O)c1c(C(=O)OCC)c(Cl)ccc1",
-        "component-retained",
-    ),
-    source(
-        "5-butyl hydrogen 2-methylpentanedioate",
-        NameKind::Systematic,
-        "CCCCOC(=O)CCC(C)C(=O)O",
-        "component-hydrogen",
-    ),
-    source(
-        "5-butyl hydrogen 2-(acetyloxy)-2-methylpentanedioate",
-        NameKind::Systematic,
-        "CCCCOC(=O)CCC(C)(OC(=O)C)C(=O)O",
-        "component-hydrogen",
-    ),
 ];
 
 const fn source(
@@ -136,7 +100,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAcid)&&ordinary_partial_facts(graph)? {return plan.render();}
         }
     }
-    for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
+    for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind && graph.atoms.iter().any(|a|a.formal_charge!=0)) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
             .map_err(invalid)?
@@ -144,17 +108,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             return Ok(result(source));
         }
     }
-    if kind==NameKind::Systematic && has_one_free_acid_and_one_ester(graph) {
-        for acid in 2..ALKANE_ROOTS.len() {
-            for alcohol in 1..ALKANE_ROOTS.len() {
-                let candidate = linear_partial_ester_graph(acid, alcohol)?;
-                if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                    let name = general_linear_partial_name(acid, alcohol);
-                    return Ok(generated_partial_result(&name, kind));
-                }
-            }
-        }
-    }
+    if let Some(result)=partial::general(graph,kind)? {return Ok(result);}
     Err(unsupported(
         "graph is not a reviewed P-65.6.3.3.5 partial ester",
     ))
@@ -192,17 +146,12 @@ pub(crate) fn parse_p65_6_3_3_5(
             }
         }
     }
-    let generated = if kind==NameKind::Systematic {parse_general_linear_partial_name(name)}else{None};
-    if let Some((acid, alcohol)) = generated {
-        let graph = linear_partial_ester_graph(acid, alcohol)?;
-        let canonical_name = general_linear_partial_name(acid, alcohol);
-        let named = generated_partial_result(&canonical_name, kind);
-        return Ok(P656335ParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-            kind,
-        });
+    if kind!=NameKind::Preferred {
+        if let Some(source)=partial::read(name)? {
+            if !source.designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("unqualified hydrogen ester source"));}
+            let named = generated_partial_result(name, kind);
+            return Ok(P656335ParseResult {graph:source.graph,canonical_name:named.name,decisions:named.decisions,kind});
+        }
     }
     let source = SOURCE_NAMES
         .iter()
@@ -224,93 +173,6 @@ fn ordinary_partial_facts(graph:&ChemicalGraphV1)->Result<bool,NamingFailure> {
     let f=crate::chemistry::functional_occurrences(graph).map_err(invalid)?;
     Ok(f.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {..}))
         &&f.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Ester {..}|crate::chemistry::FunctionalOccurrence::ChalcogenEster {..})))
-}
-
-fn alkyl_count(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("yl")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count > 0)
-}
-
-fn acid_count_from_dioate(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("anedioate")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 2)
-}
-
-fn general_linear_partial_name(acid: usize, alcohol: usize) -> String {
-    format!(
-        "{}yl hydrogen {}anedioate",
-        ALKANE_ROOTS[alcohol], ALKANE_ROOTS[acid]
-    )
-}
-
-fn parse_general_linear_partial_name(name: &str) -> Option<(usize, usize)> {
-    let (organyl, anion) = name.split_once(" hydrogen ")?;
-    Some((acid_count_from_dioate(anion)?, alkyl_count(organyl)?))
-}
-
-fn linear_partial_ester_graph(
-    acid: usize,
-    alcohol: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.6.3.3.5: preserve one free acid end and esterify the other end of
-    // the same linear dibasic acid component.
-    let smiles = format!(
-        "OC(=O){}C(=O)O{}",
-        "C".repeat(acid - 2),
-        "C".repeat(alcohol)
-    );
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn has_one_free_acid_and_one_ester(graph: &ChemicalGraphV1) -> bool {
-    let mut free = 0usize;
-    let mut ester = 0usize;
-    for center in graph.atoms.iter().filter(|atom| atom.atomic_number == 6) {
-        let has_oxo = graph.bonds.iter().any(|bond| {
-            bond.kind == crate::graph::BondKind::Double
-                && bond.atoms.contains(&center.id)
-                && bond.atoms.iter().any(|id| {
-                    graph
-                        .atoms
-                        .iter()
-                        .any(|atom| atom.id == *id && atom.atomic_number == 8)
-                })
-        });
-        if !has_oxo {
-            continue;
-        }
-        for oxygen in graph.atoms.iter().filter(|atom| atom.atomic_number == 8) {
-            if !graph.bonds.iter().any(|bond| {
-                bond.kind == crate::graph::BondKind::Single
-                    && bond.atoms.contains(&center.id)
-                    && bond.atoms.contains(&oxygen.id)
-            }) {
-                continue;
-            }
-            if oxygen.implicit_hydrogens == 1 {
-                free += 1;
-            } else if graph.bonds.iter().any(|bond| {
-                bond.kind == crate::graph::BondKind::Single
-                    && bond.atoms.contains(&oxygen.id)
-                    && bond.atoms.iter().any(|id| {
-                        id != &center.id
-                            && graph
-                                .atoms
-                                .iter()
-                                .any(|atom| atom.id == *id && atom.atomic_number == 6)
-                    })
-            }) {
-                ester += 1;
-            }
-        }
-    }
-    free == 1 && ester == 1
 }
 
 fn generated_partial_result(name: &str, kind: NameKind) -> NamingResult {
@@ -394,12 +256,51 @@ fn invalid(message: impl Into<String>) -> NamingFailure {
 mod tests {
     use super::*;
 
+    const NEUTRAL_TARGETS:&[SourceName]=&[
+    source(
+        "1-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
+        NameKind::Systematic,
+        "O=C(O)c1c(Cl)cccc1C(=O)OCC",
+        "component-hydrogen",
+    ),
+    source(
+        "1-ethyl hydrogen 3-chlorophthalate",
+        NameKind::Retained,
+        "O=C(O)c1c(Cl)cccc1C(=O)OCC",
+        "component-retained",
+    ),
+    source(
+        "2-ethyl hydrogen 3-chlorobenzene-1,2-dicarboxylate",
+        NameKind::Systematic,
+        "O=C(O)c1c(C(=O)OCC)c(Cl)ccc1",
+        "component-hydrogen",
+    ),
+    source(
+        "2-ethyl hydrogen 3-chlorophthalate",
+        NameKind::Retained,
+        "O=C(O)c1c(C(=O)OCC)c(Cl)ccc1",
+        "component-retained",
+    ),
+    source(
+        "5-butyl hydrogen 2-methylpentanedioate",
+        NameKind::Systematic,
+        "CCCCOC(=O)CCC(C)C(=O)O",
+        "component-hydrogen",
+    ),
+    source(
+        "5-butyl hydrogen 2-(acetyloxy)-2-methylpentanedioate",
+        NameKind::Systematic,
+        "CCCCOC(=O)CCC(C)(OC(=O)C)C(=O)O",
+        "component-hydrogen",
+    ),
+    ];
     #[test]
     fn every_source_name_parses_to_a_supported_graph() {
-        for source in SOURCE_NAMES {
+        for source in SOURCE_NAMES.iter().chain(NEUTRAL_TARGETS) {
             let parsed = parse_p65_6_3_3_5(source.name, source.kind).unwrap();
             let named = name_with_kind(&parsed.graph, source.kind).unwrap();
             assert_eq!(named.kind, source.kind);
+            assert!(parsed.graph.is_isomorphic_to(&source_graph(source).unwrap()).unwrap());
         }
     }
 
