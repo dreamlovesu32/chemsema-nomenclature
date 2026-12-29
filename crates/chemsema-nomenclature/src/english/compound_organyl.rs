@@ -558,12 +558,14 @@ fn linear_arm(inside:&str)->Result<Option<(usize,bool)>,NamingFailure>{
 // P-65.6.3.3.4.2 General multiplicative method. Each diacid OH
 // oxygen becomes a bridge. Only the outer OHs receive anion groups.
 pub(super) fn dioyl(word:&str)->Result<Option<WrittenAlcohol>,NamingFailure>{
- let Some((base,arm))=word.split_once("dioylbis(oxy")else{return Ok(None);};
+ let Some((base,arm))=word.split_once("bis(oxy")else{return Ok(None);};
  let Some(inside)=arm.strip_suffix(')')else{return Ok(None);};
  if inside.contains(['(',')','[',']','{','}']) {return Ok(None);}
  let Some((length,direction))=linear_arm(inside)? else{return Ok(None);};
- let Some(ast)=parser::parse_organic_ast(&format!("{base}dioic acid"))? else{return Ok(None);};
- if ast.carbons<3 || base!=format!("{}ane",crate::english::plan::carbon_root(ast.carbons)?)
+ let Some(n) = super::super::dioyl_bridge::dioyl_length(base)? else {return Ok(None);};
+ let acid=if n==2 {"oxalic acid".into()}else{format!("{}anedioic acid",crate::english::plan::carbon_root(n)?)};
+ let Some(ast)=parser::parse_organic_ast(&acid)? else{return Ok(None);};
+ if ast.carbons!=n
      || !matches!(ast.principal,parser::OrganicPrincipalAst::Polyacid {external:false,..}) {return Ok(None);}
  let (mut graph,group)=parser::interpret_suffix_parent_ast(&ast)?;
  let Some(parser::OrganicPrincipalGroupAtoms::Polyacid {sites})=group else{return Ok(None);};

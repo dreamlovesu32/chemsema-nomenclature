@@ -1232,3 +1232,105 @@ fn competing_acid_components_keep_local_rings_and_unsaturation() {
         );
     }
 }
+
+#[test]
+fn oxalyl_bridge_and_outer_oxalates_keep_both_carbonyls() {
+    for (sm, word) in [
+        (
+            "COC(=O)CCC(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
+            "dimethyl oxalylbis(oxy-2,1-phenylene)dibutanedioate",
+        ),
+        (
+            "COC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)OC",
+            "dimethyl oxalylbis(oxy-2,1-phenylene)dioxalate",
+        ),
+        (
+            "CCOC(=O)CC(=O)Oc1ccc(OC(=O)C(=O)Oc2ccc(OC(=O)CC(=O)OC)cc2)cc1",
+            "ethyl methyl oxalylbis(oxy-4,1-phenylene)dipropanedioate",
+        ),
+        (
+            "COC(=O)C(=O)Oc1ccccc1OC(=O)CCC(=O)Oc1ccccc1OC(=O)C(=O)OC",
+            "bis(2-{[methoxy(oxo)acetyl]oxy}phenyl) butanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)Oc1ccccc1OC(=O)C(=O)Oc1cccc(OC(=O)CCC(=O)OC)c1",
+            "2-[({3-[(4-methoxy-4-oxobutanoyl)oxy]phenoxy}(oxo)acetyl)oxy]phenyl methyl butanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)CC(=O)OC",
+            "2-[({2-[(3-methoxy-3-oxopropanoyl)oxy]phenoxy}(oxo)acetyl)oxy]phenyl methyl butanedioate",
+        ),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word);
+            graph.atoms.rotate_left(7);
+            graph.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&graph, &a.parsed.graph).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+
+#[test]
+fn oxalyl_general_aliases_do_not_replace_the_preferred_prefix() {
+    for (sm, word) in [
+        (
+            "COC(=O)CCC(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
+            "dimethyl ethanedioylbis(oxy-2,1-phenylene)dibutanedioate",
+        ),
+        (
+            "COC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)OC",
+            "dimethyl oxalylbis(oxy-2,1-phenylene)diethanedioate",
+        ),
+        (
+            "CC(=O)OCCOC(=O)C(=O)OCCOC(C)=O",
+            "oxalylbis(oxyethane-2,1-diyl) diacetate",
+        ),
+        (
+            "COC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)Oc1ccccc1OC(=O)C(=O)OC",
+            "oxalylbis(oxy-2,1-phenylene) bis(methyl oxalate)",
+        ),
+        (
+            "CC(=O)OCCOC(=O)C(=O)OCCOC(=O)CC",
+            "ethanedioylbis(oxyethane-2,1-diyl) acetate propanoate",
+        ),
+    ] {
+        let graph = smiles::parse_smiles(sm).unwrap();
+        let a = analyze_name(&NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: Some(NameKind::Preferred),
+        }, &Default::default()).unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&graph, &a.parsed.graph).unwrap());
+        assert_eq!(a.supplied.general_use, Some(true), "{word}");
+        assert!(a.input_requirement.is_err());
+    }
+    for word in [
+        "oxalobis(oxyethane-2,1-diyl) diacetate",
+        "dimethyl oxalobis(oxy-2,1-phenylene)dioxalate",
+    ] {
+        assert!(name_to_structure(&NameInput {
+            name: word.into(), language: NamingLanguage::English, kind: None,
+        }).is_err());
+    }
+}

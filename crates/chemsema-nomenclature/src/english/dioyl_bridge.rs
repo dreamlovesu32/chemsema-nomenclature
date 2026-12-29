@@ -50,7 +50,7 @@ fn acid_path(
         previous = Some(id.clone());
         path.push(n.id.clone());
     }
-    (path.len() >= 3 && path.len() + 2 == ids.len() && path.last() == Some(&b.carbon))
+    (path.len() >= 2 && path.len() + 2 == ids.len() && path.last() == Some(&b.carbon))
         .then_some(path)
 }
 fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Option<Side> {
@@ -253,8 +253,8 @@ impl DioylBridgePlan {
         }
         let a = &self.sides[0];
         let head = self.terminals.words(None)?;
-        let center = plan::carbon_root(self.center.len())?;
-        let acid = format!("{}anedioate", plan::carbon_root(a.acid.len())?);
+        let center = dioyl_word(self.center.len())?;
+        let acid = diacid_word(a.acid.len())?;
         let acid = if multiplied_simple_enclosure(&acid) {
             enclose(&acid)
         } else {
@@ -262,12 +262,18 @@ impl DioylBridgePlan {
         };
         let mut n = result(
             format!(
-                "{head} {center}anedioylbis(oxy-{},1-phenylene)di{acid}",
+                "{head} {center}bis(oxy-{},1-phenylene)di{acid}",
                 a.link
             ),
             NameKind::Preferred,
             SECTION,
         );
+        if self.center.len() == 2 || a.acid.len() == 2 {
+            n.decisions.push(trace(
+                "P-65.1.1.1/P-65.1.7.2.1",
+                "two adjacent carbonyls retain oxalyl as a bridge or oxalate as an acid component",
+            ));
+        }
         if self.center.len() != a.acid.len() {
             n.decisions.push(trace("P-44.3.2/P-51.3.1", "both outer diacids are longer than the central dioyl path and have equivalent linking groups"));
         }
@@ -280,10 +286,25 @@ struct Written {
     acid: usize,
     link: usize,
 }
+// P-65.1.1.1 and P-65.1.7.2.1. Oxalyl is the two-port
+// residue, distinct from the one-port oxalo prefix.
+fn dioyl_word(n: usize) -> Result<String, NamingFailure> {
+    Ok(if n == 2 { "oxalyl".into() } else { format!("{}anedioyl", plan::carbon_root(n)?) })
+}
+
+fn diacid_word(n: usize) -> Result<String, NamingFailure> {
+    Ok(if n == 2 { "oxalate".into() } else { format!("{}anedioate", plan::carbon_root(n)?) })
+}
+
+pub(super) fn dioyl_length(word: &str) -> Result<Option<usize>, NamingFailure> {
+    if word == "oxalyl" { return Ok(Some(2)); }
+    word.strip_suffix("dioyl").map(diacid).transpose()
+}
+
 fn diacid(base: &str) -> Result<usize, NamingFailure> {
     base.strip_suffix("ane")
         .and_then(alkane::parse_alkane_root)
-        .filter(|n| *n >= 3)
+        .filter(|n| *n >= 2)
         .ok_or_else(|| failure("straight-chain dioyl or diacid required"))
 }
 impl Written {
@@ -306,14 +327,14 @@ impl Written {
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    let Some((head, body)) = name.split_once("dioylbis(oxy-") else {
+    let Some((head, body)) = name.split_once("bis(oxy-") else {
         return Ok(None);
     };
     let Some((labels, tail)) = body.split_once("-phenylene)") else {
         return Ok(None);
     };
     let (groups, base) = head.rsplit_once(' ').unwrap_or(("", head));
-    let center = diacid(base)?;
+    let Some(center) = dioyl_length(base)? else { return Ok(None) };
     let (left, right) = labels
         .split_once(',')
         .ok_or_else(|| invalid("need both phenylene locants"))?;
@@ -330,7 +351,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let link = 1 + x.abs_diff(y).min(6 - x.abs_diff(y));
     let mut syntax = ordinary_locant_spelling(left, link)
         && right == "1"
-        && base == format!("{}ane", plan::carbon_root(center)?);
+        && (base == dioyl_word(center)? || base == "ethanedioyl");
     let (repeated, acid) = if groups.is_empty() {
         let Some((inside, rest, mark)) = crate::english::orthography::split_source_enclosure(
             tail.strip_prefix(" bis")
@@ -345,8 +366,7 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
         }
         syntax &= mark == plan::derived_residue_marks(inside).0;
         let (alcohol, acid) = inside
-            .strip_suffix("dioate")
-            .and_then(|s| s.split_once(' '))
+            .split_once(' ')
             .ok_or_else(|| invalid("missing multiplied ester"))?;
         (Some(alcohol), acid)
     } else {
@@ -358,13 +378,14 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
             .and_then(|s| s.strip_suffix(')'))
             .unwrap_or(raw);
         syntax &= (unit != raw) == multiplied_simple_enclosure(unit);
-        let acid = unit
-            .strip_suffix("dioate")
-            .ok_or_else(|| invalid("missing acid suffix"))?;
-        (None, acid)
+        (None, unit)
     };
-    let n = diacid(acid)?;
-    syntax &= acid == format!("{}ane", plan::carbon_root(n)?);
+    let n = if acid == "oxalate" {
+        2
+    } else {
+        diacid(acid.strip_suffix("dioate").ok_or_else(|| invalid("missing acid suffix"))?)?
+    };
+    syntax &= acid == diacid_word(n)? || acid == "ethanedioate";
     let (reference, ports) = Written {
         center,
         acid: n,
@@ -400,7 +421,11 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     };
     // A shorter pair can form a multiplicative source, but the
     // senior central diacid owns the substitutive preferred name.
-    let d = if center > n { D::GeneralSystematic } else { d };
+    let d = if center > n || base == "ethanedioyl" || acid == "ethanedioate" {
+        D::GeneralSystematic
+    } else {
+        d
+    };
     let (construction, selected) = match select_carboxylic(&graph) {
         Ok(Some(p)) => {
             let selected = p.render(NameKind::Preferred);
