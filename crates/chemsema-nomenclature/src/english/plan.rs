@@ -1223,7 +1223,7 @@ impl MappedNamePlan {
         }
         if amido_prefix::amino_parent_without_selected_pin(self) {
             result.warnings.push("P-100/P-103: the frozen edition has not selected an overall PIN for this retained amino-acid parent domain; the complete General construction is verified".into());
-            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p100.amino-parent-pin-scope".into(),source_section:"P-100/P-103.1.1/P-103.2.3/P-103.2.6".into(),summary:"retained the complete permitted General construction while distinguishing unassigned edition PIN scope from an unimplemented selection rule".into()});
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-100".into(),source_section:"P-100/P-103.1.1/P-103.2.3/P-103.2.6".into(),summary:"retained the complete permitted General construction while distinguishing unassigned edition PIN scope from an unimplemented selection rule".into()});
         }
         Ok(result)
     }

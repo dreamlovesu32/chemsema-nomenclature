@@ -64,17 +64,18 @@ fn p45_1_2_cross_family_source_assemblies_are_public_and_bidirectional() {
         "[phosphanetriyltris(methylene)]tris(phosphonic acid)",
         "1,1',1''-({[(diphenylmethyl)sulfanyl]diphenylmethoxy}methanetriyl)tribenzene",
     ] {
+        let kind=if name.contains("tetraacetic acid"){NameKind::Systematic}else{NameKind::Preferred};
         let parsed = name_to_structure(&NameInput {
             name: name.into(),
             language: NamingLanguage::English,
-            kind: Some(NameKind::Preferred),
+            kind: Some(kind),
         })
         .unwrap();
         let named = structure_to_name(
             &parsed.graph,
             &NamingOptions {
                 language: NamingLanguage::English,
-                kind: NameKind::Preferred,
+                kind: kind,
             },
         )
         .unwrap();

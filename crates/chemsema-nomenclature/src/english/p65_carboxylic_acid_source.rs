@@ -151,32 +151,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "P-65.1.2.4/P-14.4",
         "nondetachable-hydro-prefix-low-locants",
     ),
-    #[cfg(test)]
-    pin(
-        "2,2′,2″,2‴-(ethane-1,2-diyldinitrilo)tetraacetic acid",
-        "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
-        "P-65.1.2.4/P-15.3.2.1",
-        "multiplicative-tetraacid",
-    ),
-    #[cfg(test)]
-    general(
-        "N,N′-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]",
-        "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
-        "P-65.1.2.4/P-15.3.2.1",
-        "substitutive-glycine-general-alternative",
-    ),
-    pin(
-        "N-(carboxymethyl)-N′-(2-hydroxyethyl)-N,N′-(ethane-1,2-diyl)diglycine",
-        "O=C(O)CN(CCN(CCO)CC(=O)O)CC(=O)O",
-        "P-65.1.2.4",
-        "substituted-diglycine",
-    ),
-    general(
-        "2,2′-({2-[(carboxymethyl)(2-hydroxyethyl)amino]ethyl}azanediyl)diacetic acid",
-        "O=C(O)CN(CCN(CCO)CC(=O)O)CC(=O)O",
-        "P-65.1.2.4",
-        "systematic-triacid-general-alternative",
-    ),
 ];
 
 const REJECTED_SOURCE_NAMES: &[&str] = &[

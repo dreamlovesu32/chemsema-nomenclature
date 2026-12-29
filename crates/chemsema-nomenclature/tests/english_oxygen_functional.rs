@@ -850,25 +850,25 @@ fn public_p51_3_3_asymmetry_forces_the_substitutive_pin() {
 
 #[test]
 fn public_p51_3_2_maximizes_identical_parent_occurrences() {
-    let preferred = "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid";
+    let systematic = "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid";
     let parsed = name_to_structure(&NameInput {
-        name: preferred.into(),
+        name: systematic.into(),
         language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
+        kind: Some(NameKind::Systematic),
     })
     .unwrap();
     let named = structure_to_name(
         &parsed.graph,
         &NamingOptions {
             language: NamingLanguage::English,
-            kind: NameKind::Preferred,
+            kind: NameKind::Systematic,
         },
     )
     .unwrap();
     let target=parse_smiles("O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O").unwrap();
     assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
     // P-16.9: keep every prime, accepting its equivalent typographical representation.
-    assert_eq!(named.name.replace('‴',"′′′").replace('″',"′′").replace('′',"'"), preferred);
+    assert_eq!(named.name.replace('‴',"′′′").replace('″',"′′").replace('′',"'"), systematic);
     assert!(
         named
             .decisions
@@ -2104,15 +2104,18 @@ fn repeated_acid_ports_keep_real_sites_and_general_sources() {
         ("O=C(O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O","2,2′,2″,2‴-(ethane-1,2-diyldinitrilo)tetraacetic acid","N,N'-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]"),
         ("O=C(O)CN(CC(=O)O)CCCN(CC(=O)O)CC(=O)O","2,2′,2″,2‴-(propane-1,3-diyldinitrilo)tetraacetic acid","N,N′-(propane-1,3-diyl)bis[N-(carboxymethyl)glycine]"),
     ] {
+        // P-100/P-103.2.3 does not promote the result of a local
+        // P-45.1.2 comparison to a global PIN for glycine derivatives.
+        let request=if sm.contains('N'){NameKind::Systematic}else{options.kind};
         let mut g=parse_smiles(sm).unwrap();
         let original=g.clone();
         g.atoms.sort_by_key(|a|a.id.bytes().fold(0u32,|v,b|(v*37+u32::from(b))%101));
         g.bonds.reverse();
-        let named=structure_to_name(&g,&options).unwrap_or_else(|err|panic!("{sm} {err:?}"));
+        let named=structure_to_name(&g,&NamingOptions{language:options.language,kind:request}).unwrap_or_else(|err|panic!("{sm} {err:?}"));
         assert_eq!(named.name,pin);
         chemsema_nomenclature::rules::validate_decision_trace(&named.decisions).unwrap();
         for word in [pin,&pin.replace('\'',"′").replace('″',"′′").replace('‴',"′′′")]{
-            let p=name_to_structure(&input(word,Some(options.kind))).unwrap_or_else(|e|panic!("{word} {e:?}"));
+            let p=name_to_structure(&input(word,Some(request))).unwrap_or_else(|e|panic!("{word} {e:?}"));
             assert!(p.graph.is_isomorphic_to(&original).unwrap(),"{word}");
         }
         let a=chemsema_nomenclature::analyze_name(&input(general,Some(options.kind)),&Default::default()).unwrap();
@@ -2120,11 +2123,12 @@ fn repeated_acid_ports_keep_real_sites_and_general_sources() {
         assert!(a.parsed.graph.is_isomorphic_to(&original).unwrap());
         assert!(name_to_structure(&input(general,Some(NameKind::Systematic))).is_ok(),"{general}");
     }
+    let general_options=NamingOptions{language:options.language,kind:NameKind::Systematic};
     let long=format!("O=C(O)CN(CC(=O)O){}N(CC(=O)O)CC(=O)O","C".repeat(21));
     let pin="2,2′,2″,2‴-(henicosane-1,21-diyldinitrilo)tetraacetic acid";
     let target=parse_smiles(&long).unwrap();
-    assert_eq!(structure_to_name(&target,&options).unwrap().name,pin);
-    assert!(name_to_structure(&input(pin,Some(options.kind))).unwrap().graph.is_isomorphic_to(&target).unwrap());
+    assert_eq!(structure_to_name(&target,&general_options).unwrap().name,pin);
+    assert!(name_to_structure(&input(pin,Some(general_options.kind))).unwrap().graph.is_isomorphic_to(&target).unwrap());
     let kekule=parse_smiles("C1=C(C(=CC2=CC=CC=C12)CC(=O)O)CC(=O)O").unwrap();
     assert_eq!(structure_to_name(&kekule,&options).unwrap().name,"2,2'-(naphthalene-2,3-diyl)diacetic acid");
     for word in ["2,2'-(naphthalene-2,2-diyl)diacetic acid","2,2'-(naphthalene-0,2-diyl)diacetic acid","2,2''-(naphthalene-2,3-diyl)diacetic acid","2,2'-(2,5-phenylene)diacetic acid","2,2',2'',2'''-(propane-1,2-diyldinitrilo)tetraacetic acid"]{

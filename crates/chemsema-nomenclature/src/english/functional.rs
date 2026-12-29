@@ -2820,7 +2820,7 @@ pub(super) fn name_oxygen_for_purpose(
         return Ok(result);
     }
 
-    if let Some(result) = super::acetic_parents::name(graph)? {
+    if let Some(result) = super::acetic_parents::name(graph,NameKind::Systematic)? {
         return Ok(result);
     }
 
@@ -3858,7 +3858,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
     // directly; it no longer reaches candidate-graph/name enumeration below.
     // P-62.2.1/P-63/P-65: sharing an AST does not turn an amine suffix
     // into an oxygen-functional class. Keep this helper's ownership explicit.
-    if let Some((graph,_,named,n))=super::acetic_parents::read(name)? {
+    if let Some((graph,_,selection,n))=super::acetic_parents::read(name)? {
+        let named=match selection {Ok(result)=>result,Err(issue)=>super::acetic_parents::name(&graph,NameKind::Systematic)?.ok_or(issue)?};
         return Ok(EnglishOxygenNameParseResult {
             class: OxygenFunctionClass::CarboxylicAcid,
             carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),

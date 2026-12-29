@@ -320,7 +320,8 @@ pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_ana
     // The free acid and ester share the numbered skeleton and source
     // evidence contract. A free acid has no ester assembly or organyl ports.
     let (graph,designation,selected,section,construction)=if let Some((graph,d,selected,_))=super::acetic_parents::read(&input.name)? {
-        (graph,d,Ok(selected),"P-45.1/P-51.3/P-51.5",None)
+        let section=if selected.is_err(){"P-45.1/P-51.3/P-65.1.1.2.2/P-65.1.2.4/P-100/P-103.2.3"}else{"P-45.1/P-51.3/P-51.5"};
+        (graph,d,selected,section,None)
     } else if let Some((graph,d,selected))=cyclic_acid_links::read(&input.name)? {
         (graph,d,Ok(selected),"P-45.1/P-45.2.2/P-51.3/P-65.1.2.2.2",None)
     } else if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
