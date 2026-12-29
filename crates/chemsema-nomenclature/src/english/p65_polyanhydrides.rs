@@ -155,7 +155,7 @@ const fn general(name: &'static str, smiles: &'static str, method: Method) -> So
 }
 
 use super::ester_owner::ester_assembly::{
-    DiacidCandidate, DiacidChoice, EsterComponents, allocate, decide_diacid, fragment,
+    AcidParentCandidate, DiacidChoice, EsterComponents, allocate, decide_diacid, fragment,
     same_rooted_component,
 };
 use super::p65_anhydrides_simple::acid_plan;
@@ -205,7 +205,7 @@ pub(super) fn from_ports(
         ) {
             return Ok(None);
         }
-        let Some(c) = DiacidCandidate::from_parent(i, &parent, [sites[0].0, sites[1].0])? else {
+        let Some(c) = AcidParentCandidate::from_parent(i, &parent, [sites[0].0, sites[1].0])? else {
             return Ok(None);
         };
         candidates.push(c);

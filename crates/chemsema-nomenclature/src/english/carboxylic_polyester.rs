@@ -24,6 +24,7 @@ enum Selection {
     AlcoholParent,
     Bridge(&'static str),
     AlcoholFinalist,
+    ChainAcid(&'static str),
     BenzoatePrefixes,
     BenzoateFinalist,
 }
@@ -35,6 +36,9 @@ pub struct CarboxylicPolyesterPlan {
     numbering: Vec<String>,
     locants_required: bool,
     selection: Selection,
+    // Only a complete P-100 deferred pair may offer a second General
+    // source map. Keep the original acid carbon and numbered path.
+    general_alternative: Option<(String,Vec<String>)>,
 }
 impl CarboxylicPolyesterPlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -64,22 +68,25 @@ impl CarboxylicPolyesterPlan {
     fn has_ester_bearing_organyl(&self) -> bool {
         self.sites.iter().any(|s| ester_bearing_organyl(&s.organyl))
     }
+    fn issue(&self)->Option<NamingFailure> {
+        super::super::general::select_preferred_issue(
+            self.acid.preferred_issue().into_iter().chain(self.sites.iter()
+                .filter_map(|s|super::super::plan::substituent_preferred_issue(&s.organyl))))
+    }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
-        // A Systematic request can also return a Preferred designation.
-        // Do not lend that status to any unresolved child.
-        if let Some(issue) = super::super::general::select_preferred_issue(
-            self.sites
-                .iter()
-                .filter_map(|s| super::super::plan::substituent_preferred_issue(&s.organyl)),
-        ) {
-            return Err(issue);
+        let issue=self.issue();
+        if let Some(e)=&issue {
+            // Only a verified General parent can survive a deferred
+            // edition choice. A missing rule still blocks this operation.
+            let scope=super::super::general::preferred_name_domain_issue(
+                super::super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin);
+            if kind==NameKind::Preferred || !matches!(self.selection,Selection::ChainAcid(_))
+                || scope.as_ref()!=Some(e) {return Err(e.clone());}
         }
-        let acid = self.acid.render()?;
+        let acid=if issue.is_some(){self.acid.render_general_amino_parent()?}else{self.acid.render()?};
         // P-65.6.3.3.2.1/P-72.2.2.2.1: final anion morphology operates
         // on the selected acid suffix, never on an unanalysed input name.
-        let ordinary = acid.name.strip_suffix("ic acid").ok_or_else(|| {
-            failure("selected acid suffix has no reviewed carboxylate realization")
-        })?;
+        let amino=super::super::plan::amido_prefix::retained_amino_carboxylate(&self.acid)?;
         // P-65.1.1.2.2 (PDF569–571): these are real unsubstituted
         // straight-chain acid-parent lexical alternatives, permitting ester
         // functionalization only. Never a table of complete ester answers.
@@ -101,14 +108,19 @@ impl CarboxylicPolyesterPlan {
         } else {
             None
         };
-        let anion = if kind == NameKind::Retained {
+        let anion = if let Some((word,_))=amino {
+            word
+        } else if kind == NameKind::Retained {
             retained
                 .ok_or_else(|| {
                     failure("selected acid parent has no reviewed retained ester basis")
                 })?
                 .to_owned()
         } else {
-            format!("{ordinary}ate")
+            let stem = acid.name.strip_suffix("ic acid").ok_or_else(|| {
+                failure("selected acid suffix has no reviewed carboxylate realization")
+            })?;
+            format!("{stem}ate")
         };
         let mut groups = BTreeMap::<String, Vec<&EsterSite>>::new();
         for site in &self.sites {
@@ -160,12 +172,20 @@ impl CarboxylicPolyesterPlan {
             },
             SECTION,
         );
+        if let Some(e)=issue {
+            named.kind=NameKind::Systematic;
+            named.warnings.push(format!("P-100/P-103: amino-acid component has no selected overall PIN: {e:?}"));
+        }
         if let Selection::Bridge(rule) = self.selection {
             named.decisions.push(trace(rule,"selected the alcohol chain by length and, if tied, mapped prefix counts and locants"));
         } else if self.selection == Selection::AlcoholParent {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.1.2.2/P-44.3.2","compared actual alcohol attachments on the ring and its linear arms, keeping the other acid as an acyloxy prefix"));
         } else if self.selection == Selection::AlcoholFinalist {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-44.3.2/P-45.2/P-45.5", "equal prefix counts, locants and citation-order locants on competing chains; compared both complete organyl and anion choices"));
+        } else if self.general_alternative.is_some() {
+            named.decisions.push(trace("P-65.6.3.3.4.2/P-100/P-103","kept both complete ester cuts as General alternatives without assigning a PIN"));
+        } else if let Selection::ChainAcid(rule) = self.selection {
+            named.decisions.push(trace(&format!("P-65.6.3.3.4.2/{rule}"),"compared single acid cuts with the other ester retained as a complete prefix"));
         } else if self.sites.len() == 1 {
             named.decisions.push(trace("P-65.6.3.3.4.2/P-65.6.3.3.2.2.2/P-45.2.1/P-45.2.2/P-45.2.3","compared benzoic acid parents by prefix count, locant set and citation-order locants"));
         } else if self.selection == Selection::CompetingDiacid("P-52.2.8") {
@@ -703,6 +723,7 @@ pub(super) fn map_polyacid(
         sites: mapped,
         numbering,
         locants_required: ambiguous,
+        general_alternative: None,
         selection: if let Some(rule) = competing {
             Selection::CompetingDiacid(rule)
         } else {
@@ -712,7 +733,7 @@ pub(super) fn map_polyacid(
 }
 
 // P-44.1.1/P-45.2.1/P-65.6.3.3.4.2. Compare a pair of monoacid
-// parents only after proving the same parent skeleton and suffix count.
+// parents with equal suffix count within the same family.
 // Each candidate cuts just its own C-O bond. Hydrolysing both would
 // erase the ester prefix that decides parent seniority.
 fn competing_acids(
@@ -723,9 +744,10 @@ fn competing_acids(
     super::super::plan::check_mapped_atom_budget(original.atoms.len())?;
     let g =
         &crate::chemistry::normalized_benzene_representation(original).map_err(|m| invalid(&m))?;
+    let chain = g.bonds.len()+1==g.atoms.len();
     // Establish the same retained parent domain on BOTH sides before
     // attempting either private acid. An arbitrary aromatic atom is insufficient.
-    for site in &parts.sites {
+    for site in parts.sites.iter().filter(|_| !chain) {
         let Some((root, _)) = adjacent(g, &site.carbon)
             .into_iter()
             .find(|(a, k)| a.atomic_number == 6 && *k == BondKind::Single)
@@ -784,7 +806,7 @@ fn competing_acids(
         else {
             return Ok(None);
         };
-        if acid.parent_family()!=ParentFamily::BenzoicParent || !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid
+        if (!chain&&acid.parent_family()!=ParentFamily::BenzoicParent) || !acid.groups().iter().any(|a|a.role==GroupRole::PrincipalAcid
             && matches!(&a.occurrence,crate::chemistry::FunctionalOccurrence::Carboxyl{carbon,..} if carbon==&site.carbon)){return Ok(None);}
         // P45.2.1-.3: count, sorted locants, then locants in citation
         // order. Only a remaining tie can reach P-45.5.
@@ -796,7 +818,21 @@ fn competing_acids(
             ids,
         ));
     }
-    if candidates[0].0 == candidates[1].0 {
+    if chain {
+        use super::ester_assembly::{AcidParentCandidate,rank_acid_parents,acid_parent_section};
+        let mut parents=Vec::new();
+        for (i,(_,acid,site,_)) in candidates.iter().enumerate() {
+            let Some(candidate)=AcidParentCandidate::monoacid_chain(i,acid,&site.carbon) else{return Ok(None)};
+            parents.push(candidate);
+        }
+        let outcome=rank_acid_parents(&parents,true)?;
+        if let [winner]=outcome.winners.as_slice() {
+            let rule=acid_parent_section(outcome.steps.last().ok_or_else(||invalid("missing monoacid criterion"))?)?;
+            let (_,acid,site,ids)=candidates.swap_remove(winner.component);
+            return single_site(original,g,acid,site,ids,Selection::ChainAcid(rule));
+        }
+    }
+    if chain || candidates[0].0 == candidates[1].0 {
         let mut plans = Vec::new();
         for (_, acid, site, ids) in candidates {
             let Some(mut p) =
@@ -808,12 +844,38 @@ fn competing_acids(
                     causes: vec![],
                 });
             };
-            p.selection = Selection::BenzoateFinalist;
+            p.selection = if chain {Selection::ChainAcid("P-45.5")} else {Selection::BenzoateFinalist};
             plans.push(p);
+        }
+        // P-100/P-103: the two complete constructions can both be
+        // General even though a preferred rendering cannot break the tie.
+        // P-45.5 only orders the output here. Neither spelling becomes PIN.
+        if chain && super::super::plan::p45_5_simple_domain(g) && plans.iter().any(|p|p.issue().is_some()) {
+            let pending=|msg:&str|NamingFailure::Unresolved {
+                message:msg.into(),rule_area:"P-45.5/P-100/P-103".into(),causes:vec![],
+            };
+            let scope=super::super::general::preferred_name_domain_issue(
+                super::super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin);
+            for p in &plans {
+                if let Some(e)=p.issue().filter(|e|Some(e)!=scope.as_ref()) {return Err(e);}
+            }
+            if plans.iter().any(|p|p.issue().is_none()) {
+                return Err(pending("inconsistent amino parent scope across competing acid cuts"));
+            }
+            let [left,right]:[CarboxylicPolyesterPlan;2]=plans.try_into().map_err(|_|invalid("expected two chain cuts"))?;
+            let a=left.render(NameKind::Systematic)?;
+            let b=right.render(NameKind::Systematic)?;
+            let (mut chosen,alternative)=match super::super::preferred::compare_iupac_alphanumerical_names(&a.name,&b.name) {
+                std::cmp::Ordering::Less=>(left,right),
+                std::cmp::Ordering::Greater=>(right,left),
+                std::cmp::Ordering::Equal=>return Err(pending("distinct general ester cuts remain tied")),
+            };
+            chosen.general_alternative=Some((alternative.sites[0].carbon.clone(),alternative.numbering));
+            return Ok(Some(chosen));
         }
         let [left, right]: [CarboxylicPolyesterPlan; 2] = plans
             .try_into()
-            .map_err(|_| invalid("expected two benzoic candidates"))?;
+            .map_err(|_| invalid("expected two monoacid candidates"))?;
         return super::ester_assembly::preferred_finalist(g, left, right, |p| {
             p.render(NameKind::Preferred)
         })
@@ -860,6 +922,7 @@ fn single_site(
         sites: vec![mapped],
         numbering,
         locants_required: false,
+        general_alternative: None,
         selection,
     }))
 }
@@ -883,7 +946,7 @@ pub(super) fn competing_source(
     let plan = match plan_carboxylic_polyester(graph) {
         Ok(Some(plan)) => plan,
         Ok(None) => return Ok(None),
-        Err(e @ NamingFailure::Unresolved { .. }) => {
+        Err(e @ (NamingFailure::Unresolved { .. }|NamingFailure::Unsupported { .. })) => {
             return Ok(Some(OwnerSource {
                 graph: graph.clone(),
                 construction: None,
@@ -904,15 +967,16 @@ pub(super) fn competing_source(
         .take(ast.carbons)
         .map(|a| a.id.clone())
         .collect::<Vec<_>>();
-    let syntax = !ast.unqualified_syntax
-        && plan.sites[0].carbon == carbon
-        && super::super::rooted_residue::numbered_graph_equivalent(
-            plan.acid.graph(),
-            &written,
-            &plan.numbering,
-        );
+    let mapped=plan.sites[0].carbon==carbon
+        &&super::super::rooted_residue::numbered_graph_equivalent(plan.acid.graph(),&written,&plan.numbering);
+    let alternative=plan.general_alternative.as_ref().is_some_and(|(root,path)|root==carbon
+        &&super::super::rooted_residue::numbered_graph_equivalent(graph,&written,path));
+    let syntax=!ast.unqualified_syntax&&(mapped||alternative);
     let selected = plan.render(NameKind::Preferred);
-    let designation = (syntax && selected.is_ok()).then_some(if ast.general_form {
+    let available=selected.is_ok()||plan.render(NameKind::Systematic).is_ok();
+    let designation = (syntax && available).then_some(if ast.source_method==parser::OrganicSourceMethod::RetainedAminoAcid {
+        D::RetainedGeneral
+    } else if ast.general_form||selected.is_err() {
         D::GeneralSystematic
     } else {
         D::Preferred

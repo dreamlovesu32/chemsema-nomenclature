@@ -652,7 +652,7 @@ fn star_ranking(
     indices: &[usize],
     include_prefixes: bool,
 ) -> Result<(BTreeSet<usize>, Vec<&'static str>), NamingFailure> {
-    use super::ester_assembly::{DiacidCandidate, diacid_section, rank_diacids};
+    use super::ester_assembly::{AcidParentCandidate, acid_parent_section, rank_acid_parents};
     let ports = plan.components.polyacid_ports();
     let mut candidates = Vec::new();
     for &i in indices {
@@ -665,16 +665,16 @@ fn star_ranking(
             return Err(invalid("expected two star acid ports"));
         };
         candidates.push(
-            DiacidCandidate::from_parent(i, &arm.acid, [&left.carbon, &right.carbon])?
+            AcidParentCandidate::from_parent(i, &arm.acid, [&left.carbon, &right.carbon])?
                 .ok_or_else(|| unresolved("incomplete diacid comparison on star"))?,
         );
     }
-    let out = rank_diacids(&candidates, include_prefixes)?;
+    let out = rank_acid_parents(&candidates, include_prefixes)?;
     let sections = out
         .steps
         .iter()
         .filter(|s| s.survivors_after < s.survivors_before)
-        .map(diacid_section)
+        .map(acid_parent_section)
         .collect::<Result<Vec<_>, _>>()?;
     Ok((out.winners.iter().map(|c| c.component).collect(), sections))
 }

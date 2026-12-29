@@ -116,12 +116,17 @@ pub(crate) fn name(
     }) {
         return Ok(None);
     }
-    let acid_name = acyl.render()?.name;
-    let Some(stem) = acid_name.strip_suffix("ic acid") else {
-        return Ok(None);
+    // P-103.2.6: keep the complete retained amino-acid component
+    // including N children. Do not request a PIN from a hydrolytic reference.
+    let anion=if let Some((word,_))=plan::amido_prefix::retained_amino_carboxylate(&acyl)? {
+        word
+    } else {
+        let acid_name=acyl.render()?.name;
+        let Some(stem)=acid_name.strip_suffix("ic acid") else{return Ok(None);};
+        format!("{stem}ate")
     };
     let mut n = result(
-        format!("{} {stem}ate", parent.render()?.name),
+        format!("{} {anion}", parent.render()?.name),
         kind,
         SECTION,
     );

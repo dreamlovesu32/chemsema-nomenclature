@@ -316,8 +316,18 @@ pub(crate) fn parse_small_amino_ast(name:&str)->Result<Option<OrganicNameAst>,Na
         let (n_word,principal,mut qualified,_general)=if let Some(head)=name.strip_suffix(&acid) {(head,Principal::Acid,true,false)}
             else if let Some(head)=name.strip_suffix(&ester) {
                 let Some((organyl,nword))=head.split_once(' ')else{return Ok(None);};
-                let Some((tail,count,unit,_,q,g))=carbon_branch_token(organyl,false,false)?else{return Ok(None);};
-                if count!=1||!tail.is_empty(){return Err(NamingFailure::InvalidInput {message:"one amino-acid ester requires one monovalent organyl".into()});}
+                // P-65.6.3.2.1/P-103.2.6: an entire ester organyl is
+                // independent of the enclosed detachable-prefix grammar.
+                let (unit,q,g)=if let Some(child)=parse_carbon_residue_word(organyl)? {
+                    (child.unit,child.syntax_qualified,child.general_form)
+                } else {
+                    let Some((tail,count,unit,_,q,g))=carbon_branch_token(organyl,false,false)?else{return Ok(None);};
+                    if count!=1||!tail.is_empty(){return Err(NamingFailure::InvalidInput {message:"one amino-acid ester requires one monovalent organyl".into()});}
+                    (unit,q,g)
+                };
+                if matches!(&unit,MononuclearSubstituentAst::Hydrocarbyl {order,..} if *order!=FreeValenceOrderV1::Single) {
+                    return Err(NamingFailure::InvalidInput {message:"amino-acid ester requires a single attachment".into()});
+                }
                 (nword,Principal::Ester {organyl:Box::new(unit),double_chalcogen:8,carrier:8},q,g)
             }else{continue;};
         // P-16.2.4.1/P-103.1.1.2: beta is a following locant.

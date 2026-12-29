@@ -62,6 +62,20 @@ pub(super) fn carbon_child(
     allowed: &BTreeSet<String>,
     depth: usize,
 ) -> Result<Option<Attachment>, NamingFailure> {
+    let child=mapped_carbon_child(g,carrier,root,allowed,depth)?;
+    if let Some(issue)=child.as_ref().and_then(super::plan::substituent_preferred_issue) {return Err(issue);}
+    Ok(child)
+}
+
+// A complete parent can carry its child's PIN issue to selection. Consumers
+// without that capability must use the strict carbon_child boundary above.
+pub(super) fn mapped_carbon_child(
+    g: &ChemicalGraphV1,
+    carrier: &str,
+    root: &str,
+    allowed: &BTreeSet<String>,
+    depth: usize,
+) -> Result<Option<Attachment>, NamingFailure> {
     // P-29.2/P-29.3.2: the actual cut bond supplies the free-valence
     // order. A higher-order noncarbon carrier belongs to its own class owner.
     let Some((_, kind)) = neighbors(g, root)
@@ -431,7 +445,7 @@ fn carbon_child_on_path(
         for f in crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})? {
             let crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,..}=f else{continue;};
             if !carbons.contains(&carbon) {continue;}
-            let Some(arm)=super::plan::chalcogen_residue::attachment(g,&carbon,&oxygen,allowed,depth+1)? else{return Ok(None);};
+            let Some(arm)=super::plan::chalcogen_residue::mapped_attachment(g,&carbon,&oxygen,allowed,depth+1)? else{return Ok(None);};
             let Structure::ChalcogenEther {atoms,..}=&arm.structure else{unreachable!()};
             let mut ids=atoms.iter().cloned().collect::<BTreeSet<_>>();ids.extend([oxo.clone(),oxygen]);
             if !ids.is_subset(allowed)||!ids.is_disjoint(&covered) {return Ok(None);}
@@ -517,7 +531,7 @@ fn carbon_child_on_path(
                     {
                         return Ok(None);
                     }
-                    let Some(child) = carbon_child(g, carbon, id, &set, depth + 1)? else {
+                    let Some(child) = mapped_carbon_child(g, carbon, id, &set, depth + 1)? else {
                         return Ok(None);
                     };
                     covered.extend(set);
@@ -529,7 +543,7 @@ fn carbon_child_on_path(
                 // P-57.4/P-63.2.2: preserve a complete child beyond a real
                 // divalent carrier. Never cut a second parent connection.
                 8|16|34|52 if a.implicit_hydrogens==0 => {
-                    let Some(child)=super::plan::chalcogen_residue::attachment(g,carbon,id,allowed,depth+1)? else {return Ok(None);};
+                    let Some(child)=super::plan::chalcogen_residue::mapped_attachment(g,carbon,id,allowed,depth+1)? else {return Ok(None);};
                     let Structure::ChalcogenEther {atoms,..}=&child.structure else {unreachable!()};
                     if atoms.iter().any(|n|covered.contains(n)) {return Ok(None);}
                     covered.extend(atoms.iter().cloned());
@@ -567,7 +581,7 @@ fn carbon_child_on_path(
                                 structure:Structure::Nitroso {nitrogen:(*child).into(),oxygen:o.into()}});
                             continue;
                         }
-                        let Some(child) = carbon_child(g, id, child, &set, depth + 1)? else {
+                        let Some(child) = mapped_carbon_child(g, id, child, &set, depth + 1)? else {
                             return Ok(None);
                         };
                         covered.extend(set);

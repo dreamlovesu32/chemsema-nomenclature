@@ -84,6 +84,15 @@ fn aminooxy_attachment(g:&ChemicalGraphV1,parent:&str,oxygen:&str,allowed:&BTree
 // its atoms. A carbonyl child or cyclic reconnection cannot become an ether.
 pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BTreeSet<String>,depth:usize)
     ->Result<Option<SubstituentAttachment>,NamingFailure> {
+    let child=mapped_attachment(g,parent,carrier,allowed,depth)?;
+    if let Some(issue)=child.as_ref().and_then(substituent_preferred_issue){return Err(issue);}
+    Ok(child)
+}
+
+// P-65.6.3.3.4.2/P-100: a junior ester still has a real acyl group
+// when its recovered amino-acid parent has no selected overall PIN.
+pub(crate) fn mapped_attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BTreeSet<String>,depth:usize)
+    ->Result<Option<SubstituentAttachment>,NamingFailure> {
     let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let Some(carbons)=facts.iter().find_map(|f|match f {
         FunctionalOccurrence::DivalentChalcogenBridge {chalcogen,carbons} if chalcogen==carrier=>Some(carbons),_=>None,
@@ -105,9 +114,9 @@ pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BT
         if ids!=atoms{return Ok(None);}
         SubstituentAttachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure}
     }else if acyloxy {
-        let Some(plan)=super::super::functional_acyl::plan_acyl_substituent(g,root,&atoms)? else{return Ok(None);};
+        let Some(plan)=super::super::functional_acyl::plan_acyl_substituent_with_status(g,root,&atoms)? else{return Ok(None);};
         SubstituentAttachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}}
-    }else{let Some(child)=super::super::rooted_residue::carbon_child(g,carrier,root,&atoms,depth)? else{return Ok(None);};child};
+    }else{let Some(child)=super::super::rooted_residue::mapped_carbon_child(g,carrier,root,&atoms,depth)? else{return Ok(None);};child};
     render(atom.atomic_number,&child)?;
     Ok(Some(SubstituentAttachment {parent_atom:parent.into(),attachment_atom:carrier.into(),
         structure:SubstituentStructure::ChalcogenEther {chalcogen:carrier.into(),root:root.clone(),atoms:atoms.into_iter().collect(),atomic_number:atom.atomic_number,child:Box::new(child)}}))
@@ -143,7 +152,7 @@ pub(super) fn attachments(g:&ChemicalGraphV1,anchor:&str,excluded:&BTreeSet<Stri
         // P-44/P-46: off-path carriers belong to their complete
         // recursive carbon child, through this same attachment operation.
         if numbered_path.is_some_and(|path|!path.contains(&parent)){continue;}
-        let Some(child)=attachment(g,&parent,&chalcogen,&allowed,0)?else{return Ok(None);};
+        let Some(child)=mapped_attachment(g,&parent,&chalcogen,&allowed,0)?else{return Ok(None);};
         let SubstituentStructure::ChalcogenEther {atoms,..}=&child.structure else{unreachable!()};
         if atoms.iter().any(|a|used.contains(a)||mother.contains(a)||excluded.contains(a)){return Ok(None);}
         used.extend(atoms.iter().cloned());used.insert(chalcogen);result.push(child);

@@ -181,3 +181,90 @@ fn serine_acid_ester_and_acyl_operations_share_the_actual_c3_oxygen() {
         assert!(name_to_structure(&NameInput{kind:Some(NameKind::Preferred),..input}).is_err());
     }
 }
+
+// P-65.6.3.3.4.2/P-100/P-103.2.6. Cutting the senior ester ports
+// must leave the junior acyl and its actual N substitution intact.
+fn general_ester(sm:&str,word:&str) {
+    let mut g=smiles::parse_smiles(sm).unwrap();
+    g.atoms.rotate_left(3);
+    g.bonds.reverse();
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    assert!(structure_to_name(&g,&opts).as_ref().is_err_and(is_scope_issue),"{word}");
+    let n=structure_to_name(&g,&NamingOptions {kind:NameKind::Systematic,..opts}).unwrap();
+    assert_eq!(n.name,word);
+    assert_eq!(n.iupac_designation(),Some(D::GeneralSystematic));
+    let input=NameInput {name:word.into(),language:opts.language,kind:Some(NameKind::Systematic)};
+    let a=analyze_name(&input,&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(),"{word}");
+    assert!(a.input_requirement.is_ok(),"{word}");
+    assert_eq!(a.supplied.designation,Some(D::GeneralSystematic));
+    assert!(name_to_structure(&NameInput {kind:Some(NameKind::Preferred),..input}).is_err());
+}
+#[test]
+fn junior_acyloxy_keeps_its_own_amino_parent_and_general_name() {
+    for (sm,word) in [
+        ("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CN","4-{2-(acetyloxy)-3-[(aminoacetyl)oxy]propoxy}butane-1,2-diyl diacetate"),
+        ("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CCN","4-{2-(acetyloxy)-3-[(3-aminopropanoyl)oxy]propoxy}butane-1,2-diyl diacetate"),
+        ("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)C(C)N","4-{2-(acetyloxy)-3-[(2-aminopropanoyl)oxy]propoxy}butane-1,2-diyl diacetate"),
+        ("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CNC","4-(2-(acetyloxy)-3-{[(methylamino)acetyl]oxy}propoxy)butane-1,2-diyl diacetate"),
+        ("CC(=O)OCC(OC(C)=O)COCCOC(=O)CN","3-{2-[(aminoacetyl)oxy]ethoxy}propane-1,2-diyl diacetate"),
+        ("O=C(O)CCOC(=O)CN","3-hydroxypropanoic acid glycinate"),
+        ("O=C(O)CCOC(=O)CCN","3-hydroxypropanoic acid β-alaninate"),
+        ("O=C(O)C(COC(=O)CN)CCC","2-{[(aminoacetyl)oxy]methyl}pentanoic acid"),
+    ] { general_ester(sm,word); }
+}
+
+#[test]
+fn monoacid_cuts_can_place_the_amino_component_on_either_side() {
+    general_ester("COC(=O)CCOC(=O)CN","methyl 3-[(aminoacetyl)oxy]propanoate");
+    general_ester("COC(=O)CCCOC(=O)CCN","methyl 4-[(3-aminopropanoyl)oxy]butanoate");
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (sm,word) in [
+        ("COC(=O)CCOC(=O)C(C)N","3-methoxy-3-oxopropyl alaninate"),
+        ("COC(=O)COC(=O)C(C)NC(C)=O","2-methoxy-2-oxoethyl N-acetylalaninate")
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.swap(1,5);
+        g.bonds.reverse();
+        assert!(structure_to_name(&g,&opts).as_ref().is_err_and(is_scope_issue));
+        for kind in [NameKind::Systematic,NameKind::Retained] {
+            let n=structure_to_name(&g,&NamingOptions{kind,..opts}).unwrap();
+            assert_eq!(n.name,word);
+            assert_eq!(n.iupac_designation(),Some(D::RetainedGeneral));
+            let a=analyze_name(&NameInput {name:word.into(),language:opts.language,kind:Some(kind)},&Default::default()).unwrap();
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+            assert!(a.input_requirement.is_ok());
+            assert_eq!(a.supplied.designation,Some(D::RetainedGeneral));
+            assert!(a.supplied.check(Some(NameKind::Preferred)).is_err());
+        }
+    }
+    for (sm,word,alternative) in [
+        ("COC(=O)COC(=O)CN","methyl [(aminoacetyl)oxy]acetate","2-methoxy-2-oxoethyl glycinate"),
+        ("COC(=O)CCOC(=O)CCN","methyl 3-[(3-aminopropanoyl)oxy]propanoate","3-methoxy-3-oxopropyl β-alaninate")
+    ] {
+        let g=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&NameInput {name:word.into(),language:opts.language,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_err());
+        assert!(structure_to_name(&g,&opts).as_ref().is_err_and(is_scope_issue));
+        let systematic=NameInput {name:word.into(),language:opts.language,kind:Some(NameKind::Systematic)};
+        assert!(name_to_structure(&systematic).unwrap().graph.is_isomorphic_to(&g).unwrap());
+        let mut shuffled=g.clone();
+        shuffled.atoms.rotate_right(3);
+        shuffled.bonds.reverse();
+        let n=structure_to_name(&shuffled,&NamingOptions{kind:NameKind::Systematic,..opts}).unwrap();
+        // P-14.5 ordering of the available General constructions
+        // compares methoxy... before methyl... without assigning a PIN.
+        assert_eq!(n.name,alternative);
+        assert_eq!(n.name,structure_to_name(&g,&NamingOptions{kind:NameKind::Systematic,..opts}).unwrap().name);
+        assert_eq!(n.iupac_designation(),Some(D::RetainedGeneral));
+        let retained=NameInput {name:alternative.into(),language:opts.language,kind:Some(NameKind::Retained)};
+        let b=analyze_name(&retained,&Default::default()).unwrap();
+        assert!(b.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(b.input_requirement.is_ok());
+        assert_eq!(b.supplied.designation,Some(D::RetainedGeneral));
+        assert!(b.supplied.check(Some(NameKind::Preferred)).is_err());
+    }
+    let g=smiles::parse_smiles("COC(=O)CCCOC(=O)C(N)CF").unwrap();
+    assert!(matches!(structure_to_name(&g,&opts),Err(NamingFailure::Unresolved {..})));
+}

@@ -309,7 +309,10 @@ pub struct MappedNamePlan {
 pub(super) struct GeneralParentMap {family:ParentFamily,path:Vec<String>,principals:Vec<GroupAssignment>}
 
 impl MappedNamePlan {
-    pub(crate) fn preferred_parent_issue(&self)->Option<&NamingFailure> {self.preferred_issues.first()}
+    pub(crate) fn preferred_parent_issue(&self)->Option<NamingFailure> {
+        super::general::select_preferred_issue(self.preferred_issues.iter().cloned()
+            .chain(self.substituents.iter().filter_map(substituent_preferred_issue)))
+    }
     pub(crate) fn p45_general_parent_map(&self,graph:&ChemicalGraphV1,carbons:usize,role:GroupRole,sites:&BTreeSet<String>)->bool {
         let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
         self.p45_general_maps.iter().any(|m| {
@@ -1158,9 +1161,7 @@ impl MappedNamePlan {
     fn selection_issue(&self,edition_pending:bool)->Option<NamingFailure> {
         let edition_scope=edition_pending.then(||
             super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin)).flatten();
-        let mut issues=self.preferred_issues.clone();
-        issues.extend(self.substituents.iter().filter_map(substituent_preferred_issue));
-        if let Some(issue)=super::general::select_preferred_issue(issues.into_iter().chain(edition_scope)){return Some(issue);}
+        if let Some(issue)=self.preferred_parent_issue().or(edition_scope){return Some(issue);}
         if self.requires_general_amino_parent_result() {
             return Some(NamingFailure::Unresolved {
                 message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
@@ -3222,7 +3223,7 @@ fn plan_organic_graph_on_path(
                 if !matches!(kind,BondKind::Single|BondKind::Double|BondKind::Triple) {return Ok(None);}
                 let set=super::rooted_residue::component(graph,root,carbon,&allowed);
                 if !accounted.is_disjoint(&set) {return Ok(None);}
-                let Some(child)=super::rooted_residue::carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};
+                let Some(child)=super::rooted_residue::mapped_carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};
                 if let SubstituentStructure::Acyl {plan}=&child.structure && !plan.methanechalcogenoyl() {
                     groups.push(GroupAssignment {occurrence:FunctionalOccurrence::Carbonyl {carbon:plan.carbon().into(),oxygen:plan.oxygen().into()},role:GroupRole::AcylPrefix,parent_atom:carbon.clone()});
                 }

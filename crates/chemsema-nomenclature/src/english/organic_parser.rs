@@ -2986,7 +2986,12 @@ fn terminal_parent_map_qualification(graph:&ChemicalGraphV1,group:&Option<Organi
     let selected=p.groups().iter().filter(|a|a.role==role).filter_map(|a|match &a.occurrence {
         crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,..}|crate::chemistry::FunctionalOccurrence::Ester {carbon,..}|crate::chemistry::FunctionalOccurrence::PrimaryCarboxamide {carbon,..}|crate::chemistry::FunctionalOccurrence::Nitrile {carbon,..}=>Some(carbon.clone()),_=>None,
     }).collect::<std::collections::BTreeSet<_>>();
-    if selected==expected&&super::plan::source_parent_plan_qualified(&p,graph,ast.carbons) {ParentMapQualification::Preferred}
+    if selected==expected&&super::plan::source_parent_plan_qualified(&p,graph,ast.carbons) {
+        // P-12/P-100: correct numbering does not discharge the
+        // subordinate acyl's independent preferred-parent obligation.
+        if p.preferred_parent_issue().is_some() {ParentMapQualification::GeneralAlternative}
+        else {ParentMapQualification::Preferred}
+    }
     else if p.p45_general_parent_map(graph,ast.carbons,role,&expected) {ParentMapQualification::GeneralAlternative}
     else {ParentMapQualification::Unqualified}
 }
@@ -3227,7 +3232,7 @@ pub(super) fn analyze_parsed_organic_name(
             })
             .and_then(|p| {
                 let p=p.structure.as_ref().unwrap();
-                source_preference_issue=p.preferred_parent_issue().cloned();
+                source_preference_issue=p.preferred_parent_issue();
                 if source_preference_issue.is_some()&&!parsed.ast.unqualified_syntax {parsed.ast.general_form=true;}
                 p.render()
             }),

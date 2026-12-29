@@ -85,7 +85,6 @@ pub fn qualified_public_name_designation(
     // It precedes suffix-specific shortcuts, including external acids.
     if let Some(designation)=super::organic_parser::amido_method_designation(name) {return designation;}
     if let Some(designation)=super::p66_secondary_hidden_amides::carbon_amide_source_designation(name) {return designation;}
-    if let Some(designation)=super::plan::amido_prefix::amino_source_designation(name) {return designation;}
     if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
     // P-66.6.2/P-15.3.2.1. The multiplicative formaldehyde
@@ -101,6 +100,7 @@ pub fn qualified_public_name_designation(
         Err(_)=>return None, // P-12.4: recognized malformed owner source cannot borrow a legacy hint.
         Ok(None)=>(),
     }
+    if let Some(designation)=super::plan::amido_prefix::amino_source_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::external_terminal_name_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::ester_prefix_name_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::carbamoyl_name_designation(name) {return designation;}

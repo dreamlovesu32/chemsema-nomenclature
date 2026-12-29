@@ -1485,3 +1485,30 @@ fn mixed_phane_sources_keep_ring_sizes_and_reject_false_locants() {
         assert!(english::ester_owner::analyze_source(&name.replace("4(1,2)", bad)).is_err());
     }
 }
+
+#[test]
+fn each_chain_acid_cut_preserves_the_other_ester_and_compares_its_real_prefixes() {
+    for (sm,word,criterion) in [
+        ("COC(=O)CCOC(C)=O","methyl 3-(acetyloxy)propanoate","P-44.3.2"),
+        ("COC(=O)CCOC(=O)CCC","3-methoxy-3-oxopropyl butanoate","P-44.3.2"),
+        ("COC(=O)CCOC(=O)C=C","3-methoxy-3-oxopropyl prop-2-enoate","P-44.4.1.1"),
+        ("COC(=O)COC(C)=O","methyl (acetyloxy)acetate","P-45.2.1"),
+        ("COC(=O)CCOC(=O)C(Cl)C","3-methoxy-3-oxopropyl 2-chloropropanoate","P-45.2.2"),
+        ("COC(=O)C(OC(=O)CCCl)C","methyl 2-[(3-chloropropanoyl)oxy]propanoate","P-45.2.2"),
+        ("COC(=O)CCOC(=O)CCCl","3-methoxy-3-oxopropyl 3-chloropropanoate","P-45.5")
+    ] {
+        pair(sm,word,1,false);
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(4);
+        g.bonds.reverse();
+        for b in &mut g.bonds {b.atoms.swap(0,1);}
+        let n=structure_to_name(&g,&opts()).unwrap();
+        assert_eq!(n.name,word);
+        assert!(n.decisions.iter().any(|d|d.source_section==format!("P-65.6.3.3.4.2/{criterion}")));
+    }
+    let target=smiles::parse_smiles("COC(=O)CCOC(=O)CCC").unwrap();
+    let a=analyze_name(&input("methyl 3-(butanoyloxy)propanoate"),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.supplied.designation,None);
+}

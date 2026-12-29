@@ -1069,7 +1069,7 @@ pub(in crate::english) enum DiacidChoice {
     Selected(usize, &'static str),
     Finalists(usize, usize),
 }
-pub(in crate::english) struct DiacidCandidate {
+pub(in crate::english) struct AcidParentCandidate {
     pub(in crate::english) component: usize,
     ring: bool,
     ring_double_bonds: usize,
@@ -1082,7 +1082,7 @@ pub(in crate::english) struct DiacidCandidate {
 }
 // P-44/P-45: acid component ranking is independent of what
 // replaces each OH. No ester or anhydride arm participates here.
-impl DiacidCandidate {
+impl AcidParentCandidate {
     pub(in crate::english) fn from_parent(
         i: usize,
         parent: &crate::english::plan::MappedNamePlan,
@@ -1131,7 +1131,7 @@ impl DiacidCandidate {
             let benzene =
                 parent.parent_family() == crate::english::plan::ParentFamily::BenzeneParent;
             let (prefixes, cited) = parent.prefix_locant_key();
-            return Ok(Some(DiacidCandidate {
+            return Ok(Some(AcidParentCandidate {
                 component: i,
                 ring: true,
                 length: parent.numbering().len(),
@@ -1162,14 +1162,28 @@ impl DiacidCandidate {
         {
             return Ok(None);
         }
+        Ok(Some(Self::chain(i,parent,vec![1,path.len()])))
+    }
+
+    // P-44.1.1 is tied before entry. Each monoacid projection keeps
+    // every other ester on its actual side of the selected C-O cut.
+    pub(super) fn monoacid_chain(i:usize,parent:&crate::english::plan::MappedNamePlan,site:&str)->Option<Self> {
+        use crate::english::plan::{GroupRole,ParentFamily};
+        if !matches!(parent.parent_family(),ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
+            || parent.numbering().first()?.atom!=site
+            || parent.groups().iter().filter(|a|a.role==GroupRole::PrincipalAcid).count()!=1 {return None;}
+        Some(Self::chain(i,parent,vec![1]))
+    }
+
+    fn chain(i:usize,parent:&crate::english::plan::MappedNamePlan,suffixes:Vec<usize>)->Self {
         let bonds = parent.parent_multiple_bonds();
         let (prefixes, cited) = parent.prefix_locant_key();
-        return Ok(Some(DiacidCandidate {
+        Self {
             component: i,
             ring: false,
             ring_double_bonds: 0,
-            suffixes: vec![1, path.len()],
-            length: path.len(),
+            suffixes,
+            length: parent.numbering().len(),
             multiple: bonds.iter().map(|(l, _)| *l).collect(),
             double: bonds
                 .iter()
@@ -1178,17 +1192,17 @@ impl DiacidCandidate {
                 .collect(),
             prefixes,
             cited,
-        }));
+        }
     }
 }
 // P-45.1 lies between skeletal and substituent comparisons. Preserve
 // all tied structures until the caller has tested multiplication.
-pub(in crate::english) fn rank_diacids(
-    candidates: &[DiacidCandidate],
+pub(in crate::english) fn rank_acid_parents(
+    candidates: &[AcidParentCandidate],
     include_prefixes: bool,
-) -> Result<crate::rules::DecisionOutcome<'_, DiacidCandidate>, NamingFailure> {
+) -> Result<crate::rules::DecisionOutcome<'_, AcidParentCandidate>, NamingFailure> {
     use crate::rules::{DecisionCriterion, run_decision_program};
-    let criteria: [DecisionCriterion<DiacidCandidate>; 10] = [
+    let criteria: [DecisionCriterion<AcidParentCandidate>; 10] = [
         DecisionCriterion {
             rule_id: "en.iupac2013.p-52.2.8",
             compare: |a, b| b.ring.cmp(&a.ring),
@@ -1257,7 +1271,7 @@ pub(in crate::english) fn rank_diacids(
     run_decision_program(candidates, active).map_err(|message| NamingFailure::Internal { message })
 }
 
-pub(in crate::english) fn diacid_section(
+pub(in crate::english) fn acid_parent_section(
     step: &crate::rules::DecisionStep,
 ) -> Result<&'static str, NamingFailure> {
     use crate::rules::rule_record;
@@ -1265,16 +1279,16 @@ pub(in crate::english) fn diacid_section(
         "P-44.4.1.10.1"
     } else {
         rule_record(step.rule_id)
-            .ok_or_else(|| invalid("unknown diacid criterion"))?
+            .ok_or_else(|| invalid("unknown acid parent criterion"))?
             .source_section
     };
     Ok(section)
 }
 
 pub(in crate::english) fn decide_diacid(
-    candidates: &[DiacidCandidate],
+    candidates: &[AcidParentCandidate],
 ) -> Result<Option<DiacidChoice>, NamingFailure> {
-    let outcome = rank_diacids(candidates, true)?;
+    let outcome = rank_acid_parents(candidates, true)?;
     let [winner] = outcome.winners.as_slice() else {
         return Ok(None);
     };
@@ -1284,7 +1298,7 @@ pub(in crate::english) fn decide_diacid(
         .ok_or_else(|| invalid("missing diacid criterion"))?;
     Ok(Some(DiacidChoice::Selected(
         winner.component,
-        diacid_section(step)?,
+        acid_parent_section(step)?,
     )))
 }
 
@@ -1457,7 +1471,7 @@ impl EsterComponents {
                 return Ok(None);
             };
             let Some(candidate) =
-                DiacidCandidate::from_parent(i, &parent, [&sites[0].carbon, &sites[1].carbon])?
+                AcidParentCandidate::from_parent(i, &parent, [&sites[0].carbon, &sites[1].carbon])?
             else {
                 return Ok(None);
             };
