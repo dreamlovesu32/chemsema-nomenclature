@@ -98,8 +98,8 @@ fn carbon_child_with_order(
     depth: usize,
     order: FreeValenceOrderV1,
 ) -> Result<Option<Attachment>, NamingFailure> {
+    let Some(nitro)=super::p61_prefix::NitroSites::in_region(g,Some(allowed))? else{return Ok(None);};
     if allowed.is_empty()
-        || !super::p61_prefix::neutral_or_nitro(g,Some(allowed))
         || !g.stereo.is_empty()
         || g.atoms
             .iter()
@@ -194,7 +194,7 @@ fn carbon_child_with_order(
         if core.contains(root) {
             if order!=FreeValenceOrderV1::Single {return Ok(None);}
             let offset=cycle.iter().position(|id|id==root).unwrap();cycle.rotate_left(offset);
-            return carbon_child_on_path(g,carrier,root,allowed,depth,cycle,order,Some(aromatic));
+            return carbon_child_on_path(g,carrier,root,allowed,depth,cycle,order,Some(aromatic),&nitro);
         }
         let mut pendant=BTreeSet::new();let mut pending=vec![root.to_owned()];
         while let Some(id)=pending.pop() {if core.contains(&id)||!carbons.contains(&id)||!pendant.insert(id.clone()) {continue;}
@@ -273,7 +273,7 @@ fn carbon_child_with_order(
     };
     let mut candidates = Vec::new();
     for path in paths.into_iter().filter(|p| rank(p) == best) {
-        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path, order, None)?
+        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path, order, None,&nitro)?
         else {
             return Ok(None);
         };
@@ -418,20 +418,13 @@ fn carbon_child_on_path(
     mut path: Vec<String>,
     order: FreeValenceOrderV1,
     cycle:Option<bool>,
+    nitro:&super::p61_prefix::NitroSites,
 ) -> Result<Option<Attachment>, NamingFailure> {
     let atom = |id: &str| g.atoms.iter().find(|a| a.id == id).unwrap();
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
-    if cycle==Some(true)&&g.atoms.iter().any(|a|a.formal_charge!=0) {
-        for (carbon,ids) in super::p61_prefix::carbon_nitro_sites(g)? {
-            if !carbons.contains(&carbon) {continue;}
-            let [n,o,a]=ids.as_slice() else{return Ok(None);};
-            if ids.iter().any(|id|!allowed.contains(id)||!covered.insert(id.clone())) {return Ok(None);}
-            branches.push(Attachment {parent_atom:carbon,attachment_atom:n.clone(),
-                structure:Structure::Nitro {nitrogen:n.clone(),oxo:o.clone(),anion:a.clone()}});
-        }
-    }
+    if cycle==Some(true)&&!nitro.assign(&carbons,&mut covered,&mut branches) {return Ok(None);}
     // P-46/P-65.6.3.2.3: the rooted hydride parent retains an
     // incorporated ester carbon and both complete original oxygen roles.
     if path.len()>1 {

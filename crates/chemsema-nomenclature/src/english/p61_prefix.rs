@@ -259,14 +259,32 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
 // P61.5: downstream parent plans own only the marked local nitro group.
 // P-61.5.1: the internal +1/-1 pair belongs to a complete
 // carbon-bound nitro group. Never admit any other ionic site by net charge.
-pub(super) fn neutral_or_nitro(g:&ChemicalGraphV1, region:Option<&std::collections::BTreeSet<String>>)->bool {
-    let inside=|id:&String|region.is_none_or(|set|set.contains(id));
-    let mut charged=g.atoms.iter().filter(|a|inside(&a.id)&&a.formal_charge!=0).peekable();
-    if charged.peek().is_none(){return true;}
-    let Ok(sites)=carbon_nitro_sites(g) else{return false;};
-    charged.all(|a|sites.iter().any(|(c,ids)|inside(c)&&ids.contains(&a.id)&&ids.iter().all(inside)))
+pub(super) struct NitroSites(Vec<(String,Vec<String>)>);
+impl NitroSites {
+    pub(super) fn in_region(g:&ChemicalGraphV1,region:Option<&std::collections::BTreeSet<String>>)
+        ->Result<Option<Self>,NamingFailure> {
+        let inside=|id:&String|region.is_none_or(|set|set.contains(id));
+        let mut charged=g.atoms.iter().filter(|a|inside(&a.id)&&a.formal_charge!=0).peekable();
+        if charged.peek().is_none(){return Ok(Some(Self(Vec::new())));}
+        let mut sites=carbon_nitro_sites(g)?;
+        sites.retain(|(c,ids)|inside(c)&&ids.iter().all(inside));
+        Ok(charged.all(|a|sites.iter().any(|(_,ids)|ids.contains(&a.id))).then_some(Self(sites)))
+    }
+    pub(super) fn is_empty(&self)->bool {self.0.is_empty()}
+    // P-61.5.1: exactly one owner, either an aromatic residue or
+    // a principal parent. Keep the charged pair and oxo together.
+    pub(super) fn assign(&self,carbons:&std::collections::BTreeSet<String>,
+        covered:&mut std::collections::BTreeSet<String>,branches:&mut Vec<super::plan::SubstituentAttachment>)->bool {
+        for (carbon,ids) in &self.0 {
+            if !carbons.contains(carbon) {continue;}
+            let [n,o,a]=ids.as_slice() else{return false;};
+            if ids.iter().any(|id|!covered.insert(id.clone())) {return false;}
+            branches.push(super::plan::SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:n.clone(),
+                structure:super::plan::SubstituentStructure::Nitro {nitrogen:n.clone(),oxo:o.clone(),anion:a.clone()}});
+        }
+        true
+    }
 }
-
 pub(super) fn carbon_nitro_sites(graph:&ChemicalGraphV1)->Result<Vec<(String,Vec<String>)>,NamingFailure>{
     let indexed=IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
     Ok(find_p61_prefix_groups(graph,&indexed)?.into_iter().filter(|a|a.group==P61PrefixGroup::Nitro)

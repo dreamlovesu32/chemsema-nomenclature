@@ -53,15 +53,15 @@ fn has_aminooxy_prefix(s:&SubstituentAttachment)->bool {
         _=>false,
     }
 }
-// P-66.5.1.1.4: a cyano occurrence remains subordinate when its
+// P-61.5.1/P-66.5.1.1.4: a nitro or cyano occurrence remains subordinate when its
 // carrier is in a recursively numbered child rather than the main parent.
-fn has_cyano_prefix(s:&SubstituentAttachment)->bool {
+fn contains_prefix(s:&SubstituentAttachment, matches:fn(&SubstituentStructure)->bool)->bool {
+    if matches(&s.structure) {return true;}
     match &s.structure {
-        SubstituentStructure::Cyano {..}=>true,
-        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_cyano_prefix),
-        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_cyano_prefix),
-        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>has_cyano_prefix(child),
-        SubstituentStructure::Acyl {plan}=>plan.acid_reference_parent().substituents().iter().any(has_cyano_prefix),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(|c|contains_prefix(c,matches)),
+        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(|c|contains_prefix(c,matches)),
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>contains_prefix(child,matches),
+        SubstituentStructure::Acyl {plan}=>plan.acid_reference_parent().substituents().iter().any(|c|contains_prefix(c,matches)),
         _=>false,
     }
 }
@@ -1804,7 +1804,7 @@ impl MappedNamePlan {
         if self.groups.iter().any(|g|g.role==GroupRole::AcylPrefix) {
             result.decisions.push(decision("P-64.5.1","named actual non-incorporated root carbonyl by its mapped preferred acyl prefix"));
         }
-        if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) || self.substituents.iter().any(has_cyano_prefix) {
+        if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) || self.substituents.iter().any(|s|contains_prefix(s,|x|matches!(x,SubstituentStructure::Cyano {..}))) {
             result.decisions.push(decision("P-65.2.2", "selected cyano as the preferred prefix for the external nitrile carbon"));
             let mut trace=decision("P-66.5.1","kept actual subordinate CN atoms outside the selected suffix parent and expressed them by cyano prefixes, including recursively mapped children");
             trace.source_section="P-66.5.1.1.4".into();result.decisions.push(trace);
@@ -1898,6 +1898,12 @@ impl MappedNamePlan {
         // to realization; it is not a saturated child with a renamed suffix.
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Hydrocarbyl {order:FreeValenceOrderV1::Double|FreeValenceOrderV1::Triple,..})) {
             result.decisions.push(decision("P-29.3.2","realized the actual cut carbon bond as a typed ylidene or ylidyne attachment"));
+        }
+        if self.substituents.iter().any(|s|contains_prefix(s,|x|matches!(x,SubstituentStructure::Nitro {..}))) {
+            result.decisions.push(decision("P-61.5.1","assigned the complete carbon-bound nitro group including both charged sites"));
+        }
+        if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Nitro {..})) {
+            result.decisions.push(decision("P-65.1.2.4","numbered subordinate prefixes on the acid component"));
         }
         if principal.is_some() {
             result.decisions.push(decision("P-41", "assigned principal and subordinate roles to actual, possibly overlapping functional occurrences"));
@@ -2440,7 +2446,6 @@ fn plan_organic_graph_on_path(
     if graph.components.len() != 1
         || graph.components[0].count != 1
         || !graph.stereo.is_empty()
-        || !super::p61_prefix::neutral_or_nitro(graph,None)
         || graph.atoms.iter().any(|a| {
             a.isotope.is_some()
                 || a.radical != RadicalState::None
@@ -2449,22 +2454,9 @@ fn plan_organic_graph_on_path(
     {
         return Ok(None);
     }
-    // P-61.5.1: charged groups are implemented here only on a
-    // carbon residue beyond a heteroatom bridge. A nitro group on
-    // the principal skeleton still belongs to its own provider.
-    if graph.atoms.iter().any(|a|a.formal_charge!=0) {
-        let facts=functional_occurrences(graph).map_err(|message|NamingFailure::InvalidInput {message})?;
-        let Some(acid)=facts.iter().find_map(|f|match f {FunctionalOccurrence::Carboxyl {carbon,..}=>Some(carbon),_=>None})
-            else{return Ok(None);};
-        let mut skeleton=BTreeSet::new();
-        let mut pending=vec![acid.as_str()];
-        while let Some(atom)=pending.pop(){
-            if !skeleton.insert(atom){continue;}
-            pending.extend(neighbors(graph,atom).into_iter().filter_map(|(id,_)|
-                graph.atoms.iter().any(|a|a.id==id&&a.atomic_number==6).then_some(id)));
-        }
-        if super::p61_prefix::carbon_nitro_sites(graph)?.iter().any(|(c,_)|skeleton.contains(c.as_str())){return Ok(None);}
-    }
+    // P-61.5.1: only complete carbon-bound nitro groups can account
+    // for charge. Leave standalone hydrocarbon prefixes to P-61.
+    let Some(nitro_sites)=super::p61_prefix::NitroSites::in_region(graph,None)? else{return Ok(None);};
     if graph.atoms.len()>MAPPED_ATOM_BUDGET {
         let functional=graph.atoms.iter().any(|a|matches!(a.atomic_number,7|8));
         let tree=graph.bonds.len()+1==graph.atoms.len()&&graph.atoms.iter().any(|a|a.atomic_number==6);
@@ -2512,6 +2504,7 @@ fn plan_organic_graph_on_path(
         FunctionalOccurrence::ChalcogenEster {..}=>true,
         _=>false,
     }).collect::<Vec<_>>();
+    if !nitro_sites.is_empty() && acids.is_empty() && esters.is_empty() {return Ok(None);}
     if !carbonates.is_empty() && (acids.len()+esters.len()!=1 || ionic_oxygen.is_some()
         || ionic_nitrogens.is_some() || !matches!(context,ParentRoleContext::CompleteMolecule)) {return Ok(None);}
     // P-65.6.3.3.7.2: overlapping acid/ester roles on one carbonyl
@@ -3155,6 +3148,10 @@ fn plan_organic_graph_on_path(
             }
         }
     }
+    // P-65.1.2.4/P-61.5.1. The numbered ring owns its direct
+    // attachments. A remote residue has already claimed its own atoms.
+    if family==ParentFamily::BenzoicParent && matches!(principal_class,Some("acids"|"esters"))
+        && !nitro_sites.assign(&parent,&mut accounted,&mut substituents) {return Ok(None);}
     for fact in &facts {
         match fact {
             FunctionalOccurrence::Carbonyl {carbon,oxygen}
@@ -3306,7 +3303,7 @@ fn plan_organic_graph_on_path(
             + 2 * usize::from(atom.implicit_hydrogens);
         let expected = match atom.atomic_number {
             6 => 8,
-            // P-61.5.1: neutral_or_nitro already proved the complete
+            // P-61.5.1: NitroSites already proved the complete
             // C-N(+)(=O)-O(-) group, including the charged sites.
             7 if atom.formal_charge==1 => 8,
             8 if atom.formal_charge== -1 => 2,

@@ -143,8 +143,10 @@ pub(crate) fn normalized_benzene_representation(g:&ChemicalGraphV1)->Result<Chem
     // interconnected carbon core is deliberately left unchanged. This is
     // encoding equivalence, never a license to alter H/charge/stereo.
         use std::collections::BTreeSet;
+        // Peripheral charge (e.g. a carbon-bound nitro group) survives
+        // unchanged. Require neutrality on each re-encoded ring itself.
         g.validate()?;let mut result=g.clone();
-        if !g.stereo.is_empty()||g.atoms.iter().any(|a|a.formal_charge!=0||a.isotope.is_some()||a.radical!=crate::graph::RadicalState::None) {return Ok(result);}
+        if !g.stereo.is_empty()||g.atoms.iter().any(|a|a.isotope.is_some()||a.radical!=crate::graph::RadicalState::None) {return Ok(result);}
         let adjacent=|id:&str|g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id)).map(|b|(if b.atoms[0]==id {&b.atoms[1]}else{&b.atoms[0]},b.kind)).collect::<Vec<_>>();
         let mut core=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
         loop {let leaves=core.iter().filter(|id|adjacent(id).iter().filter(|(n,_)|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();if leaves.is_empty(){break;}for id in leaves {core.remove(&id);}}
@@ -157,7 +159,7 @@ pub(crate) fn normalized_benzene_representation(g:&ChemicalGraphV1)->Result<Chem
             let aromatic=edges.iter().all(|b|b.kind==BondKind::Aromatic);
             let kekule=edges.iter().all(|b|matches!(b.kind,BondKind::Single|BondKind::Double))&&ring.iter().all(|id|adjacent(id).iter().filter(|(n,k)|ring.contains(*n)&&*k==BondKind::Double).count()==1);
             if !aromatic&&!kekule {continue;}
-            if ring.iter().any(|id| {let a=g.atoms.iter().find(|a|&a.id==id).unwrap();a.implicit_hydrogens>1||adjacent(id).iter().map(|(_,k)|match k {BondKind::Single=>2,BondKind::Double=>4,BondKind::Triple=>6,BondKind::Aromatic=>3,_=>100}).sum::<usize>()+2*usize::from(a.implicit_hydrogens)!=8}) {continue;}
+            if ring.iter().any(|id| {let a=g.atoms.iter().find(|a|&a.id==id).unwrap();a.formal_charge!=0||a.implicit_hydrogens>1||adjacent(id).iter().map(|(_,k)|match k {BondKind::Single=>2,BondKind::Double=>4,BondKind::Triple=>6,BondKind::Aromatic=>3,_=>100}).sum::<usize>()+2*usize::from(a.implicit_hydrogens)!=8}) {continue;}
             for b in &mut result.bonds {if b.atoms.iter().all(|a|ring.contains(a)) {b.kind=BondKind::Aromatic;}}
         }
         Ok(result)
@@ -437,6 +439,18 @@ pub fn functional_occurrences(
 #[cfg(test)]
 mod benzene_representation_tests {
     use super::*;
+    #[test]
+    fn peripheral_charge_is_preserved_and_a_charged_core_is_never_rewritten() {
+        let aromatic=crate::smiles::parse_smiles("c1ccccc1[N+](=O)[O-]").unwrap();
+        let mut g=crate::smiles::parse_smiles("C1=CC=CC=C1[N+]([O-])=O").unwrap();
+        let original=g.clone();
+        assert!(same_benzene_core_representation(&g,&aromatic).unwrap());
+        assert_eq!(g,original);
+        g.atoms.iter_mut().find(|a|a.formal_charge<0).unwrap().formal_charge=0;
+        assert!(!same_benzene_core_representation(&g,&aromatic).unwrap());
+        g=original;g.atoms[0].formal_charge=1;
+        assert_eq!(normalized_benzene_representation(&g).unwrap(),g);
+    }
     #[test]
     fn pendant_graph_and_properties_survive_benzene_representation_comparison() {
         let aromatic=crate::smiles::parse_smiles("c1ccccc1C=S").unwrap();

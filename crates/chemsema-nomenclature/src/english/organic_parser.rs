@@ -95,11 +95,13 @@ pub enum OrganicPrefixAst {
         carbons: usize,
     },
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum CarbonPrefixKind { Simple, Cyano, Oxo, Nitro }
+
 // P-14.3.3/.4/P-62: an omitted locant is a semantic constraint, not
 // permission to allocate a prefix before later N attachments are known.
 struct ParsedCarbonPrefixUnit {
-    cyano:bool,
-    oxo:bool,
+    kind: CarbonPrefixKind,
     locants: Option<Vec<usize>>,
     count: usize,
     atomic_number: u8,
@@ -389,7 +391,7 @@ fn interpret_mapped_organic_ast_in_context(
         ||matches!(ast.principal,OrganicPrincipalAst::Ester {..})&&ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Alkoxycarbonyloxy {..}))
         ||ester_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile);
     let terminal=terminal||amide_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Ester {..});
-    let mapped_numbering=carbonyl||hydroxy||terminal||ester_prefix||amide_prefix||matches!(ast.principal,OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})||ast.family==ParentFamily::PhenolParent||hydride_cycle_source_ast(&ast);
+    let mapped_numbering=carbonyl||hydroxy||terminal||ester_prefix||amide_prefix||matches!(ast.principal,OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})||matches!(ast.family,ParentFamily::PhenolParent|ParentFamily::BenzoicParent)||hydride_cycle_source_ast(&ast);
     let (graph, principal_group) = interpret_organic_ast_with_group(&ast,
         if mapped_numbering {OrganicNumberingDomain::SuffixOperationParent}else{OrganicNumberingDomain::CompleteParent})?;
     // P-14.3.4.5: in the unlocanted unique C3 full-OH construction,
@@ -1450,13 +1452,6 @@ fn finish_selected_organic_ast(
         } else {
             (None, rest)
         };
-        if family==ParentFamily::BenzeneParent && removed_h_sites.is_some() && word=="nitro" {
-            let Some([locant])=locants.as_deref() else{return Err(invalid("one nitro ring site required"));};
-            prefixes.push(OrganicPrefixAst::Nitro {locant:*locant});
-            citation_words.push("nitro".into());
-            rest="";
-            continue;
-        }
         // P-16.5.1.3.2: the source grouping depends on the selected
         // parent's actual substitutable positions, not its generated spelling.
         let unlocanted=locants.is_none() && sole_parent_prefix_position(&principal,carbons,family).is_some();
@@ -1573,8 +1568,7 @@ fn finish_selected_organic_ast(
             general_form |= parsed.general_form;
             citation_words.push(parsed.citation_word.clone());
             carbon_units.push(ParsedCarbonPrefixUnit {
-                cyano:false,
-                oxo:false,
+                kind:CarbonPrefixKind::Simple,
                 locants, count: parsed.count, atomic_number: 7,
                 alkoxy_carbons: None, oxo_ligands: None,
                 amino_children: Some((parsed.children, parsed.citation_word)),
@@ -1684,6 +1678,7 @@ fn finish_selected_organic_ast(
             ("sulfanylidene",16,None), // P-65.6.3.3.7.1: actual C=S.
             ("selanylidene",34,None),
             ("tellanylidene",52,None),
+            ("nitro", 7, None),
             ("amino", 7, None),   // P-62.2.3: subordinate NH2 attachment.
             ("carboxy", 6, None), // P-65.6.2.3.1: complete free COOH prefix.
             ("carbononitridoyl", 6, None), // P-65.2.2: General synonym of cyano.
@@ -1695,6 +1690,12 @@ fn finish_selected_organic_ast(
         ] {
             if matched.is_some() {
                 break;
+            }
+            if base=="nitro" {
+                let aryl=family==ParentFamily::BenzeneParent && removed_h_sites.is_some();
+                let acid=family==ParentFamily::BenzoicParent && matches!(principal,
+                    OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {carrier:8,double_chalcogen:8,..});
+                if !aryl && !acid {continue;}
             }
             for (count,term) in super::orthography::source_multipliers(word) {
                 if super::alkane::prefix_multiplier(count,false).as_deref()!=Some(term) {continue;}
@@ -1720,8 +1721,12 @@ fn finish_selected_organic_ast(
         general_form |= citation_word == "carbononitridoyl";
         citation_words.push(citation_word.to_owned());
         carbon_units.push(ParsedCarbonPrefixUnit {
-            cyano:matches!(citation_word, "cyano" | "carbononitridoyl"),
-            oxo:matches!(citation_word,"oxo"|"sulfanylidene"|"selanylidene"|"tellanylidene"),
+            kind:match citation_word {
+                "cyano"|"carbononitridoyl"=>CarbonPrefixKind::Cyano,
+                "oxo"|"sulfanylidene"|"selanylidene"|"tellanylidene"=>CarbonPrefixKind::Oxo,
+                "nitro"=>CarbonPrefixKind::Nitro,
+                _=>CarbonPrefixKind::Simple,
+            },
             locants,
             count,
             atomic_number: z,
@@ -1781,15 +1786,14 @@ fn finish_selected_organic_ast(
     // on one vs both methyl ends yields nonisomorphic complete structures.
     if carbonyl_spelling==Some(CarbonylParentSpelling::Acetone) && prefixes.is_empty()
         && carbon_units.iter().all(|u|u.locants.is_none() && matches!(u.atomic_number,9|17|35|53)
-            && u.oxo_ligands.is_none() && u.amino_children.is_none() && !u.cyano && !u.oxo)
+            && u.oxo_ligands.is_none() && u.amino_children.is_none() && u.kind==CarbonPrefixKind::Simple)
         && (2..=4).contains(&carbon_units.iter().map(|u|u.count).sum::<usize>()) {
         return Err(NamingFailure::Ambiguous {message:"P-14.3.4/P-64.2.1.2: omitted retained-acetone prefix locants allow distinct allocations across its two methyl ends".into()});
     }
     let carbon_unit_count = carbon_units.len();
     for (index, unit) in carbon_units.into_iter().enumerate() {
         let ParsedCarbonPrefixUnit {
-            cyano,
-            oxo,
+            kind,
             locants,
             count,
             atomic_number: z,
@@ -1917,9 +1921,10 @@ fn finish_selected_organic_ast(
             if locant == 0 || locant > carbons {
                 return Err(invalid("prefix locant outside the parent"));
             }
-            prefixes.push(if oxo {if z==8 {OrganicPrefixAst::Oxo {locant}}
+            prefixes.push(if kind==CarbonPrefixKind::Oxo {if z==8 {OrganicPrefixAst::Oxo {locant}}
                 else {OrganicPrefixAst::Chalcogenylidene {locant,atomic_number:z}}}
-            else if cyano {OrganicPrefixAst::Cyano {locant}}
+            else if kind==CarbonPrefixKind::Nitro {OrganicPrefixAst::Nitro {locant}}
+            else if kind==CarbonPrefixKind::Cyano {OrganicPrefixAst::Cyano {locant}}
             else if let Some((children, citation_word)) = &amino_children {
                 if children.is_empty() {
                     OrganicPrefixAst::Amino { locant }
@@ -2088,6 +2093,24 @@ enum OrganicNumberingDomain {
     EndpointSubstituent,
 }
 // P-21/P-29/P-61: lossless AST atom/bond assembly shared by the interpreters.
+// P-29/P-61.5.1: retain the child's actual atom properties across
+// the cut. Only identity and the final valence-derived H count are local.
+fn attach_carbon_child(g:&mut ChemicalGraphV1,site:usize,unit:&MononuclearSubstituentAst,kind:BondKind)
+    -> Result<(),NamingFailure> {
+    let (child,root)=carbon_child_ast_graph(unit)?;
+    if !child.stereo.is_empty() {return Err(unsupported("stereo carbon child needs mapped stereo references"));}
+    let mut ids=std::collections::HashMap::new();
+    for mut a in child.atoms {
+        let i=g.atoms.len();
+        ids.insert(a.id,i);
+        a.id=format!("atom-{i}");
+        g.atoms.push(a);
+    }
+    for b in child.bonds {bond(g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
+    bond(g,site,ids[&root],kind);
+    Ok(())
+}
+
 fn add(g: &mut ChemicalGraphV1, z: u8) -> usize {
     let i = g.atoms.len();
     g.atoms.push(AtomV1 {
@@ -2441,11 +2464,7 @@ fn interpret_organic_ast_with_group(
                 if !matches!(organyl.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..}|MononuclearSubstituentAst::Phenyl|MononuclearSubstituentAst::CarbonRing {..}) {return Err(unsupported("non-monovalent/noncarbon ester organyl source"));}
                 // P-65.6.3.3.1/P-29: reuse the same actual carbon
                 // child constructor as N and ether consumers, not a new ring.
-                let (child,root)=carbon_child_ast_graph(organyl)?;
-                let mut ids=std::collections::HashMap::new();
-                for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
-                for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
-                bond(&mut g,oxygen,ids[&root],BondKind::Single);
+                attach_carbon_child(&mut g,oxygen,organyl,BondKind::Single)?;
             }
         }
     }
@@ -2477,7 +2496,7 @@ fn interpret_organic_ast_with_group(
     }
     for prefix in &ast.prefixes {
         if let OrganicPrefixAst::Nitro {locant}=*prefix {
-            if !(1..=ast.carbons).contains(&locant)||ast.family!=ParentFamily::BenzeneParent {return Err(invalid("nitro site outside a phenyl residue"));}
+            if !(1..=ast.carbons).contains(&locant)||!matches!(ast.family,ParentFamily::BenzeneParent|ParentFamily::BenzoicParent) {return Err(invalid("nitro site outside an aromatic parent"));}
             let n=add(&mut g,7);let oxo=add(&mut g,8);let anion=add(&mut g,8);
             g.atoms[n].formal_charge=1;g.atoms[anion].formal_charge=-1;
             bond(&mut g,locant-1,n,BondKind::Single);bond(&mut g,n,oxo,BondKind::Double);bond(&mut g,n,anion,BondKind::Single);
@@ -2515,11 +2534,7 @@ fn interpret_organic_ast_with_group(
             // P-29.3.2: ylidene/ylidyne consume two/three parent
             // valences. Final ordinary valence validation includes this bond.
             let attachment_kind=match order {crate::graph::FreeValenceOrderV1::Single=>BondKind::Single,crate::graph::FreeValenceOrderV1::Double=>BondKind::Double,crate::graph::FreeValenceOrderV1::Triple=>BondKind::Triple};
-            let (child,root)=carbon_child_ast_graph(unit)?;
-            let mut ids=std::collections::HashMap::new();
-            for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
-            for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
-            bond(&mut g,*locant-1,ids[&root],attachment_kind);continue;
+            attach_carbon_child(&mut g,*locant-1,unit,attachment_kind)?;continue;
         }
         if let OrganicPrefixAst::Oxo {locant}=*prefix {
             // P-41/P-65.1.2.4/P-66.5.2: an oxo token makes a double
@@ -2553,11 +2568,7 @@ fn interpret_organic_ast_with_group(
             // P-29/P-63.2.2: construct the typed residue independently of
             // preferred naming; preserve all atoms and the written root.
             if matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {order,..} if *order!=crate::graph::FreeValenceOrderV1::Single) {return Err(invalid("divalent chalcogen requires a monovalent carbon child"));}
-            let (child,root)=carbon_child_ast_graph(unit)?;
-            let mut ids=std::collections::HashMap::new();
-            for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
-            for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
-            bond(&mut g,c,ids[&root],BondKind::Single);
+            attach_carbon_child(&mut g,c,unit,BondKind::Single)?;
             continue;
         }
         if let OrganicPrefixAst::Alkoxycarbonyl {locant,unit,..}|OrganicPrefixAst::Alkoxycarbonyloxy {locant,unit,..}=prefix {
@@ -2571,10 +2582,7 @@ fn interpret_organic_ast_with_group(
                 let o=add(&mut g,8);bond(&mut g,*locant-1,o,BondKind::Single);o
             } else {*locant-1};
             bond(&mut g,carrier,carbon,BondKind::Single);bond(&mut g,carbon,oxo,BondKind::Double);bond(&mut g,carbon,oxygen,BondKind::Single);
-            let (child,root)=carbon_child_ast_graph(unit)?;let mut ids=std::collections::HashMap::new();
-            for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
-            for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
-            bond(&mut g,oxygen,ids[&root],BondKind::Single);continue;
+            attach_carbon_child(&mut g,oxygen,unit,BondKind::Single)?;continue;
         }
         if let OrganicPrefixAst::SubstitutedAmino { locant, children, .. } = prefix {
             // P-62.2.3: every source R creates its own real N-C attachment.

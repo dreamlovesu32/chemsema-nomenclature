@@ -134,12 +134,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
     // detachable prefixes, ordered alphabetically except for nondetachable
     // hydrogenation prefixes.
     pin(
-        "2-amino-5-nitrobenzoic acid",
-        "O=C(O)c1c(N)ccc([N+](=O)[O-])c1",
-        "P-65.1.2.4/P-41",
-        "alphabetized-prefixes-on-retained-pin",
-    ),
-    pin(
         "4-(methylsulfanyl)-2-oxobutanoic acid",
         "CSCCC(=O)C(=O)O",
         "P-65.1.2.4/P-63.2.5",
