@@ -305,3 +305,58 @@ fn fused_ester_suffix_and_sulfur_prefix_keep_distinct_peripheral_sites() {
         assert_eq!(a.parsed.canonical_name,format!("methyl 1-{word}naphthalene-2-carboxylate"));
     }
 }
+
+#[test]
+fn carbonate_prefix_retains_both_oxygens_and_the_independent_senior_group() {
+    use chemsema_nomenclature::{smiles,structure_to_name,analyze_name,chemistry};
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (sm,word) in [
+        ("CCOC(=O)C(OC(=O)OCC)C(=O)C(C)(C)C","ethyl 2-[(ethoxycarbonyl)oxy]-4,4-dimethyl-3-oxopentanoate"),
+        ("COC(=O)C(OC(=O)OCC)C","methyl 2-[(ethoxycarbonyl)oxy]propanoate"),
+        ("CCOC(=O)C(OC(=O)OC)C","ethyl 2-[(methoxycarbonyl)oxy]propanoate"),
+        ("CCCOC(=O)CCOC(=O)OCC","propyl 3-[(ethoxycarbonyl)oxy]propanoate"),
+        ("CCOC(=O)C(Cl)COC(=O)OC","ethyl 2-chloro-3-[(methoxycarbonyl)oxy]propanoate"),
+        ("O=C(O)CCOC(=O)OCC","3-[(ethoxycarbonyl)oxy]propanoic acid"),
+        ("COC(=O)COC(=O)OCC","methyl [(ethoxycarbonyl)oxy]acetate"),
+        ("COC(=O)c1ccc(OC(=O)OCC)cc1","methyl 4-[(ethoxycarbonyl)oxy]benzoate"),
+        ("COC(=O)C(OC(=O)OCC)COC(=O)OCC","methyl 2,3-bis[(ethoxycarbonyl)oxy]propanoate"),
+        ("CCOC(=O)OCCOC(=O)C","2-[(ethoxycarbonyl)oxy]ethyl acetate"),
+    ] {
+        let mut target=smiles::parse_smiles(sm).unwrap();
+        let a=analyze_name(&NameInput {name:word.into(),language:opts.language,kind:Some(opts.kind)},&Default::default()).unwrap();
+        assert!(a.input_requirement.is_ok(),"{word}");
+        assert!(chemistry::same_benzene_core_representation(&target,&a.parsed.graph).unwrap(),"{word}");
+        for _ in 0..2 {
+            let n=structure_to_name(&target,&opts).unwrap();
+            assert_eq!(n.name,word);
+            assert!(n.decisions.iter().any(|d|d.source_section.contains("P-42.2")));
+            assert!(n.decisions.iter().any(|d|d.source_section=="P-65.6.3.2.3"));
+            target.atoms.swap(1,6);
+            target.atoms.rotate_left(4);
+            target.bonds.reverse();
+            for b in &mut target.bonds {b.atoms.reverse();}
+        }
+    }
+}
+
+#[test]
+fn carbonate_syntax_and_reconnection_controls() {
+    use chemsema_nomenclature::{smiles,structure_to_name,analyze_name,name_to_structure};
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    let input=|name:&str|NameInput {name:name.into(),language:opts.language,kind:Some(opts.kind)};
+    let carbonate=smiles::parse_smiles("COC(=O)C(OC(=O)OCC)C").unwrap();
+    for word in ["methyl 2-((ethoxycarbonyl)oxy)propanoate","methyl 2-(ethoxycarbonyloxy)propanoate"] {
+        let a=analyze_name(&input(word),&Default::default()).unwrap();
+        assert!(a.input_requirement.is_err());
+        assert!(a.parsed.graph.is_isomorphic_to(&carbonate).unwrap());
+    }
+    assert!(name_to_structure(&input("methyl 2-[(diethoxycarbonyl)oxy]propanoate")).is_err());
+    let direct=analyze_name(&input("methyl 2-(ethoxycarbonyl)propanoate"),&Default::default()).unwrap();
+    assert!(direct.input_requirement.is_err());
+    assert!(!direct.parsed.graph.is_isomorphic_to(&carbonate).unwrap());
+    assert!(direct.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("COC(=O)C(C(=O)OCC)C").unwrap()).unwrap());
+    let cyclic=smiles::parse_smiles("COC(=O)C1COC(=O)O1").unwrap();
+    assert!(chemsema_nomenclature::english::plan::plan_organic_graph(&cyclic).unwrap().is_none());
+    let pure=smiles::parse_smiles("CCOC(=O)OC").unwrap();
+    assert_eq!(structure_to_name(&pure,&opts).unwrap().name,"ethyl methyl carbonate");
+}

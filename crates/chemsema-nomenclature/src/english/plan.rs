@@ -1845,7 +1845,15 @@ impl MappedNamePlan {
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
-        if principal_role==Some(GroupRole::PrincipalAcid)&&self.substituents.iter().any(has_ester_prefix) {
+        if matches!(principal_role,Some(GroupRole::PrincipalAcid|GroupRole::PrincipalEster))&&self.substituents.iter().any(has_ester_prefix) {
+            // P-42.1/.2: a carbonate has two real C-O-R ports on
+            // the same C=O, subordinate to the suffix-bearing acid class.
+            let facts=functional_occurrences(&self.graph).map_err(|message|NamingFailure::InvalidInput {message})?;
+            if !ester_prefix::carbonate_centers(&facts).is_empty() {
+                result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p42.carbonate-prefix".into(),
+                    source_section:"P-42.1/P-42.2/P-65.2.1".into(),
+                    summary:"retained the senior carboxylic acid or ester and both O attachments on each subordinate carbonic ester".into()});
+            }
             result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
         }
         if principal_role==Some(GroupRole::PrincipalAmine) && ionic_nitrogens.is_some()
@@ -2449,10 +2457,17 @@ fn plan_organic_graph_on_path(
             ParentRoleContext::FunctionalPrefix(scope)=>scope.role==GroupRole::PrincipalAcid&&scope.sites.contains(carbon),
         }))
         .collect::<Vec<_>>();
-    let esters = facts
-        .iter()
-        .filter(|f| matches!(f, FunctionalOccurrence::Ester { .. }|FunctionalOccurrence::ChalcogenEster {..}))
-        .collect::<Vec<_>>();
+    // P-42.1/.2/P-65.6.3.2.3: a carboxylate outranks a
+    // carbonate. Only a separately mapped carboxylic suffix can
+    // delegate those two coincident ports to the prefix grammar.
+    let carbonates=ester_prefix::carbonate_centers(&facts);
+    let esters=facts.iter().filter(|f|match f {
+        FunctionalOccurrence::Ester {carbon,..}=>!carbonates.contains(carbon.as_str()),
+        FunctionalOccurrence::ChalcogenEster {..}=>true,
+        _=>false,
+    }).collect::<Vec<_>>();
+    if !carbonates.is_empty() && (acids.len()+esters.len()!=1 || ionic_oxygen.is_some()
+        || ionic_nitrogens.is_some() || !matches!(context,ParentRoleContext::CompleteMolecule)) {return Ok(None);}
     // P-65.6.3.3.7.2: overlapping acid/ester roles on one carbonyl
     // carbon belong to a carbonic-acid owner, not separate carboxylic sites.
     if acids.iter().any(|a|matches!(a,FunctionalOccurrence::Carboxyl {carbon,..}

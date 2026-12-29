@@ -43,13 +43,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "contracted-acyloxy",
     ),
     source(
-        "ethyl 2-[(ethoxycarbonyl)oxy]-4,4-dimethyl-3-oxopentanoate",
-        NameKind::Preferred,
-        "CCOC(=O)C(OC(=O)OCC)C(=O)C(C)(C)C",
-        "P-65.6.3.2.3",
-        "mixed-prefix",
-    ),
-    source(
         "3-[(pyridine-3-carbonyl)oxy]propanoic acid",
         NameKind::Preferred,
         "O=C(O)CCOC(=O)c1cccnc1",
@@ -181,7 +174,7 @@ fn result(source: &SourceName) -> NamingResult {
         "functional-class" => {
             "cited the monovalent organyl component before the acid-derived anion name in functional-class nomenclature"
         }
-        "acyloxy" | "mixed-prefix" => {
+        "acyloxy" => {
             "expressed a subordinate ester group by the applicable acyloxy or carbonyl-oxy prefix while the senior group supplied the suffix"
         }
         "compound-acyloxy" | "retained-acyloxy" | "contracted-acyloxy" => {

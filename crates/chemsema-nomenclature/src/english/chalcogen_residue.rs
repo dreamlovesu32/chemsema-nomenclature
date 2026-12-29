@@ -96,7 +96,15 @@ pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BT
     // P-65.6.3.2.3: O-C(=O)-R is an actual acyloxy operation,
     // not an ether with a fabricated saturated carbon child.
     let acyloxy=atom.atomic_number==8&&facts.iter().any(|f|matches!(f,FunctionalOccurrence::Ester {carbon,oxygen,organyl,..} if carbon==root&&oxygen==carrier&&organyl==parent));
-    let child=if acyloxy {
+    let child=if acyloxy && ester_prefix::carbonate_centers(&facts).contains(root.as_str()) {
+        // P-65.6.3.2.3: avoid treating the other -OR as a formyl
+        // substitution. The incoming O fixes which ester arm is external.
+        let Some(FunctionalOccurrence::Ester {oxo,oxygen,organyl,..})=facts.iter().find(|f|
+            matches!(f,FunctionalOccurrence::Ester {carbon,oxygen,..} if carbon==root && oxygen!=carrier)) else{return Ok(None);};
+        let Some((ids,structure))=ester_prefix::alkoxycarbonyl(g,root,oxo,oxygen,organyl,&atoms,depth)? else{return Ok(None);};
+        if ids!=atoms{return Ok(None);}
+        SubstituentAttachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure}
+    }else if acyloxy {
         let Some(plan)=super::super::functional_acyl::plan_acyl_substituent(g,root,&atoms)? else{return Ok(None);};
         SubstituentAttachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:SubstituentStructure::Acyl {plan:Box::new(plan)}}
     }else{let Some(child)=super::super::rooted_residue::carbon_child(g,carrier,root,&atoms,depth)? else{return Ok(None);};child};

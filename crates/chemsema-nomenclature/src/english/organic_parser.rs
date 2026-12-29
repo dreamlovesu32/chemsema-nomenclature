@@ -51,6 +51,7 @@ pub enum OrganicPrefixAst {
     Acyl {locant:usize,source:Box<super::functional_acyl::ParsedFunctionalAcyl>,citation_word:String},
     /// P-65.6.3.2.3: these source operations bind opposite ends of an
     /// ester and must never be interchanged by string suffix matching.
+    Alkoxycarbonyloxy {locant:usize,unit:Box<MononuclearSubstituentAst>,citation_word:String},
     Alkoxycarbonyl {locant:usize,unit:Box<MononuclearSubstituentAst>,citation_word:String},
     Acyloxy {locant:usize,source:Box<super::functional_acyl::ParsedFunctionalAcyl>,citation_word:String},
     /// P-66.1.1.4.1.1: actual exterior C/O/N with independent N units.
@@ -271,7 +272,7 @@ fn carbon_halogen_prefixes(prefixes:&[OrganicPrefixAst])->bool {
 // a complete carbon/ether child; source proof is not limited to top-level words.
 fn contains_ester_prefix(prefixes:&[OrganicPrefixAst])->bool {
     prefixes.iter().any(|p|match p {
-        OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}=>true,
+        OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}=>true,
         OrganicPrefixAst::CarbonChild {unit,..}|OrganicPrefixAst::ChalcogenEther {unit,..}=>match unit.as_ref() {
             MononuclearSubstituentAst::Hydrocarbyl {prefixes,..}|MononuclearSubstituentAst::CarbonRing {prefixes,..}=>contains_ester_prefix(prefixes),_=>false,
         },_=>false,
@@ -284,7 +285,7 @@ fn contains_amide_prefix(prefixes:&[OrganicPrefixAst])->bool {
         OrganicPrefixAst::SubstitutedAmino {children,..}|OrganicPrefixAst::AminoOxy {children,..}=>children.iter().any(|c|matches!(c,super::amine_parser::AmineNSubstituentAst::Acyl {..})),
         OrganicPrefixAst::Carbamoyl {..}=>true,
         OrganicPrefixAst::Oxo {locant}=>prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:l}|OrganicPrefixAst::SubstitutedAmino {locant:l,..} if l==locant)),
-        OrganicPrefixAst::CarbonChild {unit,..}|OrganicPrefixAst::ChalcogenEther {unit,..}|OrganicPrefixAst::Alkoxycarbonyl {unit,..}=>match unit.as_ref() {
+        OrganicPrefixAst::CarbonChild {unit,..}|OrganicPrefixAst::ChalcogenEther {unit,..}|OrganicPrefixAst::Alkoxycarbonyloxy {unit,..}|OrganicPrefixAst::Alkoxycarbonyl {unit,..}=>match unit.as_ref() {
             MononuclearSubstituentAst::Hydrocarbyl {prefixes,..}|MononuclearSubstituentAst::CarbonRing {prefixes,..}=>contains_amide_prefix(prefixes),_=>false,
         },_=>false,
     })
@@ -385,6 +386,7 @@ fn interpret_mapped_organic_ast_in_context(
         ||ast.family==ParentFamily::SaturatedCarbonRing && matches!(ast.principal,OrganicPrincipalAst::Ester {..})
         ||matches!(ast.principal,OrganicPrincipalAst::Amide {..})&&!ast.nitrogen_children.is_empty()
         ||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Carboxy {..}))
+        ||matches!(ast.principal,OrganicPrincipalAst::Ester {..})&&ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Alkoxycarbonyloxy {..}))
         ||ester_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile);
     let terminal=terminal||amide_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Ester {..});
     let mapped_numbering=carbonyl||hydroxy||terminal||ester_prefix||amide_prefix||matches!(ast.principal,OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})||ast.family==ParentFamily::PhenolParent||hydride_cycle_source_ast(&ast);
@@ -1484,6 +1486,7 @@ fn finish_selected_organic_ast(
             syntax_qualified &= token.qualified;general_form |= token.general;
             citation_words.push(token.word.clone());
             for locant in positions {prefixes.push(match &token.unit {
+                super::plan::ester_prefix::SourceUnit::Alkoxycarbonyloxy(unit)=>OrganicPrefixAst::Alkoxycarbonyloxy {locant,unit:Box::new(unit.clone()),citation_word:token.word.clone()},
                 super::plan::ester_prefix::SourceUnit::Alkoxycarbonyl(unit)=>OrganicPrefixAst::Alkoxycarbonyl {locant,unit:Box::new(unit.clone()),citation_word:token.word.clone()},
                 super::plan::ester_prefix::SourceUnit::Acyloxy(source)=>OrganicPrefixAst::Acyloxy {locant,source:Box::new(source.clone()),citation_word:token.word.clone()},
             });}
@@ -2557,12 +2560,17 @@ fn interpret_organic_ast_with_group(
             bond(&mut g,c,ids[&root],BondKind::Single);
             continue;
         }
-        if let OrganicPrefixAst::Alkoxycarbonyl {locant,unit,..}=prefix {
+        if let OrganicPrefixAst::Alkoxycarbonyl {locant,unit,..}|OrganicPrefixAst::Alkoxycarbonyloxy {locant,unit,..}=prefix {
             if *locant==0||*locant>ast.carbons {return Err(invalid("alkoxycarbonyl attachment outside parent"));}
             // P-65.6.3.2.3: the carbonyl carbon is additional to the
             // written parent, with both oxygens and the complete real child.
             let carbon=add(&mut g,6);let oxo=add(&mut g,8);let oxygen=add(&mut g,8);
-            bond(&mut g,*locant-1,carbon,BondKind::Single);bond(&mut g,carbon,oxo,BondKind::Double);bond(&mut g,carbon,oxygen,BondKind::Single);
+            // P-65.6.3.2.3: an additional O is essential for the
+            // carbonate direction. It cannot be lost in an inner token.
+            let carrier=if matches!(prefix,OrganicPrefixAst::Alkoxycarbonyloxy {..}) {
+                let o=add(&mut g,8);bond(&mut g,*locant-1,o,BondKind::Single);o
+            } else {*locant-1};
+            bond(&mut g,carrier,carbon,BondKind::Single);bond(&mut g,carbon,oxo,BondKind::Double);bond(&mut g,carbon,oxygen,BondKind::Single);
             let (child,root)=carbon_child_ast_graph(unit)?;let mut ids=std::collections::HashMap::new();
             for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
             for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
@@ -2729,7 +2737,7 @@ fn interpret_organic_ast_with_group(
 // P-14.4/P-14.5: one typed prefix vocabulary for direct AST comparison.
 pub(crate) fn organic_prefix_word_locant(p:&OrganicPrefixAst)->(String,usize){
 match p {
-                    OrganicPrefixAst::Carbamoyl {locant,citation_word,..}|OrganicPrefixAst::Acyl {locant,citation_word,..}|OrganicPrefixAst::Acyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyl {locant,citation_word,..}=>(citation_word.clone(),*locant),
+                    OrganicPrefixAst::Carbamoyl {locant,citation_word,..}|OrganicPrefixAst::Acyl {locant,citation_word,..}|OrganicPrefixAst::Acyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyl {locant,citation_word,..}=>(citation_word.clone(),*locant),
                     OrganicPrefixAst::CarbonChild {locant,citation_word,..}=>(citation_word.clone(),*locant),
                     OrganicPrefixAst::Nitro {locant} => ("nitro".into(),*locant),
                     OrganicPrefixAst::Oxo {locant} => ("oxo".into(),*locant),
@@ -3385,7 +3393,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     }
     let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",super::plan::carbon_root(carbons)?),Some(&sites),0,OrganicParentContext::Neutral)? else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
-        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
+        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
     // candidates only as a source property; never gate graph construction.
     let (branch_qualified,terminal_general)={
@@ -3855,7 +3863,7 @@ pub(crate) fn carbon_residue_graph_at(
     if attachment_locant == 0 || attachment_locant > carbons { return Err(invalid("carbon residue attachment outside parent")); }
     if prefixes
         .iter()
-        .any(|p| !matches!(p, OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen { .. }|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
+        .any(|p| !matches!(p, OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyloxy {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen { .. }|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
     {
         return Err(unsupported(
             "carbon residue prefix class outside migrated attachment grammar",
