@@ -2665,6 +2665,11 @@ struct FunctionalPrefixEvidence {
 pub fn name_organic(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     // P-12.4: the organic dispatcher shares the public composition boundary.
     crate::engine::validate_public_graph_semantics(graph)?;
+    // P-51.4.1 precedes any otherwise valid substitutive plan.
+    if let Some(result) = name_polyether_acid(graph, NameKind::Preferred)? {
+        return Ok(result);
+    }
+
     // P-41/P-14.4: the same atom-mapped decision authority is used by both the
     // public engine and the organic helper for the explicitly migrated domain.
     if let Some(plan) = super::plan::plan_organic_graph(graph)? {
@@ -2766,6 +2771,11 @@ pub(super) fn name_oxygen_for_purpose(
 ) -> Result<NamingResult, NamingFailure> {
     let prepared = purpose.prepare(graph)?;
     let graph = prepared.as_ref();
+    // P-51.4.1 precedes any otherwise valid substitutive plan.
+    if let Some(result) = name_polyether_acid(graph, NameKind::Preferred)? {
+        return Ok(result);
+    }
+
     // P-41/P-14.4: migrated structures use one authority in the helper and
     // public interface. Domain recognition and failures cannot be masked by
     // legacy prefix/string reconstruction below.
@@ -2811,10 +2821,6 @@ pub(super) fn name_oxygen_for_purpose(
     }
 
     if let Some(result) = super::acetic_parents::name(graph)? {
-        return Ok(result);
-    }
-
-    if let Some(result) = name_polyether_diacid(graph, NameKind::Preferred)? {
         return Ok(result);
     }
 
@@ -3543,19 +3549,23 @@ fn carboxylate_name_from_acid(acid_name: &str) -> Result<String, NamingFailure> 
     Ok(name)
 }
 
-pub(crate) fn name_polyether_diacid(
-    graph: &ChemicalGraphV1, kind: NameKind,
+pub(crate) fn name_polyether_acid(
+    graph: &ChemicalGraphV1,
+    kind: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
     // P-51.4.1.1-.4, PDF pp. 434-436: recognize the whole unbranched
     // heterochain, excluding the oxo and hydroxy oxygens that constitute
-    // the two principal carboxylic-acid groups. Two and three ether
+    // the terminal carboxylic-acid groups. Two and three ether
     // linkers use P-51.3.1 before the
     // four-heterounit threshold for skeletal replacement.
     use super::ester_owner::replacement::{acid_locant_conflict, free_ether_positions};
-    if graph.atoms.iter().filter(|a|a.atomic_number==8).count()<6
-        || graph.bonds.len()+1!=graph.atoms.len() || !super::ester_owner::closed(graph) {
+    if graph.atoms.iter().filter(|a| a.atomic_number == 8).count() < 6
+        || graph.bonds.len() + 1 != graph.atoms.len()
+        || !super::ester_owner::closed(graph)
+    {
         return Ok(None);
     }
+    graph.validate().map_err(|m| invalid(&m))?;
     let by_id = graph
         .atoms
         .iter()
@@ -3590,7 +3600,7 @@ pub(crate) fn name_polyether_diacid(
             principal_oxygens.extend([oxo, hydroxy]);
         }
     }
-    if acid_carbons.len() != 2 {
+    if !matches!(acid_carbons.len(), 1 | 2) {
         return Ok(None);
     }
     let chain_nodes = (0..graph.atoms.len())
@@ -3655,7 +3665,11 @@ pub(crate) fn name_polyether_diacid(
     let mut reverse_path = path.clone();
     reverse_path.reverse();
     let reverse_locants = hetero_locants(&reverse_path);
-    if reverse_locants < forward_locants {
+    // P-51.4.1.2: the heteroatom sequence fixes the direction.
+    // Only a symmetric sequence lets the suffix choose the first end.
+    if reverse_locants < forward_locants
+        || (reverse_locants == forward_locants && !acid_carbons.contains(&path[0]))
+    {
         path = reverse_path;
     }
     let atomic_numbers = path
@@ -3669,7 +3683,7 @@ pub(crate) fn name_polyether_diacid(
             heterounits,
             unbranched_chain: true,
             contains_carbon: true,
-            // Only the four terminal acid oxygens were removed. Every
+            // Only the terminal acid oxygens were removed. Every
             // oxygen retained in `path` is a skeletal ether unit.
             heteroatoms_part_of_principal_group: false,
             suffix_group_count_preserved: true,
@@ -3677,49 +3691,112 @@ pub(crate) fn name_polyether_diacid(
         });
     let count = path.len();
     let oxygen_locants = hetero_locants(&path);
-    if path.iter().enumerate().any(|(i,&v)| {
-        let atom=&graph.atoms[v];
-        atom.implicit_hydrogens != if atom.atomic_number==6 && i>0 && i+1<count {2} else {0}
-    }) {return Ok(None);}
+    if path.iter().enumerate().any(|(i, &v)| {
+        let atom = &graph.atoms[v];
+        if atom.atomic_number == 8 {
+            i == 0 || i + 1 == count || atom.implicit_hydrogens != 0
+        } else {
+            atom.implicit_hydrogens
+                != if acid_carbons.contains(&v) {
+                    0
+                } else if i == 0 || i + 1 == count {
+                    3
+                } else {
+                    2
+                }
+        }
+    }) {
+        return Ok(None);
+    }
+    let ends = path
+        .iter()
+        .enumerate()
+        .filter_map(|(i, node)| acid_carbons.contains(node).then_some(i + 1))
+        .collect::<Vec<_>>();
     if heterounits < 4 {
-        let Some(name)=super::ester_owner::replacement::multiplied_ether(count,&oxygen_locants)?
-            else {return Ok(None);};
-        if kind==NameKind::Retained {
-            return Err(unsupported("multiplication is not a retained acid name","P-51.3.1"));
+        if ends.len() != 2 {
+            return Ok(None);
+        }
+        let Some(name) = super::ester_owner::replacement::multiplied_ether(count, &oxygen_locants)?
+        else {
+            return Ok(None);
+        };
+        if kind == NameKind::Retained {
+            return Err(unsupported(
+                "multiplication is not a retained acid name",
+                "P-51.3.1",
+            ));
         }
         return Ok(Some(NamingResult {
-            name, language:NamingLanguage::English, kind:NameKind::Preferred,
-            rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN, warnings:vec![],
-            decisions:vec![
+            name,
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            warnings: vec![],
+            decisions: vec![
                 RuleDecision {
-                    rule_id:"en.iupac2013.p15.3.1".into(),
-                    source_section:"P-15.3.1.2.2".into(),
-                    summary:format!("concatenated the physical ether linker {:?}",path[2..count-2].iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
+                    rule_id: "en.iupac2013.p15.3.1".into(),
+                    source_section: "P-15.3.1.2.2".into(),
+                    summary: format!(
+                        "concatenated the physical ether linker {:?}",
+                        path[2..count - 2]
+                            .iter()
+                            .map(|&i| &graph.atoms[i].id)
+                            .collect::<Vec<_>>()
+                    ),
                 },
                 RuleDecision {
-                    rule_id:"en.iupac2013.p-51.3.1".into(),
-                    source_section:"P-51.3.1".into(),
-                    summary:format!("two identical acetic acid units linked at C-2 by single bonds, {heterounits} ether units below replacement threshold"),
+                    rule_id: "en.iupac2013.p-51.3.1".into(),
+                    source_section: "P-51.3.1".into(),
+                    summary: format!(
+                        "two identical acetic acid units linked at C-2 by single bonds, {heterounits} ether units below replacement threshold"
+                    ),
                 },
             ],
         }));
     }
-    if !free_ether_positions(count, &oxygen_locants) { return Ok(None); }
-    let conflict=acid_locant_conflict(count,&oxygen_locants);
-    let issue="V3 pp. 431 and 434 give conflicting PIN suffix locants for this polyether diacid";
-    if conflict && kind==NameKind::Preferred {
-        return Err(NamingFailure::Unresolved {message:issue.into(),rule_area:"P-51.3.1/P-51.4.1.2/P-65.1.2".into(),causes:vec![]});
+    if !free_ether_positions(count, &oxygen_locants, &ends) {
+        return Ok(None);
     }
-    let root=super::plan::carbon_root(count)?;
-    let multiplier=super::alkane::prefix_multiplier(oxygen_locants.len(),false)
-        .ok_or_else(||unsupported("oxa multiplier exceeds numerical vocabulary","P-14"))?;
-    let preferred = format!("{}-{multiplier}oxa{root}ane-1,{count}-dioic acid",
-        oxygen_locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","));
+    if kind == NameKind::Retained {
+        return Err(unsupported(
+            "skeletal replacement acid is not retained",
+            "P-51.4.1",
+        ));
+    }
+    super::plan::check_mapped_atom_budget(graph.atoms.len())?;
+    let conflict = ends.len() == 2 && acid_locant_conflict(count, &oxygen_locants);
+    let issue = "V3 pp. 431 and 434 give conflicting PIN suffix locants for this polyether diacid";
+    if conflict && kind == NameKind::Preferred {
+        return Err(NamingFailure::Unresolved {
+            message: issue.into(),
+            rule_area: "P-51.3.1/P-51.4.1.2/P-65.1.2".into(),
+            causes: vec![],
+        });
+    }
+    let root = super::plan::carbon_root(count)?;
+    let multiplier = super::alkane::prefix_multiplier(oxygen_locants.len(), false)
+        .ok_or_else(|| unsupported("oxa multiplier exceeds numerical vocabulary", "P-14"))?;
+    let suffix = if ends.len() == 1 {
+        format!("an-{}-oic acid", ends[0])
+    } else {
+        format!("ane-1,{count}-dioic acid")
+    };
+    let preferred = format!(
+        "{}-{multiplier}oxa{root}{suffix}",
+        oxygen_locants
+            .iter()
+            .map(usize::to_string)
+            .collect::<Vec<_>>()
+            .join(",")
+    );
     let mut skeletal = p51_base_construction(&preferred);
     skeletal.skeletal_replacement = Some(qualification);
     skeletal.uses_skeletal_replacement = true;
-    let selected=select_p51_preferred_construction(&[skeletal])
-        .map_err(|message|NamingFailure::InvalidInput{message})?.name.clone();
+    let selected = select_p51_preferred_construction(&[skeletal])
+        .map_err(|message| NamingFailure::InvalidInput { message })?
+        .name
+        .clone();
     if selected != preferred {
         return Err(invalid(
             "P-51.4.1 failed to select the mandatory skeletal-replacement construction",
@@ -3732,9 +3809,14 @@ pub(crate) fn name_polyether_diacid(
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions: vec![
             RuleDecision {
+                rule_id: "en.iupac2013.p-59.2.2".into(),
+                source_section: "P-59.2.2".into(),
+                summary: format!("compared skeletal oxygen positions in both directions before suffixes: {forward_locants:?}, {reverse_locants:?}"),
+            },
+            RuleDecision {
                 rule_id:"en.iupac2013.p-65.1.2.1".into(),
                 source_section:"P-65.1.2.1".into(),
-                summary:format!("preserved both terminal carboxyl positions 1,{count} on numbered path {:?}",path.iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
+                summary:format!("preserved terminal carboxyl positions {ends:?} on numbered path {:?}",path.iter().map(|&i|&graph.atoms[i].id).collect::<Vec<_>>()),
             },
             RuleDecision {
                 rule_id: "en.iupac2013.p-51.4.1".into(),
@@ -3746,12 +3828,12 @@ pub(crate) fn name_polyether_diacid(
             RuleDecision {
                 rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.2".into(),
-                summary: "numbered the skeletal heteroatoms on the fixed heteroacyclic parent before adding the dioic-acid suffix".into(),
+                summary: "numbered the skeletal heteroatoms on the fixed heteroacyclic parent before adding the acid suffix".into(),
             },
             RuleDecision {
                 rule_id: "en.iupac2013.p-51.4.1".into(),
                 source_section: "P-51.4.1.3".into(),
-                summary: "preserved both graph-derived carboxylic-acid groups as suffix groups".into(),
+                summary: "preserved all graph-derived carboxylic-acid groups as suffix groups".into(),
             },
             RuleDecision {
                 rule_id: "en.iupac2013.p-51.4.1".into(),
@@ -3788,6 +3870,15 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             class: OxygenFunctionClass::CarboxylicAcid,
             carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
             locants: vec![1,1], graph, canonical_name:named.name, decisions:named.decisions,
+        });
+    }
+    if let Some((graph,locants,_))=super::ester_owner::replacement::free_polyether_acid(name)? {
+        let named=name_polyether_acid(&graph,NameKind::Systematic)?
+            .ok_or_else(||invalid("polyether acid lacks a complete numbered path"))?;
+        return Ok(EnglishOxygenNameParseResult {
+            class: OxygenFunctionClass::CarboxylicAcid,
+            carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
+            locants, graph, canonical_name:named.name, decisions:named.decisions,
         });
     }
     let organic_ast = super::organic_parser::parse_organic_name(name)?;
@@ -3872,15 +3963,6 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             graph: analysis.parsed.graph,
             canonical_name,
             decisions,
-        });
-    }
-    if let Some((graph,n,_))=super::ester_owner::replacement::free_diacid(name)? {
-        let named=name_polyether_diacid(&graph,NameKind::Systematic)?
-            .ok_or_else(||invalid("polyether acid lacks a complete numbered path"))?;
-        return Ok(EnglishOxygenNameParseResult {
-            class: OxygenFunctionClass::CarboxylicAcid,
-            carbon_count: graph.atoms.iter().filter(|a|a.atomic_number==6).count(),
-            locants: if name.ends_with("]diacetic acid") {vec![2,2]} else {vec![1,n]}, graph, canonical_name:named.name, decisions:named.decisions,
         });
     }
     if let Some(parsed) = parse_p63_1_hydroxy_special_name(name)? {

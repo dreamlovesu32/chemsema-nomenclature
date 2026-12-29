@@ -65,6 +65,16 @@ fn has_cyano_prefix(s:&SubstituentAttachment)->bool {
         _=>false,
     }
 }
+// P-65.4.1 also governs a carbon-bound acyl on a nested ring.
+// A direct O-acyl is instead an ester operation.
+fn has_carbon_acyl(s:&SubstituentAttachment)->bool {
+    match &s.structure {
+        SubstituentStructure::Acyl {..}=>true,
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_carbon_acyl),
+        SubstituentStructure::ChalcogenEther {child,..}|SubstituentStructure::Alkoxycarbonyl {child,..}=>!matches!(child.structure,SubstituentStructure::Acyl {..}) && has_carbon_acyl(child),
+        _=>false,
+    }
+}
 // P-65.6.3.2.3: ester operations remain visible inside recursively
 // mapped carbon children, not only in the complete parent's prefix list.
 pub(super) fn has_ester_prefix(s:&SubstituentAttachment)->bool {
@@ -1787,6 +1797,9 @@ impl MappedNamePlan {
         }
         if principal_role==Some(GroupRole::PrincipalNitrile) && !self.substituents.is_empty() {
             result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed the complete subordinate occurrences as mapped prefixes"));
+        }
+        if self.substituents.iter().any(has_carbon_acyl) {
+            result.decisions.push(decision("P-65.4.1","kept the mapped acyl name unchanged as a substituent prefix"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::AcylPrefix) {
             result.decisions.push(decision("P-64.5.1","named actual non-incorporated root carbonyl by its mapped preferred acyl prefix"));

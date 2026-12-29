@@ -23,7 +23,6 @@ struct SourceExample {
 // distinguish a directly derived preferred acyl prefix from its allowed
 // organyl-plus-inorganic-acyl general alternative.
 const EXAMPLES: &[SourceExample] = &[
-    example("2-acetylbenzoic acid", None, acetylbenzoic),
     example(
         "2-(methanesulfonyl)benzoic acid",
         Some("2-(methylsulfonyl)benzoic acid"),
@@ -48,11 +47,6 @@ const EXAMPLES: &[SourceExample] = &[
         "(propane-1-sulfonyl)benzene",
         Some("(propylsulfonyl)benzene"),
         propane_sulfonyl_benzene,
-    ),
-    example(
-        "[2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]acetic acid",
-        None,
-        dichloro_methylidenebutanoyl_phenoxyacetic,
     ),
 ];
 
@@ -135,13 +129,6 @@ fn result(name: &str, kind: NameKind) -> NamingResult {
     }
 }
 
-fn acetylbenzoic() -> Result<ChemicalGraphV1, NamingFailure> {
-    let mut graph = benzene()?;
-    attach_carboxylic_acid(&mut graph, 1);
-    attach_acyl_chain(&mut graph, 2, &[1]);
-    finish(graph)
-}
-
 fn methanesulfonyl_benzoic() -> Result<ChemicalGraphV1, NamingFailure> {
     let mut graph = benzene()?;
     attach_carboxylic_acid(&mut graph, 1);
@@ -214,31 +201,6 @@ fn propane_sulfonyl_benzene() -> Result<ChemicalGraphV1, NamingFailure> {
     finish(graph)
 }
 
-fn dichloro_methylidenebutanoyl_phenoxyacetic() -> Result<ChemicalGraphV1, NamingFailure> {
-    let mut graph = benzene()?;
-    let c1 = locant(&graph, 1);
-    consume_hydrogen(&mut graph, c1);
-    let ether = atom(&mut graph, 8, 0, 0);
-    let methylene = atom(&mut graph, 6, 2, 0);
-    bond(&mut graph, c1, ether, BondKind::Single);
-    bond(&mut graph, ether, methylene, BondKind::Single);
-    attach_carboxyl_to_atom(&mut graph, methylene);
-    attach_halogen(&mut graph, 2, 17);
-    attach_halogen(&mut graph, 3, 17);
-    let c4 = locant(&graph, 4);
-    consume_hydrogen(&mut graph, c4);
-    let carbonyl = attach_carbonyl(&mut graph, c4);
-    let alpha = atom(&mut graph, 6, 0, 0);
-    let methylene_substituent = atom(&mut graph, 6, 2, 0);
-    let beta = atom(&mut graph, 6, 2, 0);
-    let terminal = atom(&mut graph, 6, 3, 0);
-    bond(&mut graph, carbonyl, alpha, BondKind::Single);
-    bond(&mut graph, alpha, methylene_substituent, BondKind::Double);
-    bond(&mut graph, alpha, beta, BondKind::Single);
-    bond(&mut graph, beta, terminal, BondKind::Single);
-    finish(graph)
-}
-
 fn benzene() -> Result<ChemicalGraphV1, NamingFailure> {
     Ok(super::parse_hydrocarbon_name("benzene")?.graph)
 }
@@ -279,17 +241,6 @@ fn attach_carbonyl(graph: &mut ChemicalGraphV1, parent: usize) -> usize {
     carbonyl
 }
 
-fn attach_acyl_chain(graph: &mut ChemicalGraphV1, number: usize, hydrogens: &[u8]) {
-    let parent = locant(graph, number);
-    consume_hydrogen(graph, parent);
-    let mut previous = attach_carbonyl(graph, parent);
-    for hydrogen_count in hydrogens {
-        let carbon = atom(graph, 6, *hydrogen_count, 0);
-        bond(graph, previous, carbon, BondKind::Single);
-        previous = carbon;
-    }
-}
-
 fn attach_oxo_pair(graph: &mut ChemicalGraphV1, center: usize) {
     for _ in 0..2 {
         let oxygen = atom(graph, 8, 0, 0);
@@ -311,13 +262,6 @@ fn attach_methoxy(graph: &mut ChemicalGraphV1, number: usize) {
     let methyl = atom(graph, 6, 3, 0);
     bond(graph, parent, oxygen, BondKind::Single);
     bond(graph, oxygen, methyl, BondKind::Single);
-}
-
-fn attach_halogen(graph: &mut ChemicalGraphV1, number: usize, element: u8) {
-    let parent = locant(graph, number);
-    consume_hydrogen(graph, parent);
-    let halogen = atom(graph, element, 0, 0);
-    bond(graph, parent, halogen, BondKind::Single);
 }
 
 fn attach_halogen_at_ring_offset(

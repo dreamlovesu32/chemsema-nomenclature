@@ -94,7 +94,7 @@ pub fn qualified_public_name_designation(
     }
     // P-65/P-12: complete ester ownership decides before a subordinate
     // ester prefix or external suffix can mask the selected parent.
-    if let Ok(Some((_,_,designation)))=super::ester_owner::replacement::free_diacid(name) {return designation;}
+    if let Ok(Some((_,_,designation)))=super::ester_owner::replacement::free_polyether_acid(name) {return designation;}
     match super::ester_owner::analyze_source(name) {
         Ok(Some(source))=>return source.designation,
         Err(_)=>return None, // P-12.4: recognized malformed owner source cannot borrow a legacy hint.

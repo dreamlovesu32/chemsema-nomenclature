@@ -414,3 +414,167 @@ fn source_retained_status_and_explicit_class_counts_are_independent_of_renaming(
         Err(NamingFailure::InvalidInput { .. })
     ));
 }
+
+#[test]
+fn mapped_acids_and_acyl_prefixes_survive_without_source_rows() {
+    for (sm, word) in [
+        ("CCCC(=O)O", "butanoic acid"),
+        ("CCCCCCCCCC(=O)O", "decanoic acid"),
+        ("O=C(O)CCCCCCCCCCC(=O)O", "dodecanedioic acid"),
+        (
+            "O=C(O)COCCOCCOCCOCCC",
+            "3,6,9,12-tetraoxapentadecan-1-oic acid",
+        ),
+        (
+            "CCOCCOCCOCCOCCC(=O)O",
+            "3,6,9,12-tetraoxapentadecan-15-oic acid",
+        ),
+        (
+            "O=C(O)CCC(C(=O)O)CCC(=O)O",
+            "pentane-1,3,5-tricarboxylic acid",
+        ),
+        (
+            "C(C(=O)O)(C(=O)O)C(C(=O)O)(C(=O)O)",
+            "ethane-1,1,2,2-tetracarboxylic acid",
+        ),
+        ("O=C(O)C1CCCC1", "cyclopentanecarboxylic acid"),
+        (
+            "O=C(O)CC(CC(=O)O)CCCC(=O)O",
+            "3-(carboxymethyl)heptanedioic acid",
+        ),
+        ("O=C(O)C(=CC)CCCCCC", "2-ethylideneoctanoic acid"),
+        ("CC(=O)CCCC(=O)O", "5-oxohexanoic acid"),
+        ("NCCCCC(=O)O", "5-aminopentanoic acid"),
+        (
+            "O=C(O)c1cc(Br)c(O)c(Br)c1",
+            "3,5-dibromo-4-hydroxybenzoic acid",
+        ),
+        (
+            "O=C(O)C(O)C(C(=O)O)C(=O)C(=O)O",
+            "1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid",
+        ),
+        ("O=C(O)C(OCCO)OCCO", "bis(2-hydroxyethoxy)acetic acid"),
+        (
+            "O=C(O)C=CC(O)=CC(=O)CC(=O)O",
+            "4-hydroxy-6-oxoocta-2,4-dienedioic acid",
+        ),
+        ("CC(=O)c1ccccc1C(=O)O", "2-acetylbenzoic acid"),
+        (
+            "O=C(O)COc1c(Cl)c(Cl)c(C(=O)C(=C)CC)cc1",
+            "[2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]acetic acid",
+        ),
+        ("CCC(=O)c1cccc(C(=O)O)c1", "3-propanoylbenzoic acid"),
+        ("NC(=O)C(=O)Br", "oxamoyl bromide"),
+        ("NC(=O)C(=O)Cl", "oxamoyl chloride"),
+        ("CC1CC(=O)OC1=O", "3-methyloxolane-2,5-dione"),
+        ("O=C(O)C(OCCCO)OCCCO", "bis(3-hydroxypropoxy)acetic acid"),
+        ("O=C(O)C(=CC)CCCCC", "2-ethylideneheptanoic acid"),
+        (
+            "O=C(O)C(O)C(C(=O)O)CC(=O)C(=O)O",
+            "1-hydroxy-4-oxobutane-1,2,4-tricarboxylic acid",
+        ),
+        (
+            "O=C(O)CC(CC(=O)O)CCCCC(=O)O",
+            "3-(carboxymethyl)octanedioic acid",
+        ),
+        ("O=C(O)CCCCCCCCCC(=O)O", "undecanedioic acid"),
+        (
+            "O=C(O)CC(CC(=O)O)CCC(=O)O",
+            "3-(carboxymethyl)hexanedioic acid",
+        ),
+        (
+            "O=C(O)COCCOCCOCCOCC",
+            "3,6,9,12-tetraoxatetradecan-1-oic acid",
+        ),
+        (
+            "COCCOCCOCCOCC(=O)O",
+            "2,5,8,11-tetraoxatridecan-13-oic acid",
+        ),
+        (
+            "O=C(O)COCCOCCOCCOCCOCCC",
+            "3,6,9,12,15-pentaoxaoctadecan-1-oic acid",
+        ),
+        (
+            "O=C(O)COCOCCOCCCOCC",
+            "3,5,8,12-tetraoxatetradecan-1-oic acid",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        let src = input(word, Some(NameKind::Preferred));
+        let a = analyze_name(&src, &Default::default()).unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(a.input_requirement.is_ok(), "{word}");
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+        let v2 = name_to_structure_v2(&src).unwrap();
+        assert!(
+            v2.graph
+                .is_isomorphic_to(&ChemicalGraphV2::from_v1(&g))
+                .unwrap()
+        );
+        for _ in 0..2 {
+            let n = structure_to_name(&g, &options(NameKind::Preferred)).unwrap();
+            assert_eq!(n.name, word, "{sm}");
+            if word == "2-acetylbenzoic acid" || word == "3-propanoylbenzoic acid" {
+                assert!(n.decisions.iter().any(|d| d.source_section == "P-65.4.1"));
+            }
+            if word.contains("oxa") && word.ends_with("-oic acid") {
+                let parsed = english::parse_oxygen_name(word).unwrap();
+                assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+                assert_eq!(
+                    parsed.locants,
+                    [word.rsplit('-').nth(1).unwrap().parse::<usize>().unwrap()]
+                );
+                assert_eq!(english::name_oxygen_compound(&g).unwrap().name, word);
+                assert_eq!(english::name_organic(&g).unwrap().name, word);
+                assert!(
+                    a.parsed
+                        .decisions
+                        .iter()
+                        .any(|d| d.source_section == "P-59.2.2")
+                );
+                for section in ["P-51.4.1.2", "P-59.2.2", "P-65.1.2.1"] {
+                    assert!(n.decisions.iter().any(|d| d.source_section == section));
+                }
+            }
+            g.atoms.rotate_left(3);
+            g.bonds.reverse();
+            for b in &mut g.bonds {
+                b.atoms.reverse();
+            }
+        }
+    }
+}
+#[test]
+fn skeletal_oxygen_numbering_and_suffix_orientation_have_separate_roles() {
+    for (word, sm) in [
+        (
+            "4,7,10,13-tetraoxapentadecan-1-oic acid",
+            "CCOCCOCCOCCOCCC(=O)O",
+        ),
+        (
+            "3,6,9,12-tetraoxatetradecan-14-oic acid",
+            "O=C(O)COCCOCCOCCOCC",
+        ),
+        (
+            "3,6,9,12-tetraoxapentadecan-01-oic acid",
+            "O=C(O)COCCOCCOCCOCCC",
+        ),
+    ] {
+        let src = input(word, Some(NameKind::Preferred));
+        let a = analyze_name(&src, &Default::default()).unwrap();
+        assert!(
+            a.parsed
+                .graph
+                .is_isomorphic_to(&smiles::parse_smiles(sm).unwrap())
+                .unwrap()
+        );
+        assert!(a.input_requirement.is_err(), "{word}");
+        assert!(name_to_structure(&src).is_err(), "{word}");
+    }
+    for name in [
+        "3,6,9,12-tetraoxapentadecan-2-oic acid",
+        "3,6,9,9-tetraoxapentadecan-1-oic acid",
+        "3,6,9,12-trioxapentadecan-1-oic acid",
+    ] {
+        assert!(name_to_structure(&input(name, None)).is_err(), "{name}");
+    }
+}

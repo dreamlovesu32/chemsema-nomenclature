@@ -1,9 +1,7 @@
 //! Direct-source P-65.1.2 systematic carboxylic-acid names.
 //!
-//! The generic oxygen renderer covers a useful acyclic subset.  This table
-//! preserves the source's heteroatom-chain and other section examples through
-//! the same public graph/name routes, without treating the generic subset as
-//! implementation of the full section.
+//! Unmigrated examples only. Ordinary carbon parents and the linear
+//! polyether acids use mapped structure and independent grammar.
 
 use crate::{
     ChemicalGraphV1, NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId,
@@ -29,54 +27,14 @@ struct SourceAcid {
 const SOURCE_ACIDS: &[SourceAcid] = &[
     // P-65.1.2.1, PDF p. 572: terminal chain acids use `oic acid`;
     // heteroatom skeletal replacement retains explicit locants.
-    pin("butanoic acid", "CCCC(=O)O", "P-65.1.2.1", "oic-acid"),
-    pin("decanoic acid", "CCCCCCCCCC(=O)O", "P-65.1.2.1", "oic-acid"),
-    pin(
-        "dodecanedioic acid",
-        "O=C(O)CCCCCCCCCC(=O)O",
-        "P-65.1.2.1",
-        "dioic-acid",
-    ),
-    pin(
-        "3,6,9,12-tetraoxapentadecan-1-oic acid",
-        "O=C(O)COCCOCCOCCOCCC",
-        "P-65.1.2.1/P-15.4.3.2.3",
-        "replacement-chain-oic-acid",
-    ),
-    pin(
-        "3,6,9,12-tetraoxapentadecan-15-oic acid",
-        "CCOCCOCCOCCOCCC(=O)O",
-        "P-65.1.2.1/P-15.4.3.2.3",
-        "replacement-chain-oic-acid",
-    ),
     pin(
         "3,6,10,13-tetrathiapentadecane-1,15-dioic acid",
         "O=C(O)CSCCSCCCSCCSCC(=O)O",
         "P-65.1.2.1/P-15.4.3.2.3",
         "replacement-chain-dioic-acid",
     ),
-    // P-65.1.2.2.1, PDF p. 573: more than two carboxy groups on an
-    // unbranched chain are all expressed by `carboxylic acid`.
-    pin(
-        "pentane-1,3,5-tricarboxylic acid",
-        "O=C(O)CCC(C(=O)O)CCC(=O)O",
-        "P-65.1.2.2.1",
-        "multiple-carboxylic-acid-suffix",
-    ),
-    pin(
-        "ethane-1,1,2,2-tetracarboxylic acid",
-        "C(C(=O)O)(C(=O)O)C(C(=O)O)(C(=O)O)",
-        "P-65.1.2.2.1",
-        "multiple-carboxylic-acid-suffix",
-    ),
     // P-65.1.2.2.2, PDF p. 573: a carboxy group attached to a cyclic,
     // heterocyclic, or heteroatom parent always uses `carboxylic acid`.
-    pin(
-        "cyclopentanecarboxylic acid",
-        "O=C(O)C1CCCC1",
-        "P-65.1.2.2.2",
-        "cyclic-parent-carboxylic-acid",
-    ),
     pin(
         "pyridine-3-carboxylic acid",
         "n1cc(C(=O)O)ccc1",
@@ -134,12 +92,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "carboxy-prefix-with-senior-ionic-parent",
     ),
     pin(
-        "3-(carboxymethyl)heptanedioic acid",
-        "O=C(O)CC(CC(=O)O)CCC(=O)O",
-        "P-65.1.2.2.3",
-        "carboxy-prefix-with-acid-suffix",
-    ),
-    pin(
         "1-methyl-3-oxalo-1-azabicyclo[2.2.2]octan-1-ium",
         "C[N+]12CCC(CC1)C(C2)C(=O)C(=O)O",
         "P-65.1.2.2.3",
@@ -159,12 +111,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "COCCOCCOCCSCCC(=O)O",
         "P-65.1.2.3/P-14.4/P-15.4",
         "replacement-chain-numbering-before-acid-suffix",
-    ),
-    pin(
-        "2-ethylideneoctanoic acid",
-        "O=C(O)C(=CC)CCCCCC",
-        "P-65.1.2.3/P-44.3",
-        "parent-chain-selection",
     ),
     pin(
         "naphthalene-4a,8a-dicarboxylic acid",
@@ -194,40 +140,10 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
     // detachable prefixes, ordered alphabetically except for nondetachable
     // hydrogenation prefixes.
     pin(
-        "5-oxohexanoic acid",
-        "CC(=O)CCCC(=O)O",
-        "P-65.1.2.4/P-41",
-        "oxo-prefix-on-senior-acid",
-    ),
-    pin(
-        "5-aminopentanoic acid",
-        "NCCCCC(=O)O",
-        "P-65.1.2.4/P-41",
-        "amino-prefix-on-senior-acid",
-    ),
-    pin(
-        "3,5-dibromo-4-hydroxybenzoic acid",
-        "O=C(O)c1cc(Br)c(O)c(Br)c1",
-        "P-65.1.2.4/P-41",
-        "alphabetized-prefixes-on-retained-pin",
-    ),
-    pin(
         "2-amino-5-nitrobenzoic acid",
         "O=C(O)c1c(N)ccc([N+](=O)[O-])c1",
         "P-65.1.2.4/P-41",
         "alphabetized-prefixes-on-retained-pin",
-    ),
-    pin(
-        "1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid",
-        "O=C(O)C(O)C(C(=O)O)C(=O)C(=O)O",
-        "P-65.1.2.4/P-14.4",
-        "alphabetic-prefix-low-locant-tie-break",
-    ),
-    pin(
-        "bis(2-hydroxyethoxy)acetic acid",
-        "O=C(O)C(OCCO)OCCO",
-        "P-65.1.2.4",
-        "multiplicative-substituent-on-retained-pin",
     ),
     pin(
         "4-(methylsulfanyl)-2-oxobutanoic acid",
@@ -246,12 +162,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "BrC1=C2C=C3CCCCC3=C(C2=C(C(=C1Br)Br)Br)C(=O)O",
         "P-65.1.2.4/P-14.4",
         "nondetachable-hydro-prefix-low-locants",
-    ),
-    pin(
-        "4-hydroxy-6-oxoocta-2,4-dienedioic acid",
-        "O=C(O)C=CC(O)=CC(=O)CC(=O)O",
-        "P-65.1.2.4/P-14.4",
-        "unsaturation-before-detachable-prefix-numbering",
     ),
     pin(
         "1-(2-carboxy-2-oxoethyl)-4-hydroxycyclohexa-2,5-diene-1-carboxylic acid",

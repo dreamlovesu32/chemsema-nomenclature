@@ -56,16 +56,16 @@ const EXAMPLES: &[SourceExample] = &[
         &[AcylLeavingClass::Bromide, AcylLeavingClass::Bromide],
         "BrS(=O)(=O)CCS(=O)(=O)Br",
     ),
+];
+
+#[cfg(test)]
+const MIGRATED_EXAMPLES: &[SourceExample] = &[
     example(
         "oxamoyl",
         None,
         &[AcylLeavingClass::Bromide],
         "NC(=O)C(=O)Br",
     ),
-];
-
-#[cfg(test)]
-const MIGRATED_EXAMPLES: &[SourceExample] = &[
     example(
         "benzene-1,4-dicarbonyl",
         Some("terephthaloyl"),

@@ -320,8 +320,8 @@ pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_ana
         (graph,d,Ok(selected),"P-45.1/P-51.3/P-51.5",None)
     } else if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
         (graph,d,Ok(selected),"P-45.1.1/P-51.3",None)
-    } else if let Some((graph,_,designation))=replacement::free_diacid(&input.name)? {
-        let selected=super::name_polyether_diacid(&graph,NameKind::Preferred)
+    } else if let Some((graph,_,designation))=replacement::free_polyether_acid(&input.name)? {
+        let selected=super::name_polyether_acid(&graph,NameKind::Preferred)
             .and_then(|n|n.ok_or_else(||invalid("incomplete polyether acid path")));
         let rule=if input.name.ends_with("]diacetic acid") {"P-51.3.1"}else{"P-51.4.1.2/P-65.1.2"};
         (graph,designation,selected,rule,None)

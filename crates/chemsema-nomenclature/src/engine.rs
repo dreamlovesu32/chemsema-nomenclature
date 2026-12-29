@@ -233,6 +233,20 @@ struct NamedGraphRoute {
     name: &'static str,
     rule_area: &'static str,
     route: GraphNameRoute,
+    general_alternative: Option<GraphNameRoute>,
+}
+impl NamedGraphRoute {
+    // P-12.4 permits a PIN for general use. A family with a
+    // distinct General construction can offer that method explicitly.
+    fn for_request(&self,graph:&ChemicalGraphV1,kind:NameKind)->Result<NamingResult,NamingFailure> {
+        if kind == NameKind::Systematic && let Some(general)=self.general_alternative {
+            match general(graph) {
+                Err(NamingFailure::Unsupported {..}) => (),
+                result => return result,
+            }
+        }
+        (self.route)(graph)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -903,16 +917,12 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "P-65.5.1 general retained acyl-halide alternatives",
         name_p65_5_1_acyl_halide_systematic,
     ),
-    route(
-        "p65-acyl-substituent-preferred",
-        "P-65.4.1 preferred acyl substituent compositions",
-        name_p65_4_1_acyl_substituent_preferred,
-    ),
-    route(
-        "p65-acyl-substituent-systematic",
-        "P-65.4.1 general acyl substituent compositions",
-        name_p65_4_1_acyl_substituent_systematic,
-    ),
+    NamedGraphRoute {
+        name: "p65-acyl-substituent",
+        rule_area: "P-65.4.1 acyl substituent compositions",
+        route: name_p65_4_1_acyl_substituent_preferred,
+        general_alternative: Some(name_p65_4_1_acyl_substituent_systematic),
+    },
     route(
         "p65-chalcogen-concatenated-preferred",
         "P-65.3.2.3 preferred concatenated chalcogen acid prefixes",
@@ -1640,6 +1650,7 @@ const fn route(
         name,
         rule_area,
         route,
+        general_alternative: None,
     }
 }
 
@@ -1650,7 +1661,7 @@ fn try_exact_kind_routes(
 ) -> Result<Option<NamingResult>, NamingFailure> {
     let mut ambiguity = None;
     for route in routes {
-        match (route.route)(graph) {
+        match route.for_request(graph,requested_kind) {
             Ok(mut result)
                 if public_name_kind_matches(&result.name, result.kind, requested_kind) =>
             {
@@ -2449,6 +2460,7 @@ pub fn audit_english_graph_routes(
         "high-ion-salt-specific",
         NamedGraphRoute {
             name: "high-ion-salt-specific",
+            general_alternative: None,
             rule_area: "P-72 to P-77 high ion and salt route",
             route: match requested_kind {
                 NameKind::Preferred => name_high_ion_salt_preferred_graph,
@@ -2505,7 +2517,7 @@ fn record_single_route_attempt(
     route: NamedGraphRoute,
     attempts: &mut Vec<EnglishGraphRouteAttempt>,
 ) {
-    match (route.route)(graph) {
+    match route.for_request(graph,requested_kind) {
         Ok(result) if public_name_kind_matches(&result.name, result.kind, requested_kind) => {
             attempts.push(EnglishGraphRouteAttempt {
                 route: format!("{stage}:{}", route.name),
@@ -2646,7 +2658,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::ester_owner::ether_benzoic_acid(graph)? {
             return finish_public_name_result(named,options.kind);
         }
-        if let Some(named)=crate::english::name_polyether_diacid(graph,options.kind)? {
+        if let Some(named)=crate::english::name_polyether_acid(graph,options.kind)? {
             return finish_verified_name_result(named);
         }
         // P-65.2.1/P-65.6.3.3.7.2.1/.5.1: these closed, fully mapped

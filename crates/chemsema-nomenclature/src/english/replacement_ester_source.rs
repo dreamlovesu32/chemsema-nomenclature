@@ -104,6 +104,18 @@ impl ChainSource {
         &self,
         root: Option<usize>,
     ) -> Result<(ChemicalGraphV1, Vec<String>), NamingFailure> {
+        let ends = if root.is_some() {
+            vec![]
+        } else {
+            vec![1, self.n]
+        };
+        self.with_acid_ends(root, &ends)
+    }
+    fn with_acid_ends(
+        &self,
+        root: Option<usize>,
+        ends: &[usize],
+    ) -> Result<(ChemicalGraphV1, Vec<String>), NamingFailure> {
         let mut atoms = Vec::new();
         let mut bonds = Vec::new();
         let mut bond = |a: usize, b: usize, kind: BondKind| {
@@ -116,13 +128,13 @@ impl ChainSource {
         };
         for i in 1..=self.n {
             let oxa = self.positions.oxa.contains(&i);
-            let oxo = self.positions.oxo.contains(&i) || root.is_none() && (i == 1 || i == self.n);
+            let oxo = self.positions.oxo.contains(&i) || ends.contains(&i);
             atoms.push(atom(
                 i,
                 if oxa { 8 } else { 6 },
                 if oxa || oxo {
                     0
-                } else if root.is_some() && root != Some(i) && (i == 1 || i == self.n) {
+                } else if root != Some(i) && (i == 1 || i == self.n) {
                     3
                 } else {
                     2
@@ -137,14 +149,14 @@ impl ChainSource {
             .oxo
             .iter()
             .copied()
-            .chain([1, self.n].into_iter().filter(|_| root.is_none()))
+            .chain(ends.iter().copied())
         {
             let id = atoms.len() + 1;
             atoms.push(atom(id, 8, 0));
             bond(i, id, BondKind::Double);
         }
         let mut ports = Vec::new();
-        for i in [1, self.n].into_iter().filter(|_| root.is_none()) {
+        for i in ends.iter().copied() {
             let id = atoms.len() + 1;
             atoms.push(atom(id, 8, 1));
             bond(i, id, BondKind::Single);
@@ -611,9 +623,9 @@ fn allocate_source(
 
 // P-65.1.2. Decode both forms without asking the graph renderer to
 // qualify the source. Only the frozen P-51.4.1.2 example licenses omission.
-pub(crate) fn free_diacid(
+pub(crate) fn free_polyether_acid(
     name: &str,
-) -> Result<Option<(ChemicalGraphV1, usize, Option<D>)>, NamingFailure> {
+) -> Result<Option<(ChemicalGraphV1, Vec<usize>, Option<D>)>, NamingFailure> {
     if let Some(link) = name
         .strip_prefix("2,2'-[")
         .or_else(|| name.strip_prefix("2,2′-["))
@@ -629,7 +641,30 @@ pub(crate) fn free_diacid(
         };
         let (graph, _) = chain.skeleton(None)?;
         crate::engine::validate_public_graph_semantics(&graph)?;
-        return Ok(Some((graph, n, Some(D::Preferred))));
+        return Ok(Some((graph, vec![2, 2], Some(D::Preferred))));
+    }
+    if let Some(tail) = name.strip_suffix("-oic acid")
+        && let Some((body, loc)) = tail.rsplit_once('-')
+        && body.contains("oxa")
+        && body.matches('-').count() == 1
+        && body.starts_with(|c: char| c.is_ascii_digit())
+        && let Some(chain) = ChainSource::numbered(body, ChainRole::Residue)?
+    {
+        let mut qualified = chain.qualified;
+        let n = chain.n;
+        let ends = read_positions(loc, n, &mut qualified)?;
+        if ends.len() != 1 || (ends[0] != 1 && ends[0] != n) {
+            return Err(invalid("one terminal carboxyl position required"));
+        }
+        let locants = &chain.positions.oxa;
+        if !free_ether_positions(n, locants, &ends) {
+            return Ok(None);
+        }
+        let reverse = locants.iter().rev().map(|i| n + 1 - i).collect::<Vec<_>>();
+        qualified &= (locants, ends[0]) <= (&reverse, n + 1 - ends[0]);
+        let (graph, _) = chain.with_acid_ends(None, &ends)?;
+        crate::engine::validate_public_graph_semantics(&graph)?;
+        return Ok(Some((graph, ends, qualified.then_some(D::Preferred))));
     }
     let Some(tail) = name.strip_suffix("dioic acid") else {
         return Ok(None);
@@ -647,7 +682,7 @@ pub(crate) fn free_diacid(
     };
     let n = chain.n;
     let locants = &chain.positions.oxa;
-    if !free_ether_positions(n, locants) {
+    if !free_ether_positions(n, locants, &[1, n]) {
         return Ok(None);
     }
     let reverse: Vec<_> = locants.iter().rev().map(|i| n + 1 - i).collect();
@@ -660,5 +695,5 @@ pub(crate) fn free_diacid(
     };
     let (graph, _) = chain.skeleton(None)?;
     crate::engine::validate_public_graph_semantics(&graph)?;
-    Ok(Some((graph, n, designation)))
+    Ok(Some((graph, vec![1, n], designation)))
 }

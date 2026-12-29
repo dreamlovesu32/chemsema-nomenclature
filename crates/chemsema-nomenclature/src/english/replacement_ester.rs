@@ -422,11 +422,14 @@ pub(crate) fn multiplied_ether(n: usize, oxa: &[usize]) -> Result<Option<String>
     Ok(Some(format!("2,2'-[{}]diacetic acid", link.word()?)))
 }
 
-pub(in crate::english) use source::free_diacid;
-pub(crate) fn free_ether_positions(n: usize, oxa: &[usize]) -> bool {
+pub(in crate::english) use source::free_polyether_acid;
+pub(crate) fn free_ether_positions(n: usize, oxa: &[usize], ends: &[usize]) -> bool {
     oxa.len() >= 4
-        && oxa[0] > 2
-        && oxa[oxa.len() - 1] + 1 < n
+        && oxa[0] > 1
+        && oxa[oxa.len() - 1] < n
+        && ends
+            .iter()
+            .all(|&loc| !oxa.contains(&if loc == 1 { 2 } else { n - 1 }))
         && oxa.windows(2).all(|p| p[1] > p[0] + 1)
 }
 // V3 pp. 431 and 434 mark different suffix spellings PIN for this

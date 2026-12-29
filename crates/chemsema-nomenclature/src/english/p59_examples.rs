@@ -94,14 +94,6 @@ const SOURCE_SPECS: &[SourceSpec] = &[
         smiles: "O=C(O)C1C(CC(CO)CC(Cl)C(=O)C)CC(Cl)C(Cl)C1",
         section: "P-59.2.1",
     },
-    // P-59.2.2.1, PDF p. 488: skeletal replacement first fixes the oxa
-    // locants of the C15 parent; the acid suffix then receives locant 15
-    // within that established numbering.
-    SourceSpec {
-        name: "3,6,9,12-tetraoxapentadecan-15-oic acid",
-        smiles: "CCOCCOCCOCCOCCC(=O)O",
-        section: "P-59.2.2",
-    },
     // P-59.2.2.2, PDF p. 488: fixed quinoline numbering gives heteroatoms
     // priority before suffix and added-H locants.
     SourceSpec {
