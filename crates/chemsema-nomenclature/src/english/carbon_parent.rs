@@ -138,8 +138,9 @@ enum ParentSelectionContext<'a> {CompleteMolecule,CrossNAcids(&'a cross_n_acid::
 // compared before constructing subordinate words. In this carbon domain,
 // physical ring traversals and the two chain directions supply all allowed
 // numbering maps; no child name or whole-molecule naming is consulted.
-fn parent_locant_key(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignment])->(Vec<usize>,Vec<usize>,Vec<usize>) {
+fn parent_locant_key(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignment])->(Vec<usize>,BondLocants,BondLocants) {
     let cyclic=path.len()>=3&&neighbors(g,&path[0]).iter().any(|(id,_)|*id==path[path.len()-1]);
+    let benzene=cyclic&&benzene_cycle(g,&path.iter().cloned().collect(),&path[0]).is_some();
     let mut maps=Vec::new();
     for reversed in [false,true] {
         let mut order=path.to_vec();if reversed {order.reverse();}
@@ -149,10 +150,11 @@ fn parent_locant_key(g:&ChemicalGraphV1,path:&[String],groups:&[GroupAssignment]
                 super::terminal_suffix_parent::projection(g,&p,groups).unwrap_or_default()
             }else{groups.iter().filter(|a|a.role.is_principal()&&p.contains(&a.parent_atom)).cloned().collect()};
             let mut suffix=assignments.iter().map(|a|p.iter().position(|id|id==&a.parent_atom).unwrap()+1).collect::<Vec<_>>();suffix.sort_unstable();
-            // P-31.1/P-22: the admitted cycles are saturated or retained
-            // benzene, whose alternating representation is not an ene suffix.
-            let bonds=if cyclic {Vec::new()}else{p.windows(2).enumerate().filter_map(|(i,pair)|neighbors(g,&pair[0]).into_iter().find(|(id,_)|*id==pair[1]).filter(|(_,k)|matches!(k,BondKind::Double|BondKind::Triple)).map(|(_,k)|(i+1,k))).collect::<Vec<_>>()};
-            maps.push((suffix,bonds.iter().map(|(i,_)|*i).collect(),bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(i,_)|*i).collect()));
+            // P-14.4(e): only retained benzene suppresses its alternating edges.
+            let bonds=if benzene{Vec::new()}
+                else{numbered_edges(g,p.iter().map(String::as_str),cyclic)};
+            let (multiple,doubles)=bond_locants(&bonds,p.len());
+            maps.push((suffix,multiple,doubles));
         }
     }
     maps.into_iter().min().unwrap()
@@ -203,7 +205,7 @@ pub(super) fn profiled_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[
         path: Vec<String>,
         rank: (usize, usize, usize, usize),
         cyclic: bool,
-        locants:(Vec<usize>,Vec<usize>,Vec<usize>),
+        locants:(Vec<usize>,BondLocants,BondLocants),
     }
     let profiled = paths
         .into_iter()

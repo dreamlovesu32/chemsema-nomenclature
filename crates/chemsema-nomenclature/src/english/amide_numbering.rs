@@ -61,7 +61,7 @@ impl MappedNamePlan {
             let map=nitrogen_map(&p,g,children)?;let prefix=prefix_keys(&p,children,&map)?;let key=p.numbering_key();
             candidates.push((p,map,(key.0,key.1,key.2),prefix));
         }}
-        let cmp=|a:&(Self,BTreeMap<String,Locant>,(Vec<usize>,Vec<usize>,Vec<usize>),(Vec<Locant>,Vec<Locant>)),b:&(Self,BTreeMap<String,Locant>,(Vec<usize>,Vec<usize>,Vec<usize>),(Vec<Locant>,Vec<Locant>))|a.2.cmp(&b.2).then_with(||cmp_sites(&a.3.0,&b.3.0)).then_with(||cmp_sites(&a.3.1,&b.3.1));
+        let cmp=|a:&(Self,BTreeMap<String,Locant>,(Vec<usize>,BondLocants,BondLocants),(Vec<Locant>,Vec<Locant>)),b:&(Self,BTreeMap<String,Locant>,(Vec<usize>,BondLocants,BondLocants),(Vec<Locant>,Vec<Locant>))|a.2.cmp(&b.2).then_with(||cmp_sites(&a.3.0,&b.3.0)).then_with(||cmp_sites(&a.3.1,&b.3.1));
         candidates.sort_by(cmp);let first=&candidates[0];let mut tied=0;
         for other in candidates.iter().take_while(|c|cmp(first,c).is_eq()) {
             tied+=1;

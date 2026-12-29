@@ -72,7 +72,7 @@ pub(super) fn candidate_paths_in_component(g:&ChemicalGraphV1,carbons:&BTreeSet<
     if edges==nodes.len() {
         let Some(cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};
         core=cycle.iter().cloned().collect();
-        if !g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))).all(|b|b.kind==BondKind::Single)&&benzene_cycle(g,&core,&cycle[0]).is_none(){return Ok(None);}
+        if benzene_cycle(g,&core,&cycle[0]).is_none()&&alicyclic_parent(g,&core).is_none(){return Ok(None);}
         paths.push(cycle);
     }
     let pendant=nodes.iter().filter(|&&i|!core.contains(&index.atoms[i].id)).copied().collect::<HashSet<_>>();
@@ -113,7 +113,7 @@ pub(super) fn general_chain_source_qualified(g:&ChemicalGraphV1,written:&[String
     while let Some(id)=pending.pop(){if !carbons.insert(id.clone()){continue;}pending.extend(neighbors(g,&id).into_iter().filter(|(n,_)|g.atoms.iter().any(|a|a.id==*n&&a.atomic_number==6)).map(|(n,_)|n.to_owned()));}
     let Ok(Some(paths))=candidate_paths(g,&carbons,&groups) else{return false;};
     let Ok(Some(best))=super::carbon_parent::select_paths(g,paths.clone(),&groups,None) else{return false;};let Some(best)=best.structure else{return false;};
-    if !matches!(best.family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing|ParentFamily::BenzoicParent|ParentFamily::BenzamideParent){return false;}
+    if !matches!(best.family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing|ParentFamily::BenzoicParent|ParentFamily::BenzamideParent){return false;}
     let chains=paths.into_iter().filter(|p|p.len()<3||!neighbors(g,&p[0]).iter().any(|(id,_)|*id==p[p.len()-1])).collect();
     let Ok(Some(chain))=super::carbon_parent::select_paths(g,chains,&groups,None) else{return false;};let Some(chain)=chain.structure else{return false;};
     let sites=|p:&MappedNamePlan|p.groups.iter().filter(|a|a.role==requested).filter_map(|a|parts(a).map(|(c,_)|c.to_owned())).collect::<BTreeSet<_>>();
@@ -138,12 +138,11 @@ pub(super) fn word_with_substitution(p:&MappedNamePlan,suffix:&str,additional_su
     let role=external_role(p).ok_or_else(||unsupported("external terminal suffix requires actual carrier map"))?;
     let mut locants=p.groups.iter().filter(|a|a.role==role).map(|a|p.locant(&a.parent_atom)).collect::<Vec<_>>();locants.sort_unstable();let count=locants.len();
     let benzene=matches!(p.family,ParentFamily::BenzeneParent|ParentFamily::BenzoicParent|ParentFamily::BenzamideParent);
-        let parent=if benzene {"benzene".into()}else if p.family==ParentFamily::SaturatedCarbonRing {format!("cyclo{}ane",carbon_root(p.numbering.len())?)}else if p.family==ParentFamily::UnsaturatedCarbonChain {
-            let bonds=p.parent_multiple_bonds();super::super::advanced::unsaturation_ending(&carbon_root(p.numbering.len())?,&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>(),&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>()).map_err(|e|unsupported(&e))?
-        }else{format!("{}ane",carbon_root(p.numbering.len())?)};
+        let parent=if benzene {"benzene".into()}else{p.carbon_parent_hydride_word()?};
+        let multiple=p.parent_multiple_bonds();
         let exhaustive=!additional_substitution&&p.substituents.is_empty()&&p.numbering.iter().enumerate().all(|(i,n)|{
-            let added=p.parent_multiple_bonds().iter().filter(|(l,_)|*l==i||*l==i+1).map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>();
-            let capacity:usize=if benzene {1}else if p.family==ParentFamily::SaturatedCarbonRing {2}else if p.numbering.len()==1 {4}else if i==0||i+1==p.numbering.len(){3}else{2};
+            let added=multiple.iter().filter(|(l,_)|*l==i||*l==i+1).map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>();
+            let capacity:usize=if benzene {1}else if matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing) {2}else if p.numbering.len()==1 {4}else if i==0||i+1==p.numbering.len(){3}else{2};
             p.groups.iter().filter(|a|a.role==role&&a.parent_atom==n.atom).count()==capacity.saturating_sub(added)
         });
         // P-14.3.4: the organyl bound to the ester oxygen does
@@ -151,7 +150,7 @@ pub(super) fn word_with_substitution(p:&MappedNamePlan,suffix:&str,additional_su
         let substituted=p.substituents.iter().any(|s|!p.groups.iter().any(|a|
             a.role==GroupRole::PrincipalEster && matches!(&a.occurrence,FunctionalOccurrence::Ester {oxygen,organyl,..}
                 if oxygen==&s.parent_atom && organyl==&s.attachment_atom)));
-        let sites=if p.numbering.len()==1||exhaustive||count==1&&!substituted&&!additional_substitution{String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
+        let sites=if p.numbering.len()==1||exhaustive||count==1&&!substituted&&!additional_substitution&&p.family!=ParentFamily::UnsaturatedCarbonRing{String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
         let term=if count==1 {String::new()}else{super::super::fundamentals::basic_numerical_term(count).map_err(|e|unsupported(&e))?};
     Ok(format!("{parent}{sites}{term}{suffix}"))
 }
@@ -163,7 +162,7 @@ pub(super) fn render(p:&MappedNamePlan)->Result<NamingResult,NamingFailure> {
     let (suffix,section)=match role {GroupRole::PrincipalAcid|GroupRole::PrincipalEster=>("carboxylic acid","P-65.1.2.2"),GroupRole::PrincipalAmide=>("carboxamide","P-66.1.1.1"),GroupRole::PrincipalNitrile=>("carbonitrile","P-66.5.1"),_=>return Err(unsupported("external terminal suffix family"))};
     let name=if let Some(name)=retained {name.into()}else{word(p,suffix)?};
     let mut trace=decision(section,"realized actual terminal characteristic occurrences on their external mapped carbon-parent carriers");
-    let ring=benzene || p.family==ParentFamily::SaturatedCarbonRing;
+    let ring=benzene || matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing);
     trace.source_section=match role {
         GroupRole::PrincipalAmide=>if retained.is_some(){"P-66.1.1.1.2.1"}else if ring{"P-66.1.1.1.1.3"}else{"P-66.1.1.1.1.2"},
         GroupRole::PrincipalNitrile=>if retained.is_some(){"P-66.5.1.2.1"}else if ring{"P-66.5.1.1.3"}else{"P-66.5.1.1.2"},

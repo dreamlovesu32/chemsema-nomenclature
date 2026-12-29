@@ -151,18 +151,6 @@ const SOURCE_ACIDS: &[SourceAcid] = &[
         "P-65.1.2.4/P-14.4",
         "nondetachable-hydro-prefix-low-locants",
     ),
-    pin(
-        "1-(2-carboxy-2-oxoethyl)-4-hydroxycyclohexa-2,5-diene-1-carboxylic acid",
-        "C1=CC(C=CC1O)(CC(=O)C(=O)O)C(=O)O",
-        "P-65.1.2.4",
-        "substitutive-polyfunctional-acid",
-    ),
-    general(
-        "1-carboxy-4-hydroxy-α-oxocyclohexa-2,5-dienepropanoic acid",
-        "C1=CC(C=CC1O)(CC(=O)C(=O)O)C(=O)O",
-        "P-65.1.2.4/P-15.6",
-        "conjunctive-general-alternative",
-    ),
     #[cfg(test)]
     pin(
         "2,2′,2″,2‴-(ethane-1,2-diyldinitrilo)tetraacetic acid",

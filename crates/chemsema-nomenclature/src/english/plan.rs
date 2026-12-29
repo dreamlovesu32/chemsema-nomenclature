@@ -146,6 +146,8 @@ pub enum ParentFamily {
     UnsaturatedCarbonChain,
     /// P-22.1/P-66.6.1.1.3: one actual saturated carbon cycle.
     SaturatedCarbonRing,
+    /// P-31.1.3: a nonaromatic monocycle with explicit double bonds.
+    UnsaturatedCarbonRing,
     BenzoicParent,
     /// P-66.1.1.1.2.1: retained real external carboxamide on a benzene ring.
     BenzamideParent,
@@ -309,7 +311,7 @@ impl MappedNamePlan {
         let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
         self.p45_general_maps.iter().any(|m| {
             let selected=m.principals.iter().filter_map(|g|terminal_suffix_parent::parts(g).map(|(c,_)|c.to_owned())).collect::<BTreeSet<_>>();
-            m.principals.iter().all(|g|g.role==role)&&&selected==sites&&if matches!(m.family,ParentFamily::PhenolParent|ParentFamily::AnilineParent|ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent) {
+            m.principals.iter().all(|g|g.role==role)&&&selected==sites&&if matches!(m.family,ParentFamily::PhenolParent|ParentFamily::AnilineParent|ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing|ParentFamily::BenzeneParent) {
                 ring_aldehyde_parent::numbered_mapping_equivalent(graph,m.family,&m.path,&written)
             }else{super::rooted_residue::numbered_graph_equivalent(graph,&m.path,&written)}
         })
@@ -602,8 +604,12 @@ impl MappedNamePlan {
             ParentFamily::BenzeneParent=>"benzene".into(),
             ParentFamily::SaturatedCarbonRing=>format!("cyclo{root}ane"),
             ParentFamily::SaturatedCarbonChain=>format!("{root}ane"),
-            ParentFamily::UnsaturatedCarbonChain=>{
+            ParentFamily::UnsaturatedCarbonChain|ParentFamily::UnsaturatedCarbonRing=>{
                 let bonds=self.parent_multiple_bonds();
+                let root=if self.family==ParentFamily::UnsaturatedCarbonRing {
+                    if bonds.iter().any(|(l,_)|*l==self.numbering.len()) {return Err(unsupported("ring closure requires a compound bond locant"));}
+                    format!("cyclo{root}")
+                }else{root};
                 let doubles=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                 let triples=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
                 super::advanced::unsaturation_ending(&root,&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?
@@ -892,7 +898,7 @@ impl MappedNamePlan {
     // P-14.4(c,e,f,g): suffix, all multiple bonds, double bonds, all prefixes,
     // then citation-order locants. This is a
     // complete ordering criterion only for the explicitly validated simple parents here.
-    fn numbering_key(&self) -> (Vec<usize>, Vec<usize>, Vec<usize>, Vec<usize>, Vec<usize>) {
+    fn numbering_key(&self) -> (Vec<usize>, BondLocants, BondLocants, Vec<usize>, Vec<usize>) {
         let mut suffix = self
             .groups
             .iter()
@@ -902,8 +908,7 @@ impl MappedNamePlan {
         suffix.sort_unstable();
         let (all, cited) = self.prefix_locant_key();
         let bonds=self.parent_multiple_bonds();
-        let multiple=bonds.iter().map(|(l,_)|*l).collect();
-        let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect();
+        let (multiple,doubles)=bond_locants(&bonds,self.numbering.len());
         (suffix, multiple, doubles, all, cited)
     }
 
@@ -924,13 +929,8 @@ impl MappedNamePlan {
     pub(crate) fn parent_multiple_bonds(&self) -> Vec<(usize,BondKind)> {
         // P-31.1/P-22.1.2: alternating bonds in a retained benzene
         // representation are not independently numbered ene/yne endings.
-        if self.family!=ParentFamily::UnsaturatedCarbonChain {return Vec::new();}
-        self.numbering.windows(2).enumerate().filter_map(|(i,pair)| {
-            neighbors(&self.graph,&pair[0].atom).into_iter()
-                .find(|(id,_)|*id==pair[1].atom)
-                .filter(|(_,k)|matches!(k,BondKind::Double|BondKind::Triple))
-                .map(|(_,k)|(i+1,k))
-        }).collect()
+        if !matches!(self.family,ParentFamily::UnsaturatedCarbonChain|ParentFamily::UnsaturatedCarbonRing) {return Vec::new();}
+        numbered_edges(&self.graph,self.numbering.iter().map(|n|n.atom.as_str()),self.family==ParentFamily::UnsaturatedCarbonRing)
     }
 
     // P-66.5.1.1.1/.2.1/P-31.1: this suffix constructor consumes every
@@ -1458,7 +1458,7 @@ impl MappedNamePlan {
             },
             ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
                 if principal_role==Some(GroupRole::PrincipalAldehyde) => ring_aldehyde_parent::render(self)?,
-            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing => {
+            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing | ParentFamily::UnsaturatedCarbonRing => {
                 return Err(unsupported(
                     "benzene parent suffix family is not represented",
                 ));
@@ -1905,6 +1905,9 @@ impl MappedNamePlan {
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Nitro {..})) {
             result.decisions.push(decision("P-65.1.2.4","numbered subordinate prefixes on the acid component"));
         }
+        if self.family==ParentFamily::UnsaturatedCarbonRing {
+            result.decisions.push(decision("P-31.1.1","numbered the actual ring double bonds after the external suffix sites and before detachable prefixes"));
+        }
         if principal.is_some() {
             result.decisions.push(decision("P-41", "assigned principal and subordinate roles to actual, possibly overlapping functional occurrences"));
         }
@@ -2042,7 +2045,7 @@ pub(crate) fn general_ring_chain_source_qualified(graph:&ChemicalGraphV1,carbons
 // equivalence certificate; the enclosing operation alone chooses its parent.
 pub(crate) fn source_parent_plan_qualified(p:&MappedNamePlan,graph:&ChemicalGraphV1,carbons:usize)->bool {
     let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
-    if matches!(p.family,ParentFamily::PhenolParent|ParentFamily::AnilineParent|ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent) {
+    if matches!(p.family,ParentFamily::PhenolParent|ParentFamily::AnilineParent|ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing|ParentFamily::BenzeneParent) {
         ring_aldehyde_parent::numbered_equivalent(p,&written)
     }else{carbon_parent::written_path_qualified(p,&written)}
 }
@@ -2184,6 +2187,49 @@ pub(crate) fn benzene_cycle(
 }
 
 
+
+// P-22/P-31.1.3: after physical cycle and benzene checks. Cumulenes
+// and triple bonds have separate selection obligations.
+fn alicyclic_parent(g:&ChemicalGraphV1,core:&BTreeSet<String>)->Option<ParentFamily>{
+    let mut ends=BTreeSet::new();
+    for b in g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))){
+        match b.kind{
+          BondKind::Single=>(),
+          BondKind::Double if b.atoms.iter().all(|id|ends.insert(id))=>(),
+          _=>return None,
+        }
+    }
+    Some(if ends.is_empty(){ParentFamily::SaturatedCarbonRing}else{ParentFamily::UnsaturatedCarbonRing})
+}
+
+// Keep the physical edge index for construction. For numbering, N--1
+// has lower endpoint 1 (P-31.1.1.1), never N. Only prefer the simple
+// spelling for otherwise equal locant sets; P-31.1.4.2 is polycyclic.
+pub(super) type BondLocants = (Vec<usize>, bool);
+pub(super) fn bond_locants(edges: &[(usize, BondKind)], n: usize) -> (BondLocants, BondLocants) {
+    let key = |doubles_only| {
+        let mut closure = false;
+        let mut values = Vec::new();
+        for &(start, kind) in edges {
+            if doubles_only && kind != BondKind::Double { continue; }
+            closure |= start == n;
+            values.push(if start == n { 1 } else { start });
+        }
+        values.sort_unstable();
+        (values, closure)
+    };
+    (key(false), key(true))
+}
+
+// P-31.1.1. Include the final edge when comparing both ring directions.
+pub(super) fn numbered_edges<'a>(g:&ChemicalGraphV1,ids:impl Iterator<Item=&'a str>,ring:bool)->Vec<(usize,BondKind)> {
+    let ids=ids.collect::<Vec<_>>();
+    ids.iter().enumerate().filter_map(|(i,id)|{
+        let next=if i+1<ids.len(){ids[i+1]}else if ring {ids[0]}else{return None;};
+        neighbors(g,id).into_iter().find(|(x,_)|*x==next)
+          .filter(|(_,k)|matches!(k,BondKind::Double|BondKind::Triple)).map(|(_,k)|(i+1,k))
+    }).collect()
+}
 
 /// `None` means outside the migrated domain. Once recognized, invalid chemistry or
 /// an unresolved comparison is an error and must not silently fall back to an old route.
@@ -3034,7 +3080,7 @@ fn plan_organic_graph_on_path(
                 else if principal_class==Some("acids")&&groups.iter().filter(|a|a.role.is_principal()).count()==1 {ParentFamily::BenzoicParent}
                 else if principal_class==Some("amides")&&groups.iter().filter(|a|a.role.is_principal()).count()==1 {ParentFamily::BenzamideParent}
                 else {ParentFamily::BenzeneParent}
-            }else {ParentFamily::SaturatedCarbonRing}
+            }else if let Some(family)=alicyclic_parent(graph,&core){family}else{return Ok(None);}
         }else if multiple {ParentFamily::UnsaturatedCarbonChain}else{ParentFamily::SaturatedCarbonChain};
         (family,path)
     } else if neutral_polyacids {
@@ -3064,12 +3110,11 @@ fn plan_organic_graph_on_path(
         let (family,path) = if let Some(path) = benzene_cycle(graph, &ring, attached[0].0) {
             (if principal_class==Some("amides") {ParentFamily::BenzamideParent}else{ParentFamily::BenzoicParent}, path)
         } else if let Some(mut cycle) = ester_cycle {
-            // P-65.6.3.2.1/P-65.1.2.2: only a saturated carbon cycle
-            // bearing the carbonyl directly can take this external suffix.
+            // P-65.6.3.2.1: keep the acid ring and its real endocyclic bonds.
             let Some(start) = cycle.iter().position(|a|a==attached[0].0) else {return Ok(None);};
-            if graph.bonds.iter().any(|b| b.kind!=BondKind::Single && b.atoms.iter().all(|a|ring.contains(a))) {return Ok(None);}
+            let Some(family)=alicyclic_parent(graph,&ring) else{return Ok(None);};
             cycle.rotate_left(start);
-            (ParentFamily::SaturatedCarbonRing,cycle)
+            (family,cycle)
         } else {return Ok(None);};
         excluded.insert(suffix_c.clone());
         groups[0].parent_atom = path[0].clone();
@@ -3130,7 +3175,7 @@ fn plan_organic_graph_on_path(
     // P-44/P-46: all actual off-path components are mapped branches.
     // The ester O-side organyl remains outside the numbered carbon parent.
     if forced_path.is_some() || matches!(family,ParentFamily::PhenolParent|ParentFamily::BenzoicParent)
-        || family==ParentFamily::SaturatedCarbonRing && principal_class==Some("esters") {
+        || matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing) && principal_class==Some("esters") {
         let allowed=graph.atoms.iter().map(|a|a.id.clone()).filter(|id|!parent.contains(id)&&!excluded.contains(id)).collect::<BTreeSet<_>>();
         for carbon in &path {
             for (root,kind) in neighbors(graph,carbon) {
@@ -3368,7 +3413,7 @@ fn plan_organic_graph_on_path(
     }
     // P-14.4/P-62.2.4: a polyamine benzene has no retained fixed site1.
     // Enumerate the12 traversals of this actual adjacency-derived six-cycle.
-    if matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {
+    if matches!(family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing|ParentFamily::UnsaturatedCarbonRing) {
         candidates.clear();
         for offset in 0..path.len() {
             let mut cycle = path.clone();
