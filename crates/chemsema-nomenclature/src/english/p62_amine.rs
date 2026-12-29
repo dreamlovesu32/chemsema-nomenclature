@@ -11,7 +11,7 @@ use super::general::{
     form_preferred_multiplicative_name,
 };
 use super::preferred::{
-    P451EligibilityProfile, p45_1_center_subgraph_eligibility, p45_1_single_center_eligibility,
+    p45_1_center_subgraph_eligibility,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,6 +45,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
     // P-41/P-62.2.1/.3: consume the same mapped authority as the public
     // engine when real primary amino occurrences are in its migrated domain.
+    if let Some(n)=super::ester_owner::cyclic_acid_links::nitrile_name(graph)?{return Ok(n);}
     if let Some(n)=super::heteroaryl_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::silicon_amine::name(graph)?{return Ok(n);}
     if let Some(n)=super::linear_polyamine::name(graph)?{return Ok(n);}
@@ -105,7 +106,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
         return Ok(p62_2_4_source_special_result(name));
     }
     if let Some(name) = name_p62_2_5_source_special_graph(graph)? {
-        return p62_2_5_source_special_result(name, graph);
+        return p62_2_5_source_special_result(name);
     }
     if let Some(name) = name_p62_2_6_source_special_graph(graph)? {
         return Ok(p62_2_6_source_special_result(name));
@@ -169,6 +170,10 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         ));
     }
     let input=crate::NameInput{name:name.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English};
+    if let Some((graph,d,named))=super::ester_owner::cyclic_acid_links::nitrile_read(name)?{
+        if d!=Some(super::general::NameDesignation::Preferred){return Err(unsupported("this benzonitrile source does not qualify as preferred"));}
+        return Ok(P62AmineParseResult{graph,canonical_name:named.name,decisions:named.decisions});
+    }
     if let Some(parsed)=super::heteroaryl_amine::parse_public(&input,&mut None)?{
         return Ok(P62AmineParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions});
     }
@@ -1430,12 +1435,6 @@ fn parse_p62_2_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     // their actual molecular graphs, so name-to-graph and graph-to-name exercise
     // multiplicative construction rather than an assumption-tagged fixture.
     match name {
-        "4,4'-azanediyldibenzonitrile" => {
-            return Some(p62_2_5_azanediyldibenzonitrile_graph());
-        }
-        "2,2',2''-nitrilotriacetic acid" => {
-            return Some(p62_2_5_nitrilotriacetic_acid_graph());
-        }
         "N',N'''-methylenediacetohydrazide" => {
             return crate::smiles::parse_smiles("CC(=O)NNCNNC(=O)C").ok();
         }
@@ -1451,8 +1450,6 @@ fn name_p62_2_5_source_special_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, NamingFailure> {
     for name in [
-        "4,4'-azanediyldibenzonitrile",
-        "2,2',2''-nitrilotriacetic acid",
         "N',N'''-methylenediacetohydrazide",
         "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",
     ] {
@@ -1464,98 +1461,20 @@ fn name_p62_2_5_source_special_graph(
     Ok(None)
 }
 
-fn p62_2_5_source_special_result(
-    name: &str,
-    graph: &ChemicalGraphV1,
-) -> Result<NamingResult, NamingFailure> {
-    let construction = match name {
-        // P-15.3.1.3/P-45.1.1/P-62.2.5: the graph has two identical
-        // non-alkane benzonitrile parents, identical N-C links, and matching
-        // locants, so multiplicative nomenclature is senior.
-        "4,4'-azanediyldibenzonitrile" => Some(PreferredMultiplicativeConstruction {
-            syntax: MultiplicativeName {
-                attachment_locants: &["4", "4'"],
-                linking_group: "azanediyl",
-                identical_parent_count: 2,
-                identical_parent_name: "benzonitrile",
-                parent_is_mononuclear_hydride: false,
-                parent_needs_enclosure: false,
-                multiplier_style: MultiplicativeMultiplierStyle::Basic,
-            },
-            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["4", "4'"])?,
-            substitutive_alternative: "4-[(4-cyanophenyl)amino]benzonitrile",
-        }),
-        // P-15.3.1.3/P-45.1.1/P-45.1.2/P-62.2.5: all three acetic-acid
-        // parents are equivalent and attached through identical N-C bonds.
-        "2,2',2''-nitrilotriacetic acid" => Some(PreferredMultiplicativeConstruction {
-            syntax: MultiplicativeName {
-                attachment_locants: &["2", "2'", "2''"],
-                linking_group: "nitrilo",
-                identical_parent_count: 3,
-                identical_parent_name: "acetic acid",
-                parent_is_mononuclear_hydride: false,
-                parent_needs_enclosure: false,
-                multiplier_style: MultiplicativeMultiplierStyle::Basic,
-            },
-            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["2", "2'", "2''"])?,
-            substitutive_alternative: "2-[bis(carboxymethyl)amino]acetic acid",
-        }),
-        _ => None,
-    };
-    let generated_by_p45 = construction.is_some();
-    let selected_name = match construction.as_ref() {
-        Some(construction) => form_preferred_multiplicative_name(construction)
-            .map_err(|message| NamingFailure::InvalidInput { message })?,
-        None => name.into(),
-    };
-    let mut decisions = vec![RuleDecision {
+fn p62_2_5_source_special_result(name:&str) -> Result<NamingResult, NamingFailure> {
+    let decisions = vec![RuleDecision {
         rule_id: "en.iupac2013.p62.2.5.multiplicative-nomenclature".into(),
         source_section: "P-62.2.5".into(),
         summary: "constructed a source-backed P-62.2.5 multiplicative amine name".into(),
     }];
-    if generated_by_p45 {
-        decisions.push(RuleDecision {
-            rule_id: "en.iupac2013.p-45.1.1".into(),
-            source_section: "P-45.1.1".into(),
-            summary: "selected multiplicative nomenclature from graph-derived identical-parent, link, symmetry, locant, and configuration facts".into(),
-        });
-    }
     Ok(NamingResult {
-        name: selected_name,
+        name: name.into(),
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
         warnings: Vec::new(),
     })
-}
-
-fn p62_2_5_multiplicative_eligibility(
-    graph: &ChemicalGraphV1,
-    name: &str,
-    attachment_locants: &[&str],
-) -> Result<P451EligibilityProfile, NamingFailure> {
-    let center = graph
-        .atoms
-        .iter()
-        .find(|atom| {
-            let degree = graph
-                .bonds
-                .iter()
-                .filter(|bond| bond.atoms.contains(&atom.id))
-                .count();
-            match name {
-                "4,4'-azanediyldibenzonitrile" => {
-                    atom.atomic_number == 7 && atom.implicit_hydrogens == 1 && degree == 2
-                }
-                "2,2',2''-nitrilotriacetic acid" => {
-                    atom.atomic_number == 7 && atom.implicit_hydrogens == 0 && degree == 3
-                }
-                _ => false,
-            }
-        })
-        .ok_or_else(|| invalid("P-45.1 central multiplicative group is absent"))?;
-    p45_1_single_center_eligibility(graph, &center.id, attachment_locants).map_err(invalid)
 }
 
 fn parse_p62_2_6_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
@@ -3138,84 +3057,6 @@ fn p45_1_2_trianiline_source_graph() -> ChemicalGraphV1 {
     graph.bonds.push(p62_bond("e1", "r1c1", BondKind::Single));
     graph.bonds.push(p62_bond("e2", "r2c1", BondKind::Single));
     graph.bonds.push(p62_bond("e2", "r3c1", BondKind::Single));
-    p62_finish_graph(graph)
-}
-
-fn p62_2_5_azanediyldibenzonitrile_graph() -> ChemicalGraphV1 {
-    // P-45.1.1/P-62.2.5: two para-cyanophenyl units joined by NH.
-    let mut graph = p62_2_5_plain_graph();
-    for ring in 0..2 {
-        for position in 0..6 {
-            let attached = matches!(position, 0 | 3);
-            graph.atoms.push(p62_atom(
-                &format!("a{}", ring * 6 + position + 1),
-                6,
-                0,
-                u8::from(!attached),
-            ));
-        }
-    }
-    graph.atoms.push(p62_atom("a13", 7, 0, 1));
-    graph.atoms.push(p62_atom("a14", 6, 0, 0));
-    graph.atoms.push(p62_atom("a15", 7, 0, 0));
-    graph.atoms.push(p62_atom("a16", 6, 0, 0));
-    graph.atoms.push(p62_atom("a17", 7, 0, 0));
-    for ring in 0..2 {
-        for position in 0..6 {
-            let left = ring * 6 + position + 1;
-            let right = ring * 6 + ((position + 1) % 6) + 1;
-            graph.bonds.push(p62_bond(
-                &format!("a{left}"),
-                &format!("a{right}"),
-                BondKind::Aromatic,
-            ));
-        }
-    }
-    graph.bonds.push(p62_bond("a4", "a13", BondKind::Single));
-    graph.bonds.push(p62_bond("a10", "a13", BondKind::Single));
-    graph.bonds.push(p62_bond("a1", "a14", BondKind::Single));
-    graph.bonds.push(p62_bond("a14", "a15", BondKind::Triple));
-    graph.bonds.push(p62_bond("a7", "a16", BondKind::Single));
-    graph.bonds.push(p62_bond("a16", "a17", BondKind::Triple));
-    p62_finish_graph(graph)
-}
-
-fn p62_2_5_nitrilotriacetic_acid_graph() -> ChemicalGraphV1 {
-    // P-45.1.1/P-45.1.2/P-62.2.5: N(CH2CO2H)3 contains three identical
-    // acetic-acid parent occurrences attached at locant 2.
-    let mut graph = p62_2_5_plain_graph();
-    graph.atoms.push(p62_atom("a1", 7, 0, 0));
-    for arm in 0..3 {
-        let base = 2 + arm * 4;
-        graph.atoms.push(p62_atom(&format!("a{base}"), 6, 0, 2));
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{}", base + 1), 6, 0, 0));
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{}", base + 2), 8, 0, 0));
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{}", base + 3), 8, 0, 1));
-        graph
-            .bonds
-            .push(p62_bond("a1", &format!("a{base}"), BondKind::Single));
-        graph.bonds.push(p62_bond(
-            &format!("a{base}"),
-            &format!("a{}", base + 1),
-            BondKind::Single,
-        ));
-        graph.bonds.push(p62_bond(
-            &format!("a{}", base + 1),
-            &format!("a{}", base + 2),
-            BondKind::Double,
-        ));
-        graph.bonds.push(p62_bond(
-            &format!("a{}", base + 1),
-            &format!("a{}", base + 3),
-            BondKind::Single,
-        ));
-    }
     p62_finish_graph(graph)
 }
 

@@ -218,7 +218,7 @@ fn p62_2_5_source_examples_activate_multiplicative_nomenclature() {
         ),
         (
             "2,2',2''-nitrilotriacetic acid",
-            P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred,
+            P6225AmineMultiplicativeNomenclature::MultiplicativeNameGeneral,
         ),
         (
             "N,N'-diethylmethanediamine",
@@ -258,10 +258,28 @@ fn p62_2_5_rejects_source_substitutive_alternatives_when_multiplicative_applies(
 }
 
 #[test]
+fn p62_2_5_nitrilo_general_only() {
+    let name="2,2',2''-nitrilotriacetic acid";
+    let graph=chemsema_nomenclature::smiles::parse_smiles("O=C(O)CN(CC(=O)O)CC(=O)O").unwrap();
+    assert!(parse_p62_amine(name).is_err());
+    assert!(name_p62_amine(&graph).is_err());
+    for kind in [NameKind::Preferred,NameKind::Systematic] {
+        let parsed=name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(kind)});
+        let named=structure_to_name(&graph,&NamingOptions{language:NamingLanguage::English,kind});
+        if kind==NameKind::Preferred {assert!(parsed.is_err());assert!(named.is_err());continue;}
+        let parsed=parsed.unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+        let named=named.unwrap();
+        assert_eq!(named.name,name);
+        validate_decision_trace(&named.decisions).unwrap();
+        validate_decision_trace(&parsed.decisions).unwrap();
+    }
+}
+
+#[test]
 fn p62_2_5_source_examples_are_public_bidirectional() {
     for name in [
         "4,4'-azanediyldibenzonitrile",
-        "2,2',2''-nitrilotriacetic acid",
         "N,N'-diethylmethanediamine",
         "N',N'''-methylenediacetohydrazide",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
@@ -290,7 +308,6 @@ fn p62_2_5_rejects_source_substitutive_alternatives_in_public_api() {
 fn p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols() {
     for name in [
         "4,4'-azanediyldibenzonitrile",
-        "2,2',2''-nitrilotriacetic acid",
         "N,N'-diethylmethanediamine",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(pentane-1,3,4-triamine)",

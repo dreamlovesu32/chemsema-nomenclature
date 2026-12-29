@@ -80,6 +80,11 @@ pub fn qualified_public_name_designation(
 ) -> Option<NameDesignation> {
     if super::silicon_amine::preselected(name) {return Some(NameDesignation::Preselected);}
     if super::p67_derivatives::neutral_bridge_conflict(name) {return Some(NameDesignation::GeneralSystematic);}
+    match super::ester_owner::cyclic_acid_links::nitrile_read(name) {
+        Ok(Some((_, designation, _))) => return designation,
+        Err(_) => return None,
+        Ok(None) => {}
+    }
     if let Ok(Some((_,designation,_)))=super::ester_owner::cyclic_acid_links::read(name) {return designation;}
     if let Some(designation)=super::n_parent_link::source_designation(name) {return designation;}
     // P-45.1.1 is a method-level property, shared with name analysis.

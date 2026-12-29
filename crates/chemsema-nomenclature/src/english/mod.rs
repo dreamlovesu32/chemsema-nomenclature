@@ -86,6 +86,7 @@ mod p62_amine;
 mod p62_amino_prefix_general;
 pub(crate) mod p62_heteroatom_cross;
 mod p62_imine_general;
+#[cfg(test)]
 mod p62_multiplicative_general;
 mod p62_oxide_general;
 mod p62_polyamine_general;
@@ -370,7 +371,7 @@ pub(crate) use p62_amino_prefix_general::{
 pub(crate) use p62_imine_general::{
     name_p62_3_1_general, p62_3_1_rejected_general_name, parse_p62_3_1_general,
 };
-pub(crate) use p62_multiplicative_general::{name_p62_2_5_general, parse_p62_2_5_general};
+
 pub(crate) use p62_oxide_general::{name_p62_5_general, p62_5_rejected_name, parse_p62_5_general};
 pub(crate) use p62_polyamine_general::{
     name_p62_2_4_general, p62_2_4_rejected_general_name, parse_p62_2_4_general,

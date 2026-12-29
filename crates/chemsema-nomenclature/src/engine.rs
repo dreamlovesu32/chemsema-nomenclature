@@ -57,7 +57,7 @@ use crate::english::{
     name_p61_5_2_hetero_nitro, name_p61_6_heterone,
     name_p61_8_hetero_isocyanato, name_p61_10_fulminate, name_p61_11_source,
     name_p61_prefix_compound, name_p62_2_1_general, name_p62_2_3_general,
-    name_p62_2_4_general, name_p62_2_5_general, name_p62_2_6_general, name_p62_3_1_general,
+    name_p62_2_4_general, name_p62_2_6_general, name_p62_3_1_general,
     name_p62_5_general,
     name_p62_6_1_general, name_p62_amine, name_p63_1_1_preferred, name_p63_1_1_retained,
     name_p63_1_2_preferred, name_p63_1_2_systematic, name_p63_1_3_general, name_p63_1_3_heterol,
@@ -166,7 +166,7 @@ use crate::english::{
     parse_p61_3_3_hypervalent_iodine, parse_p61_5_2_hetero_nitro,
     parse_p61_6_heterone, parse_p61_8_hetero_isocyanato, parse_p61_10_fulminate,
     parse_p61_11_source, parse_p61_prefix_name, parse_p62_2_1_general,
-    parse_p62_2_3_general, parse_p62_2_4_general, parse_p62_2_5_general, parse_p62_2_6_general,
+    parse_p62_2_3_general, parse_p62_2_4_general, parse_p62_2_6_general,
     parse_p62_3_1_general, parse_p62_5_general, parse_p62_6_1_general,
     parse_p62_6_2_source, parse_p62_amine, parse_p63_1_1_source, parse_p63_1_2_source,
     parse_p63_1_3_general_name, parse_p63_1_3_heterol_name, parse_p63_1_4_hydroxy_prefix_mode_name,
@@ -332,11 +332,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p62-polyamine-general",
         "P-62.2.4 printed general polyamine alternatives",
         name_p62_2_4_general,
-    ),
-    route(
-        "p62-multiplicative-general",
-        "P-62.2.5 printed general multiplicative-amine alternatives",
-        name_p62_2_5_general,
     ),
     route(
         "p62-unsaturated-amine-general",
@@ -2632,6 +2627,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             return finish_public_name_result(named,options.kind);
         }
         if let Some(named)=crate::english::name_acetic_parents(graph,options.kind)? {
+            return finish_public_name_result(named,options.kind);
+        }
+        if let Some(named)=crate::english::ester_owner::linked_benzonitrile(graph)? {
             return finish_public_name_result(named,options.kind);
         }
         if let Some(named)=crate::english::ester_owner::linked_cyclic_acid(graph)? {
@@ -6809,12 +6807,6 @@ impl EnglishIupac2013Engine {
                         if p62_2_4_rejected_general_name(&input.name) =>
                     {
                         return Err(error);
-                    }
-                    Err(error) => failures.push(error),
-                }
-                match parse_p62_2_5_general(&input.name) {
-                    Ok((graph, result)) => {
-                        parsed.push((graph, result.name, result.decisions, result.kind))
                     }
                     Err(error) => failures.push(error),
                 }

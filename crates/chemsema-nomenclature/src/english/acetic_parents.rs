@@ -20,6 +20,7 @@ fn invalid(message: impl Into<String>) -> NamingFailure {
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Center {
     Ring { size: usize, sites: Vec<usize> },
+    Nitrilo,
     Dinitrilo(usize),
     // P-65.1.2.4: two equivalent acid roots at one N. The third
     // carboxymethyl and the hydroxyalkyl are ligands on the other N.
@@ -88,6 +89,7 @@ impl Center {
     fn check_budget(&self) -> Result<(), NamingFailure> {
         let atoms = match self {
             Self::Ring { .. } => return Ok(()),
+            Self::Nitrilo => 13,
             Self::Dinitrilo(n) => n + 18,
             Self::AminoLink { bridge, arm } => bridge + arm.length + 15,
         };
@@ -99,6 +101,7 @@ impl Center {
     fn count(&self) -> usize {
         match self {
             Self::Ring { sites, .. } => sites.len(),
+            Self::Nitrilo => 3,
             Self::Dinitrilo(_) => 4,
             Self::AminoLink { .. } => 2,
         }
@@ -131,6 +134,7 @@ impl Center {
                     format!("N-(carboxymethyl)-N′-({hydroxy})-N,N′-({chain})diglycine");
                 Ok((link, alternative))
             }
+            Self::Nitrilo => Ok(("nitrilo".into(), "N,N-bis(carboxymethyl)glycine".into())),
             Self::Dinitrilo(n) => {
                 let alk = alkane::alkane_parent_name(*n)
                     .ok_or_else(|| invalid("invalid alkane bridge"))?;
@@ -145,6 +149,7 @@ impl Center {
     fn build(&self) -> Result<ChemicalGraphV1, NamingFailure> {
         let mut b = Builder::default();
         let ends = match self {
+            Self::Nitrilo => vec![b.add(7, 0); 3],
             Self::Ring { size, sites } => {
                 let ids = if *size == 6 {
                     b.benzene(sites)?
@@ -286,6 +291,17 @@ fn nitrogen_center(
         .collect::<Vec<_>>();
     let arms = |n: &str| ports.iter().filter(|p| p.central_atom == n).count();
     ns.sort_by_key(|n| std::cmp::Reverse(arms(&n.id)));
+    // P-62.2.5.1: three independently bound acetic acid arms
+    // exhaust the three single bonds on one neutral N.
+    if let [n] = ns.as_slice()
+        && ids.len() == 1
+        && arms(&n.id) == 3
+        && ports.len() == 3
+        && n.implicit_hydrogens == 0
+        && neighbors(g, &n.id).count() == 3
+    {
+        return Ok(Some((Center::Nitrilo, n.id.clone())));
+    }
     let [left, right] = ns.as_slice() else {
         return Ok(None);
     };
@@ -384,10 +400,10 @@ fn select(
     facts: P513MultiplicativeUseProfile,
 ) -> Result<NamingResult, NamingFailure> {
     let (link, alternative) = center.words()?;
-    let rendered = links::multiplied_acid_name(parents, &link, true)?;
+    let rendered = links::multiplied_acid_name(parents, &link, !matches!(center, Center::Nitrilo))?;
     // Preserve the established public glyphs for these two families.
     let name = match center {
-        Center::Ring { .. } => rendered.replace('′', "'"),
+        Center::Nitrilo | Center::Ring { .. } => rendered.replace('′', "'"),
         Center::Dinitrilo(_) | Center::AminoLink { .. } => {
             rendered.replace("′′′", "‴").replace("′′", "″")
         }
@@ -418,6 +434,14 @@ fn select(
             let mut unequal = facts;
             unequal.symmetrically_substituted_units = false;
             profile(&alternative, Substitutive, Some(unequal), true)
+        }
+        Center::Nitrilo => {
+            decisions.push(decision(
+                "p-62.2.5",
+                "P-62.2.5",
+                "retained the three equivalent acetic acid ports on one trivalent nitrogen",
+            ));
+            profile(&alternative, Substitutive, Some(facts), false)
         }
         Center::Dinitrilo(_) => {
             decisions.push(decision(
@@ -491,7 +515,7 @@ pub(crate) fn name(
     g: &ChemicalGraphV1,
     request: NameKind,
 ) -> Result<Option<NamingResult>, NamingFailure> {
-    if g.atoms.len() < 14 || g.atoms.iter().any(|a| !matches!(a.atomic_number, 6..=8)) || !closed(g)
+    if g.atoms.len() < 13 || g.atoms.iter().any(|a| !matches!(a.atomic_number, 6..=8)) || !closed(g)
     {
         return Ok(None);
     }
@@ -682,6 +706,16 @@ fn syntax(word: &str) -> Option<Center> {
         .and_then(|w| w.strip_suffix(")bis[N-(carboxymethyl)glycine]"))
     {
         return chain(link);
+    }
+    if let Some(ls) = word.strip_suffix("-nitrilotriacetic acid") {
+        let positions = ls.split(',').collect::<Vec<_>>();
+        return (positions.len() == 3
+            && positions.iter().enumerate().all(|(i, s)| {
+                s.strip_prefix('2')
+                    .and_then(|rest| super::orthography::parse_primes(rest).ok())
+                    == Some(i)
+            }))
+        .then_some(Center::Nitrilo);
     }
     let body = word.strip_suffix("acetic acid")?;
     if let Some((loc, rest)) = body.split_once("-(") {

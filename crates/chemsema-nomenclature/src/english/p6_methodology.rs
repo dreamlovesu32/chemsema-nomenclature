@@ -64,6 +64,7 @@ pub enum P621AmineImineMethodology {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P6225AmineMultiplicativeNomenclature {
     MultiplicativeNamePreferred,
+    MultiplicativeNameGeneral,
     SubstitutiveNamePreferred,
     NonpreferredMultiplicativeAlternative,
     NonpreferredSubstitutiveAlternative,
@@ -280,9 +281,22 @@ pub fn p62_2_5_multiplicative_nomenclature(
             else if general==source {P6225AmineMultiplicativeNomenclature::NonpreferredMultiplicativeAlternative}
             else{return Err(NamingFailure::InvalidInput{message:"unqualified amine bridge".into()});}
         }
-        "4,4'-azanediyldibenzonitrile"
-        | "2,2',2''-nitrilotriacetic acid"
-        | "N1,N1'-methylenedi(ethane-1,2-diamine)" => {
+        source if source.ends_with("benzonitrile")=>{
+            use P6225AmineMultiplicativeNomenclature as Class;
+            let Some((_,Some(designation),_))=super::ester_owner::cyclic_acid_links::nitrile_read(source)? else{
+                return Err(NamingFailure::Unsupported{feature:source.into(),rule_area:"P-62.2.5".into()});
+            };
+            match (source.contains("azanediyldi"),designation==super::general::NameDesignation::Preferred){
+                (true,true)=>Class::MultiplicativeNamePreferred,
+                (true,false)=>Class::NonpreferredMultiplicativeAlternative,
+                (false,true)=>Class::SubstitutiveNamePreferred,
+                (false,false)=>Class::NonpreferredSubstitutiveAlternative,
+            }
+        }
+        source if source.ends_with("-nitrilotriacetic acid") && matches!(super::acetic_parents::read(source)?,Some((_,Some(_),_,_)))=>{
+            P6225AmineMultiplicativeNomenclature::MultiplicativeNameGeneral
+        }
+        "N1,N1'-methylenedi(ethane-1,2-diamine)" => {
             P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred
         }
         "N1,N1'-methylenedi(benzene-1,4-diamine)"
@@ -290,9 +304,7 @@ pub fn p62_2_5_multiplicative_nomenclature(
         | "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]" => {
             P6225AmineMultiplicativeNomenclature::ExtendedNitrogenLocantPattern
         }
-        "4-[(4-cyanophenyl)amino]benzonitrile"
-        | "4-(4-cyanoanilino)benzonitrile"
-        | "N,N-bis(carboxymethyl)glycine"
+        "N,N-bis(carboxymethyl)glycine"
         => {
             P6225AmineMultiplicativeNomenclature::NonpreferredSubstitutiveAlternative
         }
@@ -308,7 +320,7 @@ pub fn p62_2_5_multiplicative_nomenclature(
         decision(
             "en.iupac2013.p62.2.5.multiplicative-nomenclature",
             "P-62.2.5",
-            "preferred multiplicative amine names using nitrilo/azanediyl and nitrogen locant priming when P-51.3 conditions are met",
+            "classified amine links by construction and source qualification under P-51.3 and P-62.2.5",
         ),
     ))
 }

@@ -41,7 +41,7 @@ mod dioyl_bridge;
 pub use dioyl_bridge::DioylBridgePlan;
 #[path="cyclic_acid_links.rs"]
 pub(super) mod cyclic_acid_links;
-pub(crate) use cyclic_acid_links::name as linked_cyclic_acid;
+pub(crate) use cyclic_acid_links::{name as linked_cyclic_acid,nitrile_name as linked_benzonitrile};
 #[path="multiplied_benzoate.rs"]
 mod multiplied_benzoate;
 pub(crate) use multiplied_benzoate::{free_acid as ether_benzoic_acid,read_acid as read_ether_benzoic_acid};
@@ -322,6 +322,8 @@ pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_ana
     let (graph,designation,selected,section,construction)=if let Some((graph,d,selected,_))=super::acetic_parents::read(&input.name)? {
         let section=if selected.is_err(){"P-45.1/P-51.3/P-65.1.1.2.2/P-65.1.2.4/P-100/P-103.2.3"}else{"P-45.1/P-51.3/P-51.5"};
         (graph,d,selected,section,None)
+    } else if let Some((graph,d,selected))=cyclic_acid_links::nitrile_read(&input.name)? {
+        (graph,d,Ok(selected),"P-45.1/P-45.2.2/P-51.3/P-62.2.3/P-62.2.5.1",None)
     } else if let Some((graph,d,selected))=cyclic_acid_links::read(&input.name)? {
         (graph,d,Ok(selected),"P-45.1/P-45.2.2/P-51.3/P-65.1.2.2.2",None)
     } else if let Some((graph,d,selected))=read_ether_benzoic_acid(&input.name)? {
