@@ -185,6 +185,38 @@ fn enclosed(text:&str)->Result<Option<(&str,&str,char)>,NamingFailure> {
         .map_err(|message|NamingFailure::InvalidInput {message})
 }
 
+// P-16.5/P-63.2.2.1.1. A numerical start can belong to the
+// complete alkyl root (tridecyl) or multiply a shorter one (tri x
+// decyl). Only the parent grammar knows the written site count.
+// Never consume a multiplier inside a monovalent carbonyl or N child.
+pub(crate) fn parse_parent_token(
+    word: &str, later_simple: bool, sites: Option<usize>,
+) -> Result<Option<ParsedToken<'_>>, NamingFailure> {
+    if let Some(token) = parse_token(word,later_simple)? {return Ok(Some(token));}
+    let Some((stem,tail)) = word.split_once("yloxy") else {return Ok(None)};
+    let mut found = None;
+    for (count,term) in super::super::orthography::source_multipliers(stem) {
+        if sites.is_some_and(|n|n!=count) {continue;}
+        let root = &stem[term.len()..];
+        if !super::super::alkane::parse_alkane_root(root).is_some_and(|k| k>4) {continue;}
+        let whole = &word[term.len()..stem.len()+5];
+        let Some(child) = super::super::organic_parser::parse_carbon_residue_word(
+            &whole[..whole.len()-3])? else {continue};
+        if found.is_some() {
+            return Err(NamingFailure::Ambiguous {
+                message:"unframed alkyloxy prefix admits different carbon roots and multiplicities".into(),
+            });
+        }
+        // P-16.5 permits omission of unambiguous enclosing marks
+        // in General names only. A basic multiplier never qualifies.
+        found=Some(ParsedToken {
+            tail,citation_word:whole,count,atomic_number:8,unit:child.unit,
+            qualified:count==1 && child.syntax_qualified,general:count==1,
+        });
+    }
+    Ok(found)
+}
+
 // P-63.2.2/P-16.5: source grammar constructs an independent typed child;
 // qualification is separate and no forward renderer admits the structure.
 pub(crate) fn parse_token(word:&str,later_simple:bool)->Result<Option<ParsedToken<'_>>,NamingFailure> {

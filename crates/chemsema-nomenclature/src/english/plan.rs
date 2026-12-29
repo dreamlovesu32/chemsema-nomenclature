@@ -1898,14 +1898,29 @@ impl MappedNamePlan {
         {
             result.decisions.push(decision("P-67.1.4.5", "formed a compulsory halogen/chalcogen prefix from its mapped center and terminal ligand atoms and attached it to the selected parent"));
         }
-        if self
+        if self.groups.iter().any(|g|g.role==GroupRole::PrincipalAlcohol
+            && self.substituents.iter().any(|s| s.parent_atom==g.parent_atom &&
+                matches!(&s.structure,SubstituentStructure::ChalcogenEther{atomic_number:8,child,..}
+                    if matches!(child.structure,SubstituentStructure::Hydrocarbyl {..})) ))
+        {
+            result.decisions.push(decision("P-66.6.5.2","the alcohol carbon also bears an O-bound carbon residue"));
+        }
+        if self.groups.is_empty() && self.family == ParentFamily::SaturatedCarbonChain
+            && self.substituents.len() <= 2 && self.graph.atoms.iter().filter(|a|a.atomic_number==8).count() == self.substituents.len()
+            && self
             .substituents
             .iter()
-            .any(|s| matches!(s.structure, SubstituentStructure::Alkoxy { .. }))
+            .any(|s| matches!(s.structure, SubstituentStructure::Alkoxy { .. } | SubstituentStructure::ChalcogenEther {atomic_number:8,..}))
         {
             result.decisions.push(decision("P-51.1.1", "selected substitutive nomenclature over functional-class ether nomenclature using the P-51.2 exception policy"));
+            let mut sites = BTreeSet::new();
+            if self.substituents.iter().any(|s| matches!(s.structure,SubstituentStructure::Alkoxy { .. } | SubstituentStructure::ChalcogenEther {atomic_number:8,..})
+                && !sites.insert(&s.parent_atom))
+            {
+                result.decisions.push(decision("P-66.6.5.1.1","two distinct oxygen residues share the same acetal carbon on the mapped parent"));
+            }
             result.decisions.push(decision("P-63.2.4", "selected a substitutive ether name from the complete mapped carbon parent and actual O-bound alkyl residues"));
-            result.decisions.push(decision("P-51.4.1", "excluded skeletal replacement because fewer than four isolated ether heterounits occur in the validated unbranched C/O chain"));
+            result.decisions.push(decision("P-51.4.1", "excluded skeletal replacement because fewer than four isolated ether heterounits occur in the validated acyclic C/O structure"));
         }
         for step in &self.parent_steps {
             let record=crate::rules::rule_record(step.rule_id).expect("shared comparison validated registered criteria");
@@ -2255,6 +2270,13 @@ fn nitrogen_in_ring(graph:&ChemicalGraphV1,nitrogen:&str)->bool {
 
 pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[FunctionalOccurrence])->Option<&'static str> {
     if has_noncarbon_oxoacid(graph) {return Some("acids");}
+    // P-41, classes 7, 8 and 9. Do not split one bridging
+    // oxygen into two independent alcohol ports.
+    if !super::acid_replacement::junctions(facts).is_empty() {
+        return Some(if facts.iter().any(|f| matches!(f,
+            FunctionalOccurrence::Carboxyl { .. } | FunctionalOccurrence::Peroxycarboxyl { .. }
+        )) { "acids" } else { "anhydrides" });
+    }
     facts
         .iter()
         .filter_map(|f| match f {
@@ -2443,6 +2465,9 @@ fn plan_organic_graph_on_path(
     }
     let facts =
         functional_occurrences(graph).map_err(|message| NamingFailure::InvalidInput { message })?;
+    if !super::acid_replacement::junctions(&facts).is_empty() {
+        return Ok(None);
+    }
     // P-41/P-66.6.3: an ordinary lower suffix cannot displace a
     // chalcogen aldehyde. Let its suffix provider own the complete graph.
     if has_chalcogen_aldehyde(graph)&&!matches!(principal_functional_class(graph,&facts),
@@ -3371,7 +3396,7 @@ fn plan_acyclic_ether(
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
     // P-51.4.1.1/P-63.2.4.1: this migrated substitutive domain has one or
     // two isolated ether O atoms, no principal characteristic group, an
-    // unbranched saturated topology, and simple C1-C4 alkoxy residues.
+    // unbranched saturated carbon runs, and terminal alkoxy residues.
     // More complex recursive residues remain a distinct unimplemented domain.
     if graph
         .atoms
@@ -3405,7 +3430,11 @@ fn plan_acyclic_ether(
         .collect::<std::collections::HashMap<_, _>>();
     for atom in &graph.atoms {
         let ns = neighbors(graph, &atom.id);
-        if ns.len() > 2 {
+        // Count only C-C neighbours when testing a carbon run.
+        // One internal ether or two geminal O sites can be present.
+        if atom.atomic_number == 6
+            && ns.iter().filter(|(id,_)| by_id[id].atomic_number == 6).count() > 2
+        {
             return Ok(None);
         }
         if atom.atomic_number == 8
@@ -3447,17 +3476,20 @@ fn plan_acyclic_ether(
         };
         runs.push(path);
     }
-    // P-44.3.2: longest eligible carbon chain. For multiple ethers we admit
-    // only a uniquely longest run; a later substituent-seniority criterion
-    // must not be invented to settle non-equivalent equal-length parents.
-    let longest = runs.iter().map(Vec::len).max().unwrap();
-    let parents = runs
-        .iter()
-        .filter(|p| p.len() == longest)
-        .collect::<Vec<_>>();
-    if oxygen.len() > 1 && parents.len() != 1 {
-        return Ok(None);
-    }
+    // P-44.3.2 then P-45.2.1. Two directly attached oxygens
+    // on an acetal carbon give two prefixes. On a tied terminal
+    // chain the entire remaining component gives only one.
+    use crate::rules::{DecisionCriterion, run_decision_program};
+    let choices = runs.iter().map(|path| {
+        let attached = oxygen.iter().filter(|o| neighbors(graph,&o.id).iter()
+            .any(|(c,_)| path.iter().any(|x| x == c))).count();
+        (path, attached)
+    }).collect::<Vec<_>>();
+    let outcome = run_decision_program(&choices, &[
+        DecisionCriterion { rule_id: "en.iupac2013.p44.3.2", compare: |a,b| b.0.len().cmp(&a.0.len()) },
+        DecisionCriterion { rule_id: "en.iupac2013.p45.2.1", compare: |a,b| b.1.cmp(&a.1) },
+    ]).map_err(|message| NamingFailure::Internal {message})?;
+    let parents = outcome.winners.iter().map(|v| v.0);
     let mut candidates = Vec::new();
     for parent in parents {
         let mut substituents = Vec::new();
@@ -3472,9 +3504,6 @@ fn plan_acyclic_ether(
             let Some(residue) = runs.iter().find(|p| p.iter().any(|id| id == other)) else {
                 return Ok(None);
             };
-            if !(1..=4).contains(&residue.len()) {
-                return Ok(None);
-            }
             let mut residue = residue.clone();
             if residue.last().map(String::as_str) == Some(other) {
                 residue.reverse();
@@ -3484,6 +3513,14 @@ fn plan_acyclic_ether(
             }
             accounted.insert(atom.id.clone());
             accounted.extend(residue.clone());
+            if residue.len() > 4 {
+                let allowed = residue.iter().cloned().collect();
+                let Some(child) = chalcogen_residue::attachment(graph,attachment,&atom.id,&allowed,0)?
+                    else {return Ok(None)};
+                if let Some(issue) = substituent_preferred_issue(&child) { return Err(issue); }
+                substituents.push(child);
+                continue;
+            }
             substituents.push(SubstituentAttachment {
                 parent_atom: (*attachment).to_owned(),
                 attachment_atom: atom.id.clone(),
@@ -3515,7 +3552,7 @@ fn plan_acyclic_ether(
                 groups: vec![],
                 substituents: substituents.clone(),
                 selection: SelectionState::Unique,
-        parent_steps:vec![],
+                parent_steps:outcome.steps.clone(),
             preferred_issues:vec![],
             p45_general_maps:vec![],
             });

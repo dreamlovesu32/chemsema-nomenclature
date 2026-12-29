@@ -1,7 +1,6 @@
 //! P-65.7.0-.2 anhydride definition, symmetric anhydrides, and mixed
 //! anhydrides.
 
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::{BondKind, ChemicalGraphV1};
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -31,7 +30,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    pin("acetic anhydride", "CC(=O)OC(=O)C", Method::Symmetric),
     pin(
         "benzenecarbothioic anhydride",
         "S=C(c1ccccc1)OC(=S)c1ccccc1",
@@ -43,18 +41,8 @@ const SOURCE_NAMES: &[SourceName] = &[
         Method::RetainedSymmetric,
     ),
     pin(
-        "hexanoic anhydride",
-        "CCCCCC(=O)OC(=O)CCCCC",
-        Method::Symmetric,
-    ),
-    pin(
         "propanethioic anhydride",
         "CCC(=S)OC(=S)CC",
-        Method::Symmetric,
-    ),
-    pin(
-        "cyclohexanecarboxylic anhydride",
-        "O=C(C1CCCCC1)OC(=O)C1CCCCC1",
         Method::Symmetric,
     ),
     pin(
@@ -63,19 +51,9 @@ const SOURCE_NAMES: &[SourceName] = &[
         Method::Symmetric,
     ),
     pin(
-        "chloroacetic anhydride",
-        "ClCC(=O)OC(=O)CCl",
-        Method::Symmetric,
-    ),
-    pin(
         "2-chloroethane-1-sulfinic anhydride",
         "ClCCS(=O)OS(=O)CCCl",
         Method::Symmetric,
-    ),
-    pin(
-        "acetic propanoic anhydride",
-        "CC(=O)OC(=O)CC",
-        Method::MixedAlphabetical,
     ),
     pin(
         "benzenesulfinic ethanesulfonic anhydride",
@@ -91,11 +69,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "benzoic thioacetic anhydride",
         "O=C(c1ccccc1)OC(=S)C",
         Method::RetainedMixed,
-    ),
-    pin(
-        "acetic chloroacetic anhydride",
-        "CC(=O)OC(=O)CCl",
-        Method::MixedAlphabetical,
     ),
     pin(
         "chloroacetic 4-nitrobenzene-1-sulfonic anhydride",
@@ -192,6 +165,11 @@ pub(crate) fn name_p65_7_0_2_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if kind == NameKind::Preferred && has_p65_7_0_anhydride_linkage(graph) {
+        if let Some(named) = super::acid_replacement::oxygen_derivative(graph, kind)? {
+            return Ok(named);
+        }
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -207,18 +185,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             return Ok(result(source));
         }
     }
-    if kind == NameKind::Preferred && has_p65_7_0_anhydride_linkage(graph) {
-        for left in 1..ALKANE_ROOTS.len() {
-            for right in left..ALKANE_ROOTS.len() {
-                let candidate = linear_anhydride_graph(left, right)?;
-                if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                    return Ok(generated_anhydride_result(&linear_anhydride_name(
-                        left, right,
-                    )));
-                }
-            }
-        }
-    }
     Err(unsupported("graph is not a reviewed P-65.7.1-.2 anhydride"))
 }
 
@@ -227,17 +193,16 @@ pub(crate) fn parse_p65_7_0_2(
     kind: NameKind,
 ) -> Result<P65702ParseResult, NamingFailure> {
     if kind == NameKind::Preferred {
-        if let Some((left, right)) = parse_linear_anhydride_name(name) {
-            let graph = linear_anhydride_graph(left, right)?;
-            let canonical_name = linear_anhydride_name(left, right);
-            if canonical_name != name {
+        if let Some(source) = read_carboxylic_anhydride(name)? {
+            let named = super::acid_replacement::oxygen_derivative(&source.graph, kind)?
+                .ok_or_else(|| unsupported("expected a separating oxygen"))?;
+            if !source.qualified || named.name != name {
                 return Err(invalid(format!(
-                    "{name} is not in the P-65.7.2 alphabetical order; use {canonical_name}"
+                    "unqualified acid components or order in {name}"
                 )));
             }
-            let named = generated_anhydride_result(&canonical_name);
             return Ok(P65702ParseResult {
-                graph,
+                graph: source.graph,
                 canonical_name: named.name,
                 decisions: named.decisions,
                 kind,
@@ -258,57 +223,207 @@ pub(crate) fn parse_p65_7_0_2(
     })
 }
 
-fn acid_component_name(carbons: usize) -> String {
-    match carbons {
-        1 => "formic".into(),
-        2 => "acetic".into(),
-        count => format!("{}anoic", ALKANE_ROOTS[count]),
-    }
-}
+// P-65.7.0: two local ester occurrences can describe one oxygen.
+// Only a separating junction between monobasic acids belongs here.
+pub(super) fn from_facts(
+    g: &ChemicalGraphV1,
+    facts: &[crate::chemistry::FunctionalOccurrence],
+    kind: NameKind,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    use super::ester_owner::ester_assembly::fragment;
+    use crate::chemistry::FunctionalOccurrence as F;
 
-fn parse_acid_component(name: &str) -> Option<usize> {
-    match name {
-        "formic" => Some(1),
-        "acetic" => Some(2),
-        _ => {
-            let root = name.strip_suffix("anoic")?;
-            ALKANE_ROOTS
-                .iter()
-                .position(|candidate| *candidate == root)
-                .filter(|count| *count > 0)
+    let linked = super::acid_replacement::junctions(facts);
+    if linked.is_empty()
+        || facts
+            .iter()
+            .any(|f| matches!(f, F::Carboxyl { .. } | F::Peroxycarboxyl { .. }))
+    {
+        return Ok(None);
+    }
+    if let Some(units) = super::p66_aldehydes::diformic_units(g, &linked) {
+        return super::p66_aldehydes::diformic_result(units, kind).map(Some);
+    }
+    let mut junctions = linked.into_iter();
+    let Some((oxygen, sites)) = junctions.next() else {
+        return Ok(None);
+    };
+    if junctions.next().is_some() {
+        return Ok(None);
+    }
+    let all = g.atoms.iter().map(|a| a.id.clone()).collect();
+    let left = super::rooted_residue::component(g, sites[0], oxygen, &all);
+    if left.contains(sites[1]) {
+        return Ok(None);
+    }
+    let right = super::rooted_residue::component(g, sites[1], oxygen, &all);
+    if left.len() + right.len() + 1 != g.atoms.len() {
+        return Ok(None);
+    }
+    // P-66.6.2: formyl carbons on the bridge do not establish
+    // an aldehyde suffix. Carbonic acid and carbamate junctions
+    // require their own operation.
+    let mut formyl = 0;
+    for carbon in &sites {
+        let atom = g
+            .atoms
+            .iter()
+            .find(|a| a.id == *carbon)
+            .ok_or_else(|| invalid("missing acyl carbon"))?;
+        let residue = g
+            .bonds
+            .iter()
+            .filter(|b| b.kind == BondKind::Single)
+            .filter_map(|b| other_atom(b, carbon))
+            .filter(|id| *id != oxygen)
+            .collect::<Vec<_>>();
+        match (atom.implicit_hydrogens, residue.as_slice()) {
+            (1, []) => formyl += 1,
+            (0, [root])
+                if g.atoms
+                    .iter()
+                    .any(|a| a.id == *root && a.atomic_number == 6) =>
+            {
+                ()
+            }
+            _ => return Ok(None),
         }
     }
-}
-
-fn linear_anhydride_name(left: usize, right: usize) -> String {
-    let mut components = [acid_component_name(left), acid_component_name(right)];
-    components.sort();
-    if left == right {
-        format!("{} anhydride", components[0])
+    let mut acids = Vec::new();
+    for (mut ids, carbon) in [left, right].into_iter().zip(&sites) {
+        ids.insert(oxygen.to_owned());
+        let (mut acid, _) = fragment(g, &ids, carbon);
+        let port = acid
+            .atoms
+            .iter_mut()
+            .find(|a| a.id == oxygen)
+            .ok_or_else(|| invalid("missing anhydride oxygen"))?;
+        port.implicit_hydrogens = 1;
+        acid.validate().map_err(invalid)?;
+        let Some(parent) = super::plan::plan_organic_graph(&acid)?.and_then(|p| p.structure) else {
+            return Ok(None);
+        };
+        if !parent.groups().iter().any(|a| a.role == super::plan::GroupRole::PrincipalAcid
+            && matches!(&a.occurrence, F::Carboxyl {carbon: c, hydroxy, ..} if c == *carbon && hydroxy == oxygen))
+        {
+            return Ok(None);
+        }
+        if let Some(issue) = parent.preferred_issue() {
+            return Err(issue);
+        }
+        acids.push((
+            crate::chemistry::normalized_benzene_representation(&acid).map_err(invalid)?,
+            parent.render()?,
+        ));
+    }
+    let symmetric = acids[0].0.is_isomorphic_to(&acids[1].0).map_err(invalid)?;
+    let mut stems = acids
+        .iter()
+        .map(|(_, acid)| {
+            acid.name
+                .strip_suffix(" acid")
+                .ok_or_else(|| unsupported("expected a monobasic acid name"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    if symmetric != (stems[0] == stems[1]) {
+        return Err(unsupported(
+            "acid names do not distinguish the two mapped groups",
+        ));
+    }
+    if symmetric {
+        stems.truncate(1);
     } else {
-        format!("{} {} anhydride", components[0], components[1])
-    }
-}
-
-fn parse_linear_anhydride_name(name: &str) -> Option<(usize, usize)> {
-    let body = name.strip_suffix(" anhydride")?;
-    let parts = body.split_whitespace().collect::<Vec<_>>();
-    match parts.as_slice() {
-        [one] => {
-            let count = parse_acid_component(one)?;
-            Some((count, count))
+        use super::preferred::compare_iupac_alphanumerical_names;
+        let order = compare_iupac_alphanumerical_names(stems[0], stems[1]);
+        if order.is_eq() {
+            return Err(unsupported("mixed acid citation order unresolved"));
         }
-        [left, right] => Some((parse_acid_component(left)?, parse_acid_component(right)?)),
-        _ => None,
+        if order.is_gt() {
+            stems.swap(0, 1);
+        }
     }
+    let mut named = generated_anhydride_result(&format!("{} anhydride", stems.join(" ")));
+    named.decisions[0].summary.push_str(&format!(
+        "; oxygen {oxygen} links {} and {}",
+        sites[0], sites[1]
+    ));
+    if formyl == 2 {
+        named.decisions[0].source_section.push_str("/P-66.6.2/P-41");
+        named.decisions[0]
+            .summary
+            .push_str(". The common oxygen makes both formyl sites an anhydride");
+    }
+    for (_, acid) in acids {
+        named.decisions.extend(acid.decisions);
+    }
+    Ok(Some(named))
 }
 
-fn linear_anhydride_graph(left: usize, right: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.7.0-.2: join the two independently selected acyl components
-    // through one oxygen atom; the two acid names are then ordered
-    // alphabetically, independently of graph traversal direction.
-    let smiles = format!("{}(=O)OC(=O){}", "C".repeat(left), "C".repeat(right - 1));
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
+fn read_carboxylic_anhydride(
+    name: &str,
+) -> Result<Option<super::acid_replacement::Source>, NamingFailure> {
+    use super::ester_owner::ester_assembly::attach_fragments;
+    use super::organic_parser::{OrganicPrincipalGroupAtoms as Group, parse_organic_name};
+    let Some(body) = name.strip_suffix(" anhydride") else {
+        return Ok(None);
+    };
+    let words = body.split(' ').collect::<Vec<_>>();
+    let (left, right) = match words.as_slice() {
+        [one] => (*one, *one),
+        [a, b] => (*a, *b),
+        _ => return Ok(None),
+    };
+    let read = |stem: &str| parse_organic_name(&format!("{stem} acid"));
+    let Some(a) = read(left)? else {
+        return Ok(None);
+    };
+    let Some(mut b) = read(right)? else {
+        return Ok(None);
+    };
+    // A single external ring carboxyl uses the locanted site
+    // collection. Admit exactly one actual acid site on either side.
+    let site = |group| match group {
+        Some(Group::Acid {
+            carbon, hydroxy, ..
+        }) => Some((carbon, hydroxy)),
+        Some(Group::Polyacid { mut sites }) if sites.len() == 1 => {
+            sites.pop().map(|(c, _, h)| (c, h))
+        }
+        _ => None,
+    };
+    let (Some((_, port)), Some((carbon, hydroxy))) =
+        (site(a.principal_group), site(b.principal_group))
+    else {
+        return Ok(None);
+    };
+    let qualified = [&a.ast, &b.ast]
+        .iter()
+        .all(|ast| !ast.unqualified_syntax && !ast.general_form);
+    super::acid_replacement::remove_terminal(&mut b.graph, &hydroxy);
+    let graph = attach_fragments(&a.graph, &[&port], &[(b.graph, carbon)], &[0])?;
+    Ok(Some(super::acid_replacement::Source {
+        graph,
+        qualified,
+        general: false,
+    }))
+}
+
+pub(crate) fn parse_carboxylic_anhydride(
+    input: &crate::NameInput,
+    context: crate::NameInterpretationContext,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<crate::NameParseResult>, NamingFailure> {
+    let Some(source) = read_carboxylic_anhydride(&input.name)? else {
+        return Ok(None);
+    };
+    super::acid_replacement::finish(
+        input,
+        context,
+        evidence,
+        source,
+        "P-65.7.0/P-65.7.1/P-65.7.2",
+        super::acid_replacement::oxygen_derivative,
+    )
 }
 
 fn generated_anhydride_result(name: &str) -> NamingResult {

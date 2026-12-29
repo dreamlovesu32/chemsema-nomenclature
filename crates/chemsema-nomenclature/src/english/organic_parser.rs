@@ -1608,7 +1608,7 @@ fn finish_selected_organic_ast(
         }
         // P-63.2.2/P-16: retain the rooted child AST and actual carrier,
         // including inner unsaturation and attachment locants.
-        if let Some(token)=super::plan::chalcogen_residue::parse_token(word,later_simple)? {
+        if let Some(token)=super::plan::chalcogen_residue::parse_parent_token(word,later_simple,locants.as_ref().map(Vec::len))? {
             let positions=if let Some(locs)=locants {
                 if locs.len()!=token.count {return Err(invalid("chalcogen prefix count and locants disagree"));}
                 if sole_parent_prefix_position(&principal,carbons,family).is_some() {general_form=true;}

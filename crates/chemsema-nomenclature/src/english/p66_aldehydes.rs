@@ -209,24 +209,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "chain-parent-general",
     ),
     // P-66.6.2 higher-class polycarbonic products.
-    pin(
-        "formic anhydride",
-        "O=COC=O",
-        "P-66.6.2/P-41",
-        "anhydride-seniority",
-    ),
-    pin(
-        "carbonic diformic dianhydride",
-        "O=COC(=O)OC=O",
-        "P-66.6.2/P-41",
-        "polycarbonic-anhydride-seniority",
-    ),
-    general(
-        "bis(oxomethyl) carbonate",
-        "O=COC(=O)OC=O",
-        "P-66.6.2/P-15.3.2.1",
-        "multiplicative-formaldehyde-general",
-    ),
     // P-66.6.3 Table 6.4 and displayed chalcogen aldehydes.
     pin("ethanethial", "CC=S", "P-66.6.3/Table 6.4", "thial-suffix"),
     general(
@@ -309,12 +291,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "substituted-retained-aldehyde",
     ),
     // P-66.6.5.1 acyclic and cyclic acetals/ketals.
-    pin(
-        "1,1-diethoxypropane",
-        "CCC(OCC)OCC",
-        "P-66.6.5.1.1",
-        "substitutive-acetal-pin",
-    ),
     general(
         "propanal diethyl acetal",
         "CCC(OCC)OCC",
@@ -394,12 +370,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "functional-class-cyclic-ketal-general",
     ),
     // P-66.6.5.2 hemiacetals/hemiketals.
-    pin(
-        "1-ethoxybutan-1-ol",
-        "CCCC(O)OCC",
-        "P-66.6.5.2",
-        "substitutive-hemiacetal-pin",
-    ),
     general(
         "butanal ethyl hemiacetal",
         "CCCC(O)OCC",
@@ -604,28 +574,13 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             return Ok(result(source));
         }
     }
-    if kind == NameKind::Systematic {
-        // P-66.6.2/P-15.3.2.1: the same polycarbonic aldehyde-derived
-        // anhydride graph may receive a multiplicative formaldehyde name.
-        if let Some((name, units)) = generated_polycarbonic_formaldehyde_name(graph)? {
-            return Ok(generated_polycarbonic_aldehyde_result(
-                &name,
-                units,
-                NameKind::Systematic,
-            ));
+    if super::ester_owner::closed(graph) {
+        let facts = crate::chemistry::functional_occurrences(graph).map_err(invalid)?;
+        if let Some(n) = diformic_units(graph, &super::acid_replacement::junctions(&facts)) {
+            return diformic_result(n, kind);
         }
     }
     if kind == NameKind::Preferred {
-        // P-66.6.2/P-41/P-65.2.3: anhydride is senior to aldehyde and
-        // ester. Count the carbonic/polycarbonic units between the two
-        // terminal formic residues and name the higher compound class.
-        if let Some((name, units)) = generated_polycarbonic_diformic_anhydride_name(graph)? {
-            return Ok(generated_polycarbonic_aldehyde_result(
-                &name,
-                units,
-                NameKind::Preferred,
-            ));
-        }
         // P-66.6.4/P-14/P-65.1.2.4: benzaldehyde remains the retained PIN
         // parent and its ring substituents are numbered and cited as
         // detachable prefixes.  The structural composer handles arbitrary
@@ -929,13 +884,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 substituent,
             );
             return Ok(generated_chalcogen_hemiacetal_result(&name));
-        }
-        // P-66.6.5.2: a terminal hemiacetal has one hydroxy oxygen and one
-        // O-alkyl group at C-1. Its PIN is the substitutive alkoxy derivative
-        // of the corresponding alkan-1-ol.
-        if let Some((parent_carbons, alkyl_carbons)) = classify_linear_acyclic_hemiacetal(graph) {
-            let name = linear_acyclic_hemiacetal_name(parent_carbons, alkyl_carbons);
-            return Ok(generated_hemiacetal_result(&name));
         }
     }
     Err(unsupported(
@@ -1545,17 +1493,6 @@ pub(crate) fn parse_p66_6(name: &str, kind: NameKind) -> Result<P666ParseResult,
                 kind,
             });
         }
-        if let Some((parent_carbons, alkyl_carbons)) = parse_linear_acyclic_hemiacetal_name(name) {
-            let graph = linear_acyclic_hemiacetal_graph(parent_carbons, alkyl_carbons)?;
-            let canonical_name = linear_acyclic_hemiacetal_name(parent_carbons, alkyl_carbons);
-            let named = generated_hemiacetal_result(&canonical_name);
-            return Ok(P666ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
     }
     let source = SOURCE_NAMES
         .iter()
@@ -1612,49 +1549,82 @@ fn polycarbonic_diformic_anhydride_graph(units: usize) -> Result<ChemicalGraphV1
     crate::smiles::parse_smiles(&smiles).map_err(invalid)
 }
 
-fn generated_polycarbonic_diformic_anhydride_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<(String, usize)>, NamingFailure> {
-    for units in 1..=4 {
-        if graph
-            .is_isomorphic_to(&polycarbonic_diformic_anhydride_graph(units)?)
-            .map_err(invalid)?
-        {
-            return Ok(Some((polycarbonic_diformic_anhydride_name(units)?, units)));
+// P-66.6.2/P-65.2.3: every interior carbonyl has two bridge
+// oxygens. Both ends carry H. Check complete path coverage before
+// selecting the higher anhydride class or the General ester method.
+pub(super) fn diformic_units(
+    g: &ChemicalGraphV1,
+    ports: &std::collections::BTreeMap<&str, Vec<&str>>,
+) -> Option<usize> {
+    use std::collections::{BTreeMap, BTreeSet};
+    if ports.len() < 2 || g.bonds.len() + 1 != g.atoms.len() {
+        return None;
+    }
+    let mut degree = BTreeMap::<&str, usize>::new();
+    for pair in ports.values() {
+        for c in pair {
+            *degree.entry(c).or_default() += 1;
         }
     }
-    Ok(None)
+    if degree.len() != ports.len() + 1 || g.atoms.len() != 2*degree.len()+ports.len() {
+        return None;
+    }
+    let mut oxo = BTreeSet::new();
+    let mut ends = 0;
+    for (c, n) in degree {
+        let carbon = g.atoms.iter().find(|a| a.id == c)?;
+        match (n, carbon.implicit_hydrogens) {
+            (1,1) => ends += 1,
+            (2,0) => (),
+            _ => return None,
+        }
+        let bond = g.bonds.iter().find(|b| b.kind == BondKind::Double && b.atoms.iter().any(|id| id == c))?;
+        let id = bond.atoms.iter().find(|id| id.as_str() != c)?;
+        if !oxo.insert(id) || ports.contains_key(id.as_str())
+            || !g.atoms.iter().any(|a| &a.id == id && a.atomic_number == 8 && a.implicit_hydrogens == 0)
+        {
+            return None;
+        }
+    }
+    (ends == 2).then_some(ports.len()-1)
 }
 
-fn generated_polycarbonic_formaldehyde_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<(String, usize)>, NamingFailure> {
-    for units in 1..=4 {
-        if graph
-            .is_isomorphic_to(&polycarbonic_diformic_anhydride_graph(units)?)
-            .map_err(invalid)?
-        {
-            return Ok(Some((polycarbonic_formaldehyde_name(units)?, units)));
-        }
-    }
-    Ok(None)
+pub(super) fn diformic_result(units: usize, kind: NameKind) -> Result<NamingResult, NamingFailure> {
+    let word = match kind {
+        NameKind::Preferred => polycarbonic_diformic_anhydride_name(units)?,
+        NameKind::Systematic => polycarbonic_formaldehyde_name(units)?,
+        _ => return Err(unsupported("no retained diformic dianhydride name")),
+    };
+    Ok(generated_polycarbonic_aldehyde_result(&word,units,kind))
+}
+
+// P-66.6.2: both source grammar and result designation use the
+// same retained parent stems, including the single carbonic unit.
+pub(super) fn diformic_count(name: &str,kind:NameKind)->Option<usize> {
+    let stem = match kind {
+        NameKind::Preferred => name.strip_suffix(" diformic dianhydride"),
+        NameKind::Systematic => name.strip_prefix("bis(oxomethyl) ").and_then(|s|s.strip_suffix("ate")),
+        _ => None,
+    };
+    let Some(stem) = stem else { return None };
+    let parent = if kind == NameKind::Systematic { format!("{stem}ic") } else { stem.to_owned() };
+    (1..=4).find(|&n| polycarbonic_parent_stem(n)==Some(parent.as_str()))
 }
 
 fn parse_generated_polycarbonic_aldehyde_name(
     name: &str,
     kind: NameKind,
 ) -> Result<Option<(ChemicalGraphV1, usize)>, NamingFailure> {
-    for units in 1..=4 {
-        let canonical = if kind == NameKind::Preferred {
-            polycarbonic_diformic_anhydride_name(units)?
-        } else {
-            polycarbonic_formaldehyde_name(units)?
-        };
-        if name == canonical {
-            return polycarbonic_diformic_anhydride_graph(units).map(|graph| Some((graph, units)));
-        }
-    }
-    Ok(None)
+    let Some(units) = diformic_count(name,kind) else {return Ok(None)};
+    Ok(Some((polycarbonic_diformic_anhydride_graph(units)?,units)))
+}
+
+pub(super) fn diformic_source(name: &str)
+    -> Result<Option<super::acid_replacement::Source>,NamingFailure> {
+    let general = name.starts_with("bis(oxomethyl) ");
+    let kind = if general {NameKind::Systematic} else {NameKind::Preferred};
+    Ok(parse_generated_polycarbonic_aldehyde_name(name,kind)?.map(|(graph,_)|
+        super::acid_replacement::Source {graph,qualified:true,general}))
 }
 
 fn generated_polycarbonic_aldehyde_result(
@@ -6230,14 +6200,17 @@ fn render_p29_locanted_acetal_terms(
             .to_string()
     });
     if terms[0] == terms[1] {
-        if terms[0].atomic_number != 8 || terms[0].text.contains('-') || terms[0].text.contains('(')
+        // P-63.2.2.1.1: concatenated alkyloxy prefixes take bis,
+        // even if the alkyl residue has no written locant.
+        if terms[0].atomic_number != 8 || terms[0].text.ends_with("yloxy")
+            || terms[0].text.contains('-') || terms[0].text.contains('(')
         {
             return format!("{locant},{locant}-bis({}){parent}", terms[0].text);
         }
         return format!("{locant},{locant}-di{}{parent}", terms[0].text);
     }
     let cite = |term: &P29AcetalTerm| {
-        if term.atomic_number != 8 || term.text.contains('-') || term.text.contains('(') {
+        if term.atomic_number != 8 || term.text.ends_with("yloxy") || term.text.contains('-') || term.text.contains('(') {
             format!("({})", term.text)
         } else {
             term.text.clone()
@@ -6811,7 +6784,7 @@ fn generated_internal_p29_acetal_result(name: &str) -> NamingResult {
 }
 
 fn render_p29_single_acetal_term(term: &P29AcetalTerm) -> String {
-    if term.atomic_number != 8 || term.text.contains('-') || term.text.contains('(') {
+    if term.atomic_number != 8 || term.text.ends_with("yloxy") || term.text.contains('-') || term.text.contains('(') {
         format!("({})", term.text)
     } else {
         term.text.clone()
@@ -7243,32 +7216,6 @@ fn generated_cycloalkane_p29_hemiacetal_result(name: &str) -> NamingResult {
     result
 }
 
-fn simple_carbon_oxygen_adjacency(graph: &ChemicalGraphV1) -> Option<Vec<Vec<usize>>> {
-    if !graph.stereo.is_empty()
-        || graph.atoms.iter().any(|atom| {
-            atom.isotope.is_some()
-                || atom.formal_charge != 0
-                || !matches!(atom.atomic_number, 6 | 8)
-        })
-        || graph.bonds.iter().any(|bond| bond.kind != BondKind::Single)
-    {
-        return None;
-    }
-    let indices: HashMap<&str, usize> = graph
-        .atoms
-        .iter()
-        .enumerate()
-        .map(|(index, atom)| (atom.id.as_str(), index))
-        .collect();
-    let mut adjacency = vec![Vec::new(); graph.atoms.len()];
-    for bond in &graph.bonds {
-        let left = *indices.get(bond.atoms[0].as_str())?;
-        let right = *indices.get(bond.atoms[1].as_str())?;
-        adjacency[left].push(right);
-        adjacency[right].push(left);
-    }
-    Some(adjacency)
-}
 
 fn terminal_parent_chain_length(
     graph: &ChemicalGraphV1,
@@ -7364,7 +7311,7 @@ fn acetal_chalcogen_term(substituent: AcetalChalcogenSubstituent) -> String {
 
 fn render_acetal_chalcogen_term(substituent: AcetalChalcogenSubstituent) -> String {
     let term = acetal_chalcogen_term(substituent);
-    if substituent.atomic_number == 8 {
+    if substituent.atomic_number == 8 && !term.ends_with("yloxy") {
         term
     } else {
         format!("({term})")
@@ -8690,108 +8637,6 @@ fn generated_chalcogen_hemiacetal_result(name: &str) -> NamingResult {
     }
 }
 
-fn linear_acyclic_hemiacetal_name(parent_carbons: usize, alkyl_carbons: usize) -> String {
-    format!(
-        "1-{}{}an-1-ol",
-        alkoxy_name(alkyl_carbons),
-        ALKANE_ROOTS[parent_carbons]
-    )
-}
-
-fn parse_linear_acyclic_hemiacetal_name(name: &str) -> Option<(usize, usize)> {
-    for parent_carbons in 2..ALKANE_ROOTS.len() {
-        for alkyl_carbons in 1..ALKANE_ROOTS.len() {
-            if name == linear_acyclic_hemiacetal_name(parent_carbons, alkyl_carbons) {
-                return Some((parent_carbons, alkyl_carbons));
-            }
-        }
-    }
-    None
-}
-
-fn linear_acyclic_hemiacetal_graph(
-    parent_carbons: usize,
-    alkyl_carbons: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(&format!(
-        "{}(O)O{}",
-        "C".repeat(parent_carbons),
-        "C".repeat(alkyl_carbons)
-    ))
-    .map_err(invalid)
-}
-
-fn classify_linear_acyclic_hemiacetal(graph: &ChemicalGraphV1) -> Option<(usize, usize)> {
-    let adjacency = simple_carbon_oxygen_adjacency(graph)?;
-    for (center, atom) in graph.atoms.iter().enumerate() {
-        if atom.atomic_number != 6 {
-            continue;
-        }
-        let oxygen_neighbors: Vec<_> = adjacency[center]
-            .iter()
-            .copied()
-            .filter(|neighbor| graph.atoms[*neighbor].atomic_number == 8)
-            .collect();
-        let carbon_neighbors: Vec<_> = adjacency[center]
-            .iter()
-            .copied()
-            .filter(|neighbor| graph.atoms[*neighbor].atomic_number == 6)
-            .collect();
-        if oxygen_neighbors.len() != 2 || carbon_neighbors.len() > 1 {
-            continue;
-        }
-        let hydroxy = oxygen_neighbors.iter().copied().find(|oxygen| {
-            adjacency[*oxygen].len() == 1 && graph.atoms[*oxygen].implicit_hydrogens == 1
-        });
-        let ether = oxygen_neighbors.iter().copied().find(|oxygen| {
-            adjacency[*oxygen].len() == 2 && graph.atoms[*oxygen].implicit_hydrogens == 0
-        });
-        let (Some(hydroxy), Some(ether)) = (hydroxy, ether) else {
-            continue;
-        };
-
-        let mut covered = HashSet::from([center, hydroxy, ether]);
-        let parent_carbons = terminal_parent_chain_length(
-            graph,
-            &adjacency,
-            center,
-            &carbon_neighbors,
-            &mut covered,
-        )?;
-        if parent_carbons < 2 || parent_carbons >= ALKANE_ROOTS.len() {
-            continue;
-        }
-        let alkyl_start = adjacency[ether]
-            .iter()
-            .copied()
-            .find(|neighbor| *neighbor != center)?;
-        let alkyl_chain = linear_carbon_branch(graph, &adjacency, alkyl_start, ether)?;
-        if alkyl_chain.is_empty() || alkyl_chain.len() >= ALKANE_ROOTS.len() {
-            continue;
-        }
-        covered.extend(alkyl_chain.iter().copied());
-        if covered.len() == graph.atoms.len() {
-            return Some((parent_carbons, alkyl_chain.len()));
-        }
-    }
-    None
-}
-
-fn generated_hemiacetal_result(name: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p66.6.5.2.linear-acyclic-hemiacetal.generated".into(),
-            source_section: "P-66.6.5.2".into(),
-            summary: "recognized a terminal carbon bearing hydroxy and one linear O-alkyl group and selected the preferred alkoxy alkan-1-ol name".into(),
-        }],
-        warnings: Vec::new(),
-    }
-}
-
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
     crate::smiles::parse_smiles(source.smiles).map_err(invalid)
 }
@@ -8892,7 +8737,7 @@ mod tests {
             "1-ethoxy-1-methoxypropane",
             "1,1-diethoxypropane",
             "1-butoxy-1-propoxyhexane",
-            "1,1-didecyloxydecane",
+            "1,1-bis(decyloxy)decane",
         ] {
             let parsed = parse_p66_6(name, NameKind::Preferred)
                 .unwrap_or_else(|error| panic!("{name}: {error:?}"));
@@ -8910,8 +8755,8 @@ mod tests {
         for name in [
             "1-methoxyethan-1-ol",
             "1-ethoxybutan-1-ol",
-            "1-pentyloxyhexan-1-ol",
-            "1-decyloxydecan-1-ol",
+            "1-(pentyloxy)hexan-1-ol",
+            "1-(decyloxy)decan-1-ol",
         ] {
             let parsed = parse_p66_6(name, NameKind::Preferred)
                 .unwrap_or_else(|error| panic!("{name}: {error:?}"));

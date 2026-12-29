@@ -258,3 +258,69 @@ pub(super) fn attach(g: &mut ChemicalGraphV1, root: &str, z: u8) -> String {
     g.components[0].atoms.push(id.clone());
     id
 }
+
+// P-65.1.4/P-65.7.0. A terminal peroxide and a separating
+// acyl oxygen are distinct physical sites. A peroxide remains a
+// free acid and precludes the monobasic anhydride operation.
+pub(crate) fn oxygen_derivative(
+    g: &ChemicalGraphV1,
+    kind: NameKind,
+) -> Result<Option<NamingResult>, Error> {
+    use crate::chemistry::{FunctionalOccurrence as F, functional_occurrences};
+    if !super::ester_owner::closed(g)
+        || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 3
+        || g.atoms
+            .iter()
+            .any(|a| !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 17 | 35 | 53))
+    {
+        return Ok(None);
+    }
+    let facts = functional_occurrences(g).map_err(invalid)?;
+    if facts.iter().any(|f| matches!(f, F::Peroxycarboxyl { .. })) {
+        return super::peroxy_acid::from_facts(g, kind, &facts);
+    }
+    super::p65_anhydrides_simple::from_facts(g, &facts, kind)
+}
+
+pub(crate) fn parse_oxygen_derivative(
+    input: &NameInput,
+    context: Context,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<NameParseResult>, Error> {
+    // P-66.6.2: interpret both methods before asking which
+    // name is preferred for the actual carbonyl path.
+    if input.name.ends_with(" diformic dianhydride") || input.name.starts_with("bis(oxomethyl) ") {
+        if let Some(source) = super::p66_aldehydes::diformic_source(&input.name)? {
+            return finish(
+                input,
+                context,
+                evidence,
+                source,
+                "P-66.6.2/P-65.2.3",
+                oxygen_derivative,
+            );
+        }
+    }
+    if input.name.ends_with(" anhydride") {
+        super::p65_anhydrides_simple::parse_carboxylic_anhydride(input, context, evidence)
+    } else {
+        super::peroxy_acid::parse(input, context, evidence)
+    }
+}
+
+// In an anhydride two carbonyls share one oxygen. In a carbonate
+// two ester oxygens share one carbonyl instead. Keep both local
+// occurrences for the graph consumers which need the port direction.
+pub(super) fn junctions(
+    facts: &[crate::chemistry::FunctionalOccurrence],
+) -> std::collections::BTreeMap<&str, Vec<&str>> {
+    use crate::chemistry::FunctionalOccurrence::Ester;
+    let mut ports = std::collections::BTreeMap::<&str, Vec<&str>>::new();
+    for fact in facts {
+        if let Ester { oxygen, carbon, .. } = fact {
+            ports.entry(oxygen).or_default().push(carbon);
+        }
+    }
+    ports.retain(|_, sites| sites.len() == 2 && sites[0] != sites[1]);
+    ports
+}

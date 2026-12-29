@@ -17,22 +17,11 @@ fn unsupported(m: &str) -> Error {
     }
 }
 
-pub(crate) fn name(g: &ChemicalGraphV1, kind: NameKind) -> Result<Option<NamingResult>, Error> {
-    if g.components.len() != 1
-        || g.components[0].count != 1
-        || !g.stereo.is_empty()
-        || g.atoms.iter().filter(|a| a.atomic_number == 8).count() < 3
-        || g.atoms.iter().any(|a| {
-            a.isotope.is_some()
-                || a.formal_charge != 0
-                || a.radical != RadicalState::None
-                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 17 | 35 | 53)
-        })
-        || !g.free_valence_topology().map_err(invalid)?.sites.is_empty()
-    {
-        return Ok(None);
-    }
-    let facts = functional_occurrences(g).map_err(invalid)?;
+pub(super) fn from_facts(
+    g: &ChemicalGraphV1,
+    kind: NameKind,
+    facts: &[Fact],
+) -> Result<Option<NamingResult>, Error> {
     let sites = facts
         .iter()
         .filter_map(|f| match f {
@@ -350,5 +339,5 @@ pub(crate) fn parse(
     } else {
         return Ok(None);
     };
-    shared::finish(input, context, evidence, source, "P-65.1.4", name)
+    shared::finish(input, context, evidence, source, "P-65.1.4", shared::oxygen_derivative)
 }

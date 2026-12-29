@@ -1048,6 +1048,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-65.7.6", "P-65.7.6", RuleDirection::Both),
     verified_rule("en.iupac2013.p-65.7.7", "P-65.7.7", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.0", "P-66.0", RuleDirection::Both),
+    partial_rule("en.iupac2013.p66.6.5.2.mapped-alkoxy-alcohol","P-66.6.5.2",RuleDirection::Both),
+    partial_rule("en.iupac2013.p66.6.5.1.1.mapped-alkoxy-pair","P-66.6.5.1.1",RuleDirection::Both),
     // P-66.6.1.3/Table 6.4. Actual mapped aldehyde sites under a senior acid.
     partial_rule("en.iupac2013.p66.6.1.3.terminal-oxo-alkanoic-acid.mapped","P-66.6.1.3",RuleDirection::Both),
     partial_rule("en.iupac2013.p66.6.1.3.formyl-cycloalkane-carboxylic-acid.mapped","P-66.6.1.3",RuleDirection::Both),

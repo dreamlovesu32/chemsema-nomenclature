@@ -2597,7 +2597,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
-        if let Some(named)=crate::english::peroxy_acid::name(graph,options.kind)? {
+        if let Some(named)=crate::english::acid_replacement::oxygen_derivative(graph,options.kind)? {
             return finish_public_name_result(named,options.kind);
         }
         if let Some(named)=crate::english::imidic_site::name_acid(graph,options.kind)? {
@@ -3346,7 +3346,7 @@ impl EnglishIupac2013Engine {
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
-        if let Some(parsed)=crate::english::peroxy_acid::parse(input,context,evidence)? {
+        if let Some(parsed)=crate::english::acid_replacement::parse_oxygen_derivative(input,context,evidence)? {
             return Ok(parsed);
         }
         if let Some(parsed)=crate::english::imidic_site::parse_acid(input,context,evidence)? {

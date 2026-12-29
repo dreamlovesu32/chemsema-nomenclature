@@ -1314,7 +1314,8 @@ fn p666_generated_linear_acyclic_acetals_are_publicly_bidirectional() {
         "1-ethoxy-1-methoxypropane",
         "1,1-diethoxypropane",
         "1-butoxy-1-propoxyhexane",
-        "1,1-didecyloxydecane",
+        // P-63.2.2.1.1, V3 p. 533: decyl + oxy is a compound prefix.
+        "1,1-bis(decyloxy)decane",
     ] {
         let parsed = parse(name, NameKind::Preferred);
         let named = EnglishIupac2013Engine
@@ -1562,8 +1563,8 @@ fn p666_generated_linear_acyclic_hemiacetals_are_publicly_bidirectional() {
     for name in [
         "1-methoxyethan-1-ol",
         "1-ethoxybutan-1-ol",
-        "1-pentyloxyhexan-1-ol",
-        "1-decyloxydecan-1-ol",
+        "1-(pentyloxy)hexan-1-ol",
+        "1-(decyloxy)decan-1-ol",
     ] {
         let parsed = parse(name, NameKind::Preferred);
         let named = EnglishIupac2013Engine
@@ -1593,6 +1594,11 @@ fn p6662_polycarbonic_aldehyde_products_select_the_higher_anhydride_class() {
     // anhydride class under P-41. P-15.3.2.1 permits the corresponding
     // multiplicative formaldehyde name for the identical graph.
     for (preferred, general, smiles) in [
+        (
+            "carbonic diformic dianhydride",
+            "bis(oxomethyl) carbonate",
+            "O=COC(=O)OC=O",
+        ),
         (
             "dicarbonic diformic dianhydride",
             "bis(oxomethyl) dicarbonate",

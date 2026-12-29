@@ -87,6 +87,11 @@ pub fn qualified_public_name_designation(
     if let Some(designation)=super::plan::amido_prefix::amino_source_designation(name) {return designation;}
     if let Some(designation)=super::p66_nitriles::complete_chalcogenide_source_designation(name) {return designation;}
     if let Some(designation)=super::p64_carbonyls::fused_carbonyl_source_designation(name) {return designation;}
+    // P-66.6.2/P-15.3.2.1. The multiplicative formaldehyde
+    // construction uses a carbonate ending but has its own grammar.
+    if super::p66_aldehydes::diformic_count(name,crate::NameKind::Systematic).is_some() {
+        return Some(NameDesignation::GeneralSystematic);
+    }
     // P-65/P-12: complete ester ownership decides before a subordinate
     // ester prefix or external suffix can mask the selected parent.
     if let Ok(Some((_,_,designation)))=super::ester_owner::replacement::free_diacid(name) {return designation;}

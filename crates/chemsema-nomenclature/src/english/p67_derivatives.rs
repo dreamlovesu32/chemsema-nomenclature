@@ -2384,6 +2384,15 @@ impl BridgePlan {
             summary:if self.links.is_empty() {"classified the nonstandard anhydride bridge".into()}
                 else {format!("restored acid parents at E-O-C bridges {:?}",self.links)},
         }];
+        // P-65.7.2 (V3 p. 628): a single neutral mixed bridge
+        // cites both restored acid components without the class word.
+        if let [(center, oxygen, carbon)] = self.links.as_slice() {
+            decisions.push(crate::RuleDecision {
+                rule_id:"en.iupac2013.p-65.7.2".into(),
+                source_section:"P-65.7.2".into(),
+                summary:format!("ordered the two acid stems on the mixed {carbon}-{oxygen}-{center} bridge"),
+            });
+        }
         // P-65.6.3.4.1 applies only to a genuine pseudoester element
         // on a verified C(O)-O-E linkage. Anhydrides outrank esters.
         if self.links.iter().any(|(e,_,_)|graph.atoms.iter().any(|a|a.id==*e && matches!(a.atomic_number,5|14|15|33|51))) {
