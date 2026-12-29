@@ -143,6 +143,7 @@ fn o_acyl_source(head:&str)->Result<Option<ParsedLink>,NamingFailure> {
 // graphs directly. Name generation is a subsequent optional analysis.
 fn parse_source(name:&str)->Result<Option<ParsedLink>,NamingFailure> {
     use super::organic_parser::{OrganicPrincipalAst as Principal,OrganicPrincipalGroupAtoms as Group};
+    if let Some(parsed)=substituted_hydroxylamine::parse(name)? {return Ok(Some(parsed));}
     if !name.starts_with('O') {return Ok(None);}
     let Some((ls,body))=name.split_once('-') else{return Ok(None);};
     let locants=ls.split(',').collect::<Vec<_>>();
@@ -257,3 +258,8 @@ pub(crate) fn parse_public(input:&crate::NameInput,evidence:&mut Option<crate::n
     };
     Ok(Some(crate::NameParseResult {graph:p.graph,canonical_name,kind,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings}))
 }
+
+
+#[path = "substituted_hydroxylamine.rs"]
+mod substituted_hydroxylamine;
+pub(super) use substituted_hydroxylamine::hydroxylamine_alternative;

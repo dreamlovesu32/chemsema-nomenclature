@@ -119,12 +119,6 @@ const SPECS: &[Spec] = &[
     prefix("chlorosyl", 17, 1),
     prefix("bromyl", 35, 2),
     prefix("periodyl", 53, 3),
-    // P-68.5.3, PDF pp. 774-775: P-41 class seniority makes the
-    // halogen-acid amide the PIN over an N-halo amine description.
-    pin("methylbromic amide", smiles("CN[Br](=O)=O"), "P-68.5.3"),
-    general("N-bromylmethanamine", smiles("CN[Br](=O)=O"), "P-68.5.3"),
-    pin("ethylhypochlorous amide", smiles("CCNCl"), "P-68.5.3"),
-    general("N-chloroethanamine", smiles("CCNCl"), "P-68.5.3"),
 ];
 
 const REJECTED: &[&str] = &[
@@ -157,6 +151,7 @@ pub fn name_p68_5_systematic(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
 
 fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(plan)=super::p62_heteroatom_cross::select(graph)? && plan.is_halogen() {return plan.render(kind);}
     for spec in SPECS.iter().filter(|spec| spec.kind == kind) {
         let target = spec_graph(spec)?;
         if graph == &target || graph.is_isomorphic_to(&target).map_err(invalid)? {
@@ -173,13 +168,6 @@ fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult,
         if is_halogen_acid_prefix_graph(graph) {
             if let Ok(name) = name_p67_1_4_acid_prefix(graph) {
                 return Ok(p6852_prefix_result(name));
-            }
-        }
-        for candidate in p68_5_3_halogen_amide_candidates() {
-            if graph == &candidate.graph
-                || graph.is_isomorphic_to(&candidate.graph).map_err(invalid)?
-            {
-                return Ok(p6853_generated_result(&candidate));
             }
         }
     }
@@ -217,17 +205,11 @@ pub fn parse_p68_5(name: &str) -> Result<P685ParseResult, NamingFailure> {
             });
         }
     }
-    let candidate = p68_5_3_halogen_amide_candidates()
-        .into_iter()
-        .find(|candidate| candidate.name == name)
-        .ok_or_else(|| unsupported("not a P-68.5 source or generated name"))?;
-    let named = p6853_generated_result(&candidate);
-    Ok(P685ParseResult {
-        graph: candidate.graph,
-        canonical_name: named.name,
-        decisions: named.decisions,
-        kind: NameKind::Preferred,
-    })
+    if let Some((graph,named))=super::p62_heteroatom_cross::read(name)?
+        && named.decisions.iter().any(|d|d.source_section=="P-68.5.3") {
+        return Ok(P685ParseResult{graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+    }
+    Err(unsupported("not a P-68.5 source or generated name"))
 }
 
 fn is_halogen_acid_prefix_graph(graph: &ChemicalGraphV1) -> bool {
@@ -263,93 +245,11 @@ fn p6852_prefix_result(name: String) -> NamingResult {
     }
 }
 
-struct P6853GeneratedAmide {
-    name: String,
-    graph: ChemicalGraphV1,
-}
-
-fn p68_5_3_halogen_amide_candidates() -> Vec<P6853GeneratedAmide> {
-    // P-68.5.3, PDF pp. 774-775: P-41 seniority makes the halogen-acid amide
-    // the PIN rather than an N-haloamine name. Generate every halogen-acid
-    // parent admitted by P-67.1.1 with normal C1-C4 N-alkyl groups.
-    const ALKYL: &[(&str, u8)] = &[("methyl", 1), ("ethyl", 2), ("propyl", 3), ("butyl", 4)];
-    const ACIDS: &[(u8, usize, &str)] = &[
-        // Fluorine has only these retained terminal members; `fluorous` and
-        // `fluoric` are derivative-only stems and are not invented here.
-        (9, 0, "hypofluorous"),
-        (9, 3, "perfluoric"),
-        (17, 0, "hypochlorous"),
-        (17, 1, "chlorous"),
-        (17, 2, "chloric"),
-        (17, 3, "perchloric"),
-        (35, 0, "hypobromous"),
-        (35, 1, "bromous"),
-        (35, 2, "bromic"),
-        (35, 3, "perbromic"),
-        (53, 0, "hypoiodous"),
-        (53, 1, "iodous"),
-        (53, 2, "iodic"),
-        (53, 3, "periodic"),
-    ];
-    let mut candidates = Vec::new();
-    for &(alkyl_name, carbons) in ALKYL {
-        for &(halogen_atomic_number, oxo_count, acid_stem) in ACIDS {
-            candidates.push(P6853GeneratedAmide {
-                name: format!("{alkyl_name}{acid_stem} amide"),
-                graph: p68_5_3_halogen_amide_graph(halogen_atomic_number, oxo_count, carbons),
-            });
-        }
-    }
-    candidates
-}
-
-fn p68_5_3_halogen_amide_graph(
-    halogen_atomic_number: u8,
-    oxo_count: usize,
-    carbons: u8,
-) -> ChemicalGraphV1 {
-    let mut builder = GraphBuilder::default();
-    let halogen = builder.add_atom(halogen_atomic_number, 0, 0, "halogen");
-    for index in 0..oxo_count {
-        let oxygen = builder.add_atom(8, 0, 0, &format!("oxo-{index}"));
-        builder.connect(&halogen, &oxygen, BondKind::Double);
-    }
-    let nitrogen = builder.add_atom(7, 1, 0, "amide-nitrogen");
-    builder.connect(&halogen, &nitrogen, BondKind::Single);
-    let mut previous = nitrogen;
-    for index in 0..carbons {
-        let carbon = builder.add_atom(
-            6,
-            if index + 1 == carbons { 3 } else { 2 },
-            0,
-            &format!("carbon-{index}"),
-        );
-        builder.connect(&previous, &carbon, BondKind::Single);
-        previous = carbon;
-    }
-    builder.finish()
-}
-
-fn p6853_generated_result(candidate: &P6853GeneratedAmide) -> NamingResult {
-    NamingResult {
-        name: candidate.name.clone(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.p-68.5.3".into(),
-                source_section: "P-68.5.3".into(),
-                summary: "identified the halogen oxoacid oxidation level and selected its N-alkyl amide as the preferred class name".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.p-68.5.3.cross-reference".into(),
-                source_section: "P-41/P-62.4".into(),
-                summary: "applied characteristic-class seniority over the alternative N-haloamine construction".into(),
-            },
-        ],
-        warnings: Vec::new(),
-    }
+pub(super) fn amide_stems()->impl Iterator<Item=(u8,u8,&'static str)> {
+    SPECS.iter().filter_map(|s|match s.graph {
+        GraphSpec::Acid {z,oxo}=>Some((z,oxo,s.name.strip_suffix(" acid")?)),
+        _=>None,
+    })
 }
 
 fn spec_graph(spec: &Spec) -> Result<ChemicalGraphV1, NamingFailure> {

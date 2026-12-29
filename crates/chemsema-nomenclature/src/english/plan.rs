@@ -79,7 +79,7 @@ fn has_carbon_acyl(s:&SubstituentAttachment)->bool {
 // mapped carbon children, not only in the complete parent's prefix list.
 pub(super) fn has_ester_prefix(s:&SubstituentAttachment)->bool {
     match &s.structure {
-        SubstituentStructure::Alkoxycarbonyl {..}=>true,
+        SubstituentStructure::Hydroxyimino {..}|SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {child,..}=>matches!(child.structure,SubstituentStructure::Acyl {..})||has_ester_prefix(child),
         SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_ester_prefix)
             || branches.iter().any(|oxo|matches!(oxo.structure,SubstituentStructure::Oxo {..})
@@ -218,6 +218,7 @@ pub enum SubstituentStructure {
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
     Chalcogenylidene {atom:String,kind:super::functional_acyl::FunctionalAcylKind},
     Cyano {carbon:String,nitrogen:String},
+    Hydroxyimino {nitrogen:String,oxygen:String},
     Nitro {nitrogen:String,oxo:String,anion:String},
     Nitroso {nitrogen:String,oxygen:String},
     /// P-63.2.2/P-68.3.1.1.1.5: real divalent carrier and rooted
@@ -1001,6 +1002,7 @@ impl MappedNamePlan {
                     SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
+                    SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
                     SubstituentStructure::Nitro {..} => "nitro".into(),
                     SubstituentStructure::Nitroso {..} => "nitroso".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -1078,6 +1080,7 @@ impl MappedNamePlan {
                             SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
+                            SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
                             SubstituentStructure::Nitro {..} => "nitro".into(),
                     SubstituentStructure::Nitroso {..} => "nitroso".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -1898,6 +1901,9 @@ impl MappedNamePlan {
         // to realization; it is not a saturated child with a renamed suffix.
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Hydrocarbyl {order:FreeValenceOrderV1::Double|FreeValenceOrderV1::Triple,..})) {
             result.decisions.push(decision("P-29.3.2","realized the actual cut carbon bond as a typed ylidene or ylidyne attachment"));
+        }
+        if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Hydroxyimino {..})) {
+            result.decisions.push(decision("P-68.3.1.1.2","retained the complete C=N-OH site as a hydroxyimino prefix below the senior carboxylic function"));
         }
         if self.substituents.iter().any(|s|contains_prefix(s,|x|matches!(x,SubstituentStructure::Nitro {..}))) {
             result.decisions.push(decision("P-61.5.1","assigned the complete carbon-bound nitro group including both charged sites"));
@@ -3191,6 +3197,23 @@ fn plan_organic_graph_on_path(
                 }
                 accounted.extend(set);substituents.push(child);
             }
+        }
+    }
+    // P-68.3.1.1.2 (V3 p.748): a ketoxime on the numbered acid
+    // component is a hydroxyimino prefix. A terminal imidic acid has
+    // another heteroatom on this carbon and is handled independently.
+    if matches!(principal_class,Some("acids"|"esters")) {
+        for n in graph.atoms.iter().filter(|a|a.atomic_number==7) {
+            let Some((super::functional_acyl::FunctionalAcylKind::Hydroxyimino,Some(o)))=
+                super::imidic_site::terminal(graph,n) else {continue;};
+            let Some((c,_))=neighbors(graph,&n.id).into_iter().find(|(_,k)|*k==BondKind::Double) else {continue;};
+            if !parent.contains(c) || accounted.contains(&n.id) || accounted.contains(o) {continue;}
+            if neighbors(graph,c).into_iter().filter(|(id,k)|*k==BondKind::Single &&
+                graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).count()!=2 {continue;}
+            accounted.insert(n.id.clone());
+            accounted.insert(o.to_owned());
+            substituents.push(SubstituentAttachment {parent_atom:c.into(),attachment_atom:n.id.clone(),
+                structure:SubstituentStructure::Hydroxyimino {nitrogen:n.id.clone(),oxygen:o.into()}});
         }
     }
     // P-65.1.2.4/P-61.5.1. The numbered ring owns its direct
@@ -4524,7 +4547,7 @@ impl MappedNamePlan {
 pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
         SubstituentStructure::Carbamoyl {children,..}=>!children.is_empty(),
-        SubstituentStructure::Alkoxycarbonyl {..}=>true,
+        SubstituentStructure::Hydroxyimino {..}|SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
         SubstituentStructure::CarbonRing {branches,..}=>!branches.is_empty(),
@@ -4547,6 +4570,7 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::CarbonRing {atoms,aromatic,branches}=>super::rooted_residue::ring_word(atoms,*aromatic,branches)?,
         SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Carboxy {..}=>"carboxy".into(),
+        SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
         SubstituentStructure::Nitro {..}=>"nitro".into(),
         SubstituentStructure::Nitroso {..}=>"nitroso".into(),
         SubstituentStructure::Cyano {..}=>"cyano".into(),

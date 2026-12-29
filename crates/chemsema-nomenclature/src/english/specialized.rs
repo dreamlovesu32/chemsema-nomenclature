@@ -5570,6 +5570,7 @@ pub fn name_p67_1_2_amide_or_hydrazide(graph: &ChemicalGraphV1) -> Result<String
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(plan)=super::p62_heteroatom_cross::select(graph)? {return plan.preferred();}
     let mut centers = graph
         .atoms
         .iter()
@@ -6892,105 +6893,6 @@ fn p67_parse_mixed_amide_halide_source_example(
     Ok(graph)
 }
 
-fn p67_parse_nitro_nitramide_source_example(name: &str) -> Result<ChemicalGraphV1, NamingFailure> {
-    if name != "methyl(nitro)nitramide" {
-        return Err(NamingFailure::Unsupported {
-            feature: name.into(),
-            rule_area: "P-67.1.2.6.3 nitro-substituted nitramide source example".into(),
-        });
-    }
-    let mut graph = parse_p67_1_1_mononuclear_acid("nitric acid")?;
-    p67_replace_all_hydroxyls_with_nitrogen_derivative(
-        &mut graph,
-        P6712NitrogenDerivativeKind::Amide,
-    )?;
-    let center_id = graph
-        .atoms
-        .iter()
-        .find(|atom| is_p67_noncarbon_oxoacid_center(atom.atomic_number))
-        .expect("nitric acid center")
-        .id
-        .clone();
-    let derivative_nitrogen_id = graph
-        .bonds
-        .iter()
-        .filter(|bond| {
-            bond.kind == BondKind::Single && bond.atoms.iter().any(|id| id == &center_id)
-        })
-        .find_map(|bond| {
-            bond.atoms.iter().find(|id| {
-                *id != &center_id
-                    && graph
-                        .atoms
-                        .iter()
-                        .any(|atom| atom.id == **id && atom.atomic_number == 7)
-            })
-        })
-        .cloned()
-        .expect("nitramide derivative nitrogen");
-    p67_attach_organyl_to_derivative_nitrogen(&mut graph, &derivative_nitrogen_id, "methyl", 0)?;
-    let derivative_nitrogen = graph
-        .atoms
-        .iter_mut()
-        .find(|atom| atom.id == derivative_nitrogen_id)
-        .expect("nitramide derivative nitrogen");
-    derivative_nitrogen.implicit_hydrogens = derivative_nitrogen
-        .implicit_hydrogens
-        .checked_sub(1)
-        .expect("one hydrogen remains after methyl attachment");
-    graph.atoms.extend([
-        AtomV1 {
-            id: "p67_nitro_n".into(),
-            atomic_number: 7,
-            isotope: None,
-            formal_charge: 1,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-        AtomV1 {
-            id: "p67_nitro_o_double".into(),
-            atomic_number: 8,
-            isotope: None,
-            formal_charge: 0,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-        AtomV1 {
-            id: "p67_nitro_o_single".into(),
-            atomic_number: 8,
-            isotope: None,
-            formal_charge: -1,
-            radical: RadicalState::None,
-            implicit_hydrogens: 0,
-        },
-    ]);
-    graph.bonds.extend([
-        BondV1 {
-            id: "p67_nitro_attach".into(),
-            atoms: [derivative_nitrogen_id, "p67_nitro_n".into()],
-            kind: BondKind::Single,
-            dative_direction: None,
-        },
-        BondV1 {
-            id: "p67_nitro_double".into(),
-            atoms: ["p67_nitro_n".into(), "p67_nitro_o_double".into()],
-            kind: BondKind::Double,
-            dative_direction: None,
-        },
-        BondV1 {
-            id: "p67_nitro_single".into(),
-            atoms: ["p67_nitro_n".into(), "p67_nitro_o_single".into()],
-            kind: BondKind::Single,
-            dative_direction: None,
-        },
-    ]);
-    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
-    graph
-        .validate()
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    Ok(graph)
-}
-
 fn p67_parse_mixed_amide_hydrazide(
     name: &str,
 ) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -7540,6 +7442,7 @@ fn p67_parse_hexylidene_nitrous_hydrazide(name: &str) -> Result<ChemicalGraphV1,
 }
 
 pub fn parse_p67_1_2_amide_or_hydrazide(name: &str) -> Result<ChemicalGraphV1, NamingFailure> {
+    if let Some((graph,named))=super::p62_heteroatom_cross::read(name)? && named.kind==crate::NameKind::Preferred {return Ok(graph);}
     let graph = if let Ok(graph) = p67_parse_trimethyl_phosphoric_trihydrazide(name) {
         graph
     } else if let Ok(graph) = p67_parse_hexamethyl_phosphorothioic_trihydrazide(name) {
@@ -7547,8 +7450,6 @@ pub fn parse_p67_1_2_amide_or_hydrazide(name: &str) -> Result<ChemicalGraphV1, N
     } else if let Ok(graph) = p67_parse_sulfur_imidic_amide_source_example(name) {
         graph
     } else if let Ok(graph) = p67_parse_hexylidene_nitrous_hydrazide(name) {
-        graph
-    } else if let Ok(graph) = p67_parse_nitro_nitramide_source_example(name) {
         graph
     } else if let Ok(graph) = p67_parse_mixed_amide_halide_source_example(name) {
         graph

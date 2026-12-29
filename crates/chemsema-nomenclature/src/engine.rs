@@ -58,7 +58,7 @@ use crate::english::{
     name_p61_8_hetero_isocyanato, name_p61_10_fulminate, name_p61_11_source,
     name_p61_prefix_compound, name_p62_2_1_general, name_p62_2_2_general, name_p62_2_3_general,
     name_p62_2_4_general, name_p62_2_5_general, name_p62_2_6_general, name_p62_3_1_general,
-    name_p62_4_cross_preferred, name_p62_4_cross_systematic, name_p62_5_general,
+    name_p62_5_general,
     name_p62_6_1_general, name_p62_amine, name_p63_1_1_preferred, name_p63_1_1_retained,
     name_p63_1_2_preferred, name_p63_1_2_systematic, name_p63_1_3_general, name_p63_1_3_heterol,
     name_p63_1_4_hydroxy_prefix_mode, name_p63_1_5_chalcogenol_analogue,
@@ -167,7 +167,7 @@ use crate::english::{
     parse_p61_6_heterone, parse_p61_8_hetero_isocyanato, parse_p61_10_fulminate,
     parse_p61_11_source, parse_p61_prefix_name, parse_p62_2_1_general, parse_p62_2_2_general,
     parse_p62_2_3_general, parse_p62_2_4_general, parse_p62_2_5_general, parse_p62_2_6_general,
-    parse_p62_3_1_general, parse_p62_4_cross, parse_p62_5_general, parse_p62_6_1_general,
+    parse_p62_3_1_general, parse_p62_5_general, parse_p62_6_1_general,
     parse_p62_6_2_source, parse_p62_amine, parse_p63_1_1_source, parse_p63_1_2_source,
     parse_p63_1_3_general_name, parse_p63_1_3_heterol_name, parse_p63_1_4_hydroxy_prefix_mode_name,
     parse_p63_1_5_chalcogenol_analogue_name, parse_p63_1_5_source, parse_p63_2_1_source,
@@ -354,11 +354,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         name_p62_3_1_general,
     ),
     route(
-        "p62-heteroatom-cross-preferred",
-        "P-62.4 preferred names selected through P-41/P-67/P-68",
-        name_p62_4_cross_preferred,
-    ),
-    route(
         "p67-amidothioic-acid-preferred",
         "P-67.1.2.4.1 preferred simultaneous amido/thio acid contractions",
         name_p67_1_2_amidothioic_acid_public_graph,
@@ -372,11 +367,6 @@ const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
         "p67-imido-complete-derivative-preferred",
         "P-67.1.2.5.1 imido halide and pseudohalide complete derivatives",
         name_p67_1_2_imido_halide_or_pseudohalide_public_graph,
-    ),
-    route(
-        "p62-heteroatom-cross-systematic",
-        "P-62.4 printed general heteroatom-substitution alternatives",
-        name_p62_4_cross_systematic,
     ),
     route(
         "p62-oxide-general",
@@ -2753,8 +2743,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
             return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }
+        if let Some(plan)=crate::english::p62_heteroatom_cross::select(graph)? {
+            return finish_public_name_result(plan.render(options.kind)?,options.kind);
+        }
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
-            return finish_public_name_result(plan.render()?,options.kind);
+            return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }
         // P-68.3.1.1.1.2/P-41: actual O-functional hydroxylamine
         // ports select a shared carbon-link operation, before an acyclic
@@ -3394,7 +3387,14 @@ impl EnglishIupac2013Engine {
         if let Some(parsed)=crate::english::acyl_nitrogen::parse_public(input,context,evidence)? { return Ok(parsed); }
         // P-68/P-12.4: direct actual O-functional parent/link AST;
         // supplied-source qualification is distinct from optional selection.
-        if let Some(parsed)=crate::english::functional_link::parse_public(input,evidence)? {return Ok(parsed);}
+        if let Some(parsed)=crate::english::p62_heteroatom_cross::parse_public(input,evidence)? {
+            crate::english::carbon_radical::validate_role(&parsed.graph,context,true)?;
+            return Ok(parsed);
+        }
+        if let Some(parsed)=crate::english::functional_link::parse_public(input,evidence)? {
+            crate::english::carbon_radical::validate_role(&parsed.graph,context,true)?;
+            return Ok(parsed);
+        }
         // P-29.2/P-70.1: alternatives come from one AST with distinct roles;
         // neither request category nor route order resolves this distinction.
         let (mut parsed, migrated_role) = if let Some(parsed)=crate::english::carbon_radical_ion::parse_public(input,context,evidence)? {(parsed,true)}
@@ -4511,31 +4511,6 @@ impl EnglishIupac2013Engine {
         // systematic because this edition cannot assign them PINs; only the
         // methanesulfonic-acid adduct is explicitly preferred.
         if let Ok((graph, result)) = parse_p62_6_2_source(&input.name) {
-            if let Some(kind) = input.kind
-                && !public_name_kind_matches(&input.name, result.kind, kind)
-            {
-                return Err(NamingFailure::InvalidInput {
-                    message: format!(
-                        "name kind {:?} does not match requested {:?}",
-                        result.kind, kind
-                    ),
-                });
-            }
-            return Ok(NameParseResult {
-                graph,
-                canonical_name: result.name,
-                language: result.language,
-                kind: result.kind,
-                rule_set: result.rule_set,
-                decisions: result.decisions,
-                warnings: result.warnings,
-            });
-        }
-
-        // P-62.4, PDF pp. 521-522: resolve the printed N-heteroatom names
-        // through the P-41/P-67/P-68 class-seniority join before the generic
-        // amine parser can reject or misclassify their lower-priority forms.
-        if let Ok((graph, result)) = parse_p62_4_cross(&input.name) {
             if let Some(kind) = input.kind
                 && !public_name_kind_matches(&input.name, result.kind, kind)
             {

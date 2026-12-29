@@ -55,6 +55,7 @@ pub enum OrganicPrefixAst {
     Alkoxycarbonyl {locant:usize,unit:Box<MononuclearSubstituentAst>,citation_word:String},
     Acyloxy {locant:usize,source:Box<super::functional_acyl::ParsedFunctionalAcyl>,citation_word:String},
     /// P-66.1.1.4.1.1: actual exterior C/O/N with independent N units.
+    Hydroxyimino {locant:usize},
     Nitro {locant:usize},
     Carbamoyl {locant:usize,children:Vec<super::amine_parser::AmineNSubstituentAst>,citation_word:String},
     /// P-46/P-29: recursive carbon branch with its own actual free-valence site.
@@ -96,7 +97,7 @@ pub enum OrganicPrefixAst {
     },
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum CarbonPrefixKind { Simple, Cyano, Oxo, Nitro }
+enum CarbonPrefixKind { Simple, Cyano, Oxo, Hydroxyimino, Nitro }
 
 // P-14.3.3/.4/P-62: an omitted locant is a semantic constraint, not
 // permission to allocate a prefix before later N attachments are known.
@@ -1712,6 +1713,7 @@ fn finish_selected_organic_ast(
             ("chloro", 17, None),
             ("fluoro", 9, None),
             ("iodo", 53, None),
+            ("hydroxyimino", 7, None),
             ("hydroxy", 8, None),
             ("oxo", 8, None),     // P-41/P-66.5.2: actual C=O below the suffix.
             ("sulfanylidene",16,None), // P-65.6.3.3.7.1: actual C=S.
@@ -1730,6 +1732,7 @@ fn finish_selected_organic_ast(
             if matched.is_some() {
                 break;
             }
+            if base=="hydroxyimino" && !matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Ester {..}) {continue;}
             if base=="nitro" {
                 let aryl=family==ParentFamily::BenzeneParent && removed_h_sites.is_some();
                 let acid=family==ParentFamily::BenzoicParent && matches!(principal,
@@ -1737,7 +1740,10 @@ fn finish_selected_organic_ast(
                 if !aryl && !acid {continue;}
             }
             for (count,term) in super::orthography::source_multipliers(word) {
-                if super::alkane::prefix_multiplier(count,false).as_deref()!=Some(term) {continue;}
+                // P-16.3.5(a): a substituted imino group uses bis/tris.
+                // Preserve a readable basic multiplier as unqualified syntax.
+                let correct=super::alkane::prefix_multiplier(count,base=="hydroxyimino").as_deref()==Some(term);
+                if !correct && (base!="hydroxyimino" || super::alkane::prefix_multiplier(count,false).as_deref()!=Some(term)) {continue;}
                 let Some(text)=word.strip_prefix(term) else {continue;};
                 let framed=super::orthography::split_source_enclosure(text).map_err(|m|invalid(&m))?;
                 let candidate=if let Some((inner,tail,mark))=framed {
@@ -1746,7 +1752,7 @@ fn finish_selected_organic_ast(
                 if let Some((tail,mark))=candidate {
                     // P-16.5.1.3.1/.3.2: source interpretation preserves
                     // even nonpreferred marks, but only the required form qualifies.
-                    syntax_qualified &= mark.is_some()==later_simple && mark.is_none_or(|c|c=='(');
+                    syntax_qualified &= correct && mark.is_some()==(later_simple||base=="hydroxyimino") && mark.is_none_or(|c|c=='(');
                     matched=Some((tail,count,z,alkoxy_carbons,None,base));break;
                 }
             }
@@ -1763,6 +1769,7 @@ fn finish_selected_organic_ast(
             kind:match citation_word {
                 "cyano"|"carbononitridoyl"=>CarbonPrefixKind::Cyano,
                 "oxo"|"sulfanylidene"|"selanylidene"|"tellanylidene"=>CarbonPrefixKind::Oxo,
+                "hydroxyimino"=>CarbonPrefixKind::Hydroxyimino,
                 "nitro"=>CarbonPrefixKind::Nitro,
                 _=>CarbonPrefixKind::Simple,
             },
@@ -1962,6 +1969,7 @@ fn finish_selected_organic_ast(
             }
             prefixes.push(if kind==CarbonPrefixKind::Oxo {if z==8 {OrganicPrefixAst::Oxo {locant}}
                 else {OrganicPrefixAst::Chalcogenylidene {locant,atomic_number:z}}}
+            else if kind==CarbonPrefixKind::Hydroxyimino {OrganicPrefixAst::Hydroxyimino {locant}}
             else if kind==CarbonPrefixKind::Nitro {OrganicPrefixAst::Nitro {locant}}
             else if kind==CarbonPrefixKind::Cyano {OrganicPrefixAst::Cyano {locant}}
             else if let Some((children, citation_word)) = &amino_children {
@@ -2534,6 +2542,12 @@ fn interpret_organic_ast_with_group(
         }
     }
     for prefix in &ast.prefixes {
+        if let OrganicPrefixAst::Hydroxyimino {locant}=*prefix {
+            if !(1..=ast.carbons).contains(&locant) {return Err(invalid("hydroxyimino site outside the parent"));}
+            let n=add(&mut g,7);let o=add(&mut g,8);
+            bond(&mut g,locant-1,n,BondKind::Double);bond(&mut g,n,o,BondKind::Single);
+            continue;
+        }
         if let OrganicPrefixAst::Nitro {locant}=*prefix {
             if !(1..=ast.carbons).contains(&locant)||!matches!(ast.family,ParentFamily::BenzeneParent|ParentFamily::BenzoicParent) {return Err(invalid("nitro site outside an aromatic parent"));}
             let n=add(&mut g,7);let oxo=add(&mut g,8);let anion=add(&mut g,8);
@@ -2786,6 +2800,7 @@ pub(crate) fn organic_prefix_word_locant(p:&OrganicPrefixAst)->(String,usize){
 match p {
                     OrganicPrefixAst::Carbamoyl {locant,citation_word,..}|OrganicPrefixAst::Acyl {locant,citation_word,..}|OrganicPrefixAst::Acyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyloxy {locant,citation_word,..}|OrganicPrefixAst::Alkoxycarbonyl {locant,citation_word,..}=>(citation_word.clone(),*locant),
                     OrganicPrefixAst::CarbonChild {locant,citation_word,..}=>(citation_word.clone(),*locant),
+                    OrganicPrefixAst::Hydroxyimino {locant} => ("hydroxyimino".into(),*locant),
                     OrganicPrefixAst::Nitro {locant} => ("nitro".into(),*locant),
                     OrganicPrefixAst::Oxo {locant} => ("oxo".into(),*locant),
                     OrganicPrefixAst::Chalcogenylidene {locant,atomic_number} => (match atomic_number {16=>"sulfanylidene",34=>"selanylidene",52=>"tellanylidene",_=>unreachable!()}.into(),*locant),

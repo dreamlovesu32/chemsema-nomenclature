@@ -1,4 +1,3 @@
-use super::p67_polyacid_derivatives::GraphBuilder;
 use crate::graph::{BondKind, ChemicalGraphV1};
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -21,8 +20,6 @@ struct Spec {
 const SPECS: &[Spec] = &[
     // P-68.3.1.1.1.1, PDF pp. 745-746: N-substituted hydroxylamines use
     // the senior amine or amide/sulfonamide parent.
-    general("N-methylhydroxylamine", "CNO", "P-68.3.1.1.1.1"),
-    general("N,N-dimethylhydroxylamine", "CN(C)O", "P-68.3.1.1.1.1"),
     pin("N-hydroxysilanamine", "[SiH3]NO", "P-68.3.1.1.1.1"),
     general("N-silylhydroxylamine", "[SiH3]NO", "P-68.3.1.1.1.1"),
     pin("N-hydroxyboranamine", "[BH2]NO", "P-68.3.1.1.1.1"),
@@ -40,12 +37,6 @@ const SPECS: &[Spec] = &[
         "P-68.3.1.1.1.2",
     ),
     pin("N-(aminooxy)methanamine", "CNON", "P-68.3.1.1.1.2"),
-    general("N,O-dimethylhydroxylamine", "CNOC", "P-68.3.1.1.1.3"),
-    general(
-        "O-ethyl-N-phenylhydroxylamine",
-        "CCONc1ccccc1",
-        "P-68.3.1.1.1.3",
-    ),
     // P-68.3.1.1.1.4-.5, PDF pp. 746-747: hydroxylamine exceptionally
     // accepts an O-located suffix; a senior external function uses a prefix.
     pin(
@@ -127,11 +118,6 @@ const SPECS: &[Spec] = &[
         "P-68.3.1.1.2",
     ),
     general("butane-2,3-dione oxime", "CC(=O)C(=NO)C", "P-68.3.1.1.2"),
-    pin(
-        "4-(hydroxyimino)-1-methylcyclohexa-2,5-diene-1-carboxylic acid",
-        "C1(C)(C(=O)O)C=CC(=NO)C=C1",
-        "P-68.3.1.1.2",
-    ),
     pin(
         "4-[(ethoxyimino)methyl]benzene-1-sulfonic acid",
         "CCON=Cc1ccc(S(=O)(=O)O)cc1",
@@ -253,12 +239,7 @@ fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult,
     }
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? {
         if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
-            let mut named=plan.render()?;named.kind=kind;return Ok(named);
-        }
-    }
-    if kind == NameKind::Preferred {
-        if let Some((name, section)) = normal_alkyl_hydroxylamine_name(graph)? {
-            return Ok(generated_result(&name, section));
+            return plan.render_for(kind);
         }
     }
     for spec in SPECS.iter().filter(|spec| spec.kind == kind) {
@@ -278,7 +259,7 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
             "P-68.3.1.1 name has surrounding whitespace or is empty",
         ));
     }
-    if name.starts_with("O-") && name.ends_with("hydroxylamine") {
+    if name.ends_with("hydroxylamine") {
         let input=crate::NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Systematic)};
         if let Some(parsed)=super::functional_link::parse_public(&input,&mut None)? {
             return Ok(P68311ParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions,kind:parsed.kind});
@@ -293,6 +274,12 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
             if parsed.ast.unqualified_syntax {return Err(unsupported("unqualified aminooxy source"));}
             return Ok(P68311ParseResult{graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
         }
+        if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(&parsed.graph)?
+            && plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            if parsed.ast.unqualified_syntax {return Err(unsupported("unqualified N-O spelling"));}
+            let named=plan.render()?;
+            return Ok(P68311ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:if parsed.ast.general_form {NameKind::Systematic}else{NameKind::Preferred}});
+        }
         if let Some(plan)=super::amide_plan::plan_substituted_amide(&parsed.graph)? {
             if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
                 if parsed.ast.unqualified_syntax {return Err(unsupported("direct N-O source has unresolved exact spelling qualification"));}
@@ -306,19 +293,6 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
             "P-68.3.1.1 explicitly rejects the name `{name}`"
         )));
     }
-    if let Some((graph, section)) = parse_normal_alkyl_hydroxylamine_name(name) {
-        let named = name_by_kind(&graph, NameKind::Preferred)?;
-        return Ok(P68311ParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: vec![RuleDecision {
-                rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
-                source_section: section.into(),
-                summary: named.decisions[0].summary.clone(),
-            }],
-            kind: NameKind::Preferred,
-        });
-    }
     let spec = SPECS
         .iter()
         .find(|spec| spec.name == name)
@@ -331,117 +305,6 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
         decisions: named.decisions,
         kind: spec.kind,
     })
-}
-
-/// P-68.3.1.1.1.1-.2, PDF pp. 745-746: a hydrocarbyl group on N is
-/// named from the senior amine, whereas attachment through O is expressed
-/// by an O locant on hydroxylamine.  Generate the unbranched C1-C4 series
-/// from connectivity so C-N-O and N-O-C cannot collapse to one lookup.
-fn normal_alkyl_hydroxylamine_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<(String, &'static str)>, NamingFailure> {
-    for length in 1..=4 {
-        for oxygen_substituted in [false, true] {
-            let candidate = normal_alkyl_hydroxylamine_graph(length, oxygen_substituted);
-            if graph == &candidate || graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                let section = if oxygen_substituted {
-                    "P-68.3.1.1.1.2"
-                } else {
-                    "P-68.3.1.1.1.1"
-                };
-                return Ok(Some((
-                    render_normal_alkyl_hydroxylamine(length, oxygen_substituted),
-                    section,
-                )));
-            }
-        }
-    }
-    Ok(None)
-}
-
-fn parse_normal_alkyl_hydroxylamine_name(
-    name: &str,
-) -> Option<(ChemicalGraphV1, &'static str)> {
-    for length in 1..=4 {
-        for oxygen_substituted in [false, true] {
-            if name == render_normal_alkyl_hydroxylamine(length, oxygen_substituted) {
-                return Some((
-                    normal_alkyl_hydroxylamine_graph(length, oxygen_substituted),
-                    if oxygen_substituted {
-                        "P-68.3.1.1.1.2"
-                    } else {
-                        "P-68.3.1.1.1.1"
-                    },
-                ));
-            }
-        }
-    }
-    None
-}
-
-fn render_normal_alkyl_hydroxylamine(length: usize, oxygen_substituted: bool) -> String {
-    if oxygen_substituted {
-        let alkyl = match length {
-            1 => "methyl",
-            2 => "ethyl",
-            3 => "propyl",
-            4 => "butyl",
-            _ => unreachable!(),
-        };
-        format!("O-{alkyl}hydroxylamine")
-    } else {
-        let amine = match length {
-            1 => "methanamine",
-            2 => "ethanamine",
-            3 => "propan-1-amine",
-            4 => "butan-1-amine",
-            _ => unreachable!(),
-        };
-        format!("N-hydroxy{amine}")
-    }
-}
-
-fn normal_alkyl_hydroxylamine_graph(
-    length: usize,
-    oxygen_substituted: bool,
-) -> ChemicalGraphV1 {
-    let mut builder = GraphBuilder::default();
-    let nitrogen = builder.add_atom(7, if oxygen_substituted { 2 } else { 1 }, 0, "n");
-    let oxygen = builder.add_atom(8, if oxygen_substituted { 0 } else { 1 }, 0, "o");
-    builder.connect(&nitrogen, &oxygen, BondKind::Single);
-    let attachment = if oxygen_substituted { &oxygen } else { &nitrogen };
-    let mut previous = attachment.clone();
-    for position in 0..length {
-        let carbon = builder.add_atom(
-            6,
-            if position + 1 == length { 3 } else { 2 },
-            0,
-            &format!("c{position}"),
-        );
-        builder.connect(&previous, &carbon, BondKind::Single);
-        previous = carbon;
-    }
-    builder.finish()
-}
-
-fn generated_result(name: &str, section: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
-            source_section: section.into(),
-            summary: if section.ends_with(".1") {
-                "selected the senior amine parent for N-substituted hydroxylamine"
-            } else {
-                "expressed hydrocarbyl substitution on hydroxylamine oxygen with an O locant"
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn spec_graph(spec: &Spec) -> Result<ChemicalGraphV1, NamingFailure> {

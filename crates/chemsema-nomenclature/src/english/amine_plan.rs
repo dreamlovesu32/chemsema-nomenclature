@@ -29,6 +29,15 @@ impl MappedAminePlan {
     pub fn selection_steps(&self) -> &[crate::rules::DecisionStep] {
         &self.selection_steps
     }
+    pub(crate) fn render_for(&self,kind:crate::NameKind)->Result<NamingResult,NamingFailure> {
+        let mut result=self.render()?;
+        if kind==crate::NameKind::Systematic
+            && let Some(source)=super::functional_link::hydroxylamine_alternative(self)? {
+            result.name=source;
+            result.kind=crate::NameKind::Systematic;
+        }
+        Ok(result)
+    }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
         if let Some(issue)=self.n_substituents.iter().find_map(super::plan::substituent_preferred_issue) {return Err(issue);}
         // P-62.2.2/P-73.1.2.1: the actual represented site selects suffix operation.
@@ -56,6 +65,10 @@ impl MappedAminePlan {
         // P-68.3.1.1.1.1/.3: the same oxygen operation applies to
         // amine parents; O-bound carbon never competes as an N-C parent.
         if self.n_substituents.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            result.decisions.push(crate::RuleDecision {
+                rule_id:"en.iupac2013.p-62.4".into(),source_section:"P-62.4".into(),
+                summary:"applied characteristic-class seniority to the original N-O site before selecting the N-bound amine parent".into(),
+            });
             let oxy=self.n_substituents.iter().any(|c|matches!(c.structure,SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
             result.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"retained actual N-O substitution while comparing only directly N-carbon-linked parent candidates".into()});
         }

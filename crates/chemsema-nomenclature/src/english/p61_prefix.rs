@@ -296,6 +296,47 @@ pub(super) fn append_nitro(graph:ChemicalGraphV1,index:usize)->Result<ChemicalGr
     Ok(g)
 }
 
+// P-62.4/P-67.1.2.6.3: the same charged nitro and neutral
+// nitroso operations can have an amide N instead of a carbon carrier.
+pub(super) fn nitrogen_ligand(g:&ChemicalGraphV1,indexed:&IndexedGraph,n:usize,ligand:usize)->Option<(P61PrefixGroup,Vec<usize>)>{
+    if indexed.atoms[n].atomic_number!=7 || indexed.atoms[ligand].atomic_number!=7 ||
+       indexed.bond_kind(n,ligand)!=Some(BondKind::Single) {return None;}
+    let (group,ids)=match_group_from_attached_nitrogen(g,indexed,n,ligand)?;
+    (matches!(group,P61PrefixGroup::Nitro|P61PrefixGroup::Nitroso) &&
+        ids.iter().skip(1).all(|&i|indexed.adjacency[i].len()==1)).then_some((group,ids))
+}
+pub(super) fn nitrogen_oxides(mut g:ChemicalGraphV1,n:usize,group:P61PrefixGroup,count:usize)->Result<ChemicalGraphV1,NamingFailure>{
+    if !matches!(group,P61PrefixGroup::Nitro|P61PrefixGroup::Nitroso)||g.atoms[n].atomic_number!=7{return Err(invalid("expected N-nitro or N-nitroso"));}
+    for _ in 0..count {attach_nitrogen_oxide(&mut g,n,group)?;}
+    g.components[0].atoms=g.atoms.iter().map(|a|a.id.clone()).collect();
+    crate::engine::validate_public_graph_semantics(&g)?;
+    Ok(g)
+}
+fn attach_nitrogen_oxide(graph:&mut ChemicalGraphV1,index:usize,group:P61PrefixGroup)->Result<(),NamingFailure>{
+    let atom=&mut graph.atoms[index];
+    atom.implicit_hydrogens=atom.implicit_hydrogens.checked_sub(1).ok_or_else(||invalid("no hydrogen for nitro substitution"))?;
+    let attach_id=atom.id.clone();
+    let next=graph.atoms.len()+1;
+    match group {
+        P61PrefixGroup::Nitro => {
+            push_atom(graph, next, 7, 1, 0);
+            push_atom(graph, next + 1, 8, 0, 0);
+            push_atom(graph, next + 2, 8, -1, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+            push_bond(graph, &format!("a{next}"), next + 2, BondKind::Single);
+        }
+        P61PrefixGroup::Nitroso => {
+            push_atom(graph, next, 7, 0, 0);
+            push_atom(graph, next + 1, 8, 0, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+        }
+        _=>return Err(invalid("not a nitrogen oxide prefix")),
+    }
+    Ok(())
+}
+
 fn find_p61_prefix_groups(
     graph: &ChemicalGraphV1,
     indexed: &IndexedGraph,
@@ -613,6 +654,9 @@ fn attach_group_to_parent(
             "parent locant has no hydrogen available for P-61 prefix substitution",
         ));
     }
+    if matches!(placement.group,P61PrefixGroup::Nitro|P61PrefixGroup::Nitroso) {
+        return attach_nitrogen_oxide(graph,attach_index,placement.group);
+    }
     graph.atoms[attach_index].implicit_hydrogens -= required_hydrogens;
     let attach_id = graph.atoms[attach_index].id.clone();
     let next = graph.atoms.len() + 1;
@@ -623,20 +667,7 @@ fn attach_group_to_parent(
             push_bond(graph, &attach_id, next, BondKind::Double);
             push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
         }
-        P61PrefixGroup::Nitro => {
-            push_atom(graph, next, 7, 1, 0);
-            push_atom(graph, next + 1, 8, 0, 0);
-            push_atom(graph, next + 2, 8, -1, 0);
-            push_bond(graph, &attach_id, next, BondKind::Single);
-            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
-            push_bond(graph, &format!("a{next}"), next + 2, BondKind::Single);
-        }
-        P61PrefixGroup::Nitroso => {
-            push_atom(graph, next, 7, 0, 0);
-            push_atom(graph, next + 1, 8, 0, 0);
-            push_bond(graph, &attach_id, next, BondKind::Single);
-            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
-        }
+        P61PrefixGroup::Nitro|P61PrefixGroup::Nitroso=>unreachable!("handled by the shared oxide operation"),
         P61PrefixGroup::Azido => {
             push_atom(graph, next, 7, 0, 0);
             push_atom(graph, next + 1, 7, 1, 0);

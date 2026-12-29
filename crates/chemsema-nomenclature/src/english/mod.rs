@@ -79,7 +79,7 @@ mod p61_prefix;
 mod p61_standard_halogen;
 mod p62_amine;
 mod p62_amino_prefix_general;
-mod p62_heteroatom_cross;
+pub(crate) mod p62_heteroatom_cross;
 mod p62_imine_general;
 mod p62_multiplicative_general;
 mod p62_oxide_general;
@@ -361,9 +361,6 @@ pub(crate) use p62_amine::parse_p62_6_2_source;
 pub use p62_amine::{P62AmineParseResult, name_p62_amine, parse_p62_amine};
 pub(crate) use p62_amino_prefix_general::{
     name_p62_2_3_general, p62_2_3_rejected_general_name, parse_p62_2_3_general,
-};
-pub(crate) use p62_heteroatom_cross::{
-    name_p62_4_cross_preferred, name_p62_4_cross_systematic, parse_p62_4_cross,
 };
 pub(crate) use p62_imine_general::{
     name_p62_3_1_general, p62_3_1_rejected_general_name, parse_p62_3_1_general,
