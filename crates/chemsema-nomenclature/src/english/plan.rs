@@ -246,6 +246,8 @@ pub enum SubstituentStructure {
         halogen: String,
         ligands: Vec<String>,
     },
+    /// P-62.2.3: a terminal SiH3 ligand bonded directly to nitrogen.
+    Silyl { silicon: String },
     Hydroxy {
         oxygen: String,
     },
@@ -330,6 +332,22 @@ impl MappedNamePlan {
     pub(crate) fn external_carbonyl_word(&self)->Result<String,NamingFailure> {
         self.external_acid_operation("carbonyl")
     }
+    // P-68.2.5/P-66.5.1: the longer General prefixes share the
+    // carrier atom, suffix locants and ring orientation of the N-Si plan.
+    pub(super) fn silanyl_alternative(&self)->Result<Option<NamingResult>,NamingFailure> {
+        if terminal_suffix_parent::external_role(self)!=Some(GroupRole::PrincipalNitrile) {return Ok(None);}
+        let [s]=self.substituents.as_slice() else{return Ok(None)};
+        let SubstituentStructure::SubstitutedAmino {children,..}=&s.structure else{return Ok(None)};
+        if !children.iter().all(|c|matches!(c.structure,SubstituentStructure::Silyl {..})) {return Ok(None);}
+        let word=match children.len() {1=>"silanyl",2=>"bis(silanyl)",_=>return Ok(None)};
+        let mut named=terminal_suffix_parent::render(self)?;
+        let prefix=enclose_derived_residue(&format!("{word}amino"));
+        named.name=format!("{}-{prefix}{}",self.locant(&s.parent_atom),named.name);
+        named.kind=NameKind::Systematic;
+        named.decisions.push(decision("P-68.2.5","used the general silanyl form on the mapped amino group below the senior nitrile suffix"));
+        Ok(Some(named))
+    }
+
     pub(crate) fn external_acid_operation(&self,suffix:&str)->Result<String,NamingFailure> {
         if terminal_suffix_parent::external_role(self)!=Some(GroupRole::PrincipalAcid) {return Err(unsupported("suffix operation lacks its external acid map"));}
         terminal_suffix_parent::word(self,suffix)
@@ -1014,6 +1032,7 @@ impl MappedNamePlan {
                     SubstituentStructure::HalogenChalcogen { halogen, ligands } => {
                         halogen_chalcogen_word(&self.graph, halogen, ligands)
                     }
+                    SubstituentStructure::Silyl { .. } => "silyl".into(),
                     SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
                     SubstituentStructure::Amino { .. } => "amino".into(),
                     SubstituentStructure::SubstitutedAmino { children, .. } => Self::substituted_amino_word(children).expect("validated mapped subordinate N residues"),
@@ -1092,6 +1111,7 @@ impl MappedNamePlan {
                             SubstituentStructure::HalogenChalcogen { halogen, ligands } => {
                                 halogen_chalcogen_word(&self.graph, halogen, ligands)
                             }
+                            SubstituentStructure::Silyl { .. } => "silyl".into(),
                             SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
                             SubstituentStructure::Amino { .. } => "amino".into(),
                             SubstituentStructure::SubstitutedAmino { children, .. } => Self::substituted_amino_word(children).expect("validated mapped subordinate N residues"),
@@ -1127,13 +1147,16 @@ impl MappedNamePlan {
             && self.substituents.len()==2 && self.substituents.iter().any(|s|
                 matches!(&s.structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..} if atoms.len()==1&&parent_multiple_bonds.is_empty()&&branches.is_empty())
                 && (self.locant(&s.parent_atom)==3 || self.numbering.len()==5&&self.locant(&s.parent_atom)==4));
-        diacid || mono || amido_prefix::amino_parent_without_selected_pin(self) || !self.preferred_issues.is_empty()
+        diacid || mono || (amido_prefix::amino_parent_without_selected_pin(self)&&!amido_prefix::explicit_free_amino_pin(self)) || !self.preferred_issues.is_empty()
             || self.substituents.iter().any(|s|substituent_preferred_issue(s).is_some())
     }
     // P-12/P-44/P-100/P-103: own the actual preferred-parent status
     // once; recursive acyl consumers must not recreate it from a bool.
     pub(crate) fn preferred_issue(&self)->Option<NamingFailure> {
-        let edition_scope=amido_prefix::amino_parent_without_selected_pin(self).then(||
+        self.selection_issue(amido_prefix::amino_parent_without_selected_pin(self))
+    }
+    fn selection_issue(&self,edition_pending:bool)->Option<NamingFailure> {
+        let edition_scope=edition_pending.then(||
             super::general::preferred_name_domain_issue(super::general::PreferredNameDomain::NaturalProductWithoutSelectedPin)).flatten();
         let mut issues=self.preferred_issues.clone();
         issues.extend(self.substituents.iter().filter_map(substituent_preferred_issue));
@@ -1146,7 +1169,8 @@ impl MappedNamePlan {
         None
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        if let Some(issue)=self.preferred_issue(){return Err(issue);}
+        let explicit=amido_prefix::explicit_free_amino_pin(self);
+        if let Some(issue)=self.selection_issue(!explicit&&amido_prefix::amino_parent_without_selected_pin(self)){return Err(issue);}
         let mut named=self.render_with_n_substituents(&[])?;
         // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
         // hydroxyamino/alkoxyamino beneath the actual senior suffix.
@@ -1772,7 +1796,9 @@ impl MappedNamePlan {
         }
         if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix)
             || self.substituents.iter().any(has_amino_prefix) {
-            result.decisions.push(decision("P-62.2.3", "expressed the actual subordinate amino occurrence and its complete mapped N children, including amino groups nested in carbon residues"));
+            result.decisions.push(decision("P-62.2.3", if amido_prefix::explicit_free_amino_pin(self) {
+                "applied the explicit free beta-amino acid PIN on p.514 independently of P-100 and P-103.1.1.2"
+            }else{"expressed the actual subordinate amino occurrence and its complete mapped N children, including amino groups nested in carbon residues"}));
         }
         if principal_role==Some(GroupRole::PrincipalAlcohol)
             && self.groups.iter().any(|g|g.role==GroupRole::AminoPrefix) {
@@ -1797,6 +1823,10 @@ impl MappedNamePlan {
         if principal_role==Some(GroupRole::PrincipalAcid)
             && self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix) {
             result.decisions.push(decision("P-65.1.2.4","retained the acid suffix and separately mapped subordinate oxo sites"));
+        }
+        if self.substituents.iter().any(|s|contains_prefix(s,|b|matches!(b,SubstituentStructure::Silyl {..}))) {
+            result.decisions.push(decision("P-68.2.2","realized terminal nitrogen-bound SiH3 as silyl with its actual multiplicity"));
+            result.decisions.push(decision("P-68.2.5","kept the senior characteristic suffix above the silyl-bearing amino prefix"));
         }
         if principal_role==Some(GroupRole::PrincipalNitrile) && !self.substituents.is_empty() {
             result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed the complete subordinate occurrences as mapped prefixes"));
@@ -2501,7 +2531,8 @@ fn plan_organic_graph_on_path(
         || graph.atoms.iter().any(|a| {
             a.isotope.is_some()
                 || a.radical != RadicalState::None
-                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
+                || (!matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
+                    && !crate::chemistry::terminal_n_silicon(graph,a))
         })
     {
         return Ok(None);
@@ -2970,7 +3001,7 @@ fn plan_organic_graph_on_path(
     // component determines the attachment; other N-bound C residues are
     // mapped children, not extra atoms competing to form the mother chain.
     if let Some(anchor) = groups.first().filter(|g| matches!(g.role,
-        GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalAlcohol | GroupRole::PrincipalAmide | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde)) {
+        GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalAlcohol | GroupRole::PrincipalAmide | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalNitrile)) {
         let mut mother = BTreeSet::new();
         let mut todo = vec![anchor.parent_atom.clone()];
         while let Some(id) = todo.pop() {
@@ -3370,7 +3401,7 @@ fn plan_organic_graph_on_path(
             .sum::<usize>()
             + 2 * usize::from(atom.implicit_hydrogens);
         let expected = match atom.atomic_number {
-            6 => 8,
+            6 | 14 => 8,
             // P-61.5.1: NitroSites already proved the complete
             // C-N(+)(=O)-O(-) group, including the charged sites.
             7 if atom.formal_charge==1 => 8,
@@ -4397,6 +4428,7 @@ impl MappedNamePlan {
                 // P-65.1.3.4/P-68.3.1.1.1: a real N-O carrier
                 // keeps its complete mapped carbon child through rendering.
                 SubstituentStructure::Nitroso {..}=>("nitroso".into(),false,false),
+                SubstituentStructure::Silyl {..}=>("silyl".into(),false,false),
                 SubstituentStructure::Hydroxy {..}=>("hydroxy".into(),false,false),
                 SubstituentStructure::ChalcogenEther {atomic_number:8,..}=> {
                     let word=residue_branch_word(child)?;
@@ -4576,6 +4608,7 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::Cyano {..}=>"cyano".into(),
         SubstituentStructure::Chalcogenylidene {kind,..}=>kind.prefix().into(),
         SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),
+        SubstituentStructure::Silyl {..}=>"silyl".into(),
         SubstituentStructure::Hydroxy {..}=>"hydroxy".into(),
         SubstituentStructure::Amino {..}=>"amino".into(),
         SubstituentStructure::SubstitutedAmino {children,..}=>MappedNamePlan::substituted_amino_word(children)?,

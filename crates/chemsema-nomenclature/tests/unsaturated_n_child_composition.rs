@@ -268,7 +268,17 @@ fn the_same_unsaturated_child_is_reused_under_acid_and_recursive_amino_roles() {
             (7, 8, Double),
         ],
     );
-    check(&acid, "3-[(prop-2-en-1-yl)amino]propanoic acid");
+    // P-100/P-103.2.3. The explicit free beta parent PIN does not
+    // establish a preferred N-substituted derivative.
+    let name = "3-[(prop-2-en-1-yl)amino]propanoic acid";
+    let opts = NamingOptions { language: NamingLanguage::English, kind: NameKind::Systematic };
+    assert_eq!(structure_to_name(&acid, &opts).unwrap().name, name);
+    let input = NameInput { name: name.into(), language: opts.language, kind: Some(opts.kind) };
+    assert!(name_to_structure(&input).unwrap().graph.is_isomorphic_to(&acid).unwrap());
+    assert!(name_to_structure(&NameInput { kind: Some(NameKind::Preferred), ..input }).is_err());
+    assert!(structure_to_name(&acid, &NamingOptions { kind: NameKind::Preferred, ..opts }).is_err());
+    let homolog = smiles::parse_smiles("C=CCNCCCC(=O)O").unwrap();
+    check(&homolog, "4-[(prop-2-en-1-yl)amino]butanoic acid");
     let nested = amide_child(
         &[(6, 2), (6, 2), (7, 1), (6, 2), (6, 1), (6, 1), (8, 1)],
         &[

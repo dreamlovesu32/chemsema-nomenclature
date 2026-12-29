@@ -410,7 +410,7 @@ pub fn functional_occurrences(
             && adjacent.len() + usize::from(nitrogen.implicit_hydrogens) == 3
             && adjacent
                 .iter()
-                .all(|(a, k)| matches!(a.atomic_number,6|8) && *k == BondKind::Single)
+                .all(|(a, k)| (matches!(a.atomic_number,6|8)||terminal_n_silicon(graph,a)) && *k == BondKind::Single)
             // ChemicalGraphV1 valence/P-68.3.1.1.1: N-OH/O-R
             // remains an actual substituted amino occurrence on carbon.
             && adjacent.iter().any(|(a,_)|a.atomic_number==6)
@@ -485,6 +485,16 @@ mod carbon_cycle_fact_tests {
             let g=crate::smiles::parse_smiles(text).unwrap();let allowed=g.atoms.iter().map(|a|a.id.clone()).collect();assert!(simple_carbon_cycle(&g,&allowed).unwrap().is_none(),"{text}");
         }
     }
+}
+
+/// Terminal, neutral SiH3 with exactly one single bond to nitrogen.
+pub(crate) fn terminal_n_silicon(g:&ChemicalGraphV1,a:&crate::graph::AtomV1)->bool {
+    if a.atomic_number!=14 || a.implicit_hydrogens!=3 || a.formal_charge!=0
+        || a.radical!=crate::graph::RadicalState::None || a.isotope.is_some() {return false;}
+    let mut bonds=g.bonds.iter().filter(|b|b.atoms.contains(&a.id));
+    let Some(b)=bonds.next() else{return false};
+    bonds.next().is_none() && b.kind==BondKind::Single
+        && g.atoms.iter().any(|n|n.atomic_number==7 && b.atoms.contains(&n.id))
 }
 
 /// Terminal neutral –N=O attached by one single bond to the given atom.

@@ -20,24 +20,9 @@ struct GeneralName {
 // Authority: IUPAC Blue Book 2013, P-62.2.3, printed pp. 513-514.
 const GENERAL_NAMES: &[GeneralName] = &[
     general(
-        "2-(azanylmethyl)propane-1,3-diamine",
-        "2-(aminomethyl)propane-1,3-diamine",
-        "azanyl-prefix",
-    ),
-    general(
         "3-amino-2-thioxo-1,3-thiazolidin-4-one",
         "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one",
         "replacement-prefix-alternative",
-    ),
-    general(
-        "(disilylamino)acetic acid",
-        "N,N-disilylglycine",
-        "substituted-amino-prefix",
-    ),
-    general(
-        "(disilylazanyl)acetic acid",
-        "N,N-disilylglycine",
-        "substituted-azanyl-prefix",
     ),
 ];
 
@@ -45,6 +30,11 @@ const GENERAL_NAMES: &[GeneralName] = &[
 // of these former whole-name rows is now the typed organic prefix grammar.
 #[cfg(test)]
 const MAPPED_GENERAL_NAMES: &[GeneralName] = &[
+    general(
+        "2-(azanylmethyl)propane-1,3-diamine",
+        "2-(aminomethyl)propane-1,3-diamine",
+        "azanyl-prefix",
+    ),
     general(
         "3-[methyl(phenyl)amino]phenol",
         "3-(N-methylanilino)phenol",

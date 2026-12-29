@@ -260,13 +260,18 @@ fn render_retained_amino_parent(p:&MappedNamePlan,stem:&str,children:&[Substitue
     }else{base};
     Ok(Some(NamingResult {name,kind:NameKind::Systematic,language:NamingLanguage::English,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions:vec![RuleDecision {rule_id:"en.iupac2013.p-103.small-amino-parent.mapped".into(),source_section:"P-100/P-103.1.1.1/P-103.1.1.2/P-103.2.3/P-103.2.6".into(),summary:"recognized the complete retained amino-acid carboxyl/amino skeleton with every mapped N child and any ester organyl; did not invent a deferred PIN choice".into()}],
-        warnings:vec!["P-100: the frozen 2013 rules defer PIN selection between semisystematic natural-product names and systematic names".into()]}))
+        warnings:if explicit_free_amino_pin(p){vec![]}else{vec!["P-100: the frozen 2013 rules defer PIN selection between semisystematic natural-product names and systematic names".into()]}}))
 }
 
 // P-100/P-103.1.1/.2.3/.2.6: these complete certified parents
 // have verified General constructions and no selected overall edition PIN.
 pub(super) fn amino_parent_without_selected_pin(p:&MappedNamePlan)->bool {
     retained_parent_parts(p).is_some()
+}
+// P-62.2.3 p.514 marks this complete free parent as PIN, independently
+// of P-100 and Table 10.5. A capped reference cannot confer that status.
+pub(super) fn explicit_free_amino_pin(p:&MappedNamePlan)->bool {
+    matches!(retained_parent_parts(p),Some((RetainedAminoParent::BetaAlanine,[],None)))
 }
 fn source_parent(ast:&OrganicNameAst)->Option<RetainedAminoParent> {
     use super::super::organic_parser::OrganicPrefixAst as Prefix;
@@ -280,14 +285,23 @@ fn source_parent(ast:&OrganicNameAst)->Option<RetainedAminoParent> {
     let position=match ast.prefixes.as_slice() {[Prefix::Amino {locant}|Prefix::SubstitutedAmino {locant,..}]=>*locant,_=>return None};
     RetainedAminoParent::from_skeleton(ast.carbons,position)
 }
-pub(crate) fn amino_source_without_selected_pin(ast:&OrganicNameAst)->bool {source_parent(ast).is_some()}
+pub(crate) fn amino_source_without_selected_pin(ast:&OrganicNameAst)->bool {
+    source_parent(ast).is_some()&&!free_beta_source(ast)
+}
+fn free_beta_source(ast:&OrganicNameAst)->bool {
+    source_parent(ast)==Some(RetainedAminoParent::BetaAlanine)
+        &&matches!(ast.principal,Principal::Acid)
+        &&matches!(ast.prefixes.as_slice(),[super::super::organic_parser::OrganicPrefixAst::Amino{locant:3}])
+}
 // P-100/P-12: source identity belongs to its actual grammar rather
 // than a generated-name comparison or a suffix-only retained-name guess.
 pub(crate) fn amino_source_designation(name:&str)->Option<Option<super::super::general::NameDesignation>> {
     use super::super::{organic_parser::OrganicSourceMethod as M,general::NameDesignation as D};
     let p=super::super::organic_parser::parse_organic_name(name).ok()??;
     source_parent(&p.ast)?;
-    Some((!p.ast.unqualified_syntax).then_some(if p.ast.source_method==M::RetainedAminoAcid {D::RetainedGeneral}else{D::GeneralSystematic}))
+    Some((!p.ast.unqualified_syntax).then_some(if p.ast.source_method==M::RetainedAminoAcid {D::RetainedGeneral}
+        else if free_beta_source(&p.ast)&&!p.ast.general_form {D::Preferred}
+        else{D::GeneralSystematic}))
 }
 
 // P-103/P-13: construct the actual retained parent AST and every N

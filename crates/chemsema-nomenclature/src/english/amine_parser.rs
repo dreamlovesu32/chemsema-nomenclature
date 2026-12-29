@@ -11,6 +11,7 @@ pub enum AmineNSubstituentAst {
     Acyl {acid:Box<OrganicNameAst>},
     /// P-65.1.3.4/P-68.3.1.1.1: actual N-OH and N-O-R attachments.
     Hydroxy,
+    Silyl,
     Nitroso,
     Oxy {unit:Box<MononuclearSubstituentAst>},
     /// P-68.3.1.1.1.2/.5: actual N-O-C(=O), distinct from N-C acyl.
@@ -54,6 +55,8 @@ struct ResidueWord {
 fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
     // P-68.3.1.1.1.1/.3: preserve the actual oxygen carrier instead
     // of projecting an O-bound carbon residue onto the nitrogen itself.
+    if word=="silanyl" {return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Silyl,general_form:true,syntax_qualified:true}));}
+    if word=="silyl" {return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Silyl,general_form:false,syntax_qualified:true}));}
     if word=="hydroxy" {return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Hydroxy,general_form:false,syntax_qualified:true}));}
     let (open,close)=super::plan::derived_residue_marks(word);
     let framed=format!("{open}{word}{close}");
@@ -127,7 +130,7 @@ fn simple_head(text: &str) -> Option<&str> {
         }
     };
     // P-66.1.1.4.5.1: bare oxamoyl is one retained acyl token.
-    for word in ["formyl","acetyl","benzoyl","oxalo","oxamoyl","nitroso","hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
+    for word in ["formyl","acetyl","benzoyl","oxalo","oxamoyl","nitroso","hydroxy","silyl","silanyl","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -184,6 +187,10 @@ fn qualified_group_word(
     term: Option<&str>,
     framed: bool,
 ) -> bool {
+    // P-68.2.5 p.743 distinguishes bis(silanyl) from disilyl.
+    if matches!(node,AmineNSubstituentAst::Silyl)&&word=="silanyl"&&count>1 {
+        return framed&&term==super::fundamentals::complex_numerical_term(count).ok().as_deref();
+    }
     let compound =
         !matches!(word,"tert-butyl"|"benzyl") && match node {
             AmineNSubstituentAst::Acyl {acid}=>if let Some(children)=super::plan::carbamoyl_prefix::oxamoyl_ast_children(acid).filter(|_|!acid.general_form&&!acid.unqualified_syntax) {!children.is_empty()}else{(!super::plan::amido_prefix::is_oxalo_acid_ast(acid)||acid.general_form||acid.unqualified_syntax)&&(!acid.prefixes.is_empty()||!acid.parent_multiple_bonds.is_empty())},
@@ -239,7 +246,7 @@ pub(crate) fn indexed_n_word(site:usize,primes:usize)->String {
 // P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
 pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_parser::MononuclearSubstituentAst> {
     Some(match node {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Silyl|AmineNSubstituentAst::Oxy {..}=>return None,
         AmineNSubstituentAst::Located {child,..}=>return carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
         AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
@@ -491,7 +498,7 @@ pub(crate) fn general_amine_ast(
         .unwrap_or(0);
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
-        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
+        AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Silyl|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.

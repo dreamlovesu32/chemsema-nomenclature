@@ -83,7 +83,6 @@ const NAMES: &[&str] = &[
     "methylgermanethiol",
     "4-(disilylmethyl)hexan-2-one",
     "1-germacyclotetradecane-3-carbonitrile",
-    "4-(disilylamino)cyclohexane-1-carbonitrile",
     "dimethyl dibutylstannanediyl dibutanedioate",
     "bis[bis(trimethylsilyl)methyl]stannanol",
     "di(dodecyl)silane",
@@ -107,7 +106,6 @@ const SYSTEMATIC_NAMES: &[&str] = &[
     "methyl(sulfanyl)germane",
     "4-[bis(silanyl)methyl]hexan-2-one",
     "3-cyano-1-germacyclotetradecane",
-    "4-[bis(silanyl)amino]cyclohexane-1-carbonitrile",
     "dibutylbis[(4-methoxy-4-oxobutanoyl)oxy]stannane",
     "[(hydroxystannanediyl)dimethanetriyl]tetrakis(trimethylsilane)",
     "1,1,2,2,3,3,4,4,5,5-decamethyl-6,6-diphenylcyclohexasilane",
@@ -147,6 +145,13 @@ fn name_p68_2_group14_by_kind(
     kind: NameKind,
 ) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if graph.atoms.iter().any(|a|crate::chemistry::terminal_n_silicon(graph,a))
+        && let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure)
+    {
+        return if kind==NameKind::Preferred {plan.render()}
+            else if let Some(alternative)=plan.silanyl_alternative()? {Ok(alternative)}
+            else {plan.render_general_amino_parent()};
+    }
     let names = if kind == NameKind::Preferred {
         NAMES
     } else {
@@ -218,6 +223,16 @@ pub fn parse_p68_2_group14(name: &str) -> Result<P682Group14ParseResult, NamingF
         return Err(invalid(format!(
             "P-68.2.2 explicitly rejects the shortened or ambiguous prefix `{name}`"
         )));
+    }
+    // P-68.2.5: use the same amino AST and complete mapped parent.
+    if (name.contains("silyl")||name.contains("silanyl"))
+        && let Ok(Some(a))=super::organic_parser::analyze_organic_name(name)
+        && a.parsed.graph.atoms.iter().any(|s|crate::chemistry::terminal_n_silicon(&a.parsed.graph,s))
+        && !a.parsed.ast.unqualified_syntax
+    {
+        let kind=if a.input_is_preferred==Some(true){NameKind::Preferred}else{NameKind::Systematic};
+        let named=name_p68_2_group14_by_kind(&a.parsed.graph,kind)?;
+        return Ok(P682Group14ParseResult {graph:a.parsed.graph,canonical_name:named.name,decisions:named.decisions,kind});
     }
     // P-68.2.1.1/P-21 inverse: the shared P-21 parser reconstructs the
     // complete acyclic skeleton; P-68 claims it only when Si/Ge/Sn/Pb occurs.
@@ -627,8 +642,6 @@ fn section_for(name: &str) -> &'static str {
             | "4-[bis(silanyl)methyl]hexan-2-one"
             | "1-germacyclotetradecane-3-carbonitrile"
             | "3-cyano-1-germacyclotetradecane"
-            | "4-(disilylamino)cyclohexane-1-carbonitrile"
-            | "4-[bis(silanyl)amino]cyclohexane-1-carbonitrile"
             | "dimethyl dibutylstannanediyl dibutanedioate"
             | "dibutylbis[(4-methoxy-4-oxobutanoyl)oxy]stannane"
             | "bis[bis(trimethylsilyl)methyl]stannanol"
@@ -760,8 +773,6 @@ fn graph_for(name: &str) -> Option<ChemicalGraphV1> {
         "1-germacyclotetradecane-3-carbonitrile" | "3-cyano-1-germacyclotetradecane" => {
             germacycle_carbonitrile()
         }
-        "4-(disilylamino)cyclohexane-1-carbonitrile"
-        | "4-[bis(silanyl)amino]cyclohexane-1-carbonitrile" => disilylamino_cyclohexane_nitrile(),
         "dimethyl dibutylstannanediyl dibutanedioate"
         | "dibutylbis[(4-methoxy-4-oxobutanoyl)oxy]stannane" => stannane_dibutanedioate(),
         "bis[bis(trimethylsilyl)methyl]stannanol"
@@ -1269,31 +1280,6 @@ fn germacycle_carbonitrile() -> ChemicalGraphV1 {
         b.connect(&atoms[index], &atoms[(index + 1) % 14], BondKind::Single);
     }
     add_nitrile(&mut b, &atoms[2], "cn");
-    b.finish()
-}
-
-fn disilylamino_cyclohexane_nitrile() -> ChemicalGraphV1 {
-    let mut b = GraphBuilder::default();
-    let carbons = (0..6)
-        .map(|index| {
-            b.add_atom(
-                6,
-                if matches!(index, 0 | 3) { 1 } else { 2 },
-                0,
-                &format!("c{}", index + 1),
-            )
-        })
-        .collect::<Vec<_>>();
-    for index in 0..6 {
-        b.connect(&carbons[index], &carbons[(index + 1) % 6], BondKind::Single);
-    }
-    add_nitrile(&mut b, &carbons[0], "cn");
-    let n = b.add_atom(7, 0, 0, "n");
-    b.connect(&carbons[3], &n, BondKind::Single);
-    for index in 0..2 {
-        let silicon = b.add_atom(14, 3, 0, &format!("si{index}"));
-        b.connect(&n, &silicon, BondKind::Single);
-    }
     b.finish()
 }
 

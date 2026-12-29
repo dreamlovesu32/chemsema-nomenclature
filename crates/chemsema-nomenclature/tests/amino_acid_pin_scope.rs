@@ -4,9 +4,33 @@ use chemsema_nomenclature::*;
 use english::general::NameDesignation as D;
 fn is_scope_issue(e:&NamingFailure)->bool {matches!(e,NamingFailure::Unsupported {rule_area,..} if rule_area.contains("P-100"))}
 #[test]
+fn explicit_free_beta_pin_does_not_relabel_retained_or_azanyl_sources() {
+    let mut g=smiles::parse_smiles("NCCC(=O)O").unwrap();
+    g.atoms.swap(0,4);
+    g.bonds.reverse();
+    for (word,designation,kind) in [
+        ("3-aminopropanoic acid",D::Preferred,NameKind::Preferred),
+        ("β-alanine",D::RetainedGeneral,NameKind::Retained),
+        ("3-azanylpropanoic acid",D::GeneralSystematic,NameKind::Systematic),
+    ] {
+        let input=NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(kind)};
+        let a=analyze_name(&input,&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert_eq!(a.supplied.designation,Some(designation),"{word}");
+        assert!(a.input_requirement.is_ok());
+        assert_eq!(a.supplied.check(Some(NameKind::Preferred)).is_ok(),kind==NameKind::Preferred);
+        if kind!=NameKind::Systematic {
+            let named=structure_to_name(&g,&NamingOptions{language:NamingLanguage::English,kind}).unwrap();
+            assert_eq!(named.name,word);
+            assert_eq!(named.iupac_designation(),Some(designation));
+            assert!(named.warnings.is_empty());
+        }
+    }
+}
+#[test]
 fn beta_amino_parent_scope_is_known_without_inventing_a_pin() {
     for (sm,word) in [
-        ("NCCC(=O)O","3-aminopropanoic acid"),
+        ("CNCCC(=O)O","3-(methylamino)propanoic acid"),
         ("COC(=O)CCN","methyl 3-aminopropanoate"),
         ("CC(=O)NCCC(=O)O","3-acetamidopropanoic acid"),
         ("COC(=O)CCNC(=O)c1ccccc1","methyl 3-benzamidopropanoate"),
@@ -33,7 +57,7 @@ fn explicit_chapter_six_pin_and_nonamino_acid_are_not_demoted() {
 }
 #[test]
 fn retained_beta_names_keep_their_identity_and_complete_graph() {
-    for (sm,word) in [("NCCC(=O)O","β-alanine"),("COC(=O)CCN","methyl β-alaninate"),("CC(=O)NCCC(=O)O","N-acetyl-β-alanine"),("COC(=O)CCNC(=O)c1ccccc1","methyl N-benzoyl-β-alaninate")] {
+    for (sm,word) in [("COC(=O)CCN","methyl β-alaninate"),("CC(=O)NCCC(=O)O","N-acetyl-β-alanine"),("COC(=O)CCNC(=O)c1ccccc1","methyl N-benzoyl-β-alaninate")] {
         let target=smiles::parse_smiles(sm).unwrap();
         let a=analyze_name(&NameInput {name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Retained)},&Default::default()).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());

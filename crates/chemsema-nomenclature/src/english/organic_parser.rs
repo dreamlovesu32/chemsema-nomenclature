@@ -2739,7 +2739,7 @@ fn interpret_organic_ast_with_group(
         let expected = match atom.atomic_number {
             7 if atom.formal_charge==1 => 8,
             8 if atom.formal_charge== -1 => 2,
-            6 => 8,
+            6 | 14 => 8,
             7 => 6,
             8 | 16 | 34 | 52 => 4,
             // P-14.1.2/P-67.1.4.5: retain the declared neutral covalent

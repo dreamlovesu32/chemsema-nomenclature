@@ -530,6 +530,13 @@ fn amino_children(
                 }
             }
         }
+        if atoms.len()==1 && g.atoms.iter().any(|a|a.id==start&&crate::chemistry::terminal_n_silicon(g,a)) {
+            children.push(SubstituentAttachment {
+                parent_atom:nitrogen.into(),attachment_atom:start.clone(),
+                structure:SubstituentStructure::Silyl {silicon:start},
+            });
+            continue;
+        }
         if allow_nitroso && let Some(oxygen) = crate::chemistry::nitroso_oxygen(g, nitrogen, &start) {
             if atoms.len() != 2 || !atoms.contains(oxygen) {
                 return Ok(None);
@@ -688,9 +695,10 @@ pub(crate) fn append_n_children(
             }
             continue;
         }
-        if matches!(child,Child::Hydroxy) {
-            let id=format!("amine-{nitrogen}-N-oxygen-{branch}");
-            graph.atoms.push(AtomV1 {id:id.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});
+        if matches!(child,Child::Hydroxy|Child::Silyl) {
+            let (atomic_number,implicit_hydrogens,label)=if matches!(child,Child::Silyl){(14,3,"silicon")}else{(8,1,"oxygen")};
+            let id=format!("amine-{nitrogen}-N-{label}-{branch}");
+            graph.atoms.push(AtomV1 {id:id.clone(),atomic_number,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens});
             // P-12.4: the direct assembler may still be constructing
             // its one component; it installs final membership afterwards.
             if let Some(component)=graph.components.first_mut() {component.atoms.push(id.clone());}
@@ -712,7 +720,7 @@ pub(crate) fn append_n_children(
             Child::Acyl {..}=>unreachable!("acyl handled by its typed constructor"),
             Child::Acyloxy {..}=>unreachable!("O-acyl handled by its typed constructor"),
             Child::Oxy {unit}=>unit.as_ref().clone(),
-            Child::Nitroso|Child::Hydroxy=>unreachable!("heteroatom group constructed above"),
+            Child::Nitroso|Child::Hydroxy|Child::Silyl=>unreachable!("heteroatom group constructed above"),
             Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
             Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
                 parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
