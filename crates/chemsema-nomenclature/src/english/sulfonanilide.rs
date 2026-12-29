@@ -232,7 +232,7 @@ pub(super) fn source(name: &str) -> Result<Option<(ChemicalGraphV1, Option<D>)>,
     qualified &= best(&paths, &p[a - 1], &p[b - 1]) == Some((a, b)) && c <= 4;
     let (mut group, root) = carbon_child_ast_graph(&MononuclearSubstituentAst::CarbonRing {
         carbons: 6,
-        aromatic: true,
+        aromatic: true, parent_multiple_bonds:vec![],
         prefixes: vec![OrganicPrefixAst::Halogen {
             locant: c,
             atomic_number: y,

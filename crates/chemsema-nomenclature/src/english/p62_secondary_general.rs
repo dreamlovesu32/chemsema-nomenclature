@@ -15,16 +15,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
     // P-62.2.2.2, printed PDF pp. 512-513: parent selection and
     // alphanumerical ordering precede the general azane/amine construction.
     general(
-        "dimethyl[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]azane",
-        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-        "substituted-azane",
-    ),
-    general(
-        "dimethyl[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]amine",
-        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-        "pseudo-parent-amine",
-    ),
-    general(
         "2-naphthyl(5,6,7,8-tetrahydro-2-naphthyl)azane",
         "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
         "retained-substituent-azane",

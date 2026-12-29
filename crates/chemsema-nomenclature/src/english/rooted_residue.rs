@@ -204,7 +204,15 @@ fn carbon_child_with_order(
         let core=cycle.iter().cloned().collect::<BTreeSet<_>>();
         let aromatic=super::plan::benzene_cycle(g,&core,&cycle[0]).is_some();
         let saturated=g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))).all(|b|b.kind==BondKind::Single);
-        if !aromatic&&!saturated {return Ok(None);}
+        if !aromatic&&!saturated {
+            // P-32.1.2: one monocyclic ene path. Do not absorb mixed
+            // aromatic encodings, cumulenes or triple bonds.
+            let mut occupied=BTreeSet::new();
+            for b in g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))) {
+                if b.kind==BondKind::Single {continue;}
+                if b.kind!=BondKind::Double||b.atoms.iter().any(|id|!occupied.insert(id)) {return Ok(None);}
+            }
+        }
         if core.contains(root) {
             if order!=FreeValenceOrderV1::Single {return Ok(None);}
             let offset=cycle.iter().position(|id|id==root).unwrap();cycle.rotate_left(offset);
@@ -613,8 +621,12 @@ fn carbon_child_on_path(
     // P-29.3.2.2/P-14.4: root locant, complete prefix locants, citation locants.
     let bonds = |path: &[String]| {
         // P-22.1.2/P-57.1.5: Kekule edges of phenyl are not ene locants.
-        if cycle.is_some() {return Vec::new();}
-        path.windows(2)
+        if cycle==Some(true) {return Vec::new();}
+        // Include the closing edge when comparing the two orientations.
+        // If the closing edge is a double bond the other direction starts at 1.
+        let mut order=path.to_vec();
+        if cycle.is_some(){order.push(path[0].clone());}
+        order.windows(2)
             .enumerate()
             .filter_map(|(i, p)| {
                 let kind = g
@@ -653,7 +665,7 @@ fn carbon_child_on_path(
     Ok(Some(Attachment {
         parent_atom: carrier.into(),
         attachment_atom: root.into(),
-        structure: if cycle==Some(true)&&branches.is_empty() {Structure::Phenyl {atoms:path}}else if let Some(aromatic)=cycle {Structure::CarbonRing {atoms:path,aromatic,branches}}else{Structure::Hydrocarbyl {
+        structure: if cycle==Some(true)&&branches.is_empty() {Structure::Phenyl {atoms:path}}else if let Some(aromatic)=cycle {Structure::CarbonRing {atoms:path,aromatic,parent_multiple_bonds,branches}}else{Structure::Hydrocarbyl {
             atoms: path,
             parent_multiple_bonds,
             order,
@@ -664,8 +676,13 @@ fn carbon_child_on_path(
 
 // P-29.2/P-57.1.5/P-16: cyclic prefixes keep free valence at1 and
 // actual subordinate groups; unlimited substitution of phenyl is retained.
-pub(super) fn ring_word(atoms:&[String],aromatic:bool,branches:&[Attachment])->Result<String,NamingFailure> {
-    let unit=if aromatic {"phenyl".into()}else{format!("cyclo{}yl",super::plan::carbon_root(atoms.len())?)};
+pub(super) fn ring_word(atoms:&[String],aromatic:bool,bonds:&[(usize,BondKind)],branches:&[Attachment])->Result<String,NamingFailure> {
+    let unit=if aromatic {"phenyl".into()}else if bonds.is_empty(){format!("cyclo{}yl",super::plan::carbon_root(atoms.len())?)}else{
+        let ene=bonds.iter().map(|(i,_)|*i).collect::<Vec<_>>();
+        let stem=super::alkane::render_unsaturated_substituent_stem(atoms.len(),&ene,&[],1,"yl")
+            .ok_or_else(||NamingFailure::Unsupported{feature:"cyclic ene stem".into(),rule_area:"P-32.1.2".into()})?;
+        format!("cyclo{stem}")
+    };
     if branches.is_empty(){return Ok(unit);}
     let prefixes=branches.iter().map(|b|{
         let word=super::plan::residue_branch_word(b)?;
@@ -678,7 +695,9 @@ pub(super) fn ring_word(atoms:&[String],aromatic:bool,branches:&[Attachment])->R
     let text=super::plan::render_derived_residue_groups(&groups,&words,&simple).ok_or_else(||NamingFailure::Unsupported {feature:"cyclic child prefix multiplication".into(),rule_area:"P-16/P-57.1.5".into()})?;
     // P-14.3.4.5: replace the parent ring's actual H positions after
     // reserving the free valence; do not recursively recount introduced H.
-    let uniform=groups.len()==1&&atoms.iter().enumerate().all(|(i,id)|branches.iter().filter(|b|&b.parent_atom==id).count()==if aromatic {usize::from(i!=0)}else{if i==0 {1}else{2}});
+    let uniform=groups.len()==1&&atoms.iter().enumerate().all(|(i,id)|branches.iter().filter(|b|&b.parent_atom==id).count()==if aromatic {usize::from(i!=0)}else{
+        2-usize::from(i==0)-bonds.iter().filter(|(l,_)|*l==i||*l==i+1).count()
+    });
     let text=if uniform {text.split_once('-').map_or(text.clone(),|(_,word)|word.to_owned())}else{text};
     Ok(format!("{text}{unit}"))
 }

@@ -467,7 +467,7 @@ fn classified_n_residue(
                     && p.groups()[0].role == GroupRole::PrincipalAmine
                     && p.substituents()
                         .iter()
-                        .all(|s| matches!(s.structure, SubstituentStructure::Halogen { .. }|SubstituentStructure::Hydrocarbyl { .. })))
+                        .all(|s| matches!(s.structure, SubstituentStructure::Halogen { .. }|SubstituentStructure::Hydrocarbyl { .. }|SubstituentStructure::CarbonRing { .. }|SubstituentStructure::Phenyl {..})))
         }))
 }
 
@@ -734,7 +734,7 @@ pub(crate) fn append_n_children(
             Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
                 parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
             Child::Phenyl=>Carbon::Phenyl,
-            Child::CarbonRing {carbons,aromatic,prefixes}=>Carbon::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
+            Child::CarbonRing {carbons,aromatic,parent_multiple_bonds,prefixes}=>Carbon::CarbonRing {carbons:*carbons,aromatic:*aromatic,parent_multiple_bonds:parent_multiple_bonds.clone(),prefixes:prefixes.clone()},
             Child::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,prefixes}=>Carbon::Hydrocarbyl {
                 carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),
                 order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},

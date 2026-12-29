@@ -1271,7 +1271,6 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
 // than molecular graphs. Retain explicit failure until the real grammar and
 // parent/substituent algorithms support them; this is not an answer table.
 const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
-    "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
     "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
 ];
 

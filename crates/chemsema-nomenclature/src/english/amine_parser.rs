@@ -25,6 +25,7 @@ pub enum AmineNSubstituentAst {
     CarbonRing {
         carbons: usize,
         aromatic: bool,
+        parent_multiple_bonds:Vec<(usize,crate::graph::BondKind)>,
         prefixes: Vec<OrganicPrefixAst>,
     },
     Hydrocarbyl {
@@ -94,8 +95,8 @@ fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
     let node = match parsed.unit {
         MononuclearSubstituentAst::Phenyl => AmineNSubstituentAst::Phenyl,
         // P-62.2.3/P-57.1.5: retain the entire rooted ring and its prefixes.
-        MononuclearSubstituentAst::CarbonRing {carbons,aromatic,prefixes} =>
-            AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes},
+        MononuclearSubstituentAst::CarbonRing {carbons,aromatic,parent_multiple_bonds,prefixes} =>
+            AmineNSubstituentAst::CarbonRing {carbons,aromatic,parent_multiple_bonds,prefixes},
         MononuclearSubstituentAst::Hydrocarbyl {
             carbons,
             attachment_locant,
@@ -249,7 +250,7 @@ pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_par
         AmineNSubstituentAst::Acyl {..}|AmineNSubstituentAst::Acyloxy {..}|AmineNSubstituentAst::Nitroso|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Silyl|AmineNSubstituentAst::Oxy {..}=>return None,
         AmineNSubstituentAst::Located {child,..}=>return carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
-        AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
+        AmineNSubstituentAst::CarbonRing {carbons,aromatic,parent_multiple_bonds,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,parent_multiple_bonds:parent_multiple_bonds.clone(),prefixes:prefixes.clone()},
         AmineNSubstituentAst::Alkyl {carbons}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:1,parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
         AmineNSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,prefixes}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
     })
@@ -502,8 +503,8 @@ pub(crate) fn general_amine_ast(
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.
-        AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes} =>
-            (if aromatic {ParentFamily::BenzeneParent}else{ParentFamily::SaturatedCarbonRing},carbons,prefixes,1,vec![]),
+        AmineNSubstituentAst::CarbonRing {carbons,aromatic,parent_multiple_bonds,prefixes} =>
+            (if aromatic {ParentFamily::BenzeneParent}else if parent_multiple_bonds.is_empty(){ParentFamily::SaturatedCarbonRing}else{ParentFamily::UnsaturatedCarbonRing},carbons,prefixes,1,parent_multiple_bonds),
         AmineNSubstituentAst::Alkyl { carbons } => {
             (ParentFamily::SaturatedCarbonChain, carbons, vec![], 1, vec![])
         }

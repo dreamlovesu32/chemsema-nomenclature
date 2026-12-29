@@ -263,7 +263,7 @@ pub enum SubstituentStructure {
         atoms: Vec<String>,
     },
     /// P-29.2/P-57.1.5: numbered real single carbon cycle with root1.
-    CarbonRing {atoms:Vec<String>,aromatic:bool,branches:Vec<SubstituentAttachment>},
+    CarbonRing {atoms:Vec<String>,aromatic:bool,parent_multiple_bonds:Vec<(usize,BondKind)>,branches:Vec<SubstituentAttachment>},
     Hydrocarbyl {
         atoms: Vec<String>,
         /// P-32.1.1: actual adjacent parent bonds in this child's numbering.
@@ -1545,6 +1545,9 @@ impl MappedNamePlan {
         }
         if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::Hydrocarbyl{atoms,..} if atoms.len()>1)) {
             result.decisions.push(decision("P-46.0","used the rooted substituent chain and its free-valence position independently of the functional parent numbering"));
+        }
+        if self.substituents.iter().chain(n_substituents).any(|s|contains_prefix(s,|v|matches!(v,SubstituentStructure::CarbonRing{parent_multiple_bonds,..} if !parent_multiple_bonds.is_empty()))) {
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p-32.1.2".into(),source_section:"P-32.1.2".into(),summary:"fixed the cyclic free valence at 1 before comparing double-bond and detachable prefix positions in both directions".into()});
         }
         // P-32.1.1: the actual child bond map is retained through final realization.
         if self.substituents.iter().chain(n_substituents).any(has_unsaturated_child) {
@@ -4449,8 +4452,8 @@ impl MappedNamePlan {
                 ),
                 // P-62.2.3/P-57.1.5: actual cyclic R groups share their
                 // complete rooted ring renderer, including all prefix atoms.
-                SubstituentStructure::CarbonRing {atoms,aromatic,branches} =>
-                    (super::rooted_residue::ring_word(atoms,*aromatic,branches)?,!branches.is_empty(),false),
+                SubstituentStructure::CarbonRing {atoms,aromatic,parent_multiple_bonds,branches} =>
+                    (super::rooted_residue::ring_word(atoms,*aromatic,parent_multiple_bonds,branches)?,!branches.is_empty(),!parent_multiple_bonds.is_empty()),
                 SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
                 _ => return Err(unsupported("unmigrated N-child structure")),
             };
@@ -4583,7 +4586,7 @@ pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
         SubstituentStructure::Hydroxyimino {..}|SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
-        SubstituentStructure::CarbonRing {branches,..}=>!branches.is_empty(),
+        SubstituentStructure::CarbonRing {branches,parent_multiple_bonds,..}=>!branches.is_empty()||!parent_multiple_bonds.is_empty(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
         // simple even though its graph contains a real N-bound phenyl child.
         SubstituentStructure::SubstitutedAmino {children,..}=>if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Acyl {..})) {amido_prefix::complex(children)}else {MappedNamePlan::substituted_amino_word(children).is_ok_and(|w|w!="anilino")},
@@ -4600,7 +4603,7 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child)?,
         SubstituentStructure::Acyl {plan}=>plan.word()?,
         SubstituentStructure::Phenyl {..}=>"phenyl".into(),
-        SubstituentStructure::CarbonRing {atoms,aromatic,branches}=>super::rooted_residue::ring_word(atoms,*aromatic,branches)?,
+        SubstituentStructure::CarbonRing {atoms,aromatic,parent_multiple_bonds,branches}=>super::rooted_residue::ring_word(atoms,*aromatic,parent_multiple_bonds,branches)?,
         SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Carboxy {..}=>"carboxy".into(),
         SubstituentStructure::Hydroxyimino {..} => "hydroxyimino".into(),
@@ -4672,7 +4675,7 @@ pub(super) fn render_unlocanted_residue_groups(
 // P-16.3.2(a,c)/.4(a,b): derive the multiplication class from the
 // selected child structure, independently of its need for enclosing marks.
 pub(super) fn simple_locanted_residue_words(branches:&[SubstituentAttachment])->Result<BTreeSet<String>,NamingFailure> {
-    branches.iter().filter(|b|matches!(&b.structure,SubstituentStructure::Hydrocarbyl {branches,..} if branches.is_empty())
+    branches.iter().filter(|b|matches!(&b.structure,SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..} if branches.is_empty())
         &&residue_branch_complex(b)).map(residue_branch_word).collect()
 }
 
@@ -4687,7 +4690,7 @@ pub(super) fn carbon_residue_numbering_key(root:usize,bonds:&[(usize,BondKind)],
 
 fn has_unsaturated_child(child:&SubstituentAttachment)->bool {
     match &child.structure {
-        SubstituentStructure::Hydrocarbyl {parent_multiple_bonds,branches,..}=>!parent_multiple_bonds.is_empty()||branches.iter().any(has_unsaturated_child),
+        SubstituentStructure::Hydrocarbyl {parent_multiple_bonds,branches,..}|SubstituentStructure::CarbonRing {parent_multiple_bonds,branches,..}=>!parent_multiple_bonds.is_empty()||branches.iter().any(has_unsaturated_child),
         SubstituentStructure::ChalcogenEther {child,..}=>has_unsaturated_child(child),
         SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_unsaturated_child),_=>false,
     }

@@ -15,7 +15,10 @@ fn candidate_paths(g:&ChemicalGraphV1, groups:&[GroupAssignment])
         .map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};
     let core=cycle.iter().cloned().collect::<BTreeSet<_>>();
     let saturated=g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))).all(|b|b.kind==BondKind::Single);
-    if !saturated && benzene_cycle(g,&core,&cycle[0]).is_none() {return Ok(None);}
+    // P-32.1.2: with every suffix site outside the cycle, its complete
+    // rooted substituent independently verifies all ring bonds and positions.
+    if !saturated && benzene_cycle(g,&core,&cycle[0]).is_none()
+        && (bare||groups.iter().any(|a|core.contains(&a.parent_atom))) {return Ok(None);}
     let mut paths=Vec::new();
     if bare||groups.iter().any(|a|core.contains(&a.parent_atom)) {paths.push(cycle);}
     // P-44.1.1/P-44.3: each chain stays in a real pendant component.

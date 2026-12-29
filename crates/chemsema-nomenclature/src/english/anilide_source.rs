@@ -171,7 +171,7 @@ fn apply_sites(head: &str, ast: &mut OrganicNameAst, acid: bool) -> Result<(), N
     } else {
         Child::CarbonRing {
             carbons: 6,
-            aromatic: true,
+            aromatic: true, parent_multiple_bonds:vec![],
             prefixes: child,
         }
     });
