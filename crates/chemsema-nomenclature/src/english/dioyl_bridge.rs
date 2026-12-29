@@ -1,5 +1,5 @@
 //! P-15.3.1.2.2 and P-65.6.3.3.2.2. A central dioyl group
-//! joins two outer diacids via phenylene units. Select the senior paths
+//! joins two outer diacids via ring units. Select the senior paths
 //! before choosing the multiplicative or substitutive construction.
 use super::ester_assembly::{
     map_ring, physical_ring, Builder, EsterComponents, EsterCut, TerminalPair,
@@ -10,6 +10,7 @@ const SECTION: &str = "P-65.6.3.3.2.2.1/P-15.3.1.2.2.4/P-51.3.1";
 #[derive(Debug, Clone)]
 struct Side {
     ring: Vec<String>,
+    aromatic: bool,
     link: usize,
     acid: Vec<String>,
     terminal: EsterCut,
@@ -20,6 +21,13 @@ pub struct DioylBridgePlan {
     graph: ChemicalGraphV1,
     center: Vec<String>,
     sides: [Side; 2],
+}
+impl Side {
+    fn same_link(&self, other: &Self) -> bool {
+        self.link == other.link
+            && self.aromatic == other.aromatic
+            && self.ring.len() == other.ring.len()
+    }
 }
 fn acid_path(
     g: &ChemicalGraphV1,
@@ -65,11 +73,24 @@ fn side(g: &ChemicalGraphV1, parts: &EsterComponents, center: &EsterCut) -> Opti
     let mut ids = parts.components[center.alcohol_component].clone();
     ids.remove(&center.oxygen);
     ids.remove(&inner.oxygen);
-    let cycle = physical_ring(g, &ids)?;
+    let (cycle, aromatic) = if let Some(ring) = physical_ring(g, &ids) {
+        (ring, true)
+    } else {
+        let ring = crate::chemistry::simple_carbon_cycle(g, &ids).ok()??;
+        if ring.len() != ids.len()
+            || g.bonds
+                .iter()
+                .any(|b| b.atoms.iter().all(|id| ids.contains(id)) && b.kind != BondKind::Single)
+        {
+            return None;
+        }
+        (ring, false)
+    };
     let (ring, link) = map_ring(&cycle, &inner.organyl, Some(&center.organyl))?;
     let acid = acid_path(g, parts, inner, terminal)?;
     Some(Side {
         ring,
+        aromatic,
         link,
         acid,
         terminal: terminal.clone(),
@@ -153,7 +174,7 @@ pub(super) fn adjacent_pairs(
     let length = center.len();
     if a.acid.len() > length
         || b.acid.len() > length
-        || a.link == b.link && a.acid.len() == b.acid.len()
+        || a.same_link(&b) && a.acid.len() == b.acid.len()
     {
         return Ok(Vec::new());
     }
@@ -187,7 +208,7 @@ pub(super) fn select(
     // whether two senior parents can multiply (P51.3.1).
     let lengths = [center.len(), a.acid.len(), b.acid.len()];
     let longest = lengths[0].max(lengths[1]).max(lengths[2]);
-    if a.link == b.link && lengths[1] == longest && lengths[2] == longest {
+    if a.same_link(&b) && lengths[1] == longest && lengths[2] == longest {
         let Some(terminals) = TerminalPair::map(g, parts, &[&a.terminal, &b.terminal])? else {
             return Err(failure("additional terminal group operation required"));
         };
@@ -199,7 +220,7 @@ pub(super) fn select(
         })));
     }
     if lengths[1] == lengths[2] && lengths[0] < longest {
-        // P15.3.1.2.2.3/P51.3.3: unlike phenylene arms cannot
+        // P15.3.1.2.2.3/P51.3.3: unlike ring arms cannot
         // concatenate. Only the two outer acids remain tied.
         return Ok(carboxylic_polyester::compare_diacid_finalists(
             g,
@@ -236,7 +257,7 @@ impl DioylBridgePlan {
         trace(
             SECTION,
             &format!(
-                "mapped central dioyl {:?}, paired phenylene positions and terminal diacids {:?}",
+                "mapped central dioyl {:?}, paired ring positions and terminal diacids {:?}",
                 self.center,
                 self.sides.each_ref().map(|s| (
                     &s.ring[0],
@@ -260,11 +281,17 @@ impl DioylBridgePlan {
         } else {
             acid
         };
-        let mut n = result(
+        let unit = if a.aromatic {
+            format!("oxy-{},1-phenylene", a.link)
+        } else {
             format!(
-                "{head} {center}bis(oxy-{},1-phenylene)di{acid}",
+                "oxycyclo{}ane-{},1-diyl",
+                plan::carbon_root(a.ring.len())?,
                 a.link
-            ),
+            )
+        };
+        let mut n = result(
+            format!("{head} {center}bis({unit})di{acid}"),
             NameKind::Preferred,
             SECTION,
         );
@@ -282,6 +309,7 @@ impl DioylBridgePlan {
     }
 }
 struct Written {
+    saturated: Option<usize>,
     center: usize,
     acid: usize,
     link: usize,
@@ -289,15 +317,25 @@ struct Written {
 // P-65.1.1.1 and P-65.1.7.2.1. Oxalyl is the two-port
 // residue, distinct from the one-port oxalo prefix.
 fn dioyl_word(n: usize) -> Result<String, NamingFailure> {
-    Ok(if n == 2 { "oxalyl".into() } else { format!("{}anedioyl", plan::carbon_root(n)?) })
+    Ok(if n == 2 {
+        "oxalyl".into()
+    } else {
+        format!("{}anedioyl", plan::carbon_root(n)?)
+    })
 }
 
 fn diacid_word(n: usize) -> Result<String, NamingFailure> {
-    Ok(if n == 2 { "oxalate".into() } else { format!("{}anedioate", plan::carbon_root(n)?) })
+    Ok(if n == 2 {
+        "oxalate".into()
+    } else {
+        format!("{}anedioate", plan::carbon_root(n)?)
+    })
 }
 
 pub(super) fn dioyl_length(word: &str) -> Result<Option<usize>, NamingFailure> {
-    if word == "oxalyl" { return Ok(Some(2)); }
+    if word == "oxalyl" {
+        return Ok(Some(2));
+    }
     word.strip_suffix("dioyl").map(diacid).transpose()
 }
 
@@ -309,12 +347,24 @@ fn diacid(base: &str) -> Result<usize, NamingFailure> {
 }
 impl Written {
     fn build(&self) -> Result<(ChemicalGraphV1, Vec<(String, String, String)>), NamingFailure> {
-        plan::check_mapped_atom_budget(self.center + 2 * self.acid + 24)?;
+        plan::check_mapped_atom_budget(
+            self.center + 2 * (self.acid + self.saturated.unwrap_or(6)) + 12,
+        )?;
         let mut g = Builder::default();
         let mut ports = Vec::new();
         let core = g.diacid_chain(self.center);
         for end in core {
-            let ring = g.benzene(&[1, self.link])?;
+            let ring = if let Some(size) = self.saturated {
+                let ids = (1..=size)
+                    .map(|i| g.add(6, if i == 1 || i == self.link { 1 } else { 2 }))
+                    .collect::<Vec<_>>();
+                for i in 0..size {
+                    g.join(ids[i], ids[(i + 1) % size], BondKind::Single);
+                }
+                ids
+            } else {
+                g.benzene(&[1, self.link])?
+            };
             let [near, far] = g.diacid_chain(self.acid);
             for (a, b) in [(end, ring[self.link - 1]), (near, ring[0])] {
                 let o = g.add(8, 0);
@@ -327,28 +377,47 @@ impl Written {
     }
 }
 pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFailure> {
-    let Some((head, body)) = name.split_once("bis(oxy-") else {
-        return Ok(None);
-    };
-    let Some((labels, tail)) = body.split_once("-phenylene)") else {
+    let Some((head, body)) = name.split_once("bis(oxy") else {
         return Ok(None);
     };
     let (groups, base) = head.rsplit_once(' ').unwrap_or(("", head));
-    let Some(center) = dioyl_length(base)? else { return Ok(None) };
+    let Some(center) = dioyl_length(base)? else {
+        return Ok(None);
+    };
+    let (saturated, labels, tail) = if let Some(unit) = body.strip_prefix("cyclo") {
+        let Some((root, rest)) = unit.split_once("ane-") else {
+            return Ok(None);
+        };
+        let Some(size) = alkane::parse_alkane_root(root).filter(|n| *n >= 3) else {
+            return Err(invalid("invalid cycloalkane bridge"));
+        };
+        let Some((labels, tail)) = rest.split_once("-diyl)") else {
+            return Ok(None);
+        };
+        (Some(size), labels, tail)
+    } else if let Some((labels, tail)) = body
+        .strip_prefix('-')
+        .and_then(|s| s.split_once("-phenylene)"))
+    {
+        (None, labels, tail)
+    } else {
+        return Ok(None);
+    };
+    let size = saturated.unwrap_or(6);
     let (left, right) = labels
         .split_once(',')
-        .ok_or_else(|| invalid("need both phenylene locants"))?;
+        .ok_or_else(|| invalid("need both ring locants"))?;
     let site = |v: &str| {
         v.parse::<usize>()
             .ok()
-            .filter(|k| (1..=6).contains(k))
-            .ok_or_else(|| invalid("invalid phenylene locant"))
+            .filter(|k| (1..=size).contains(k))
+            .ok_or_else(|| invalid("invalid ring locant"))
     };
     let (x, y) = (site(left)?, site(right)?);
     if x == y {
-        return Err(invalid("repeated phenylene locant"));
+        return Err(invalid("repeated ring locant"));
     }
-    let link = 1 + x.abs_diff(y).min(6 - x.abs_diff(y));
+    let link = 1 + x.abs_diff(y).min(size - x.abs_diff(y));
     let mut syntax = ordinary_locant_spelling(left, link)
         && right == "1"
         && (base == dioyl_word(center)? || base == "ethanedioyl");
@@ -383,10 +452,14 @@ pub(super) fn analyze_source(name: &str) -> Result<Option<OwnerSource>, NamingFa
     let n = if acid == "oxalate" {
         2
     } else {
-        diacid(acid.strip_suffix("dioate").ok_or_else(|| invalid("missing acid suffix"))?)?
+        diacid(
+            acid.strip_suffix("dioate")
+                .ok_or_else(|| invalid("missing acid suffix"))?,
+        )?
     };
     syntax &= acid == diacid_word(n)? || acid == "ethanedioate";
     let (reference, ports) = Written {
+        saturated,
         center,
         acid: n,
         link,

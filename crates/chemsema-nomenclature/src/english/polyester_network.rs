@@ -214,9 +214,9 @@ impl EsterNetworkPlan {
             n.decisions.push(trace("P-65.6.3.3.4.2/P-15.3.3.2.1/P-51.3.2.1/P-45.5",
                 &format!("full allocation is nonunique; retained {} allocatable acids and the complete acyloxy arms at oxygens {:?}", self.arms.len(), self.central_prefixes)));
         } else if self.compared_adjacent {
-            n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "unlike phenylene link positions preclude a shared concatenated bridge; compared both complete adjacent pairs"));
+            n.decisions.push(trace("P-15.3.3.2.1/P-51.3.1/P-45.5", "inequivalent ring links preclude a shared concatenated bridge; compared both complete adjacent pairs"));
         } else if self.components.polyacid_ports().len() > self.arms.len() {
-            n.decisions.push(trace("P-44.3.2/P-51.3.1/P-65.6.3.3.4.1", "multiplied adjacent senior diacids, retaining the shorter diacid and its terminal alcohol on the complete phenyl residue"));
+            n.decisions.push(trace("P-44.3.2/P-51.3.1/P-65.6.3.3.4.1", "multiplied adjacent senior diacids, retaining the shorter diacid and its terminal alcohol on the complete cyclic residue"));
         }
         if let Some(loc) = self.terminal_locant {
             n.decisions.push(trace(

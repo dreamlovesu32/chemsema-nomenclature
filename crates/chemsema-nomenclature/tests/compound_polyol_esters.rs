@@ -19,14 +19,17 @@ fn compound_organyl_grammar_constructs_independent_complete_targets() {
  }
 }
 
+fn permute_ester(g: &mut ChemicalGraphV1, seed: usize) {
+  let map=g.atoms.iter().enumerate().map(|(i,a)|(a.id.clone(),format!("unrelated-{}",(i*17+seed)%997))).collect::<std::collections::BTreeMap<_,_>>();
+  for a in &mut g.atoms {a.id=map[&a.id].clone();}for b in &mut g.bonds {b.atoms=b.atoms.clone().map(|a|map[&a].clone());b.atoms.reverse();}for c in &mut g.components {c.atoms=c.atoms.iter().map(|a|map[a].clone()).collect();c.atoms.reverse();}
+  g.atoms.sort_by_key(|a|(a.id.len()+seed,a.id.clone()));let n=g.atoms.len();g.atoms.rotate_left((seed*7+3)%n);g.bonds.reverse();
+}
 #[test]
 fn compound_numbering_and_arm_ownership_ignore_arbitrary_storage() {
  let data:serde_json::Value=serde_json::from_str(include_str!("data/compound_polyol_targets.json")).unwrap();
  for row in data["cases"].as_array().unwrap() {for seed in 0..3 {
   let mut g:ChemicalGraphV1=serde_json::from_value(row["graph"].clone()).unwrap();
-  let map=g.atoms.iter().enumerate().map(|(i,a)|(a.id.clone(),format!("unrelated-{}",(i*17+seed)%997))).collect::<std::collections::BTreeMap<_,_>>();
-  for a in &mut g.atoms {a.id=map[&a.id].clone();}for b in &mut g.bonds {b.atoms=b.atoms.clone().map(|a|map[&a].clone());b.atoms.reverse();}for c in &mut g.components {c.atoms=c.atoms.iter().map(|a|map[a].clone()).collect();c.atoms.reverse();}
-  g.atoms.sort_by_key(|a|(a.id.len()+seed,a.id.clone()));let n=g.atoms.len();g.atoms.rotate_left((seed*7+3)%n);g.bonds.reverse();
+  permute_ester(&mut g, seed);
   let named=structure_to_name_with_context(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred},NameInterpretationContext::Molecular).unwrap();assert_eq!(named.name,row["name"].as_str().unwrap());
  }}
 }
@@ -1331,6 +1334,96 @@ fn oxalyl_general_aliases_do_not_replace_the_preferred_prefix() {
     ] {
         assert!(name_to_structure(&NameInput {
             name: word.into(), language: NamingLanguage::English, kind: None,
+        }).is_err());
+    }
+}
+
+#[test]
+fn saturated_bridge_uses_ring_distance_and_compares_complete_unequal_links() {
+    for (sm, word) in [
+        (
+            "COC(=O)CCC(=O)OC1CCCCC1OC(=O)CCC(=O)OC1CCCCC1OC(=O)CCC(=O)OC",
+            "dimethyl butanedioylbis(oxycyclohexane-2,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CC1OC(=O)C(=O)OC1CC1OC(=O)CCC(=O)OC",
+            "dimethyl oxalylbis(oxycyclopropane-2,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCC1OC(=O)CCC(=O)OC1CCCC1OC(=O)CCC(=O)OCC",
+            "ethyl methyl butanedioylbis(oxycyclopentane-2,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCCCC1OC(=O)CCC(=O)OC1CCCCCC1OC(=O)CCC(=O)OC",
+            "dimethyl butanedioylbis(oxycycloheptane-2,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCC(OC(=O)CCC(=O)OC2CCCC(OC(=O)CCC(=O)OC)C2)C1",
+            "dimethyl butanedioylbis(oxycyclohexane-3,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCC(OC(=O)CCC(=O)OC2CCC(OC(=O)CCC(=O)OC)CC2)CC1",
+            "dimethyl butanedioylbis(oxycyclohexane-4,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCC(OC(=O)CCC(=O)OC2CCCC(OC(=O)CCC(=O)OC)CCC2)CCC1",
+            "dimethyl butanedioylbis(oxycyclooctane-5,1-diyl)dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCCC1OC(=O)CCCC(=O)OC1CCCCC1OC(=O)CCC(=O)OC",
+            "bis{2-[(4-methoxy-4-oxobutanoyl)oxy]cyclohexyl} pentanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCCC1OC(=O)CCC(=O)OC1CCCC1OC(=O)CCC(=O)OC",
+            "2-[(4-methoxy-4-oxobutanoyl)oxy]cyclohexyl methyl cyclopentane-1,2-diyl dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCCC1OC(=O)CCC(=O)Oc1ccccc1OC(=O)CCC(=O)OC",
+            "2-[(4-methoxy-4-oxobutanoyl)oxy]cyclohexyl methyl 1,2-phenylene dibutanedioate",
+        ),
+        (
+            "COC(=O)CCC(=O)OC1CCCCC1OC(=O)CCC(=O)OC2CCC(OC(=O)CCC(=O)OC)CC2",
+            "2-[(4-methoxy-4-oxobutanoyl)oxy]cyclohexyl methyl cyclohexane-1,4-diyl dibutanedioate",
+        ),
+    ] {
+        let mut graph = smiles::parse_smiles(sm).unwrap();
+        for seed in 0..3 {
+            let n = structure_to_name(
+                &graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word);
+            if seed < 2 { permute_ester(&mut graph, seed); }
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                kind: Some(NameKind::Preferred),
+                language: NamingLanguage::English,
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(chemistry::same_benzene_core_representation(&graph, &a.parsed.graph).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+
+#[test]
+fn saturated_bridge_requires_distinct_in_range_sites() {
+    for unit in ["cyclopropane-4,1", "cyclohexane-1,1", "cyclopentane-0,1", "cycloethane-2,1"] {
+        assert!(name_to_structure(&NameInput {
+            name: format!("dimethyl butanedioylbis(oxy{unit}-diyl)dibutanedioate"),
+            language: NamingLanguage::English,
+            kind: None,
         }).is_err());
     }
 }

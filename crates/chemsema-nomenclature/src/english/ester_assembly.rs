@@ -1611,10 +1611,10 @@ pub(super) fn map_ring(
     if distance == 0 {
         return None;
     }
-    if distance > 3 {
+    if distance > ids.len() / 2 {
         ids[1..].reverse();
     }
-    Some((ids, distance.min(6 - distance) + 1))
+    Some((ids, distance.min(cycle.len() - distance) + 1))
 }
 pub(super) fn physical_ring(g: &ChemicalGraphV1, ids: &BTreeSet<String>) -> Option<Vec<String>> {
     if ids.len() != 6 {
