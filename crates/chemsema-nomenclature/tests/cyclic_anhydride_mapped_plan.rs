@@ -20,7 +20,7 @@ fn actual_multiple_carbonyls_and_complete_children_use_the_public_plan() {
         let target=smiles::parse_smiles(smiles).unwrap();
         let n=structure_to_name(&target,&options).unwrap();assert_eq!(n.name,name,"{smiles}");
         assert!(n.decisions.iter().any(|d|d.source_section.contains("P-65.7.7")));
-        let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap();
+        let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap_or_else(|err|panic!("{name}: {err:?}"));
         assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
         assert_eq!(a.supplied.designation,Some(D::Preferred));assert!(a.input_requirement.is_ok());
         assert!(name_to_structure(&input(name,NameKind::Preferred)).unwrap().graph.is_isomorphic_to(&target).unwrap());
@@ -46,6 +46,12 @@ fn ordinary_diester_cannot_recount_a_cyclic_acid_backbone_as_two_alcohols() {
 fn cyclic_source_roles_and_writing_are_independent_of_generated_names() {
     for (name,smiles,designation) in [
         ("butanedioic anhydride","O=C1OC(=O)CC1",Some(D::GeneralSystematic)),
+        ("methylsuccinic anhydride","CC1CC(=O)OC1=O",Some(D::GeneralSystematic)),
+        ("ethylsuccinic anhydride","CCC1CC(=O)OC1=O",Some(D::GeneralSystematic)),
+        ("bromosuccinic anhydride","BrC1CC(=O)OC1=O",Some(D::GeneralSystematic)),
+        ("3-methylbutanedioic anhydride","CC1CC(=O)OC1=O",None),
+        ("02-methylbutanedioic anhydride","CC1CC(=O)OC1=O",None),
+        ("4-methylpentanedioic anhydride","CC1CCC(=O)OC1=O",None),
         ("succinic anhydride","O=C1OC(=O)CC1",Some(D::GeneralSystematic)),
         ("propanedioic anhydride","O=C1OC(=O)C1",Some(D::GeneralSystematic)),
         ("4-methyloxolane-2,5-dione","O=C1OC(=O)C(C)C1",None),
@@ -56,7 +62,7 @@ fn cyclic_source_roles_and_writing_are_independent_of_generated_names() {
         ("oxolane-2,4-dione","O=C1OCC(=O)C1",None),
     ] {
         let target=smiles::parse_smiles(smiles).unwrap();
-        let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap();
+        let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap_or_else(|err|panic!("{name}: {err:?}"));
         assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap(),"{name}");
         assert_eq!(a.supplied.designation,designation,"{name}");assert!(a.input_requirement.is_err(),"{name}");
         assert_eq!(name_to_structure(&input(name,NameKind::Systematic)).is_ok(),designation.is_some(),"{name}");

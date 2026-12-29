@@ -162,3 +162,38 @@ fn p65771_generated_saturated_rings_are_publicly_bidirectional() {
         }));
     }
 }
+
+#[test]
+fn real_diacid_closure_maps_both_carbonyls_and_branches() {
+    use chemsema_nomenclature::*;
+    let language = NamingLanguage::English;
+    for (sm, pin, alt) in [
+        ("O=C1CCC(=O)O1", "oxolane-2,5-dione", "butanedioic anhydride"),
+        ("CC1CC(=O)OC1=O", "3-methyloxolane-2,5-dione", "2-methylbutanedioic anhydride"),
+        ("CCC1CC(=O)OC1=O", "3-ethyloxolane-2,5-dione", "2-ethylbutanedioic anhydride"),
+        ("BrC1CC(=O)OC1=O", "3-bromooxolane-2,5-dione", "2-bromobutanedioic anhydride"),
+        ("CC1(C)CC(=O)OC1=O", "3,3-dimethyloxolane-2,5-dione", "2,2-dimethylbutanedioic anhydride"),
+        ("CC1CCC(=O)OC1=O", "3-methyloxane-2,6-dione", "2-methylpentanedioic anhydride"),
+        ("CC1CC(=O)OC(=O)C1", "4-methyloxane-2,6-dione", "3-methylpentanedioic anhydride"),
+        ("CC1CCCC(=O)OC1=O", "3-methyloxepane-2,7-dione", "2-methylhexanedioic anhydride"),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        g.atoms.rotate_left(2);
+        g.bonds.reverse();
+        for b in &mut g.bonds { b.atoms.swap(0,1); }
+        for (word, kind) in [(pin, NameKind::Preferred), (alt, NameKind::Systematic)] {
+            let n = structure_to_name(&g, &NamingOptions { language, kind })
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert_eq!(n.name, word);
+            let mut input = NameInput { name:word.into(), language, kind:Some(kind) };
+            let read = name_to_structure_with_context(&input, NameInterpretationContext::Molecular)
+                .unwrap_or_else(|err| panic!("{word} {err:?}"));
+            assert!(read.graph.is_isomorphic_to(&g).unwrap(), "{word}");
+            assert_eq!(read.canonical_name, pin);
+            if kind == NameKind::Systematic {
+                input.kind = Some(NameKind::Preferred);
+                assert!(name_to_structure(&input).is_err(), "{word}");
+            }
+        }
+    }
+}

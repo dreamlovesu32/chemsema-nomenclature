@@ -293,23 +293,34 @@ impl CyclicPseudoketonePlan {
                 "P-65.6.3.5.1",
             ));
         }
-        // P-65.7.7.1 method2: the unbranched real diacid skeleton has
-        // ring_size-1 carbons; no other atom/child is discarded for this name.
-        if kind == NameKind::Systematic
-            && self.is_anhydride()
-            && self.ring_double_bond.is_none()
-            && self.substituents.is_empty()
+        // P-65.7.7.1(2): restore both acid ends in a private view.
+        // The actual single-O ring remains the source of the PIN.
+        if kind == NameKind::Systematic && self.is_anhydride()
+            && !self.has_acid() && self.ring_double_bond.is_none()
+            && self.graph.atoms.iter().all(|a| matches!(a.atomic_number,6|8|9|17|35|53))
         {
-            let mut named = result(
-                format!(
-                    "{}anedioic anhydride",
-                    plan::carbon_root(self.ring.len() - 1)?
-                ),
-                NameKind::Systematic,
-                "P-65.7.7.1",
-            );
-            named.decisions.push(self.mapping_decision());
-            return Ok(named);
+            let mut acid = self.graph.clone();
+            let bridge = &self.ring[0];
+            let left = &self.ring[1];
+            let right = self.ring.last().ok_or_else(||invalid("empty anhydride ring"))?;
+            acid.bonds.retain(|b| !(b.atoms.contains(bridge) && b.atoms.contains(right)));
+            acid.atoms.iter_mut().find(|a|a.id==*bridge)
+                .ok_or_else(||invalid("missing anhydride oxygen"))?.implicit_hydrogens = 1;
+            let oh = crate::english::acid_replacement::attach(&mut acid,right,8);
+            crate::engine::validate_public_graph_semantics(&acid)?;
+            if let Some(parent) = crate::english::p65_anhydrides_simple::acid_plan(
+                &acid, &[(left,bridge),(right,&oh)])?
+                && parent.parent_family() == plan::ParentFamily::SaturatedCarbonChain
+                && parent.numbering().len()+1 == self.ring.len()
+            {
+                let word = parent.render()?.name;
+                if let Some(stem) = word.strip_suffix("anedioic acid") {
+                    let mut named = result(format!("{stem}anedioic anhydride"),
+                        NameKind::Systematic, "P-65.7.7.1");
+                    named.decisions.push(self.mapping_decision());
+                    return Ok(named);
+                }
+            }
         }
         let mut prefixes = vec![];
         let mut derived = BTreeSet::new();
@@ -1052,7 +1063,50 @@ struct ParsedCycle {
     paired: bool,
 }
 
+// P-65.7.7.1(2): a single saturated alpha,omega-diacid gives a
+// single bridging O. Interpret the acid numbering before closing the ring.
+fn cyclic_diacid_source(name: &str) -> Result<Option<ParsedCycle>, NamingFailure> {
+    use parser::{OrganicPrincipalAst as A, OrganicPrincipalGroupAtoms as Group};
+    let Some(body) = name.strip_suffix(" anhydride") else {return Ok(None)};
+    if body.contains(' ') {return Ok(None)}
+    let word = if let Some(prefix) = body.strip_suffix("succinic") {
+        // P-14.3.4.3: equivalent internal methylene sites permit
+        // omission for one unlocanted prefix (V3 p.633).
+        if prefix.is_empty() { "butanedioic acid".to_owned() }
+        else if prefix.strip_suffix("yl").and_then(crate::english::alkane::parse_alkane_root).is_some()
+            || crate::english::p65_acyl_classes::AcylLeavingClass::from_prefix(prefix).is_some_and(|c|c.is_halide()) {
+            format!("2-{prefix}butanedioic acid")
+        } else {return Ok(None)}
+    } else if body.ends_with("anedioic") {
+        format!("{body} acid")
+    } else {return Ok(None)};
+    let Some(ast) = parser::parse_organic_ast(&word)? else {return Ok(None)};
+    if ast.family != plan::ParentFamily::SaturatedCarbonChain || !(3..=254).contains(&ast.carbons)
+        || !matches!(&ast.principal,A::Polyacid{locants,external:false} if locants.as_slice()==[1,ast.carbons]) {
+        return Ok(None);
+    }
+    let (mut graph, Some(Group::Polyacid {sites})) = parser::interpret_suffix_parent_ast(&ast)?
+    else {return Ok(None)};
+    let [(_,_,bridge),(right,_,leaving)] = sites.as_slice() else {return Ok(None)};
+    // The inverse chain assembler emits the AST parent before its children.
+    let written = graph.atoms.iter().take(ast.carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+    let edge = graph.bonds.iter_mut().find(|b| b.atoms.contains(right) && b.atoms.contains(leaving))
+        .ok_or_else(|| invalid("missing condensation bond"))?;
+    edge.atoms = [right.clone(),bridge.clone()];
+    crate::english::acid_replacement::remove_terminal(&mut graph, leaving);
+    graph.atoms.iter_mut().find(|a|a.id==*bridge)
+        .ok_or_else(|| invalid("missing bridging oxygen"))?.implicit_hydrogens = 0;
+    crate::engine::validate_public_graph_semantics(&graph)?;
+    let plan = plan_cyclic(&graph)?.filter(|p|p.is_anhydride());
+    let syntax = if let Some(p) = &plan {
+        !ast.unqualified_syntax && numbered_equivalent(&graph, &written, &p.ring[1..])?
+    } else {false};
+    Ok(Some(ParsedCycle {graph, plan, paired:true, designation:syntax.then_some(D::GeneralSystematic)}))
+}
 fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, NamingFailure> {
+    if !nitrogen && let Some(parsed) = cyclic_diacid_source(name)? {
+        return Ok(Some(parsed));
+    }
     if nitrogen && name == "succinimide" {
         return assemble_cycle(5, 7, 8, vec![2, 5], "", true, true, false);
     }
@@ -1124,12 +1178,10 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
             sizes.insert(n);
         }
     }
-    for ending in ["ano-", "anedioic anhydride"] {
-        if let Some((root, _)) = name.split_once(ending)
+    if let Some((root, _)) = name.split_once("ano-")
             && let Some(n) = crate::english::alkane::parse_alkane_root(root)
         {
-            sizes.insert(n + 1);
-        }
+        sizes.insert(n + 1);
     }
     let elements: &[u8] = if nitrogen { &[7] } else { &[8, 16, 34, 52] };
     for size in sizes
@@ -1235,17 +1287,6 @@ fn parse_cycle(name: &str, nitrogen: bool) -> Result<Option<ParsedCycle>, Naming
                             ));
                         }
                     }
-                }
-                if nitrogen {
-                    continue;
-                }
-                let acid_carbons = size - 1;
-                if name == format!("{}anedioic anhydride", root)
-                    || acid_carbons == 4 && name == "succinic anhydride"
-                {
-                    // P-65.7.7.1 method2: acid-class morphology denotes the
-                    // same condensation graph but remains a General source name.
-                    source = Some((size, 8, 8, vec![2, size], "", true, true));
                 }
             }
         }

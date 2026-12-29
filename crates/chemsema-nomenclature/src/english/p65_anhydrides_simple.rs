@@ -380,6 +380,13 @@ fn read_carboxylic_anhydride(
     let Some(body) = name.strip_suffix(" anhydride") else {
         return Ok(None);
     };
+    // P-65.7.7.1(2): a single dibasic stem closes one ring. Its
+    // retained symmetry omissions belong to the cyclic source grammar.
+    if !body.contains(' ') && (body.ends_with("anedioic")
+        || super::organic_parser::retained_diacid_source_parent(&format!("{body} acid")).is_some())
+    {
+        return Ok(None);
+    }
     let words = body.split(' ').collect::<Vec<_>>();
     let (left, right) = match words.as_slice() {
         [one] => (*one, *one),

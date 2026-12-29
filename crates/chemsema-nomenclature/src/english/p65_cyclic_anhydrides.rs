@@ -32,16 +32,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-65.7.7.1: method (1), heterocyclic pseudoketones, supplies PINs.
-    general(
-        "2-methylbutanedioic anhydride",
-        "CC1CC(=O)OC1=O",
-        Method::AcidClass,
-    ),
-    general(
-        "methylsuccinic anhydride",
-        "CC1CC(=O)OC1=O",
-        Method::AcidClass,
-    ),
     pin(
         "2-benzofuran-1,3-dione",
         "O=C1OC(=O)c2ccccc12",
@@ -214,6 +204,20 @@ const SOURCE_NAMES: &[SourceName] = &[
 
 const REJECTED: &[&str] = &["4,9-dioxatricyclo[4.4.2.0²,⁷]dodecane-3,5,8,10-tetrone"];
 
+#[cfg(test)]
+const MIGRATED_ACID_CLASSES: &[SourceName] = &[
+    general(
+        "2-methylbutanedioic anhydride",
+        "CC1CC(=O)OC1=O",
+        Method::AcidClass,
+    ),
+    general(
+        "methylsuccinic anhydride",
+        "CC1CC(=O)OC1=O",
+        Method::AcidClass,
+    ),
+];
+
 const fn source(
     name: &'static str,
     kind: NameKind,
@@ -264,7 +268,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     // constructed from all actual suffix/child atoms, including callers of
     // this historical owning API. No enumerated candidate graphs or PIN rows.
     if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {
-        if plan.carbonyls.len()==2&&(kind==NameKind::Preferred||plan.substituents.is_empty()) {
+        if plan.carbonyls.len()==2&&(kind==NameKind::Preferred||plan.ring_double_bond.is_none()||plan.substituents.is_empty()) {
             return plan.render(kind);
         }
     }
@@ -393,7 +397,7 @@ mod tests {
 
     #[test]
     fn every_reviewed_name_has_a_valid_graph_and_canonical_route() {
-        for source in SOURCE_NAMES {
+        for source in SOURCE_NAMES.iter().chain(MIGRATED_ACID_CLASSES) {
             let parsed = parse_p65_7_7(source.name, source.kind)
                 .unwrap_or_else(|error| panic!("{}: {error:?}", source.name));
             assert_eq!(
