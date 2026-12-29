@@ -29,21 +29,6 @@ const GENERAL_NAMES: &[GeneralName] = &[
         "substituted-retained-general-name",
     ),
     general(
-        "ethylenediamine",
-        "ethane-1,2-diamine",
-        "retained-general-name",
-    ),
-    general(
-        "N1-(2-aminoethyl)-N2-{2-[(2-aminoethyl)amino]ethyl}ethane-1,2-diamine",
-        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)",
-        "substitutive-alternative",
-    ),
-    general(
-        "N1,N2-bis{2-[(2-aminoethyl)amino]ethyl}ethane-1,2-diamine",
-        "3,6,9,12-tetraazatetradecane-1,14-diamine",
-        "substitutive-alternative",
-    ),
-    general(
         "N1,N1-bis(4-aminophenyl)-N4-{4-[(4-aminophenyl)amino]phenyl}benzene-1,4-diamine",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
         "preferred-substitutive-alternative-to-phane-pin",

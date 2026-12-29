@@ -2746,6 +2746,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::p62_heteroatom_cross::select(graph)? {
             return finish_public_name_result(plan.render(options.kind)?,options.kind);
         }
+        if let Some(n)=crate::english::linear_polyamine::name(graph)? {
+            return finish_public_name_result(n,options.kind);
+        }
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
             return finish_public_name_result(plan.render_for(options.kind)?,options.kind);
         }
@@ -3373,6 +3376,7 @@ impl EnglishIupac2013Engine {
         }
         // P-65/P-12.4: interpreted owner graphs and their source proof
         // share one consumer for analysis and strict input requirements.
+        if let Some(parsed)=crate::english::linear_polyamine::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::p61_aci_nitro::parse_public(input,evidence)? {return Ok(parsed);}
         if let Some(parsed)=crate::english::ester_owner::parse_public(input,evidence)? {return Ok(parsed);}
         // P-65.5/P-12.4: independent acyl/class AST precedes optional

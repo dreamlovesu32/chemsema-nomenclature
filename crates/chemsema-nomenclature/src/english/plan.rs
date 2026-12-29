@@ -4462,7 +4462,7 @@ impl MappedNamePlan {
 
     // P-14.5.2/.4/P-16: group complete words before multiplication,
     // sort actual typed locants, then realize punctuation only at the end.
-    fn typed_prefix_units(words:std::collections::BTreeMap<(String,bool,bool),Vec<Locant>>,omit_locants:bool)->Result<Vec<(String,String)>,NamingFailure> {
+    pub(super) fn typed_prefix_units(words:std::collections::BTreeMap<(String,bool,bool),Vec<Locant>>,omit_locants:bool)->Result<Vec<(String,String)>,NamingFailure> {
         use super::orthography::{MultipliedComponent,multiply_component};
         let mut units=words
             .into_iter()

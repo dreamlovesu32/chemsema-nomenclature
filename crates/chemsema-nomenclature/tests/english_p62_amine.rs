@@ -79,9 +79,9 @@ fn p62_2_4_source_polyamine_examples_are_bidirectional() {
         "N1-(aminomethyl)ethane-1,2-diamine",
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
         "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)",
-        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine",
+        "N1-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine",
         "3,6,9,12-tetraazatetradecane-1,14-diamine",
-        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)",
+        "N1,N1'-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)",
         "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
     ] {

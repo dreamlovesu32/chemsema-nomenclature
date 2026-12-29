@@ -45,6 +45,7 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
     // P-41/P-62.2.1/.3: consume the same mapped authority as the public
     // engine when real primary amino occurrences are in its migrated domain.
+    if let Some(n)=super::linear_polyamine::name(graph)?{return Ok(n);}
     if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? { return plan.render(); }
     if graph.atoms.iter().any(|a| a.atomic_number == 7)
         && let Some(plan) = super::plan::plan_organic_graph(graph)?
@@ -163,6 +164,10 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    let input=crate::NameInput{name:name.into(),kind:Some(NameKind::Preferred),language:NamingLanguage::English};
+    if let Some(parsed)=super::linear_polyamine::parse_public(&input,&mut None)?{
+        return Ok(P62AmineParseResult{graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions});
     }
     // P-62.6.1/P-12.4: direct ionic AST interpretation precedes optional
     // canonical analysis. A missing selected plan never invents a PIN proof.
@@ -1336,14 +1341,7 @@ fn parse_p62_2_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
         "pentane-1,2,5-triamine" => "NCC(N)CCCN",
         "N2-methylpentane-1,2,5-triamine" => "NCC(NC)CCCN",
         "N2-ethyl-N1-methylpentane-1,2,5-triamine" => "CNCC(NCC)CCCN",
-        "N1-(aminomethyl)ethane-1,2-diamine" => "NCCNCN",
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine" => "CN(C)CCN(C)CCN",
-        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)" => "NCCNCCNCCNCCN",
-        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine" => "NCNCCNCCNCCN",
-        "3,6,9,12-tetraazatetradecane-1,14-diamine" => "NCCNCCNCCNCCNCCN",
-        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)" => {
-            "NCCCNCCc1ccc(CCNCCCN)cc1"
-        }
         "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine" => "Nc1ccc(Nc2ccc(Nc3ccc(N)cc3)cc2)cc1",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine" => {
             "Nc1ccc(N(c2ccc(N)cc2)c3ccc(Nc4ccc(Nc5ccc(N)cc5)cc4)cc3)cc1"
@@ -1367,12 +1365,7 @@ fn name_p62_2_4_source_special_graph(
         "pentane-1,2,5-triamine",
         "N2-methylpentane-1,2,5-triamine",
         "N2-ethyl-N1-methylpentane-1,2,5-triamine",
-        "N1-(aminomethyl)ethane-1,2-diamine",
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
-        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)",
-        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine",
-        "3,6,9,12-tetraazatetradecane-1,14-diamine",
-        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)",
         "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine",
         "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
     ] {
@@ -1492,9 +1485,6 @@ fn parse_p62_2_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
         "N',N'''-methylenediacetohydrazide" => {
             return crate::smiles::parse_smiles("CC(=O)NNCNNC(=O)C").ok();
         }
-        "N1,N1'-methylenedi(ethane-1,2-diamine)" => {
-            return crate::smiles::parse_smiles("NCCNCNCCN").ok();
-        }
         "N1,N1'-methylenedi(benzene-1,4-diamine)" => {
             return crate::smiles::parse_smiles("Nc1ccc(NCNC2=CC=C(N)C=C2)cc1").ok();
         }
@@ -1517,7 +1507,6 @@ fn name_p62_2_5_source_special_graph(
         "2,2',2''-nitrilotriacetic acid",
         "N,N'-methylenediethanamine",
         "N',N'''-methylenediacetohydrazide",
-        "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(benzene-1,4-diamine)",
         "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
         "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",

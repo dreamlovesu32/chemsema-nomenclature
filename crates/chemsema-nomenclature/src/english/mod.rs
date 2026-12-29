@@ -14,6 +14,7 @@ pub mod amide_plan;
 pub mod functional_link;
 pub mod n_parent_link;
 mod acetic_parents;
+pub(crate) mod linear_polyamine;
 pub(crate) use acetic_parents::name as name_acetic_parents;
 mod rooted_residue;
 pub mod amine_parser;
