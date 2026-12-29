@@ -87,6 +87,8 @@ impl AlcoholPolyesterPlan {
                 if let Some((_,d))=self.geometry.as_ref().filter(|(carbon,_)|carbon==self.arms[indices[0]].acyl.carbon()){
                     let part=d.word(&word);
                     if self.locants_required {enclose(&part)} else {part}
+                } else if self.locants_required && word.starts_with(|c: char| c.is_ascii_digit()) {
+                    enclose(&word)
                 } else {word}
             }
                 else if anions[indices[0]].substituted {format!("{}{}",super::super::fundamentals::complex_numerical_term(indices.len()).map_err(|m|invalid(&m))?,enclose(&word))}
@@ -114,7 +116,9 @@ impl AlcoholPolyesterPlan {
                 "P-44.1.1"=>"more ester-bearing sites on the alcohol parent",
                 "P-44.3.2"=>"longer chain after equal ester site counts",
                 "P-44.4.1.8"=>"lower free-valence locants after equal chain lengths",
-                "P-45.2.2"=>"lower ring prefix locant after equal free-valence locants",
+                "P-45.2.1"=>"more prefixes on the alcohol parent",
+                "P-45.2.2"=>"lower prefix locants after equal free-valence locants",
+                "P-45.2.3"=>"lower prefix locants in citation order",
                 _=>"compared both complete functional class names after the parent and prefix criteria tied",
             };
             named.decisions.push(trace(rule,detail));
@@ -143,7 +147,17 @@ pub fn plan_alcohol_polyester(g:&ChemicalGraphV1)->Result<Option<AlcoholPolyeste
     if let Some(plan)=compound::competing_chains(g,&parts,index)?{return Ok(Some(plan));}
     let reference=parts.alcohol_reference(g,index)?;
     let recovered=parts.sites.iter().map(|s|s.oxygen.clone()).collect::<BTreeSet<_>>();
-    if let Some(compound)=compound::polyvalent(&reference,&recovered)?{
+    if let Some(layout) = compound::polyvalent(&reference, &recovered)? {
+        let compound = match layout {
+            compound::ArmLayout::Equivalent(p) => p,
+            compound::ArmLayout::Competing(paths) => {
+                let selected = compound::select_chain(g, &parts, &reference, paths)?;
+                let chosen = selected.ok_or_else(|| {
+                    pending("competing ether arms require a complete acid and prefix comparison")
+                })?;
+                return Ok(Some(chosen));
+            }
+        };
         return finish_alcohol_plan(g,&parts,reference,recovered,AlcoholOrganylPlan::Compound(compound));
     }
     let Some(alcohol)=plan_alcohol_organyl(&reference,&recovered)?else{return Err(pending("actual alcoholic component needs its complete compound/polyvalent parent operation"));};
@@ -252,6 +266,13 @@ fn counted_anion(word:&str)->Result<Option<(WrittenAnion,usize,bool)>,NamingFail
         geometry::insert(&mut a.graph,count,d)?;
         return Ok(Some((a,1,true)));
     }
+    if let Some((inner, "", mark)) = super::super::orthography::split_source_enclosure(word)
+        .map_err(|m| invalid(&m))?
+        && inner.starts_with(|c: char| c.is_ascii_digit())
+        && let Some(a) = written_anion(inner)?
+    {
+        return Ok(Some((a, 1, mark == super::super::plan::derived_residue_marks(inner).0)));
+    }
     if let Some(a)=written_anion(word)?{return Ok(Some((a,1,true)));}
     for (count,term) in super::super::orthography::source_multipliers(word).into_iter().filter(|(n,_)|*n>=2) {
         let Some(rest)=word.strip_prefix(term)else{continue;};
@@ -270,8 +291,29 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
     let is_dioyl=dioyl.is_some();
     let alcohol=if let Some(d)=dioyl {d}else{let Some(a)=written_alcohol(words[0])?else{return Ok(None);};a};
     let mut fragments=Vec::new();let mut bindings=Vec::new();let mut acid_words=Vec::new();let mut syntax=alcohol.qualified;let mut general=false;let mut explicit=false;let mut all_explicit=true;
+    // P-65.6.3.3.3.2. If a separate anion requires an alcohol locant
+    // (e.g. 2-acetate), the other initial labels belong to the same
+    // allocation. Otherwise retain acid-local locants such as 2-methyl.
+    let mut labelled = false;
+    for part in &words[1..] {
+        let Some((digits, body)) = part.split_once('-') else { continue };
+        if !digits.chars().all(|c| c.is_ascii_digit() || matches!(c, ',' | '′')) {
+            continue;
+        }
+        match counted_anion(part) {
+            Ok(Some(_)) => continue,
+            Ok(None) | Err(NamingFailure::InvalidInput { .. }) => {
+                if counted_anion(body)?.is_some() {
+                    labelled = true;
+                    break;
+                }
+            }
+            Err(e) => return Err(e),
+        }
+    }
     for &part in &words[1..] {
-        let (labels,parsed)=if let Some(a)=counted_anion(part)?{all_explicit=false;(None,a)}else{
+        let unlabelled = if labelled { None } else { counted_anion(part)? };
+        let (labels,parsed)=if let Some(a)=unlabelled{all_explicit=false;(None,a)}else{
             let Some((labels,body))=part.split_once('-')else{return Ok(None);};
             let labels=if let AlcoholPositions::Paired(layout)=alcohol.positions {
                 let (indices,qualified)=compound::ArmPosition::read_group(labels,layout)?;
@@ -287,6 +329,16 @@ pub(super) fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailur
             let Some(a)=counted_anion(body)?else{return Ok(None);};explicit=true;(Some(labels),a)
         };
         let (acid,count,q)=parsed;if count>alcohol.sites.len(){return Err(invalid("anion multiplicity exceeds actual organyl free valences"));}if labels.as_ref().is_some_and(|l|l.len()!=count){return Err(invalid("anion multiplicity and alcohol positions disagree"));}
+        if count == 1 && acid.graph.stereo.is_empty()
+            && acid.word.starts_with(|c: char| c.is_ascii_digit())
+        {
+            let enclosed = if labels.is_some() {
+                part.split_once('-').is_some_and(|(_, body)| body.starts_with(['(', '[', '{']))
+            } else {
+                part.starts_with(['(', '[', '{'])
+            };
+            syntax &= enclosed == labels.is_some();
+        }
         if !acid.graph.stereo.is_empty(){
             syntax &= if labels.is_some(){part.split_once('-').is_some_and(|(_,s)|s.starts_with('['))}else{part.starts_with('(')};
         }

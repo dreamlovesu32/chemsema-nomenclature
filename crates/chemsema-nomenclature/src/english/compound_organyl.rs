@@ -306,20 +306,18 @@ pub(super) fn plan(
     oxygens: &BTreeSet<String>,
 ) -> Result<Option<CompoundOrganyl>, NamingFailure> {
     if let Some((group, [x, y])) = alcohol_bridge(g, oxygens)? {
-        if !x.equivalent_path(&y) {
-            return Ok(None);
-        }
-        return Ok(Some(CompoundOrganyl {
-            central: Central::Bridge {
-                atom: x.central.clone(),
-                group,
-            },
-            arms: vec![x, y],
-            extra: vec![],
-            local_labels: vec![],
-        }));
+        return Ok(equivalent_bridge(group, [x, y]));
     }
     plan_with_pendant(g, oxygens, false)
+}
+
+fn equivalent_bridge(group: Bridge, [x, y]: [CompoundArm; 2]) -> Option<CompoundOrganyl> {
+    x.equivalent_path(&y).then(|| CompoundOrganyl {
+        central: Central::Bridge { atom: x.central.clone(), group },
+        arms: vec![x, y],
+        extra: vec![],
+        local_labels: vec![],
+    })
 }
 // P29.2 then P15.3.1.2.2.4: minimize all free valences as a
 // set, then the locants touching the multiplied parent. The central
@@ -342,11 +340,17 @@ fn arm_labels(n: usize, sites: &[usize]) -> Vec<usize> {
 // A terminal ester identifies each arm. Remove the other recovered
 // hydroxyls only from a temporary skeleton. Every removed port must
 // map back to a carbon on one of the identical physical paths.
-pub(super) fn polyvalent(
+struct ArmSkeleton {
+    graph: ChemicalGraphV1,
+    terminals: BTreeSet<String>,
+    extra: Vec<(String, String)>,
+}
+
+fn arm_skeleton(
     g: &ChemicalGraphV1,
     oxygens: &BTreeSet<String>,
-) -> Result<Option<CompoundOrganyl>, NamingFailure> {
-    if oxygens.len() < 4 || g.bonds.len() > g.atoms.len() {
+) -> Result<Option<ArmSkeleton>, NamingFailure> {
+    if oxygens.len() < 3 || g.bonds.len() > g.atoms.len() {
         return Ok(None);
     }
     let mut terminals = BTreeSet::new();
@@ -371,7 +375,7 @@ pub(super) fn polyvalent(
             extra.push((c.id.clone(), oxygen.clone()));
         }
     }
-    if terminals.len() < 2 || extra.is_empty() || extra.len() % terminals.len() != 0 {
+    if terminals.len() < 2 || extra.is_empty() {
         return Ok(None);
     }
     let mut skeleton = g.clone();
@@ -395,7 +399,42 @@ pub(super) fn polyvalent(
         c.implicit_hydrogens += 1;
     }
     crate::engine::validate_public_graph_semantics(&skeleton)?;
-    let Some(mut p) = plan(&skeleton, &terminals)? else {
+    Ok(Some(ArmSkeleton { graph: skeleton, terminals, extra }))
+}
+
+pub(super) enum ArmLayout {
+    Equivalent(CompoundOrganyl),
+    Competing(Vec<Vec<String>>),
+}
+
+pub(super) fn polyvalent(
+    g: &ChemicalGraphV1,
+    oxygens: &BTreeSet<String>,
+) -> Result<Option<ArmLayout>, NamingFailure> {
+    let Some(ArmSkeleton { graph: skeleton, terminals, extra }) = arm_skeleton(g, oxygens)? else {
+        return Ok(None);
+    };
+    let bridge = alcohol_bridge(&skeleton, &terminals)?;
+    if let Some((Bridge::Oxy, arms)) = &bridge {
+        let carriers = extra.iter().map(|(c, _)| c).collect::<BTreeSet<_>>();
+        if carriers.len() != extra.len() || arms.iter().any(|a| a.path.len() < 2) {
+            return Ok(None);
+        }
+        let ports = |a: &CompoundArm| a.path.iter().enumerate()
+            .filter_map(|(i, c)| carriers.contains(c).then_some(i))
+            .collect::<Vec<_>>();
+        if !arms[0].equivalent_path(&arms[1]) || ports(&arms[0]) != ports(&arms[1]) {
+            return Ok(Some(ArmLayout::Competing(arms.iter().map(|a| a.path.clone()).collect())));
+        }
+    }
+    if extra.len() % terminals.len() != 0 {
+        return Ok(None);
+    }
+    let compound = match bridge {
+        Some((group, arms)) => equivalent_bridge(group, arms),
+        None => plan_with_pendant(&skeleton, &terminals, false)?,
+    };
+    let Some(mut p) = compound else {
         return Ok(None);
     };
     if p.arms.iter().any(|a| a.path.len() < 2) || p.dioxy_chain() {
@@ -418,7 +457,7 @@ pub(super) fn polyvalent(
         }
     }
     p.local_labels = arm_labels(p.arms[0].path.len(), &first);
-    Ok(Some(p))
+    Ok(Some(ArmLayout::Equivalent(p)))
 }
 fn plan_with_pendant(g:&ChemicalGraphV1,oxygens:&BTreeSet<String>,pendant:bool)->Result<Option<CompoundOrganyl>,NamingFailure> {
  let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
@@ -570,13 +609,6 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
     let mut outside=carbons.difference(&ring).cloned().collect::<BTreeSet<_>>();
     let carriers=parts.sites.iter().map(|s|s.organyl.clone()).collect::<BTreeSet<_>>();
     if !carriers.is_subset(&outside) || carriers.len()!=parts.sites.len(){return Ok(None);}
-    // Saturated unbranched monoacids. Unlike arms cannot multiply.
-    for site in &parts.sites {
-        let acid=&parts.components[site.acid_component];
-        if g.atoms.iter().filter(|a|acid.contains(&a.id)&&a.id!=site.oxo).any(|a|
-            a.atomic_number!=6||adjacent(g,&a.id).iter().filter(|(n,_)|n.atomic_number==6).count()>2||
-            adjacent(g,&a.id).iter().any(|(n,k)|n.id!=site.oxo&&*k!=BondKind::Single)){return Ok(None);}
-    }
     let mut paths=Vec::new();
     for anchor in &ring {
         let mut next=adjacent(g,anchor).into_iter().filter(|(n,_)|outside.contains(&n.id)).map(|(n,_)|n.id.clone()).collect::<Vec<_>>();
@@ -612,8 +644,40 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
             }
         }
     }
+    select_chain(g, parts, &polyol, paths)
+}
+
+// P-65.6.3.3.4.2. Keep every junior ester intact as a substituent
+// while comparing the two chains of the fully recovered alcohol.
+pub(super) fn select_chain(
+    g: &ChemicalGraphV1,
+    parts: &EsterComponents,
+    polyol: &ChemicalGraphV1,
+    paths: Vec<Vec<String>>,
+) -> Result<Option<AlcoholPolyesterPlan>, NamingFailure> {
+    let carriers = parts.sites.iter().map(|s| &s.organyl).collect::<BTreeSet<_>>();
+    if carriers.len() != parts.sites.len() {
+        return Ok(None);
+    }
+    if !crate::english::plan::p45_5_simple_domain(g) {
+        return Ok(None);
+    }
+    // P-65.6.3.3.4.2. Branching and halogenation on an independent
+    // acid do not alter the number of alcohol attachment sites. Limit
+    // the comparison to saturated acyclic carbon acids bearing halides.
+    for site in &parts.sites {
+        let acid = &parts.components[site.acid_component];
+        let edges = g.bonds.iter().filter(|b| b.atoms.iter().all(|id| acid.contains(id)));
+        if edges.clone().count() + 1 != acid.len()
+            || edges.filter(|b| !b.atoms.contains(&site.oxo)).any(|b| b.kind != BondKind::Single)
+            || g.atoms.iter().filter(|a| acid.contains(&a.id) && a.id != site.oxo)
+                .any(|a| !matches!(a.atomic_number, 6 | 9 | 17 | 35 | 53))
+        {
+            return Ok(None);
+        }
+    }
     let ports=parts.sites.iter().map(|s|s.oxygen.clone()).collect();
-    let (paths,steps)=crate::english::plan::alcohol_parent_paths(&polyol,paths,&ports)?;
+    let (paths,steps)=crate::english::plan::alcohol_parent_paths(polyol,paths,&ports)?;
     let candidate=|path:&[String]|->Result<AlcoholPolyesterPlan,NamingFailure>{
         let mut keep=g.atoms.iter().map(|a|a.id.clone()).collect::<BTreeSet<_>>();
         let mut recovered=BTreeSet::new();
@@ -626,7 +690,7 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
         for a in &mut reference.atoms {if recovered.contains(&a.id){a.implicit_hydrogens=1;}}
         crate::engine::validate_public_graph_semantics(&reference)?;
         let mapped=crate::english::plan::plan_alcohol_chain_reference(&reference,path,&recovered)?.and_then(|p|p.structure)
-            .ok_or_else(||pending("pendant polyol requires a complete substituted ring prefix"))?;
+            .ok_or_else(||pending("alcohol chain requires a complete mapped prefix"))?;
         finish_alcohol_plan(g,parts,reference,recovered,AlcoholOrganylPlan::Simple(mapped))?
             .ok_or_else(||pending("missing pendant alcohol plan"))
     };
@@ -643,15 +707,22 @@ pub(super) fn competing_chains(g:&ChemicalGraphV1,parts:&EsterComponents,index:u
         }
         [left,right]=>{
             let (a,b)=(candidate(left)?,candidate(right)?);
-            // Both paths have exactly one ring prefix. With no other
-            // substituent, citation order cannot distinguish equal locants.
-            let key=|p:&AlcoholPolyesterPlan|p.alcohol.parent().map(|m|m.prefix_locant_key().0).ok_or_else(||pending("missing pendant parent"));
-            let (x,y)=(key(&a)?,key(&b)?);
-            if x.len()!=1||y.len()!=1{return Err(pending("expected a single mapped ring prefix per pendant chain"));}
-            match x.cmp(&y){
-                std::cmp::Ordering::Less=>(a,"P-45.2.2"),
-                std::cmp::Ordering::Greater=>(b,"P-45.2.2"),
-                std::cmp::Ordering::Equal=>(super::super::ester_assembly::preferred_finalist(g,a,b,|p|p.render(NameKind::Preferred))?,"P-45.5"),
+            let key = |plan: &AlcoholPolyesterPlan| {
+                plan.alcohol.parent().map(|m| m.prefix_locant_key())
+                    .ok_or_else(|| pending("missing mapped alcohol parent"))
+            };
+            let (x, xc) = key(&a)?;
+            let (y, yc) = key(&b)?;
+            let ordered = [
+                (y.len().cmp(&x.len()), "P-45.2.1"),
+                (x.cmp(&y), "P-45.2.2"),
+                (xc.cmp(&yc), "P-45.2.3"),
+            ];
+            match ordered.into_iter().find(|(o, _)| !o.is_eq()) {
+                Some((order, rule)) => (if order.is_lt() { a } else { b }, rule),
+                None => (super::super::ester_assembly::preferred_finalist(
+                    g, a, b, |p| p.render(NameKind::Preferred),
+                )?, "P-45.5"),
             }
         }
         _=>return Err(pending("no pendant alcohol parent survived")),

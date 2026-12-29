@@ -882,3 +882,160 @@ fn polyvalent_halo_arms_preserve_written_direction_and_valence() {
         assert!(name_to_structure(&x).is_err(), "{word}");
     }
 }
+
+#[test]
+fn competing_ether_arms_select_the_parent_before_assigning_ester_words() {
+    for (sm, word, rule) in [
+        (
+            "CC(=O)OCC(OC(C)=O)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl diacetate",
+            "P-44.1.1",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(C)=O",
+            "4-[2,3-bis(acetyloxy)propoxy]butane-1,2-diyl diacetate",
+            "P-44.3.2",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)CCOC(C)=O",
+            "4-[2,4-bis(acetyloxy)butoxy]butane-1,2-diyl diacetate",
+            "P-44.4.1.8",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)COCCC(OC(C)=O)COC(C)=O",
+            "4-[3,4-bis(acetyloxy)butoxy]-3-chlorobutane-1,2-diyl diacetate",
+            "P-45.2.1",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)COC(Cl)CC(OC(C)=O)COC(C)=O",
+            "4-[3,4-bis(acetyloxy)-1-chlorobutoxy]-3-chlorobutane-1,2-diyl diacetate",
+            "P-45.2.2",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Br)COCC(Cl)C(OC(C)=O)COC(C)=O",
+            "4-[3,4-bis(acetyloxy)-2-bromobutoxy]-3-chlorobutane-1,2-diyl diacetate",
+            "P-45.5",
+        ),
+        (
+            "CC(=O)OCC(OC(=O)CC)CCOCC(OC(C)=O)COC(C)=O",
+            "4-[2,3-bis(acetyloxy)propoxy]butane-1,2-diyl 1-acetate 2-propanoate",
+            "P-44.3.2",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Br)C(Cl)OC(Br)C(Cl)C(OC(C)=O)COC(C)=O",
+            "4-[3,4-bis(acetyloxy)-1-bromo-2-chlorobutoxy]-3-bromo-4-chlorobutane-1,2-diyl diacetate",
+            "P-45.2.3",
+        ),
+        (
+            "ClCC(=O)OCC(OC(C)=O)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl 2-acetate 1-chloroacetate",
+            "P-44.1.1",
+        ),
+        (
+            "ClCC(=O)OCC(OC(=O)CCl)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl bis(chloroacetate)",
+            "P-44.1.1",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(=O)CCl)COC(=O)CCl",
+            "4-{2,3-bis[(chloroacetyl)oxy]propoxy}butane-1,2-diyl diacetate",
+            "P-44.3.2",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(=O)C(C)C)COC(=O)C(C)C",
+            "4-{2,3-bis[(2-methylpropanoyl)oxy]propoxy}butane-1,2-diyl diacetate",
+            "P-44.3.2",
+        ),
+        (
+            "CC(=O)OCC(OC(C)=O)C(Cl)COCCC(OC(C)=O)COC(=O)CCl",
+            "4-{3-(acetyloxy)-4-[(chloroacetyl)oxy]butoxy}-3-chlorobutane-1,2-diyl diacetate",
+            "P-45.2.1",
+        ),
+        (
+            "CC(C)C(=O)OCC(OC(C)=O)COCCCCCOC(C)=O",
+            "3-{[5-(acetyloxy)pentyl]oxy}propane-1,2-diyl 2-acetate 1-(2-methylpropanoate)",
+            "P-44.1.1",
+        ),
+    ] {
+        let mut g = smiles::parse_smiles(sm).unwrap();
+        for _ in 0..2 {
+            let n = structure_to_name(
+                &g,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap_or_else(|e| panic!("{sm} {e:?}"));
+            assert_eq!(n.name, word, "{sm}");
+            assert!(n.decisions.iter().any(|d| d.source_section.contains(rule)));
+            g.atoms.rotate_left(4);
+            g.bonds.reverse();
+        }
+        let a = analyze_name(
+            &NameInput {
+                name: word.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            },
+            &Default::default(),
+        )
+        .unwrap_or_else(|e| panic!("{word} {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(
+            a.input_requirement.is_ok(),
+            "{word} {:?}",
+            a.input_requirement
+        );
+    }
+}
+#[test]
+fn competing_ether_arms_keep_junior_sources_and_ambiguous_allocations_distinct() {
+    let input = |word: &str| NameInput {
+        name: word.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    for (word, sm) in [
+        (
+            "3-[3,4-bis(acetyloxy)butoxy]propane-1,2-diyl diacetate",
+            "CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(C)=O",
+        ),
+        (
+            "4-[3,4-bis(acetyloxy)-2-chlorobutoxy]butane-1,2-diyl diacetate",
+            "CC(=O)OCC(OC(C)=O)C(Cl)COCCC(OC(C)=O)COC(C)=O",
+        ),
+    ] {
+        let gold = smiles::parse_smiles(sm).unwrap();
+        let a = analyze_name(&input(word), &Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&gold).unwrap());
+        assert!(a.input_requirement.is_err(), "{word}");
+    }
+    let mut unassigned = input("4-[2,3-bis(acetyloxy)propoxy]butane-1,2-diyl acetate propanoate");
+    unassigned.kind = None;
+    assert!(matches!(name_to_structure(&unassigned), Err(NamingFailure::Ambiguous { .. })));
+}
+
+#[test]
+fn competing_ether_arms_keep_unavailable_acid_selection_unresolved() {
+    let graph = smiles::parse_smiles("CC(=O)OCC(OC(C)=O)CCOCC(OC(C)=O)COC(=O)CO").unwrap();
+    let planned = english::ester_owner::plan_alcohol_polyester(&graph);
+    assert!(matches!(planned, Err(NamingFailure::Unresolved { .. })), "{planned:?}");
+    let options = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
+    assert!(matches!(structure_to_name(&graph, &options), Err(NamingFailure::Unresolved { .. })));
+}
+
+#[test]
+fn acid_local_locants_survive_when_equivalent_alcohol_sites_need_no_labels() {
+    let target = smiles::parse_smiles("CC(=O)OCCOC(=O)C(C)C").unwrap();
+    let input = NameInput {
+        name: "ethane-1,2-diyl acetate 2-methylpropanoate".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    };
+    let parsed = analyze_name(&input, &Default::default()).unwrap();
+    assert!(parsed.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(parsed.input_requirement.is_ok());
+    let options = NamingOptions { language: NamingLanguage::English, kind: NameKind::Preferred };
+    assert_eq!(structure_to_name(&target, &options).unwrap().name, input.name);
+}
