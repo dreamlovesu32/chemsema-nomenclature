@@ -1,6 +1,5 @@
 //! P-65.6.3.1-.2 ester definitions and general functional-class methodology.
 
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -23,67 +22,11 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     source(
-        "ethyl acetate",
-        NameKind::Preferred,
-        "CCOC(=O)C",
-        "P-65.6.3.2.1",
-        "functional-class",
-    ),
-    source(
-        "ethyl methyl butanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OCC",
-        "P-65.6.3.2.1",
-        "functional-class",
-    ),
-    source(
-        "methyl cyclohexanecarboxylate",
-        NameKind::Preferred,
-        "COC(=O)C1CCCCC1",
-        "P-65.6.3.2.1",
-        "functional-class",
-    ),
-    source(
         "methyl 4-ethylbenzene-1-sulfonate",
         NameKind::Preferred,
         "COS(=O)(=O)c1ccc(CC)cc1",
         "P-65.6.3.2.1",
         "functional-class",
-    ),
-    source(
-        "3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide",
-        NameKind::Preferred,
-        "CCOC(=O)CC[N+](C)(C)C.[Br-]",
-        "P-65.6.3.2.3",
-        "chain-prefix",
-    ),
-    source(
-        "[2-(ethoxycarbonyl)ethyl]tri(methyl)ammonium bromide",
-        NameKind::Systematic,
-        "CCOC(=O)CC[N+](C)(C)C.[Br-]",
-        "P-65.6.3.2.3",
-        "alkoxycarbonyl-prefix",
-    ),
-    source(
-        "(3-ethoxy-3-oxopropyl)tri(methyl)azanium bromide",
-        NameKind::Retained,
-        "CCOC(=O)CC[N+](C)(C)C.[Br-]",
-        "P-65.6.3.2.3",
-        "general-chain-prefix",
-    ),
-    source(
-        "3-(benzoyloxy)propanoic acid",
-        NameKind::Preferred,
-        "O=C(O)CCOC(=O)c1ccccc1",
-        "P-65.6.3.2.3",
-        "acyloxy",
-    ),
-    source(
-        "3-[(phenylcarbonyl)oxy]propanoic acid",
-        NameKind::Systematic,
-        "O=C(O)CCOC(=O)c1ccccc1",
-        "P-65.6.3.2.3",
-        "compound-acyloxy",
     ),
     source(
         "2-(acetyloxy)ethane-1-sulfonic acid",
@@ -98,20 +41,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "CC(=O)OCCS(=O)(=O)O",
         "P-65.6.3.2.3",
         "contracted-acyloxy",
-    ),
-    source(
-        "methyl 4-(phenoxysulfinothioyl)naphthalene-1-carboxylate",
-        NameKind::Preferred,
-        "COC(=O)c1ccc2ccccc2c1S(=S)Oc1ccccc1",
-        "P-65.6.3.2.3",
-        "functional-class-plus-prefix",
-    ),
-    source(
-        "methyl 4-[(phenylsulfanyl)sulfonyl]naphthalene-1-carboxylate",
-        NameKind::Preferred,
-        "COC(=O)c1ccc2ccccc2c1S(=O)(=O)Sc1ccccc1",
-        "P-65.6.3.2.3",
-        "functional-class-plus-prefix",
     ),
     source(
         "ethyl 2-[(ethoxycarbonyl)oxy]-4,4-dimethyl-3-oxopentanoate",
@@ -147,20 +76,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "O=C(O)COC(=O)c1nc2ccccc2cc1",
         "P-65.6.3.2.3",
         "compound-acyloxy",
-    ),
-    source(
-        "tert-butyl octanoate",
-        NameKind::Preferred,
-        "CCCCCCCC(=O)OC(C)(C)C",
-        "P-65.6.3.3.1",
-        "monoester",
-    ),
-    source(
-        "1,1-dimethylethyl octanoate",
-        NameKind::Systematic,
-        "CCCCCCCC(=O)OC(C)(C)C",
-        "P-65.6.3.3.1",
-        "monoester-alternative",
     ),
     source(
         "S-(2-cyanoethyl) cyclohexanesulfinothioate",
@@ -224,13 +139,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             return Ok(result(source));
         }
     }
-    if kind == NameKind::Preferred {
-        match super::functional::name_p65_simple_monoester(graph) {
-            Ok(Some(result)) => return Ok(result),
-            Ok(None) | Err(NamingFailure::Unsupported { .. }) => {}
-            Err(error) => return Err(error),
-        }
-    }
     Err(unsupported(
         "graph is not a directly reviewed P-65.6.3.1-.2 ester",
     ))
@@ -247,77 +155,18 @@ pub(crate) fn parse_p65_6_3_2_ester(
             ),
         });
     }
-    if kind == NameKind::Preferred {
-        if let Some(graph) = parse_linear_monoester(name)? {
-            let named = super::functional::name_p65_simple_monoester(&graph)?
-                .ok_or_else(|| invalid("generated P-65.6.3.3.1 graph is not a monoester"))?;
-            if named.name != name {
-                return Err(NamingFailure::InvalidInput {
-                    message: format!(
-                        "{name} is not the preferred P-65.6.3.3.1 form; use {}",
-                        named.name
-                    ),
-                });
-            }
-            return Ok(P65632ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
-    }
     let source = SOURCE_NAMES
         .iter()
         .find(|source| source.name == name && source.kind == kind)
         .ok_or_else(|| unsupported("name is not a directly reviewed P-65.6.3.1-.2 ester"))?;
     let graph = source_graph(source)?;
-    let named = name_with_kind(&graph, kind)?;
+    let named = result(source);
     Ok(P65632ParseResult {
         graph,
         canonical_name: named.name,
         decisions: named.decisions,
         kind,
     })
-}
-
-fn parse_linear_monoester(name: &str) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    let Some((organyl, anion)) = name.split_once(' ') else {
-        return Ok(None);
-    };
-    let Some(organyl_root) = organyl.strip_suffix("yl") else {
-        return Ok(None);
-    };
-    let Some(anion_root) = anion.strip_suffix("anoate") else {
-        return Ok(None);
-    };
-    let Some(alcohol_carbons) = ALKANE_ROOTS
-        .iter()
-        .position(|root| *root == organyl_root)
-        .filter(|count| *count > 0)
-    else {
-        return Ok(None);
-    };
-    let Some(acid_carbons) = ALKANE_ROOTS
-        .iter()
-        .position(|root| *root == anion_root)
-        .filter(|count| *count > 0)
-    else {
-        return Ok(None);
-    };
-
-    // P-65.6.1 and P-65.6.3.3.1: reconstruct R-C(=O)-O-R' from the
-    // independently parsed acid-anion and monovalent organyl components.
-    // The generated SMILES is an internal graph-construction notation, not a
-    // source-example lookup.
-    let smiles = format!(
-        "{}(=O)O{}",
-        "C".repeat(acid_carbons),
-        "C".repeat(alcohol_carbons)
-    );
-    crate::smiles::parse_smiles(&smiles)
-        .map(Some)
-        .map_err(invalid)
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -332,13 +181,7 @@ fn result(source: &SourceName) -> NamingResult {
         "functional-class" => {
             "cited the monovalent organyl component before the acid-derived anion name in functional-class nomenclature"
         }
-        "chain-prefix" => {
-            "preferred the terminal alkoxy plus oxo chain-prefix method in the senior charged-parent name"
-        }
-        "alkoxycarbonyl-prefix" | "general-chain-prefix" => {
-            "retained a printed general ester-prefix alternative without promoting it to the preferred name"
-        }
-        "acyloxy" | "functional-class-plus-prefix" | "mixed-prefix" => {
+        "acyloxy" | "mixed-prefix" => {
             "expressed a subordinate ester group by the applicable acyloxy or carbonyl-oxy prefix while the senior group supplied the suffix"
         }
         "compound-acyloxy" | "retained-acyloxy" | "contracted-acyloxy" => {
@@ -346,9 +189,6 @@ fn result(source: &SourceName) -> NamingResult {
         }
         "monoester" => {
             "placed the monohydroxylic organyl component before the monobasic-acid anion name to form the preferred monoester functional-class name"
-        }
-        "monoester-alternative" => {
-            "retained the printed systematic organyl alternative without displacing the preferred retained substituent name"
         }
         _ => unreachable!(),
     };
@@ -403,12 +243,22 @@ mod tests {
 
     #[test]
     fn linear_monoesters_are_generated_from_both_name_components() {
-        for name in ["methyl propanoate", "ethyl butanoate", "propyl pentanoate"] {
-            let parsed = parse_p65_6_3_2_ester(name, NameKind::Preferred).unwrap();
-            assert_eq!(
-                name_p65_6_3_2_ester_preferred(&parsed.graph).unwrap().name,
-                name
-            );
+        // P-65.6.3.3.1: a direct AST binds the organyl and acid
+        // components, including non-PIN systematic anion spelling.
+        for (word,sm,general) in [
+            ("methyl propanoate","CCC(=O)OC",false),
+            ("ethyl butanoate","CCCC(=O)OCC",false),
+            ("propyl pentanoate","CCCCC(=O)OCCC",false),
+            ("ethyl ethanoate","CC(=O)OCC",true),
+        ] {
+            let parsed=super::super::organic_parser::parse_organic_name(word).unwrap().unwrap();
+            assert!(!parsed.ast.unqualified_syntax);
+            assert_eq!(parsed.ast.general_form,general);
+            let target=crate::smiles::parse_smiles(sm).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+            let plan=super::super::plan::plan_organic_graph(&target).unwrap().unwrap();
+            let named=plan.structure.unwrap().render().unwrap();
+            assert_eq!(named.name,if general {"ethyl acetate"}else{word});
         }
     }
 }

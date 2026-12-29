@@ -2608,6 +2608,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(named)=crate::english::nitrile_ester::name(graph)? {
             return finish_public_name_result(named,options.kind);
         }
+        // P-65.6.3.2.3/P-25.3.3.1.1: number the complete fused parent.
+        if let Some(named)=crate::english::ester_owner::fused_carboxylate::name(graph)? {
+            return finish_public_name_result(named,options.kind);
+        }
         if let Some(named)=crate::english::ester_owner::name_steroid_ester(graph, options.kind)? {
             return finish_public_name_result(named,options.kind);
         }

@@ -139,8 +139,20 @@ pub(crate) fn plan_amine_site(
     let valence = if charge == 0 { 3 } else { 4 };
     // P-62.2.2/P-62.6.1: neutral N has three total bonds/H and N(+1)
     // has four. A zero-H site needs no fictitious removable hydron.
+    // P-62.6.1/P-65.6.3.2.3: charge on the actual tetravalent
+    // nitrogen establishes a suffix even in the presence of an ester.
+    // Only admit oxygens accounted for by the reviewed ester operation.
+    let mut ester_oxygens=std::collections::BTreeSet::new();
+    if charge==1 && graph.atoms.iter().any(|a|a.atomic_number==8) {
+        let facts=crate::chemistry::functional_occurrences(graph).map_err(|message|NamingFailure::InvalidInput{message})?;
+        for f in facts {
+            if let crate::chemistry::FunctionalOccurrence::Ester{oxo,oxygen,..}=f {
+                ester_oxygens.extend([oxo,oxygen]);
+            }
+        }
+    }
     if reference.atoms.iter().any(|a| {
-        !matches!(a.atomic_number, 6 | 7 | 9 | 17 | 35 | 53)
+        (!matches!(a.atomic_number, 6 | 7 | 9 | 17 | 35 | 53) && !ester_oxygens.contains(&a.id))
             || (a.id != nitrogen.id && a.formal_charge != 0)
     }) {
         return Ok(None);
@@ -187,7 +199,7 @@ pub(crate) fn plan_amine_site(
     // actual deprotonation of a zero-H quaternary nitrogen; input stays intact.
     site.formal_charge = 0;
     site.implicit_hydrogens = 2;
-    let Some(plan) = primary_amine_parent(&reference, &nitrogen.id)? else {
+    let Some(plan) = primary_amine_parent(&reference, &nitrogen.id, charge==1)? else {
         return Ok(None);
     };
     let precursor = plan.structure.unwrap();
@@ -264,8 +276,9 @@ fn select_amine_residues(
         return Ok(None);
     }
     let mut plans = Vec::new();
+    let ionic = g.atoms.iter().any(|a| a.id == nitrogen && a.formal_charge == 1);
     for sub in &residues {
-        plans.push(classified_n_residue(sub, nitrogen)?);
+        plans.push(classified_n_residue(sub, nitrogen, ionic)?);
     }
     if plans.iter().all(Option::is_none) {
         return Ok(None);
@@ -403,8 +416,8 @@ fn select_amine_residues(
 
 // P-62.2.2/P-73.1.2: a unique neutral NH2 carrier is a real primary
 // reference; the ordinary functional carbon-tree parent is shared with ions.
-fn primary_amine_parent(graph:&ChemicalGraphV1,nitrogen:&str)->Result<Option<super::preferred::NameConstructionPlan>,NamingFailure> {
-    if graph.atoms.iter().filter(|a|a.atomic_number==7).count()==1 {
+fn primary_amine_parent(graph:&ChemicalGraphV1,nitrogen:&str,ionic:bool)->Result<Option<super::preferred::NameConstructionPlan>,NamingFailure> {
+    if !(ionic&&graph.atoms.iter().any(|a|a.atomic_number==8)) && graph.atoms.iter().filter(|a|a.atomic_number==7).count()==1 {
         plan_organic_graph(graph)
     } else {plan_organic_graph_for_aminium_site(graph,nitrogen)}
 }
@@ -413,11 +426,17 @@ fn primary_amine_parent(graph:&ChemicalGraphV1,nitrogen:&str)->Result<Option<sup
 fn classified_n_residue(
     graph: &ChemicalGraphV1,
     nitrogen: &str,
+    ionic:bool,
 ) -> Result<Option<MappedNamePlan>, NamingFailure> {
     use super::plan::{GroupRole, ParentFamily};
-    Ok(primary_amine_parent(graph, nitrogen)?
+    Ok(primary_amine_parent(graph, nitrogen,ionic)?
         .and_then(|p| p.structure)
         .filter(|p| {
+            if ionic && p.groups().iter().any(|a|a.role==GroupRole::EsterPrefix) {
+                return matches!(p.parent_family(),ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
+                    &&p.groups()[0].role==GroupRole::PrincipalAmine
+                    &&p.groups()[1..].iter().all(|a|a.role==GroupRole::EsterPrefix);
+            }
             p.parent_family() == ParentFamily::AnilineParent
                 || (matches!(
                     p.parent_family(),
@@ -543,7 +562,7 @@ fn amino_children(
             .find(|a| a.id == nitrogen)
             .unwrap()
             .implicit_hydrogens = 2;
-        let Some(plan) = classified_n_residue(&reference, nitrogen)? else {
+        let Some(plan) = classified_n_residue(&reference, nitrogen,false)? else {
             return Ok(None);
         };
         let atoms = plan

@@ -3343,42 +3343,6 @@ fn name_simple_monoester(
     Ok(Some(result))
 }
 
-/// P-65.6.3.3.1 public module bridge for the generative simple-monoester
-/// operation.  The P-65 route and the general oxygen-function route must call
-/// the same structural recognizer instead of maintaining separate example
-/// registries.
-pub(super) fn name_p65_simple_monoester(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<NamingResult>, NamingFailure> {
-    graph
-        .validate()
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if graph.components.len() != 1
-        || graph.atoms.iter().any(|atom| {
-            !matches!(atom.atomic_number, 6 | 8)
-                || atom.formal_charge != 0
-                || atom.radical != RadicalState::None
-        })
-    {
-        return Ok(None);
-    }
-    let by_id = graph
-        .atoms
-        .iter()
-        .enumerate()
-        .map(|(index, atom)| (atom.id.as_str(), index))
-        .collect::<std::collections::HashMap<_, _>>();
-    let mut adjacency = vec![Vec::<(usize, BondKind)>::new(); graph.atoms.len()];
-    for bond in &graph.bonds {
-        let left = by_id[bond.atoms[0].as_str()];
-        let right = by_id[bond.atoms[1].as_str()];
-        adjacency[left].push((right, bond.kind));
-        adjacency[right].push((left, bond.kind));
-    }
-    validate_valence(graph, &adjacency)?;
-    name_simple_monoester(graph, &adjacency)
-}
-
 fn reaches_without_node(
     adjacency: &[Vec<(usize, BondKind)>],
     start: usize,

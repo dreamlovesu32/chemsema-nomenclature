@@ -71,7 +71,10 @@ pub(super) fn has_ester_prefix(s:&SubstituentAttachment)->bool {
     match &s.structure {
         SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {child,..}=>matches!(child.structure,SubstituentStructure::Acyl {..})||has_ester_prefix(child),
-        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_ester_prefix),
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_ester_prefix)
+            || branches.iter().any(|oxo|matches!(oxo.structure,SubstituentStructure::Oxo {..})
+                && branches.iter().any(|a|a.parent_atom==oxo.parent_atom && matches!(a.structure,
+                    SubstituentStructure::ChalcogenEther {atomic_number:8,..}|SubstituentStructure::Alkoxy {..}))),
         _=>false,
     }
 }
@@ -1845,7 +1848,11 @@ impl MappedNamePlan {
         if principal_role==Some(GroupRole::PrincipalAcid)&&self.substituents.iter().any(has_ester_prefix) {
             result.decisions.push(decision("P-65.6.3.2.3","expressed complete actual ester prefixes in their original carbonyl-bound or oxygen-bound direction, including recursive children"));
         }
-        if self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||principal_role==Some(GroupRole::PrincipalAcid)&&self.substituents.iter().any(has_ester_prefix) {
+        if principal_role==Some(GroupRole::PrincipalAmine) && ionic_nitrogens.is_some()
+            && (self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||n_substituents.iter().any(has_ester_prefix)) {
+            result.decisions.push(decision("P-65.6.3.2.3","retained the aminium suffix and mapped the ester on its actual parent or N-bound residue"));
+        }
+        if principal_role==Some(GroupRole::PrincipalAcid)&&(self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix)||self.substituents.iter().any(has_ester_prefix)) {
             // P-65.6.3.3.5/.6: distinguish a partial ester of the same
             // C-C acid component from acyloxy on another acid component.
             let mut component=BTreeSet::new();let mut pending=self.groups.iter().filter_map(|g|match &g.occurrence {
@@ -2463,6 +2470,10 @@ fn plan_organic_graph_on_path(
         if acids.iter().any(|a|matches!(a,FunctionalOccurrence::Carboxyl {carbon,..} if !component.contains(carbon))){return Ok(None);}
     }
     let neutral_polyacids=acids.len()>1 && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
+    // P-62.6.1/P-65.6.3.2.3: only the explicit ionic reference
+    // can give an aminium suffix priority over a neutral ester.
+    let aminium_ester=ionic_nitrogens.is_some_and(|n|n.len()==1)
+        && acids.is_empty() && matches!(esters.as_slice(),[FunctionalOccurrence::Ester{..}]);
     // P-41/P-65.6.3.2.3/.3.5: free acid groups remain principal;
     // ordinary ester occurrences are subordinate mapped operations.
     // The existing one-acid ionic reference may participate only at its
@@ -2492,10 +2503,10 @@ fn plan_organic_graph_on_path(
             return Ok(None);
         }
     }
-    let principal_class = match context {
+    let principal_class = if aminium_ester {Some("amines")} else {match context {
         ParentRoleContext::FunctionalPrefix(scope)=>Some(match scope.role {GroupRole::PrincipalAcid=>"acids",GroupRole::PrincipalAmide=>"amides",GroupRole::PrincipalAlcohol=>"hydroxy compounds",_=>unreachable!("typed functional prefix scope has an unsupported role")}),
         _=>principal_functional_class(graph,&facts),
-    };
+    }};
     let mut excluded = BTreeSet::new();
     let mut groups = Vec::new();
     let mut substituents = Vec::new();
@@ -2703,11 +2714,11 @@ fn plan_organic_graph_on_path(
         // never reclassify the exact principal amide port itself.
         if !carbamoyl_prefix::incorporate(graph,&groups,forced_path,&mut excluded,&mut substituents)? {return Ok(None);}
     }
-    if partial_ester_roles {
+    if partial_ester_roles || aminium_ester {
         // P-65.6.3.2.3: this incorporated-carbon join retains one actual
         // C-C mother component. External acyloxy/alkoxycarbonyl owners are
         // not replaced by an invented oxo on an unrelated parent atom.
-        let anchor=groups.iter().find(|g|g.role==GroupRole::PrincipalAcid).unwrap().parent_atom.clone();
+        let anchor=groups.iter().find(|g|g.role.is_principal()).unwrap().parent_atom.clone();
         let mut component=BTreeSet::new();let mut pending=vec![anchor];
         while let Some(id)=pending.pop() {
             if !component.insert(id.clone()) {continue;}
@@ -2721,7 +2732,7 @@ fn plan_organic_graph_on_path(
             // P-65.6.3.2.3: a carbonyl outside this C-C component may
             // be an O-bound acyl child. Its complete carrier operation below
             // must account for it; it cannot become oxo on this parent.
-            if !component.contains(carbon) {continue;}
+            if !component.contains(carbon) {if aminium_ester{return Ok(None);}continue;}
             // P-44/P-46: an off-path ester remains in its complete carbon
             // child. Failure to represent that child must still block PIN.
             if forced_path.is_some_and(|path|!path.contains(carbon)) {continue;}
@@ -2978,14 +2989,17 @@ fn plan_organic_graph_on_path(
     } else if let Some(suffix_c) = &suffix_carbon {
         let mut ring = carbons.clone();
         ring.remove(suffix_c);
-        // P-65.6.3.3.1/P-65.1.1: a carbon substituent on benzoate
-        // is not part of its six-membered parent. Keep the detached
-        // organyl out of this skeleton and map all pendant atoms below.
-        if ring.len()>6 && groups.iter().any(|a|a.role==GroupRole::PrincipalEster
-            && matches!(a.occurrence,FunctionalOccurrence::Ester {..})) {
-            let Some(core)=crate::chemistry::simple_carbon_cycle(graph,&ring).map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};
-            ring=core.into_iter().collect();
-        }
+        // P-65.6.3.3.1: keep the detached organyl out of
+        // the acid skeleton. Use the same physical cycle for both
+        // aromatic and saturated parents, including pendant groups.
+        let ester_cycle = if matches!(groups.first(),Some(GroupAssignment {
+            role:GroupRole::PrincipalEster,occurrence:FunctionalOccurrence::Ester {..},..
+        })) {
+            let Some(cycle)=crate::chemistry::simple_carbon_cycle(graph,&ring)
+                .map_err(|message|NamingFailure::InvalidInput {message})? else{return Ok(None);};
+            ring=cycle.iter().cloned().collect();
+            Some(cycle)
+        } else {None};
         let attached = neighbors(graph, suffix_c)
             .into_iter()
             .filter(|(a, k)| ring.contains(*a) && *k == BondKind::Single)
@@ -2993,12 +3007,19 @@ fn plan_organic_graph_on_path(
         if attached.len() != 1 {
             return Ok(None);
         }
-        let Some(path) = benzene_cycle(graph, &ring, attached[0].0) else {
-            return Ok(None);
-        };
+        let (family,path) = if let Some(path) = benzene_cycle(graph, &ring, attached[0].0) {
+            (if principal_class==Some("amides") {ParentFamily::BenzamideParent}else{ParentFamily::BenzoicParent}, path)
+        } else if let Some(mut cycle) = ester_cycle {
+            // P-65.6.3.2.1/P-65.1.2.2: only a saturated carbon cycle
+            // bearing the carbonyl directly can take this external suffix.
+            let Some(start) = cycle.iter().position(|a|a==attached[0].0) else {return Ok(None);};
+            if graph.bonds.iter().any(|b| b.kind!=BondKind::Single && b.atoms.iter().all(|a|ring.contains(a))) {return Ok(None);}
+            cycle.rotate_left(start);
+            (ParentFamily::SaturatedCarbonRing,cycle)
+        } else {return Ok(None);};
         excluded.insert(suffix_c.clone());
         groups[0].parent_atom = path[0].clone();
-        (if principal_class==Some("amides") {ParentFamily::BenzamideParent}else{ParentFamily::BenzoicParent}, path)
+        (family,path)
     } else if groups.first().is_some_and(|g|g.role==GroupRole::PrincipalAlcohol) {
         // P-63.1.1/.2: a physical mono/polyol cycle has its own
         // complete suffix set; all starts/directions are considered later.
@@ -3054,7 +3075,8 @@ fn plan_organic_graph_on_path(
     accounted.extend(parent.iter().cloned());
     // P-44/P-46: all actual off-path components are mapped branches.
     // The ester O-side organyl remains outside the numbered carbon parent.
-    if forced_path.is_some() || matches!(family,ParentFamily::PhenolParent|ParentFamily::BenzoicParent) {
+    if forced_path.is_some() || matches!(family,ParentFamily::PhenolParent|ParentFamily::BenzoicParent)
+        || family==ParentFamily::SaturatedCarbonRing && principal_class==Some("esters") {
         let allowed=graph.atoms.iter().map(|a|a.id.clone()).filter(|id|!parent.contains(id)&&!excluded.contains(id)).collect::<BTreeSet<_>>();
         for carbon in &path {
             for (root,kind) in neighbors(graph,carbon) {

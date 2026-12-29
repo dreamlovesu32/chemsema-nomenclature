@@ -382,6 +382,7 @@ fn interpret_mapped_organic_ast_in_context(
     let ester_prefix=contains_ester_prefix(&ast.prefixes);
     let amide_prefix=contains_amide_prefix(&ast.prefixes);
     let terminal=ast.principal.external_terminal_role().is_some()
+        ||ast.family==ParentFamily::SaturatedCarbonRing && matches!(ast.principal,OrganicPrincipalAst::Ester {..})
         ||matches!(ast.principal,OrganicPrincipalAst::Amide {..})&&!ast.nitrogen_children.is_empty()
         ||ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Carboxy {..}))
         ||ester_prefix&&matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {..}|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile);
@@ -1225,6 +1226,17 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
     }
+    // P-65.6.3.2.1: apply the acid suffix grammar to the
+    // anion word and bind the independently parsed organyl to oxygen.
+    if let Some(child)=&alkyl && ester_double==8 && ester_carrier==8
+        && let Some(t)=external_suffix_tokens_with_substitution(body,"carboxylate",3,false)?
+            .into_iter().find(|t|t.family==ParentFamily::SaturatedCarbonRing && t.locants==[1])
+    {
+        source_writing_qualified &= t.qualified;
+        parent=Some((t.prefix,t.family,t.carbons,OrganicPrincipalAst::Ester {
+            organyl:Box::new(child.unit.clone()),double_chalcogen:8,carrier:8
+        },t.general));
+    }
     if let Some(child) = &alkyl {
         for (suffix, family, n, general) in [
             ("benzoate", ParentFamily::BenzoicParent, 6, false),
@@ -1505,6 +1517,7 @@ fn finish_selected_organic_ast(
                 // P-65.6.3.3.1: esterification retains the benzoic
                 // parent's carbon prefixes and their ring positions.
                 ||matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {carrier:8,double_chalcogen:8,..})&&family==ParentFamily::BenzoicParent
+                ||matches!(principal,OrganicPrincipalAst::Ester {..})&&family==ParentFamily::SaturatedCarbonRing
                 ||matches!(principal,OrganicPrincipalAst::Amide {..})&&family==ParentFamily::BenzamideParent
                 ||removed_h_sites.is_some()&&matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
                 ||principal.external_locants().is_some()
@@ -2394,7 +2407,7 @@ fn interpret_organic_ast_with_group(
             principal_group=Some(OrganicPrincipalGroupAtoms::Polyacid {sites});
         }
         OrganicPrincipalAst::Acid | OrganicPrincipalAst::Ester { .. } => {
-            let c = if ast.family == ParentFamily::BenzoicParent {
+            let c = if ast.family == ParentFamily::BenzoicParent || ast.family==ParentFamily::SaturatedCarbonRing && matches!(ast.principal,OrganicPrincipalAst::Ester {..}) {
                 let c = add(&mut g, 6);
                 bond(&mut g, 0, c, BondKind::Single);
                 c
@@ -3147,7 +3160,9 @@ pub(super) fn analyze_parsed_organic_name(
     // P-63.1.2/P-44/P-14: the OH source is proved by its typed
     // suffix identities, selected parent map and independent writing rules.
     let hydroxy=matches!(parsed.ast.principal,OrganicPrincipalAst::Alcohol {..}|OrganicPrincipalAst::Polyol {..});
-    let terminal=parsed.ast.principal.external_terminal_role().is_some()||matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..})&&!parsed.ast.nitrogen_children.is_empty()
+    let terminal=parsed.ast.principal.external_terminal_role().is_some()
+        ||parsed.ast.family==ParentFamily::SaturatedCarbonRing && matches!(parsed.ast.principal,OrganicPrincipalAst::Ester {..})
+        ||matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {..})&&!parsed.ast.nitrogen_children.is_empty()
         ||contains_ester_prefix(&parsed.ast.prefixes)||contains_amide_prefix(&parsed.ast.prefixes);
     let input_is_preferred=preferred.as_ref().ok().map(|r|!parsed.ast.unqualified_syntax&&!parsed.ast.general_form&&(hydroxy||terminal||r.name==name));
     OrganicNameAnalysis {
@@ -3373,12 +3388,32 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::AminoOxy {..}|OrganicPrefixAst::Carbamoyl {..}|OrganicPrefixAst::Carboxy {..}|OrganicPrefixAst::Cyano {..}|OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxycarbonyl {..}|OrganicPrefixAst::Acyloxy {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
     // candidates only as a source property; never gate graph construction.
-    let (branch_qualified,amide_general)={
+    let (branch_qualified,terminal_general)={
         let (g,root)=carbon_residue_graph_at(carbons,attachment_locant,order,parent_multiple_bonds,&ast.prefixes)?;
         let written=g.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
         let preferred=super::rooted_residue::source_path_qualified(&g,&root,&written,order);
         let general=!preferred&&contains_amide_prefix(&ast.prefixes)&&super::plan::carbamoyl_prefix::terminal_extensions(&g,&written)?.iter().any(|x|super::rooted_residue::source_path_qualified(&g,&root,x,order));
-        (preferred||general,general)
+        // P-65.6.3.2.3: a terminal alkoxycarbonyl prefix is a
+        // General alternative only if adding that actual ester carbon
+        // proves the complete rooted parent. No internal path may be lost.
+        let mut ester_general=false;
+        if !preferred && !general && ast.prefixes.iter().any(|p|
+            matches!(p,OrganicPrefixAst::Alkoxycarbonyl{locant,..} if *locant==carbons))
+            && let Some(last)=written.last()
+        {
+            for f in crate::chemistry::functional_occurrences(&g).map_err(|m|invalid(&m))? {
+                let crate::chemistry::FunctionalOccurrence::Ester{carbon,..}=f else{continue;};
+                if written.contains(&carbon)||!g.bonds.iter().any(|b|b.kind==crate::graph::BondKind::Single
+                    &&b.atoms.contains(last)&&b.atoms.contains(&carbon)) {continue;}
+                let mut path=written.clone();
+                path.push(carbon);
+                if super::rooted_residue::source_path_qualified(&g,&root,&path,order) {
+                    ester_general=true;
+                    break;
+                }
+            }
+        }
+        (preferred||general||ester_general,general||ester_general)
     };
     // P-57.1.2: a valid systematic expansion of this retained preferred
     // prefix remains General; source spelling is independent of its graph.
@@ -3388,7 +3423,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds:parent_multiple_bonds.to_vec(),order,prefixes:ast.prefixes},
         // P-58.1/P-63.2.2.2: wrappers retain General-only component
         // properties independently of the selected preferred rendering.
-        general_form:general_form||retained_general||ast.general_form||amide_general,syntax_without_parent_selection:qualified && !ast.unqualified_syntax,syntax_qualified:qualified && branch_qualified && !ast.unqualified_syntax}))
+        general_form:general_form||retained_general||ast.general_form||terminal_general,syntax_without_parent_selection:qualified && !ast.unqualified_syntax,syntax_qualified:qualified && branch_qualified && !ast.unqualified_syntax}))
 }
 
 // P-61.3.2.1/P-16.5.1.3.1: parse complete parent-prefix units; grouping

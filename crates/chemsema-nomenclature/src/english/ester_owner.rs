@@ -58,6 +58,8 @@ pub(crate) use alcohol_polyester::{AlcoholOrganylPlan,plan_alcohol_organyl,writt
 mod polyester_network;
 #[path="replacement_ester.rs"]
 pub(super) mod replacement;
+#[path="fused_carboxylate.rs"]
+pub(crate) mod fused_carboxylate;
 #[path="steroid_ester.rs"]
 pub(super) mod steroid;
 pub(crate) use steroid::name as name_steroid_ester;
@@ -76,7 +78,7 @@ pub use polyester_network::EsterNetworkPlan;
 pub(crate) use polyester_network::plan_network;
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Steroid,Partial,HydroxyAcid,Imidate,Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
+pub enum EsterOwnerFamily {FusedCarboxylate,Steroid,Partial,HydroxyAcid,Imidate,Carbonic,Cyclic,CarboxylicPolyester,AlcoholPolyester,Network,Heteroaryl,Replacement,Phane,MultipliedBenzoate,DioylBridge,Hydropyridine}
 #[derive(Debug,Clone)]
 pub enum EsterOwnerConstruction {Imidate(ImidatePlan),Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan),AlcoholPolyester(AlcoholPolyesterPlan),Network(EsterNetworkPlan),Heteroaryl(HeteroarylEsterPlan),Replacement(ReplacementEsterPlan),Phane(PhaneEsterPlan),MultipliedBenzoate(MultipliedBenzoatePlan),DioylBridge(DioylBridgePlan),Hydropyridine(HydropyridinePlan)}
 impl EsterOwnerConstruction {
@@ -288,6 +290,7 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 }
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
+    if let Some(source)=fused_carboxylate::read(name)? {return Ok(Some(source));}
     if let Some(source)=steroid::read(name)? {return Ok(Some(source));}
     if let Some(source)=hydroxy_acid::read(name)? {return Ok(Some(source));}
     if let Some(source)=partial::read(name)? {return Ok(Some(source));}

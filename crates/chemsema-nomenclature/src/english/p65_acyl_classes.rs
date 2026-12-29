@@ -439,6 +439,10 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     {
         general = true;
         base.into()
+    } else if word == "phenylcarbonyl" {
+        // P-34.2/P-65.6.3.2.3: compound General prefix for benzoyl.
+        general = true;
+        "benzoic acid".into()
     } else if let Some(prefix) = word.strip_suffix("benzenecarbonyl") {
         general = true;
         format!("{prefix}benzoic acid")
@@ -480,7 +484,7 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     // do not turn the original bare vocabulary word into a compound prefix.
     let bare_retained=super::functional::p65_1_7_acyl_group_rule(word).is_ok_and(|r|
         matches!(r.kind,super::functional::P6517AcylGroupKind::RetainedPreferred|super::functional::P6517AcylGroupKind::RetainedGeneralOnly));
-    let compound = !amino_source && !matches!(word,"oxalo"|"oxamoyl") && !bare_retained && !ast.prefixes.is_empty();
+    let compound = word == "phenylcarbonyl" || !amino_source && !matches!(word,"oxalo"|"oxamoyl") && !bare_retained && !ast.prefixes.is_empty();
     let general = general || ast.general_form;
     let partial_acyl=word.ends_with("oxamoyl")||ast.prefixes.iter().any(|p|matches!(p,super::organic_parser::OrganicPrefixAst::Carboxy {..}));
     // P-65.1.2.2.3/P-65.1.7.1: a partial-acyl source must not

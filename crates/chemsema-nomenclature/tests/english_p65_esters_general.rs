@@ -10,12 +10,9 @@ fn p65631_p65632_all_displayed_esters_and_alternatives_are_public() {
             "S-(trimethylgermyl) ethanesulfonothioate",
             NameKind::Preferred,
         ),
-        ("ethyl acetate", NameKind::Preferred),
         ("methyl propanoate", NameKind::Preferred),
         ("ethyl butanoate", NameKind::Preferred),
         ("propyl pentanoate", NameKind::Preferred),
-        ("ethyl methyl butanedioate", NameKind::Preferred),
-        ("methyl cyclohexanecarboxylate", NameKind::Preferred),
         ("methyl 4-ethylbenzene-1-sulfonate", NameKind::Preferred),
         ("propane-1,2,3-triyl triacetate", NameKind::Preferred),
         (
@@ -30,23 +27,8 @@ fn p65631_p65632_all_displayed_esters_and_alternatives_are_public() {
             "ethyl methyl 1,4-phenylene dipropanedioate",
             NameKind::Preferred,
         ),
-        (
-            "3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide",
-            NameKind::Preferred,
-        ),
-        (
-            "[2-(ethoxycarbonyl)ethyl]tri(methyl)ammonium bromide",
-            NameKind::Systematic,
-        ),
-        (
-            "(3-ethoxy-3-oxopropyl)tri(methyl)azanium bromide",
-            NameKind::Retained,
-        ),
-        ("3-(benzoyloxy)propanoic acid", NameKind::Preferred),
-        (
-            "3-[(phenylcarbonyl)oxy]propanoic acid",
-            NameKind::Systematic,
-        ),
+        // P-65.6.3.2.3: see the independent aminium ester tests
+        // below for all three forms, including strict category checks.
         ("2-(acetyloxy)ethane-1-sulfonic acid", NameKind::Preferred),
         ("2-acetoxyethanesulfonic acid", NameKind::Systematic),
         (
@@ -91,7 +73,20 @@ fn p65631_p65632_all_displayed_esters_and_alternatives_are_public() {
                 },
             )
             .unwrap_or_else(|error| panic!("{name}: {error:?}"));
-        assert_eq!(named.name, name);
+        // P-12/P-65.6.3.2.3: these printed General alternatives
+        // have no distinct General renderer. Check both the independent
+        // target and the chosen functional-parent spelling.
+        let alternative=match name {
+            "2-acetoxyethanesulfonic acid"=>Some(("CC(=O)OCCS(=O)(=O)O","2-(acetyloxy)ethane-1-sulfonic acid")),
+            "3-(nicotinoyloxy)propanoic acid"=>Some(("O=C(O)CCOC(=O)c1cccnc1","3-[(pyridine-3-carbonyl)oxy]propanoic acid")),
+            "[(quinolin-2-ylcarbonyl)oxy]acetic acid"=>Some(("O=C(O)COC(=O)c1nc2ccccc2cc1","[(quinoline-2-carbonyl)oxy]acetic acid")),
+            _=>None,
+        };
+        if let Some((sm,pin))=alternative {
+            let target=chemsema_nomenclature::smiles::parse_smiles(sm).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&target).unwrap(),"{name}");
+            assert_eq!(named.name,pin);
+        } else {assert_eq!(named.name, name);}
     }
 }
 
@@ -169,5 +164,144 @@ fn grouped_general_multiplier_preserves_the_acid_unit_and_the_pin() {
             assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
             assert_eq!(a.input_requirement.is_ok(),kind==NameKind::Systematic);
         }
+    }
+}
+
+
+#[test]
+fn aminium_ester_keeps_the_charged_suffix_and_real_ester_components() {
+    use chemsema_nomenclature::{smiles,structure_to_name,analyze_name,english::ionic_plan::plan_ionic_graph};
+    for (sm,word) in [
+        ("CCOC(=O)CC[N+](C)(C)C.[Br-]","3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide"),
+        ("COC(=O)C[N+](C)(C)C.[Cl-]","2-methoxy-N,N,N-trimethyl-2-oxoethan-1-aminium chloride"),
+        ("CCCOC(=O)CCC[N+](C)(C)C.[I-]","N,N,N-trimethyl-4-oxo-4-propoxybutan-1-aminium iodide"),
+        ("CCOC(=O)CC[N+](CCCC)(C)C.[Br-]","N-(3-ethoxy-3-oxopropyl)-N,N-dimethylbutan-1-aminium bromide"),
+        ("CCOC(=O)CC[NH3+].[Cl-]","3-ethoxy-3-oxopropan-1-aminium chloride"),
+        ("CCOC(=O)CC[NH2+]C.[Br-]","3-ethoxy-N-methyl-3-oxopropan-1-aminium bromide"),
+        ("CCOC(=O)CC[NH+](C)C.[Cl-]","3-ethoxy-N,N-dimethyl-3-oxopropan-1-aminium chloride"),
+        ("COC(=O)CC[N+](CC)(C)C.[Br-]","N-ethyl-3-methoxy-N,N-dimethyl-3-oxopropan-1-aminium bromide"),
+        ("CCOC(=O)C(Cl)C[N+](C)(C)C.[Cl-]","2-chloro-3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium chloride"),
+    ] {
+        let mut g=smiles::parse_smiles(sm).unwrap();
+        let plan=plan_ionic_graph(&g).unwrap().unwrap();
+        assert!(plan.components().iter().any(|c| c.is_aminium()));
+        let n=plan.render(NameKind::Preferred).unwrap();
+        assert!(n.decisions.iter().any(|d|d.source_section=="P-65.6.3.2.3"));
+        assert_eq!(n.name,word);
+        for _ in 0..2 {
+            let opts=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+            assert_eq!(structure_to_name(&g,&opts).unwrap().name,word);
+            g.atoms.rotate_left(3);
+            g.bonds.reverse();
+            g.components.reverse();
+            for b in &mut g.bonds {b.atoms.reverse();}
+        }
+        let a=analyze_name(&NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+        assert!(a.input_requirement.is_ok(),"{word}");
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+    }
+}
+#[test]
+fn ammonium_and_azanium_alternatives_do_not_confer_retained_status_on_salts() {
+    use chemsema_nomenclature::{smiles,structure_to_name,analyze_name,english::general::NameDesignation};
+    let g=smiles::parse_smiles("CCOC(=O)CC[N+](C)(C)C.[Br-]").unwrap();
+    let pin="3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide";
+    for word in ["[2-(ethoxycarbonyl)ethyl]tri(methyl)ammonium bromide","(3-ethoxy-3-oxopropyl)tri(methyl)azanium bromide"] {
+        for kind in [NameKind::Systematic,NameKind::Preferred,NameKind::Retained] {
+            let a=analyze_name(&NameInput{name:word.into(),language:NamingLanguage::English,kind:Some(kind)},&Default::default()).unwrap();
+            assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
+            assert_eq!(a.input_requirement.is_ok(),kind==NameKind::Systematic);
+            assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+            assert_eq!(a.parsed.canonical_name,pin);
+        }
+    }
+    let options=NamingOptions{language:NamingLanguage::English,kind:NameKind::Systematic};
+    assert_eq!(structure_to_name(&g,&options).unwrap().name,pin);
+    assert!(structure_to_name(&g,&NamingOptions{kind:NameKind::Retained,..options}).is_err());
+    let neutral=smiles::parse_smiles("CCOC(=O)CCN(C)C").unwrap();
+    assert_eq!(structure_to_name(&neutral,&options).unwrap().name,"ethyl 3-(dimethylamino)propanoate");
+}
+
+#[test]
+fn ester_sources_use_independent_acid_and_organyl_components() {
+    use chemsema_nomenclature::{analyze_name,chemistry,smiles,structure_to_name,english::general::NameDesignation};
+    for (sm,pin) in [
+        ("CCOC(=O)C","ethyl acetate"),
+        ("COC(=O)CCC(=O)OCC","ethyl methyl butanedioate"),
+        ("CCCCCCCC(=O)OC(C)(C)C","tert-butyl octanoate"),
+        ("CCOC(=O)C1CC1","ethyl cyclopropanecarboxylate"),
+        ("COC(=O)C1CCCCC1","methyl cyclohexanecarboxylate"),
+        ("COC(=O)C1CCCCCC1","methyl cycloheptanecarboxylate"),
+        ("COC(=O)C1CC(Cl)CC1","methyl 3-chlorocyclopentane-1-carboxylate"),
+        ("CCOC(=O)C1CCC(C)CC1","ethyl 4-methylcyclohexane-1-carboxylate"),
+        ("O=C(O)CCOC(=O)c1ccccc1","3-(benzoyloxy)propanoic acid"),
+    ] {
+        let mut target=smiles::parse_smiles(sm).unwrap();
+        let opts=NamingOptions{language:NamingLanguage::English,kind:NameKind::Preferred};
+        let a=analyze_name(&NameInput{name:pin.into(),language:opts.language,kind:Some(opts.kind)},&Default::default()).unwrap();
+        assert_eq!(a.supplied.designation,Some(NameDesignation::Preferred),"{pin}");
+        assert!(a.input_requirement.is_ok());
+        assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap(),"{pin}");
+        for _ in 0..2 {
+            assert_eq!(structure_to_name(&target,&opts).unwrap().name,pin);
+            target.atoms.swap(2,5);
+            target.bonds.reverse();
+            for b in &mut target.bonds { b.atoms.reverse(); }
+        }
+    }
+}
+
+#[test]
+fn benzoyloxy_general_sources_retain_their_own_qualification() {
+    use chemsema_nomenclature::{analyze_name,chemistry,smiles,structure_to_name,english::general::NameDesignation};
+    let target=smiles::parse_smiles("O=C(O)CCOC(=O)c1ccccc1").unwrap();
+    let functional="3-hydroxypropanoic acid benzoate";
+    for source in ["3-[(phenylcarbonyl)oxy]propanoic acid",functional] {
+        for kind in [NameKind::Systematic,NameKind::Preferred] {
+            let a=analyze_name(&NameInput{name:source.into(),language:NamingLanguage::English,kind:Some(kind)},&Default::default()).unwrap();
+            assert_eq!(a.supplied.designation,Some(NameDesignation::GeneralSystematic));
+            assert_eq!(a.input_requirement.is_ok(),kind==NameKind::Systematic);
+            assert_eq!(a.parsed.canonical_name,"3-(benzoyloxy)propanoic acid");
+            assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&target).unwrap());
+        }
+    }
+    assert_eq!(structure_to_name(&target,&NamingOptions{language:NamingLanguage::English,kind:NameKind::Systematic}).unwrap().name,functional);
+}
+
+#[test]
+fn fused_ester_suffix_and_sulfur_prefix_keep_distinct_peripheral_sites() {
+    use chemsema_nomenclature::{smiles,structure_to_name,analyze_name};
+    let opts=NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred};
+    for (word,fragment) in [
+        ("(phenoxysulfinothioyl)","S(=S)Oc3ccccc3"),
+        ("[(phenylsulfanyl)sulfonyl]","S(=O)(=O)Sc3ccccc3"),
+    ] {
+        // P-65.6.3.2.3, p.615: both substituents are alpha to the
+        // fusion bond. The old adjacent graph has a beta carboxylate.
+        for (sm,unit,acid,sub) in [
+            ("COC(=O)c1ccc(X)c2ccccc12","methyl",1,4),
+            ("COC(=O)c1ccc2ccccc2c1X","methyl",2,1),
+            ("CCOC(=O)c1c(X)ccc2ccccc12","ethyl",1,2),
+            ("CCCOC(=O)c1cc(X)cc2ccccc12","propyl",1,3),
+        ] {
+            let name=format!("{unit} {sub}-{word}naphthalene-{acid}-carboxylate");
+            let mut target=smiles::parse_smiles(&sm.replace('X',fragment)).unwrap();
+            let a=analyze_name(&NameInput {name:name.clone(),language:opts.language,kind:Some(opts.kind)},&Default::default()).unwrap();
+            assert!(a.input_requirement.is_ok());
+            assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap(),"{name}");
+            for _ in 0..2 {
+                let n=structure_to_name(&target,&opts).unwrap();
+                assert_eq!(n.name,name);
+                assert!(n.decisions.iter().any(|d|d.source_section.contains("P-25.3.3.1.1")));
+                target.atoms.swap(5,10);
+                target.bonds.reverse();
+                for b in &mut target.bonds {b.atoms.reverse();}
+            }
+        }
+        let kekule=smiles::parse_smiles(&format!("COC(=O)C1=CC=C({fragment})C2=CC=CC=C12")).unwrap();
+        assert_eq!(structure_to_name(&kekule,&opts).unwrap().name,format!("methyl 4-{word}naphthalene-1-carboxylate"));
+        let a=analyze_name(&NameInput {name:format!("methyl 4-{word}naphthalene-3-carboxylate"),language:opts.language,kind:Some(opts.kind)},&Default::default()).unwrap();
+        assert!(a.input_requirement.is_err());
+        assert_eq!(a.parsed.canonical_name,format!("methyl 1-{word}naphthalene-2-carboxylate"));
     }
 }

@@ -6,6 +6,8 @@ use std::collections::HashSet;
 // chemical occurrences, never names or mutually exclusive molecule classes.
 pub(super) fn parts(a:&GroupAssignment)->Option<(&str,Vec<&str>)> {
     match (&a.role,&a.occurrence) {
+        (GroupRole::PrincipalEster,FunctionalOccurrence::Ester {carbon,oxo,oxygen,..})
+            if carbon!=&a.parent_atom=>Some((carbon,vec![oxo,oxygen])),
         (GroupRole::PrincipalAcid,FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy})=>Some((carbon,vec![oxo,hydroxy])),
         (GroupRole::PrincipalAmide,FunctionalOccurrence::PrimaryCarboxamide {carbon,oxygen,nitrogen})=>Some((carbon,vec![oxygen,nitrogen])),
         (GroupRole::PrincipalNitrile,FunctionalOccurrence::Nitrile {carbon,nitrogen})=>Some((carbon,vec![nitrogen])),
@@ -144,7 +146,12 @@ pub(super) fn word_with_substitution(p:&MappedNamePlan,suffix:&str,additional_su
             let capacity:usize=if benzene {1}else if p.family==ParentFamily::SaturatedCarbonRing {2}else if p.numbering.len()==1 {4}else if i==0||i+1==p.numbering.len(){3}else{2};
             p.groups.iter().filter(|a|a.role==role&&a.parent_atom==n.atom).count()==capacity.saturating_sub(added)
         });
-        let sites=if p.numbering.len()==1||exhaustive||count==1&&p.substituents.is_empty()&&!additional_substitution{String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
+        // P-14.3.4: the organyl bound to the ester oxygen does
+        // not constitute an additional ring substituent.
+        let substituted=p.substituents.iter().any(|s|!p.groups.iter().any(|a|
+            a.role==GroupRole::PrincipalEster && matches!(&a.occurrence,FunctionalOccurrence::Ester {oxygen,organyl,..}
+                if oxygen==&s.parent_atom && organyl==&s.attachment_atom)));
+        let sites=if p.numbering.len()==1||exhaustive||count==1&&!substituted&&!additional_substitution{String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
         let term=if count==1 {String::new()}else{super::super::fundamentals::basic_numerical_term(count).map_err(|e|unsupported(&e))?};
     Ok(format!("{parent}{sites}{term}{suffix}"))
 }
@@ -152,8 +159,8 @@ pub(super) fn render(p:&MappedNamePlan)->Result<NamingResult,NamingFailure> {
     let role=external_role(p).ok_or_else(||unsupported("external terminal suffix requires actual carrier map"))?;
     let count=p.groups.iter().filter(|a|a.role==role).count();
     let benzene=matches!(p.family,ParentFamily::BenzeneParent|ParentFamily::BenzoicParent|ParentFamily::BenzamideParent);
-    let retained=if benzene&&count==1 {match role {GroupRole::PrincipalAcid=>Some("benzoic acid"),GroupRole::PrincipalAmide=>Some("benzamide"),GroupRole::PrincipalNitrile=>Some("benzonitrile"),_=>None}}else{None};
-    let (suffix,section)=match role {GroupRole::PrincipalAcid=>("carboxylic acid","P-65.1.2.2"),GroupRole::PrincipalAmide=>("carboxamide","P-66.1.1.1"),GroupRole::PrincipalNitrile=>("carbonitrile","P-66.5.1"),_=>return Err(unsupported("external terminal suffix family"))};
+    let retained=if benzene&&count==1 {match role {GroupRole::PrincipalAcid|GroupRole::PrincipalEster=>Some("benzoic acid"),GroupRole::PrincipalAmide=>Some("benzamide"),GroupRole::PrincipalNitrile=>Some("benzonitrile"),_=>None}}else{None};
+    let (suffix,section)=match role {GroupRole::PrincipalAcid|GroupRole::PrincipalEster=>("carboxylic acid","P-65.1.2.2"),GroupRole::PrincipalAmide=>("carboxamide","P-66.1.1.1"),GroupRole::PrincipalNitrile=>("carbonitrile","P-66.5.1"),_=>return Err(unsupported("external terminal suffix family"))};
     let name=if let Some(name)=retained {name.into()}else{word(p,suffix)?};
     let mut trace=decision(section,"realized actual terminal characteristic occurrences on their external mapped carbon-parent carriers");
     let ring=benzene || p.family==ParentFamily::SaturatedCarbonRing;
